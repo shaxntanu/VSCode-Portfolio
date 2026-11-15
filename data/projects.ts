@@ -48,6 +48,7 @@ export const projectSubsectionConfig: Record<ProjectSubsection, CategoryConfig> 
     titleHighlight: 'VIGIL IoT',
     color: '#c18a00',
     link: 'https://github.com/VIGIL-IoT',
+    dateRange: 'Sep 2026 - Present',
   },
 };
 
@@ -223,7 +224,7 @@ export const projects: Project[] = [
     slug: 'vigil-spectra-32',
     category: 'HARDWARE_MODULES',
     subsection: 'VIGIL_IOT',
-    dateRange: 'Oct 2026 - Present',
+    dateRange: 'Sep 2026 - Nov 2026',
     year: 2026,
   },
   {

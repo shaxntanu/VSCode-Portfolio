@@ -86,6 +86,7 @@ export interface CategoryConfig {
   titleHighlight: string;
   color: string;
   link?: string;
+  dateRange?: string;
 }
 
 export interface Circuit {

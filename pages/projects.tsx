@@ -134,6 +134,9 @@ const ProjectsPage = () => {
                   >
                     {projectSubsectionConfig.VIGIL_IOT.titleHighlight}
                   </a>
+                  {projectSubsectionConfig.VIGIL_IOT.dateRange && (
+                    <span className={styles.categoryDate}>{projectSubsectionConfig.VIGIL_IOT.dateRange}</span>
+                  )}
                 </div>
                 <div className={`${styles.container} ${styles.vigilContainer}`}>
                   {vigilProjects.map((project) => (
