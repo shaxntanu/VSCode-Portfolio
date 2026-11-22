@@ -363,26 +363,42 @@ export async function getStaticProps() {
     const totalStars = publicRepos.reduce((acc, repo) => acc + (repo.stargazers_count || 0), 0);
     const totalForks = publicRepos.reduce((acc, repo) => acc + (repo.forks || 0), 0);
 
-    // Analyze only the explicitly public repositories, including public forks.
+    // Fetch organization language data first so it remains available when GitHub's
+    // unauthenticated API quota is low.
     const repositoriesForLanguageAnalysis = [
-      ...publicRepos,
       ...organizationRepositories.flatMap((organization) => organization.repos),
+      ...publicRepos,
     ];
-    const languagePromises = repositoriesForLanguageAnalysis.map(async (repo) => {
-      try {
-        const response = await fetch(repo.languages_url, { headers: githubHeaders });
-        return response.ok ? response.json() : {};
-      } catch {
-        return {};
-      }
-    });
+    const languageResults: (Record<string, unknown> | null)[] = [];
+    const languageRequestBatchSize = 4;
 
-    const languageResults = await Promise.all(languagePromises);
+    for (let start = 0; start < repositoriesForLanguageAnalysis.length; start += languageRequestBatchSize) {
+      const repositoryBatch = repositoriesForLanguageAnalysis.slice(start, start + languageRequestBatchSize);
+      const batchResults = await Promise.all(repositoryBatch.map(async (repo) => {
+        try {
+          const response = await fetch(repo.languages_url, { headers: githubHeaders });
+          if (!response.ok) return null;
+
+          const result: unknown = await response.json();
+          return result && typeof result === 'object' && !Array.isArray(result)
+            ? result as Record<string, unknown>
+            : null;
+        } catch {
+          return null;
+        }
+      }));
+
+      languageResults.push(...batchResults);
+    }
+
+    const repositoriesAnalyzed = languageResults.filter((result) => result !== null).length;
 
     const languageMap = new Map<string, { bytes: number; repositories: LanguageRepositoryUsage[] }>();
     let totalBytes = 0;
 
     languageResults.forEach((repositoryLanguages, repoIndex) => {
+      if (!repositoryLanguages) return;
+
       const repo = repositoriesForLanguageAnalysis[repoIndex];
       Object.entries(repositoryLanguages).forEach(([language, bytes]) => {
         const byteCount = typeof bytes === 'number' && Number.isFinite(bytes) ? bytes : 0;
@@ -420,7 +436,7 @@ export async function getStaticProps() {
         totalStars,
         totalForks,
         languages,
-        repositoriesAnalyzed: repositoriesForLanguageAnalysis.length,
+        repositoriesAnalyzed,
         languagesDetected: languages.length,
       },
       revalidate: 3600,
@@ -430,7 +446,7 @@ export async function getStaticProps() {
     return {
       props: { 
         title: 'Github', 
-        repos: [], 
+        repos: [],
         organizationRepositories: [],
         user: null, 
         totalStars: 0, 
