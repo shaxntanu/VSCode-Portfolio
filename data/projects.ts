@@ -203,6 +203,18 @@ export const projects: Project[] = [
     totalCost: '₹1,202'
   },
   {
+    title: 'FUSE — Firmware & Unified Security Engine',
+    description: 'Python CLI for analyzing embedded and IoT repositories. Scans selected source, configuration, and build metadata for security signals, then reports evidence and coverage in text, JSON, and SARIF, with optional dependency and firmware analyzers.',
+    logo: '/logos/python_icon.svg',
+    link: 'https://vigil-fuse.vercel.app',
+    repositoryUrl: 'https://github.com/VIGIL-IoT/VIGIL-FUSE',
+    slug: 'vigil-fuse',
+    category: 'HARDWARE_MODULES',
+    subsection: 'VIGIL_IOT',
+    dateRange: 'Oct 2026 - Present',
+    year: 2026,
+  },
+  {
     title: 'SPECTRA-32',
     description: 'ESP32 security research testbed pairing a Streamlit scenario console with a separate Python node simulator and an ESP-IDF reference port for future hardware validation.',
     logo: ['/logos/espressif_icon.svg', '/logos/python_icon.svg'],
