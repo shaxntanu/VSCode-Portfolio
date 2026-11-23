@@ -61,7 +61,7 @@ export async function getStaticProps() {
   return {
     props: { 
       title: 'Journal',
-      ogDescription: 'Personal writing, reflections, and reading exploration from shaxntanu.'
+      ogDescription: 'Personal writing, technical articles, and open-source contributions by shaxntanu.'
     },
   };
 }

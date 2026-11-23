@@ -67,7 +67,7 @@ export const navFolders: NavFolder[] = [
       { name: 'workstation.wcfg', path: '/workstation.wcfg', icon: '/logos/garuda_linux.svg' },
       { name: 'whitepapers.pdf', path: '/publications', icon: '/logos/pdf_icon.svg' },
       { name: 'creative.lab', path: '/creativelab', icon: '/icons/creative_lab_icon.svg' },
-      { name: 'medium.md', path: '/journal', icon: 'medium', iconType: 'component' },
+      { name: 'blog.md', path: '/journal', icon: 'medium', iconType: 'component' },
       { name: 'library.md', path: '/journal/library', icon: '/icons/library.svg', iconType: 'svg' },
     ],
   },
