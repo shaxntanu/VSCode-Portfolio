@@ -41,16 +41,16 @@ const CustomHead = ({ title, ogImage, ogDescription }: CustomHeadProps) => {
     '/settings': 'settings',
     '/404': 'notFound',
   };
-  const pageKey = pageKeys[router.pathname] ?? 'home';
+  const pageKey = pageKeys[router.pathname];
   const fallbackTitle = title.replace(/^Shantanu\s*[|·-]\s*/, '');
   const isDynamicProjectPage = router.pathname === '/projects/[slug]' || router.pathname === '/evidence/[slug]';
-  const localizedTitle = isDynamicProjectPage
+  const localizedTitle = isDynamicProjectPage || !pageKey
     ? fallbackTitle
     : t(`meta.title.${pageKey}`, {}, fallbackTitle);
   const localizedFallback = locale === 'en'
     ? ogDescription ?? defaultDesc
     : `${t('meta.description.default')} ${localizedTitle}.`;
-  const localizedDescription = isDynamicProjectPage
+  const localizedDescription = isDynamicProjectPage || !pageKey
     ? ogDescription ?? localizedFallback
     : t(`meta.description.${pageKey}`, {}, localizedFallback);
   const canonicalPath = router.asPath.split(/[?#]/, 1)[0] || '/';
