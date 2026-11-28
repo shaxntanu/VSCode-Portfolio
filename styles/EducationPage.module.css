@@ -1,0 +1,720 @@
+.layout {
+  width: 100%;
+  max-width: 1120px;
+  min-height: 100%;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 0 0 28px;
+  color: var(--text-color);
+  font-family: var(--font-ui, sans-serif);
+}
+
+.header {
+  border-bottom: 1px solid var(--explorer-border, rgba(128, 128, 128, 0.3));
+  padding-bottom: 18px;
+}
+
+.titleRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.title {
+  margin: 0;
+  color: var(--text-color);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.subtitle {
+  margin: 5px 0 0;
+  color: var(--text-secondary, var(--text-color));
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.currentScope {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding-top: 4px;
+  color: var(--text-secondary, var(--text-color));
+  /* taste-skill-ignore: repository path and branch names are code identifiers. */
+  font-family: var(--font-code, monospace);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.currentScope svg {
+  color: var(--accent-color);
+  font-size: 1rem;
+}
+
+.degree {
+  display: grid;
+  gap: 5px;
+  margin-top: 16px;
+  padding-left: 12px;
+  border-left: 1px solid var(--accent-color);
+}
+
+.degreeLine {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: baseline;
+  color: var(--text-color);
+  font-size: 0.83rem;
+  line-height: 1.4;
+}
+
+.degreeLabel {
+  min-width: 104px;
+  color: var(--text-secondary, var(--text-color));
+  font-size: 0.75rem;
+}
+
+.universityName {
+  margin: 2px 0 0;
+  color: var(--text-secondary, var(--text-color));
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: minmax(130px, 0.8fr) minmax(240px, 1.5fr) minmax(150px, 1fr) minmax(120px, 0.7fr);
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 12px;
+  border: 1px solid var(--explorer-border, rgba(128, 128, 128, 0.3));
+  background: var(--article-bg, var(--main-bg));
+}
+
+.filterField {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  color: var(--text-secondary, var(--text-color));
+  font-size: 0.72rem;
+}
+
+.selectWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.selectWrap > svg:first-child {
+  position: absolute;
+  left: 9px;
+  z-index: 1;
+  color: var(--text-secondary, var(--text-color));
+  pointer-events: none;
+}
+
+.selectWrap > svg:last-child {
+  position: absolute;
+  right: 8px;
+  color: var(--text-secondary, var(--text-color));
+  pointer-events: none;
+}
+
+.filterField select,
+.sortField select {
+  width: 100%;
+  height: 36px;
+  min-width: 0;
+  padding: 0 27px 0 10px;
+  appearance: none;
+  border: 1px solid var(--explorer-border, rgba(128, 128, 128, 0.4));
+  border-radius: 3px;
+  background: var(--main-bg);
+  color: var(--text-color);
+  font-family: var(--font-ui, sans-serif);
+  font-size: 0.8rem;
+  text-overflow: ellipsis;
+}
+
+.filterField:first-child select {
+  padding-left: 29px;
+  /* taste-skill-ignore: branch choices are literal Git branch names. */
+  font-family: var(--font-code, monospace);
+}
+
+.filterField select:focus-visible,
+.sortField select:focus-visible,
+.expandButton:focus-visible,
+.copyButton:focus-visible,
+.resetButton:focus-visible,
+.emptyState button:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+.yearNote {
+  margin: 6px 0 0;
+  color: var(--text-muted, var(--text-secondary, var(--text-color)));
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.listHeading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 38px;
+  margin-top: 12px;
+  color: var(--text-secondary, var(--text-color));
+  font-size: 0.78rem;
+}
+
+.listHeading > p {
+  margin: 0 auto 0 0;
+  color: var(--text-color);
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.sortField {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text-secondary, var(--text-color));
+  font-size: 0.75rem;
+}
+
+.sortField select {
+  width: auto;
+  height: 32px;
+  padding-left: 8px;
+  font-size: 0.76rem;
+}
+
+.sortField > svg {
+  position: absolute;
+  right: 7px;
+  color: var(--text-secondary, var(--text-color));
+  pointer-events: none;
+}
+
+.resetButton,
+.emptyState button {
+  min-height: 32px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--link-color, var(--accent-color));
+  font: inherit;
+  cursor: pointer;
+}
+
+.resetButton:hover,
+.emptyState button:hover {
+  text-decoration: underline;
+}
+
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 7px;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 27px;
+}
+
+.timeline::before {
+  position: absolute;
+  top: 18px;
+  bottom: 20px;
+  left: 10px;
+  width: 1px;
+  background: var(--explorer-border, rgba(128, 128, 128, 0.35));
+  content: '';
+}
+
+.commitItem {
+  position: relative;
+  min-width: 0;
+}
+
+.node {
+  position: absolute;
+  z-index: 1;
+  top: 16px;
+  left: -22px;
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--text-muted, var(--text-secondary, #888));
+  border-radius: 50%;
+  background: var(--main-bg);
+}
+
+.headNode,
+.featuredNode {
+  border-color: var(--accent-color);
+}
+
+.headNode {
+  background: var(--accent-color);
+}
+
+.commitRow {
+  min-width: 0;
+  border: 1px solid var(--explorer-border, rgba(128, 128, 128, 0.3));
+  border-radius: 4px;
+  background: var(--article-bg, var(--main-bg));
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.commitRow:hover {
+  border-color: var(--text-muted, var(--explorer-border));
+  background: var(--explorer-hover-bg, var(--article-bg, var(--main-bg)));
+}
+
+.expandedRow,
+.currentRow {
+  border-left: 1px solid var(--accent-color);
+}
+
+.featuredRow {
+  border-left: 1px solid var(--accent-color);
+}
+
+.commitHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 42px;
+  padding: 3px 8px 3px 12px;
+}
+
+.commitSummary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.expandButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-color);
+  text-align: left;
+  cursor: pointer;
+}
+
+.expandIcon {
+  flex: none;
+  color: var(--text-secondary, var(--text-color));
+  transition: transform 120ms ease;
+}
+
+.expandedIcon {
+  transform: rotate(180deg);
+}
+
+.commitMessage,
+.commitMessageStatic {
+  overflow-wrap: anywhere;
+  color: var(--text-color);
+  /* taste-skill-ignore: commit messages use the Git log presentation. */
+  font-family: var(--font-code, monospace);
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.commitTag,
+.headLabel {
+  display: inline-flex;
+  align-items: center;
+  min-height: 20px;
+  padding: 0 6px;
+  border: 1px solid var(--accent-color);
+  border-radius: 2px;
+  color: var(--accent-color);
+  font-family: var(--font-ui, sans-serif);
+  font-size: 0.7rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.commitActions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary, var(--text-color));
+  font-size: 0.72rem;
+}
+
+.author {
+  color: var(--text-secondary, var(--text-color));
+}
+
+.hash {
+  color: var(--text-color);
+  /* taste-skill-ignore: stable display hashes use code typography. */
+  font-family: var(--font-code, monospace);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.copyButton {
+  display: inline-grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-secondary, var(--text-color));
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.copyButton:hover {
+  border-color: var(--explorer-border, rgba(128, 128, 128, 0.4));
+  color: var(--text-color);
+}
+
+.commitMeta {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  padding: 0 12px 10px 32px;
+  color: var(--text-secondary, var(--text-color));
+  font-size: 0.74rem;
+  line-height: 1.45;
+}
+
+.location {
+  color: var(--text-muted, var(--text-secondary, var(--text-color)));
+}
+
+.academicYear {
+  color: var(--text-color);
+  font-variant-numeric: tabular-nums;
+}
+
+.status {
+  color: var(--text-secondary, var(--text-color));
+}
+
+.details {
+  margin: 0 12px 12px 32px;
+  padding-top: 10px;
+  border-top: 1px solid var(--explorer-border, rgba(128, 128, 128, 0.3));
+}
+
+.details[hidden] {
+  display: none;
+}
+
+.description {
+  margin: 0 0 8px;
+  color: var(--text-secondary, var(--text-color));
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.milestones {
+  display: grid;
+  gap: 5px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.milestones li {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  gap: 4px;
+  color: var(--text-color);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.milestones li > span {
+  color: var(--success, var(--syntax-call, #4ec9b0));
+  font-weight: 700;
+}
+
+.relatedWork {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 7px 12px;
+  margin-top: 11px;
+  font-size: 0.76rem;
+}
+
+.relatedLabel {
+  color: var(--text-secondary, var(--text-color));
+}
+
+.relatedWork ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 13px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.relatedWork a {
+  color: var(--link-color, var(--accent-color));
+  text-decoration: none;
+}
+
+.relatedWork a:hover,
+.relatedWork a:focus-visible {
+  text-decoration: underline;
+}
+
+.mediaList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.mediaList figure {
+  margin: 0;
+}
+
+.mediaList img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--explorer-border, rgba(128, 128, 128, 0.3));
+}
+
+.mediaList figcaption {
+  margin-top: 4px;
+  color: var(--text-secondary, var(--text-color));
+  font-size: 0.72rem;
+}
+
+.emptyState {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 52px;
+  padding: 10px 12px;
+  border: 1px dashed var(--explorer-border, rgba(128, 128, 128, 0.4));
+  color: var(--text-secondary, var(--text-color));
+  font-size: 0.82rem;
+}
+
+.emptyState p {
+  margin: 0;
+}
+
+.hashNote {
+  margin: 14px 0 0 27px;
+  color: var(--text-muted, var(--text-secondary, var(--text-color)));
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 900px) {
+  .filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .layout {
+    padding-bottom: 20px;
+  }
+
+  .titleRow {
+    display: block;
+  }
+
+  .title {
+    font-size: 1.35rem;
+  }
+
+  .currentScope {
+    margin-top: 8px;
+    font-size: 0.72rem;
+  }
+
+  .degree {
+    margin-top: 12px;
+  }
+
+  .degreeLabel {
+    min-width: 88px;
+  }
+
+  .filters {
+    gap: 8px;
+    padding: 9px;
+  }
+
+  .filterField select {
+    height: 42px;
+    font-size: 0.76rem;
+  }
+
+  .filterField:nth-child(2) {
+    grid-column: 1 / -1;
+  }
+
+  .listHeading {
+    gap: 8px;
+  }
+
+  .sortField {
+    gap: 5px;
+  }
+
+  .sortField > span {
+    display: none;
+  }
+
+  .sortField select {
+    height: 38px;
+  }
+
+  .timeline {
+    padding-left: 22px;
+  }
+
+  .timeline::before {
+    left: 7px;
+  }
+
+  .node {
+    left: -19px;
+  }
+
+  .commitHeader {
+    align-items: flex-start;
+    gap: 3px;
+    padding: 6px 6px 2px 8px;
+  }
+
+  .commitSummary {
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .expandButton {
+    align-items: flex-start;
+    min-height: 36px;
+    gap: 5px;
+  }
+
+  .expandIcon {
+    margin-top: 3px;
+  }
+
+  .commitMessage,
+  .commitMessageStatic {
+    font-size: 0.78rem;
+  }
+
+  .commitActions {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-items: end;
+    align-items: center;
+    gap: 2px 5px;
+    font-size: 0.7rem;
+  }
+
+  .headLabel {
+    grid-column: 1 / -1;
+    min-height: 17px;
+    justify-self: end;
+    font-size: 0.7rem;
+  }
+
+  .author {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .hash {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 0.7rem;
+  }
+
+  .copyButton {
+    grid-column: 2;
+    justify-self: end;
+    width: 36px;
+    height: 36px;
+  }
+
+  .commitMeta {
+    gap: 3px 6px;
+    padding: 0 8px 9px 27px;
+    font-size: 0.7rem;
+  }
+
+  .details {
+    margin: 0 8px 10px 27px;
+    padding-top: 8px;
+  }
+
+  .description,
+  .milestones li {
+    font-size: 0.78rem;
+  }
+
+  .relatedWork {
+    display: block;
+  }
+
+  .relatedWork ul {
+    gap: 7px 12px;
+    margin-top: 5px;
+  }
+
+  .hashNote {
+    margin-left: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .commitRow,
+  .expandIcon {
+    transition: none;
+  }
+}

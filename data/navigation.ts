@@ -65,6 +65,7 @@ export const navFolders: NavFolder[] = [
       { name: 'leetcode.stats', path: '/leetcode', icon: '/logos/leetcode_icon.svg' },
       { name: 'keysprint.env', path: '/keysprint', icon: '/logos/env_icon.svg' },
       { name: 'workstation.wcfg', path: '/workstation.wcfg', icon: '/logos/garuda_linux.svg' },
+      { name: 'education.git', path: '/education', icon: '/logos/git_branch_icon.svg' },
       { name: 'whitepapers.pdf', path: '/publications', icon: '/logos/pdf_icon.svg' },
       { name: 'creative.lab', path: '/creativelab', icon: '/icons/creative_lab_icon.svg' },
       { name: 'blog.md', path: '/journal', icon: 'medium', iconType: 'component' },
