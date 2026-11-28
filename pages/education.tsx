@@ -99,7 +99,7 @@ const EducationPage = () => {
   const hasActiveFilters = branch !== 'main' || institution !== 'all' || stage !== 'all' || year !== 'all';
 
   return (
-    <div className={styles.layout} data-ui="education-history">
+    <div className={styles.layout} data-ui="education-history" role="region" aria-label={t('education.title')} tabIndex={0}>
       <header className={styles.header}>
         <div className={styles.titleRow}>
           <div>
