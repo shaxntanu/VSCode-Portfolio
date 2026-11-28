@@ -34,6 +34,7 @@ interface GithubPageProps {
   totalForks?: number;
   languages?: LanguageData[];
   repositoriesAnalyzed?: number;
+  repositoriesWithoutLanguage?: number;
   languagesDetected?: number;
 }
 
@@ -47,6 +48,7 @@ const GithubPage = ({
   totalForks = 0,
   languages = [],
   repositoriesAnalyzed = 0,
+  repositoriesWithoutLanguage = 0,
   languagesDetected = 0
 }: GithubPageProps) => {
   const username = 'shaxntanu';
@@ -276,20 +278,24 @@ const GithubPage = ({
         {languages.length > 0 && (
           <div className={styles.languageSection}>
             <div className={styles.languageHeader}>
-              <h2 className={styles.sectionTitle}>Language Distribution</h2>
+              <h2 className={styles.sectionTitle}>Primary Language Distribution</h2>
               <div className={styles.languageMetadata}>
                 <div className={styles.metadataItem}>
-                  <span className={styles.metadataLabel}>Repositories analyzed</span>
+                <span className={styles.metadataLabel}>Public repositories analyzed</span>
                   <span className={styles.metadataValue}>{repositoriesAnalyzed}</span>
                 </div>
                 <div className={styles.metadataItem}>
                   <span className={styles.metadataLabel}>Languages</span>
                   <span className={styles.metadataValue}>{languagesDetected}</span>
                 </div>
+                <div className={styles.metadataItem}>
+                  <span className={styles.metadataLabel}>No primary language</span>
+                  <span className={styles.metadataValue}>{repositoriesWithoutLanguage}</span>
+                </div>
               </div>
             </div>
             <p className={styles.sectionSubtitle}>
-              Languages across my public repositories and the public repositories of VIGIL IoT and Eleven October, based on GitHub&apos;s language analysis. Percentages represent code-byte distribution.
+              Primary languages across my public repositories and the public repositories of VIGIL IoT and Eleven October. Every public repository is checked once; private repositories are excluded. Percentages are based on repositories with a detected primary language.
             </p>
             
             <LanguageTreemap languages={languages} />
@@ -309,120 +315,94 @@ export async function getStaticProps() {
     ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}`, Accept: 'application/vnd.github+json' }
     : { Accept: 'application/vnd.github+json' };
 
-  const fetchOrganizationRepos = async (organization: typeof organizations[number]): Promise<OrganizationRepositoryGroup> => {
-    const organizationRepos: Repo[] = [];
+  const isPublicRepository = (value: unknown): value is Repo => {
+    if (!value || typeof value !== 'object') return false;
+    const repo = value as Partial<Repo>;
+    return repo.private === false &&
+      repo.visibility !== 'private' &&
+      repo.visibility !== 'internal' &&
+      typeof repo.id === 'number' &&
+      typeof repo.name === 'string' &&
+      typeof repo.html_url === 'string';
+  };
+
+  const fetchPublicRepos = async (owner: string, type: 'owner' | 'public'): Promise<Repo[]> => {
+    const publicRepos: Repo[] = [];
     const perPage = 100;
 
     for (let page = 1; ; page++) {
-      try {
-        const response = await fetch(
-          `https://api.github.com/orgs/${organization.login}/repos?type=public&sort=updated&per_page=${perPage}&page=${page}`,
-          { headers: githubHeaders }
-        );
-        if (!response.ok) break;
+      const response = await fetch(
+        `https://api.github.com/${owner}/repos?type=${type}&sort=updated&per_page=${perPage}&page=${page}`,
+        { headers: githubHeaders }
+      );
+      if (!response.ok) throw new Error(`GitHub repository request failed for ${owner}: ${response.status}`);
 
-        const responseRepos: unknown = await response.json();
-        if (!Array.isArray(responseRepos)) break;
+      const responseRepos: unknown = await response.json();
+      if (!Array.isArray(responseRepos)) throw new Error(`GitHub returned invalid repository data for ${owner}`);
 
-        const publicOrganizationRepos = responseRepos.filter((repo): repo is Repo => (
-          repo?.private === false && repo.visibility !== 'private' && repo.visibility !== 'internal'
-        ));
-        organizationRepos.push(...publicOrganizationRepos);
-
-        if (responseRepos.length < perPage) break;
-      } catch {
-        break;
-      }
+      publicRepos.push(...responseRepos.filter(isPublicRepository));
+      if (responseRepos.length < perPage) return publicRepos;
     }
+  };
 
-    return { name: organization.name, url: organization.url, repos: organizationRepos };
+  const fetchOrganizationRepos = async (organization: typeof organizations[number]): Promise<OrganizationRepositoryGroup> => {
+    const repos = await fetchPublicRepos(`orgs/${organization.login}`, 'public');
+    return { name: organization.name, url: organization.url, repos };
   };
   
   try {
-    const [reposRes, userRes, organizationRepositories] = await Promise.all([
-      fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=100`, { headers: githubHeaders }),
+    const [publicRepos, userRes, organizationRepositories] = await Promise.all([
+      fetchPublicRepos(`users/${username}`, 'owner'),
       fetch(`https://api.github.com/users/${username}`, { headers: githubHeaders }),
       Promise.all(organizations.map(fetchOrganizationRepos)),
     ]);
-    
-    const reposResponse: unknown = await reposRes.json();
-    const repos: Repo[] = Array.isArray(reposResponse) ? reposResponse : [];
+    if (!userRes.ok) throw new Error(`GitHub profile request failed: ${userRes.status}`);
     const user: User = await userRes.json();
 
-    // Only include repositories GitHub explicitly marks as public. This keeps
-    // private repository names and language data out of the page if API auth is
-    // added later.
-    const publicRepos = repos.filter((repo) => (
-      repo?.private === false &&
-      repo.visibility !== 'private' &&
-      repo.visibility !== 'internal' &&
+    // Calculate total stars and forks
+    const visiblePublicRepos = publicRepos.filter((repo) => (
       !excludedRepositoryFullNames.has(repo.full_name?.toLowerCase() || '')
     ));
-    
-    // Calculate total stars and forks
-    const totalStars = publicRepos.reduce((acc, repo) => acc + (repo.stargazers_count || 0), 0);
-    const totalForks = publicRepos.reduce((acc, repo) => acc + (repo.forks || 0), 0);
+    const totalStars = visiblePublicRepos.reduce((acc, repo) => acc + (repo.stargazers_count || 0), 0);
+    const totalForks = visiblePublicRepos.reduce((acc, repo) => acc + (repo.forks || 0), 0);
 
-    // Fetch organization language data first so it remains available when GitHub's
-    // unauthenticated API quota is low.
-    const repositoriesForLanguageAnalysis = [
+    // The repository-list endpoints already include GitHub's primary language.
+    // Using those fields avoids one rate-limited API request per repository.
+    const allPublicRepositories = [
       ...organizationRepositories.flatMap((organization) => organization.repos),
-      ...publicRepos,
+      ...visiblePublicRepos,
     ];
-    const languageResults: (Record<string, unknown> | null)[] = [];
-    const languageRequestBatchSize = 4;
+    const uniquePublicRepositories = Array.from(new Map(
+      allPublicRepositories.map((repo) => [
+        (repo.full_name || repo.name).toLowerCase(),
+        repo,
+      ]),
+    ).values());
+    const repositoriesAnalyzed = uniquePublicRepositories.length;
 
-    for (let start = 0; start < repositoriesForLanguageAnalysis.length; start += languageRequestBatchSize) {
-      const repositoryBatch = repositoriesForLanguageAnalysis.slice(start, start + languageRequestBatchSize);
-      const batchResults = await Promise.all(repositoryBatch.map(async (repo) => {
-        try {
-          const response = await fetch(repo.languages_url, { headers: githubHeaders });
-          if (!response.ok) return null;
+    const languageMap = new Map<string, { repositories: LanguageRepositoryUsage[] }>();
+    uniquePublicRepositories.forEach((repo) => {
+      if (typeof repo.language !== 'string' || !repo.language.trim()) return;
 
-          const result: unknown = await response.json();
-          return result && typeof result === 'object' && !Array.isArray(result)
-            ? result as Record<string, unknown>
-            : null;
-        } catch {
-          return null;
-        }
-      }));
-
-      languageResults.push(...batchResults);
-    }
-
-    const repositoriesAnalyzed = languageResults.filter((result) => result !== null).length;
-
-    const languageMap = new Map<string, { bytes: number; repositories: LanguageRepositoryUsage[] }>();
-    let totalBytes = 0;
-
-    languageResults.forEach((repositoryLanguages, repoIndex) => {
-      if (!repositoryLanguages) return;
-
-      const repo = repositoriesForLanguageAnalysis[repoIndex];
-      Object.entries(repositoryLanguages).forEach(([language, bytes]) => {
-        const byteCount = typeof bytes === 'number' && Number.isFinite(bytes) ? bytes : 0;
-        if (byteCount <= 0) return;
-
-        const current = languageMap.get(language) || { bytes: 0, repositories: [] };
-        current.bytes += byteCount;
-        current.repositories.push({
-          name: repo.full_name || repo.name,
-          url: repo.html_url,
-          bytes: byteCount,
-        });
-        languageMap.set(language, current);
-        totalBytes += byteCount;
+      const current = languageMap.get(repo.language) || { repositories: [] };
+      current.repositories.push({
+        name: repo.full_name || repo.name,
+        url: repo.html_url,
       });
+      languageMap.set(repo.language, current);
     });
+
+    const repositoriesWithLanguage = Array.from(languageMap.values())
+      .reduce((count, languageData) => count + languageData.repositories.length, 0);
+    const repositoriesWithoutLanguage = repositoriesAnalyzed - repositoriesWithLanguage;
 
     const languages = Array.from(languageMap.entries())
       .map(([name, languageData]) => ({
         name,
-        bytes: languageData.bytes,
-        percentage: totalBytes > 0 ? (languageData.bytes / totalBytes) * 100 : 0,
+        repositoryCount: languageData.repositories.length,
+        percentage: repositoriesWithLanguage > 0 ? (languageData.repositories.length / repositoriesWithLanguage) * 100 : 0,
         color: getLanguageColor(name),
-        repositories: languageData.repositories.sort((a, b) => b.bytes - a.bytes),
+        repositories: languageData.repositories.sort((a, b) => a.name.localeCompare(b.name)),
       }))
       .sort((a, b) => b.percentage - a.percentage);
 
@@ -430,13 +410,14 @@ export async function getStaticProps() {
       props: { 
         title: 'Github',
         ogDescription: 'GitHub stats, contribution graph, and repositories for shaxntanu.',
-        repos: publicRepos.slice(0, 10),
+        repos: visiblePublicRepos.slice(0, 10),
         organizationRepositories,
         user: user?.login ? user : null,
         totalStars,
         totalForks,
         languages,
         repositoriesAnalyzed,
+        repositoriesWithoutLanguage,
         languagesDetected: languages.length,
       },
       revalidate: 3600,
@@ -453,6 +434,7 @@ export async function getStaticProps() {
         totalForks: 0,
         languages: [],
         repositoriesAnalyzed: 0,
+        repositoriesWithoutLanguage: 0,
         languagesDetected: 0,
       },
       revalidate: 60,

@@ -1,16 +1,14 @@
 import { type CSSProperties, useEffect, useMemo, useRef, useState } from 'react';
 import styles from '@/styles/GithubPage.module.css';
-import { formatBytes } from '@/utils/languageColors';
 
 export interface LanguageRepositoryUsage {
   name: string;
   url: string;
-  bytes: number;
 }
 
 export interface LanguageData {
   name: string;
-  bytes: number;
+  repositoryCount: number;
   percentage: number;
   color: string;
   repositories: LanguageRepositoryUsage[];
@@ -40,8 +38,8 @@ const MAX_INDIVIDUAL_TILES = 6;
 
 const getTreemapLanguages = (languages: LanguageData[]) => {
   const rankedLanguages = languages
-    .filter((language) => language.bytes > 0)
-    .sort((a, b) => b.bytes - a.bytes);
+    .filter((language) => language.repositoryCount > 0)
+    .sort((a, b) => b.repositoryCount - a.repositoryCount);
 
   if (rankedLanguages.length <= MAX_INDIVIDUAL_TILES) return rankedLanguages;
 
@@ -52,7 +50,7 @@ const getTreemapLanguages = (languages: LanguageData[]) => {
     ...visibleLanguages,
     {
       name: 'Other languages',
-      bytes: groupedLanguages.reduce((sum, language) => sum + language.bytes, 0),
+      repositoryCount: groupedLanguages.reduce((sum, language) => sum + language.repositoryCount, 0),
       percentage: groupedLanguages.reduce((sum, language) => sum + language.percentage, 0),
       color: '#7b8497',
       repositories: [],
@@ -77,17 +75,17 @@ const getWorstAspectRatio = (row: WeightedLanguage[], side: number) => {
   );
 };
 
-/** Arrange language tiles into a squarified treemap so each tile's area reflects its code-byte share. */
+/** Arrange language tiles so each tile's area reflects its share of public repositories. */
 const createTreemap = (languages: LanguageData[], dimensions: Dimensions): TreemapTile[] => {
-  const totalBytes = languages.reduce((sum, language) => sum + language.bytes, 0);
-  if (totalBytes <= 0 || dimensions.width <= 0 || dimensions.height <= 0) return [];
+  const totalRepositories = languages.reduce((sum, language) => sum + language.repositoryCount, 0);
+  if (totalRepositories <= 0 || dimensions.width <= 0 || dimensions.height <= 0) return [];
 
   const remaining: WeightedLanguage[] = languages
-    .filter((language) => language.bytes > 0)
-    .sort((a, b) => b.bytes - a.bytes)
+    .filter((language) => language.repositoryCount > 0)
+    .sort((a, b) => b.repositoryCount - a.repositoryCount)
     .map((language) => ({
       language,
-      area: (language.bytes / totalBytes) * dimensions.width * dimensions.height,
+      area: (language.repositoryCount / totalRepositories) * dimensions.width * dimensions.height,
     }));
 
   const tiles: TreemapTile[] = [];
@@ -201,13 +199,13 @@ const LanguageTreemap = ({ languages }: LanguageTreemapProps) => {
           <div>
             <h3 className={styles.treemapTitle}>Language map</h3>
             <p className={styles.treemapHint}>
-              Tile area represents code bytes. Smaller languages are grouped in Other; use the list below for each language&apos;s repository details.
+              Tile area represents the share of repositories using each primary language. Smaller languages are grouped in Other; use the list below to see every repository.
             </p>
           </div>
-          <span className={styles.treemapScale}>Larger tile = more code</span>
+          <span className={styles.treemapScale}>Larger tile = more repositories</span>
         </div>
 
-        <div ref={stageRef} className={styles.treemapStage} role="group" aria-label="Programming language distribution treemap">
+        <div ref={stageRef} className={styles.treemapStage} role="group" aria-label="Primary language distribution by public repository count">
           {tiles.map((tile, tileIndex) => {
             const { language } = tile;
             const tileWidth = tile.width;
@@ -234,8 +232,8 @@ const LanguageTreemap = ({ languages }: LanguageTreemapProps) => {
                 tabIndex={0}
                 aria-describedby={tooltipId}
                 aria-label={groupedLanguages
-                  ? `${formatPercentage(language.percentage)} of code across ${groupedLanguages.length} smaller languages. Focus for the language breakdown.`
-                  : `${language.name}, ${formatPercentage(language.percentage)}, ${formatBytes(language.bytes)}, used in ${language.repositories.length} repositories. Focus to browse repositories.`}
+                  ? `${formatPercentage(language.percentage)} across ${language.repositoryCount} public repositories in ${groupedLanguages.length} smaller languages. Focus for the language breakdown.`
+                  : `${language.name}, ${formatPercentage(language.percentage)}, primary language in ${language.repositoryCount} public repositories. Focus to browse repositories.`}
               >
                 <div className={`${styles.treemapTile} ${compact ? styles.treemapTileCompact : ''}`}>
                   {showName && (
@@ -247,7 +245,7 @@ const LanguageTreemap = ({ languages }: LanguageTreemapProps) => {
                     <>
                       <span className={styles.treemapPercentage}>{formatPercentage(language.percentage)}</span>
                       <span className={styles.treemapRepoCount}>
-                        {groupedLanguages ? `${groupedLanguages.length} languages` : `${language.repositories.length} repos`}
+                        {groupedLanguages ? `${groupedLanguages.length} languages` : `${language.repositoryCount} repos`}
                       </span>
                     </>
                   )}
@@ -261,18 +259,18 @@ const LanguageTreemap = ({ languages }: LanguageTreemapProps) => {
                 >
                   <div className={styles.languageTooltipHeader}>
                     <strong>{language.name}</strong>
-                    <span>{formatPercentage(language.percentage)} · {formatBytes(language.bytes)}</span>
+                    <span>{formatPercentage(language.percentage)} · {language.repositoryCount} repos</span>
                   </div>
                   {groupedLanguages ? (
                     <>
                       <div className={styles.languageTooltipSubhead}>
-                        {groupedLanguages.length} smaller languages · full repository details are listed below
+                        {groupedLanguages.length} smaller languages · repositories for each language are listed below
                       </div>
                       <ul className={styles.languageBreakdownList}>
                         {groupedLanguages.map((groupedLanguage) => (
                           <li key={groupedLanguage.name}>
                             <span>{groupedLanguage.name}</span>
-                            <span>{formatPercentage(groupedLanguage.percentage)} · {groupedLanguage.repositories.length} repos</span>
+                            <span>{formatPercentage(groupedLanguage.percentage)} · {groupedLanguage.repositoryCount} repos</span>
                           </li>
                         ))}
                       </ul>
@@ -280,7 +278,7 @@ const LanguageTreemap = ({ languages }: LanguageTreemapProps) => {
                   ) : (
                     <>
                       <div className={styles.languageTooltipSubhead}>
-                        Used in {language.repositories.length} {language.repositories.length === 1 ? 'repository' : 'repositories'}
+                        Primary language in {language.repositoryCount} {language.repositoryCount === 1 ? 'public repository' : 'public repositories'}
                       </div>
                       {language.repositories.length > 0 ? (
                         <ul className={styles.languageTooltipRepos}>
@@ -288,7 +286,6 @@ const LanguageTreemap = ({ languages }: LanguageTreemapProps) => {
                             <li key={repository.url}>
                               <a href={repository.url} target="_blank" rel="noopener noreferrer">
                                 <span>{repository.name}</span>
-                                <span>{formatBytes(repository.bytes)}</span>
                               </a>
                             </li>
                           ))}
@@ -318,17 +315,16 @@ const LanguageTreemap = ({ languages }: LanguageTreemapProps) => {
                 <span className={styles.languageIcon} />
                 <span className={styles.languageSummaryName}>{language.name}</span>
                 <span className={styles.languagePercentage}>{formatPercentage(language.percentage)}</span>
-                <span className={styles.languageRepoCount}>{language.repositories.length} repos</span>
+                <span className={styles.languageRepoCount}>{language.repositoryCount} repos</span>
               </summary>
               <div className={styles.languageDetailsBody}>
-                <div className={styles.languageBytes}>{formatBytes(language.bytes)} of detected code</div>
+                <div className={styles.languageBytes}>{language.repositoryCount} public repositories use this as their primary language.</div>
                 {language.repositories.length > 0 ? (
                   <ul className={styles.languageRepoList}>
                     {language.repositories.map((repository) => (
                       <li key={repository.url}>
                         <a href={repository.url} target="_blank" rel="noopener noreferrer">
                           <span>{repository.name}</span>
-                          <span>{formatBytes(repository.bytes)}</span>
                         </a>
                       </li>
                     ))}
