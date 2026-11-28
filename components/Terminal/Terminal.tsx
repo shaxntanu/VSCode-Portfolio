@@ -1,7 +1,12 @@
-import { useState, useRef, useEffect } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useRouter } from 'next/router';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useUIState } from '@/contexts/UIStateContext';
-import { executeCommand } from '@/utils/terminalCommands';
+import { executeCommand, getTerminalSuggestions } from '@/data/commands';
+import { useLanguage } from '@/contexts/LanguageContext';
+import { emitPortfolioEvent } from '@/lib/portfolioEvents';
+import { normalizePortfolioPath } from '@/lib/byte/contexts';
+import type { TerminalExecutionContext } from '@/types/commands';
 import TerminalOutput from './TerminalOutput';
 import TerminalInput from './TerminalInput';
 import styles from '@/styles/Terminal.module.css';
@@ -12,151 +17,176 @@ export interface TerminalEntry {
   timestamp: Date;
 }
 
-const Terminal = () => {
+interface TerminalProps {
+  commandRequest: { id: number; command: string } | null;
+}
+
+const isErrorOutput = (result: string | string[]) => {
+  const firstLine = Array.isArray(result) ? result[0] ?? '' : result;
+  return /^(Command not recognized|Command failed|Project not found|Skill not found|Theme not found|Language not supported|Evidence category|No help topic|Section not found|Usage:)/i.test(firstLine);
+};
+
+const Terminal = ({ commandRequest }: TerminalProps) => {
   const { terminalOpen, setTerminalOpen, terminalHeight, setTerminalHeight } = useUIState();
+  const router = useRouter();
+  const { locale, t } = useLanguage();
   const [entries, setEntries] = useState<TerminalEntry[]>([
-    {
-      type: 'output',
-      content: [
-        '╔════════════════════════════════════════════╗',
-        '║     SHANTANU\'S PORTFOLIO TERMINAL v1.0    ║',
-        '║          Type "help" for commands          ║',
-        '╚════════════════════════════════════════════╝',
-      ],
-      timestamp: new Date(),
-    },
+    { type: 'output', content: ['Portfolio terminal', 'Type "help" for registered commands. Press Tab to complete a command or argument.'], timestamp: new Date() },
   ]);
   const [history, setHistory] = useState<string[]>([]);
   const [historyIndex, setHistoryIndex] = useState(-1);
+  const [input, setInput] = useState('');
+  const [selectedSuggestionIndex, setSelectedSuggestionIndex] = useState(0);
+  const [suggestionsDismissed, setSuggestionsDismissed] = useState(false);
   const outputRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
   const isResizing = useRef(false);
   const startYRef = useRef(0);
   const startHeightRef = useRef(0);
+  const lastOpenRef = useRef(false);
+  const handledCommandRequestRef = useRef<number | null>(null);
 
-  // Auto-scroll to bottom when new output appears
+  const context: TerminalExecutionContext = useMemo(() => ({
+    source: 'terminal',
+    history,
+    locale,
+    path: normalizePortfolioPath(router.asPath),
+    t,
+  }), [history, locale, router.asPath, t]);
+  const suggestions = useMemo(() => suggestionsDismissed ? [] : getTerminalSuggestions(input, context), [input, context, suggestionsDismissed]);
+
   useEffect(() => {
-    if (outputRef.current) {
-      outputRef.current.scrollTop = outputRef.current.scrollHeight;
-    }
+    if (outputRef.current) outputRef.current.scrollTop = outputRef.current.scrollHeight;
   }, [entries]);
 
-  // Focus input when terminal opens
   useEffect(() => {
-    if (terminalOpen && inputRef.current) {
-      inputRef.current.focus();
-    }
+    if (terminalOpen) inputRef.current?.focus();
+    if (terminalOpen && !lastOpenRef.current) emitPortfolioEvent({ name: 'terminalOpened' });
+    lastOpenRef.current = terminalOpen;
   }, [terminalOpen]);
 
-  const handleCommand = (input: string) => {
-    if (!input.trim()) return;
+  useEffect(() => {
+    if (!terminalOpen || !commandRequest || handledCommandRequestRef.current === commandRequest.id) return;
+    handledCommandRequestRef.current = commandRequest.id;
+    setInput(commandRequest.command);
+    setSuggestionsDismissed(true);
+    const focusTimer = window.setTimeout(() => inputRef.current?.focus(), 0);
+    return () => window.clearTimeout(focusTimer);
+  }, [terminalOpen, commandRequest]);
 
-    // Add input to entries
-    setEntries((prev) => [...prev, { type: 'input', content: input, timestamp: new Date() }]);
+  const clearScreen = () => setEntries([]);
 
-    // Add to history
-    setHistory((prev) => [input, ...prev]);
+  const handleCommand = (commandText: string) => {
+    const trimmed = commandText.trim();
+    if (!trimmed) return;
+    setSuggestionsDismissed(true);
+    const nextHistory = history[0] === trimmed ? history : [trimmed, ...history];
+    setHistory(nextHistory);
     setHistoryIndex(-1);
+    setEntries((current) => [...current, { type: 'input', content: trimmed, timestamp: new Date() }]);
+    const result = executeCommand(trimmed, { ...context, history: nextHistory });
 
-    // Execute command
-    const result = executeCommand(input);
-
-    // Handle clear command
     if (result === '___CLEAR___') {
-      setEntries([]);
+      clearScreen();
+      return;
+    }
+    if (result === '___HISTORY_CLEAR___') {
+      setHistory([]);
+      setHistoryIndex(-1);
+      setEntries((current) => [...current, { type: 'output', content: 'Terminal session history cleared.', timestamp: new Date() }]);
       return;
     }
 
-    // Add output to entries
-    setEntries((prev) => [
-      ...prev,
-      {
-        type: 'output',
-        content: result,
-        timestamp: new Date(),
-      },
-    ]);
+    if (Array.isArray(result) && result[0]?.startsWith('Command not recognized:')) {
+      emitPortfolioEvent({ name: 'terminalCommandUnknown', input: trimmed });
+    }
+    setEntries((current) => [...current, {
+      type: isErrorOutput(result) ? 'error' : 'output',
+      content: result,
+      timestamp: new Date(),
+    }]);
   };
 
   const handleHistoryNavigate = (direction: 'up' | 'down') => {
-    let newIndex = historyIndex;
-
-    if (direction === 'up') {
-      newIndex = Math.min(historyIndex + 1, history.length - 1);
-    } else {
-      newIndex = Math.max(historyIndex - 1, -1);
-    }
-
+    const newIndex = direction === 'up'
+      ? Math.min(historyIndex + 1, history.length - 1)
+      : Math.max(historyIndex - 1, -1);
     setHistoryIndex(newIndex);
-
-    if (inputRef.current) {
-      if (newIndex === -1) {
-        inputRef.current.value = '';
-      } else {
-        inputRef.current.value = history[newIndex];
-      }
-    }
+    setInput(newIndex === -1 ? '' : history[newIndex] ?? '');
+    setSuggestionsDismissed(true);
   };
 
-  const handleMouseDown = (e: React.MouseEvent) => {
-    if ((e.target as HTMLElement).closest('.resize-handle')) {
-      isResizing.current = true;
-      startYRef.current = e.clientY;
-      startHeightRef.current = terminalHeight;
-      e.preventDefault();
-    }
+  const moveSuggestion = (direction: 'up' | 'down') => {
+    if (direction === 'up') setSelectedSuggestionIndex((index) => (index - 1 + suggestions.length) % suggestions.length);
+    else setSelectedSuggestionIndex((index) => (index + 1) % suggestions.length);
   };
 
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      if (!isResizing.current) return;
+  const acceptSuggestion = (suggestion: string) => {
+    if (!suggestion) return;
+    setInput(suggestion);
+    setSelectedSuggestionIndex(0);
+    setSuggestionsDismissed(true);
+    emitPortfolioEvent({ name: 'terminalAutocompleteAccepted', suggestion });
+    inputRef.current?.focus();
+  };
 
-      const delta = startYRef.current - e.clientY;
-      const newHeight = Math.max(100, Math.min(800, startHeightRef.current + delta));
-      setTerminalHeight(newHeight);
-    };
+  const handleResizeStart = (event: React.PointerEvent<HTMLDivElement>) => {
+    isResizing.current = true;
+    startYRef.current = event.clientY;
+    startHeightRef.current = terminalHeight;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    event.preventDefault();
+  };
 
-    const handleMouseUp = () => {
-      isResizing.current = false;
-    };
+  const handleResizeMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (!isResizing.current) return;
+    const delta = startYRef.current - event.clientY;
+    setTerminalHeight(Math.max(100, Math.min(800, startHeightRef.current + delta)));
+  };
 
-    if (isResizing.current) {
-      document.addEventListener('mousemove', handleMouseMove);
-      document.addEventListener('mouseup', handleMouseUp);
-    }
-
-    return () => {
-      document.removeEventListener('mousemove', handleMouseMove);
-      document.removeEventListener('mouseup', handleMouseUp);
-    };
-  }, [terminalHeight, setTerminalHeight]);
+  const handleResizeEnd = () => { isResizing.current = false; };
 
   return (
     <AnimatePresence>
       {terminalOpen && (
-        <motion.div
-          ref={containerRef}
+        <motion.section
           className={styles.terminal}
           style={{ height: terminalHeight }}
           initial={{ height: 0, opacity: 0 }}
           animate={{ height: terminalHeight, opacity: 1 }}
           exit={{ height: 0, opacity: 0 }}
           transition={{ duration: 0.2 }}
-          onMouseDown={handleMouseDown}
+          aria-labelledby="portfolio-terminal-title"
+          role="region"
         >
           <div className={styles.header}>
-            <span className={styles.title}>Terminal</span>
-            <button
-              className={styles.closeBtn}
-              onClick={() => setTerminalOpen(false)}
-              aria-label="Close terminal"
-            >
-              ✕
-            </button>
+            <span className={styles.title} id="portfolio-terminal-title">Terminal</span>
+            <button type="button" className={styles.closeBtn} onClick={() => setTerminalOpen(false)} aria-label="Close terminal">✕</button>
           </div>
 
-          <div className={styles.resizeHandle} />
+          <div
+            className={styles.resizeHandle}
+            role="separator"
+            aria-label="Resize terminal"
+            aria-orientation="horizontal"
+            aria-valuemin={100}
+            aria-valuemax={800}
+            aria-valuenow={terminalHeight}
+            aria-valuetext={`${terminalHeight}px`}
+            tabIndex={0}
+            onKeyDown={(event) => {
+              if (event.key === 'ArrowUp') setTerminalHeight(Math.min(800, terminalHeight + 32));
+              else if (event.key === 'ArrowDown') setTerminalHeight(Math.max(100, terminalHeight - 32));
+              else if (event.key === 'Home') setTerminalHeight(100);
+              else if (event.key === 'End') setTerminalHeight(800);
+              else return;
+              event.preventDefault();
+            }}
+            onPointerDown={handleResizeStart}
+            onPointerMove={handleResizeMove}
+            onPointerUp={handleResizeEnd}
+            onPointerCancel={handleResizeEnd}
+          />
 
           <div className={styles.outputArea} ref={outputRef}>
             <TerminalOutput entries={entries} />
@@ -164,10 +194,19 @@ const Terminal = () => {
 
           <TerminalInput
             ref={inputRef}
-            onSubmit={handleCommand}
+            value={input}
+            suggestions={suggestions}
+            selectedSuggestionIndex={selectedSuggestionIndex}
+            onChange={(value) => { setInput(value); setSelectedSuggestionIndex(0); setSuggestionsDismissed(false); setHistoryIndex(-1); }}
+            onSubmit={(value) => { handleCommand(value); setInput(''); setSuggestionsDismissed(false); }}
             onHistoryNavigate={handleHistoryNavigate}
+            onSuggestionNavigate={moveSuggestion}
+            onAcceptSuggestion={acceptSuggestion}
+            onDismissSuggestions={() => setSuggestionsDismissed(true)}
+            onClear={clearScreen}
+            onCancel={() => { setInput(''); setSuggestionsDismissed(true); }}
           />
-        </motion.div>
+        </motion.section>
       )}
     </AnimatePresence>
   );

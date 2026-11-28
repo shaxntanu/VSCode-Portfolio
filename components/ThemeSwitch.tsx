@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import LightModeWarningModal from './LightModeWarningModal';
+import { supportedThemes } from '@/data/themes';
 import styles from '@/styles/ThemeSwitch.module.css';
 
 const ThemeSwitch = () => {
@@ -49,6 +50,31 @@ const ThemeSwitch = () => {
     window.dispatchEvent(new Event('themeChange'));
     window.dispatchEvent(new Event('themeChanged'));
   };
+
+  useEffect(() => {
+    const handleThemeRequest = (event: Event) => {
+      const detail = (event as CustomEvent<{ theme?: string }>).detail;
+      const requestedTheme = detail?.theme;
+      const theme = supportedThemes.find((candidate) => candidate.id === requestedTheme);
+      if (!theme) return;
+
+      if (theme.mode === 'light') {
+        setPendingTheme('light');
+        setShowWarning(true);
+        return;
+      }
+
+      document.documentElement.setAttribute('data-theme', theme.id);
+      localStorage.setItem('theme', theme.id);
+      localStorage.setItem('savedDarkTheme', theme.id);
+      setIsDark(true);
+      window.dispatchEvent(new Event('themeChange'));
+      window.dispatchEvent(new Event('themeChanged'));
+    };
+
+    window.addEventListener('portfolio:theme-request', handleThemeRequest);
+    return () => window.removeEventListener('portfolio:theme-request', handleThemeRequest);
+  }, []);
 
   const handleConfirmLightMode = () => {
     setShowWarning(false);

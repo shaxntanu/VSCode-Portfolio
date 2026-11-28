@@ -59,7 +59,7 @@
   "status.zenEnter": "Enter Zen Mode (Hides all UI)",
   "status.zenExit": "Exit Zen Mode",
   "status.buildInfo": "Build Information",
-  "status.telemetry": "Portfolio telemetry - Auto-generated from project data",
+  "status.telemetry": "Portfolio counts from listed records; not live device telemetry",
   "status.deploymentDate": "Deployment Date:",
   "status.deploymentTime": "Deployment Time (IST):",
   "status.version": "Version:",

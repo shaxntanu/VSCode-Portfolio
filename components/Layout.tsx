@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/router';
 import dynamic from 'next/dynamic';
 
@@ -9,9 +9,9 @@ import Tabsbar from '@/components/Tabsbar';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import CommandPalette from '@/components/CommandPalette';
 import CommandPaletteShiftP from '@/components/CommandPaletteShiftP';
-import Terminal from '@/components/Terminal/Terminal';
 import ProblemsPanel from '@/components/ProblemsPanel/ProblemsPanel';
-import PortfolioStatsModal from '@/components/PortfolioStatsModal';
+const PortfolioStatsModal = dynamic(() => import('@/components/PortfolioStatsModal'), { ssr: false });
+const Terminal = dynamic(() => import('@/components/Terminal/Terminal'), { ssr: false });
 import PortfolioCompanion from '@/components/PortfolioCompanion';
 import BackToTop from '@/components/BackToTop';
 import ScrollProgress from '@/components/ScrollProgress';
@@ -33,12 +33,17 @@ interface LayoutProps {
 const LayoutContent = ({ children }: LayoutProps) => {
   const router = useRouter();
   const [, setScreenKey] = useState(0);
+  const [terminalLoaded, setTerminalLoaded] = useState(false);
+  const [terminalCommandRequest, setTerminalCommandRequest] = useState<{ id: number; command: string } | null>(null);
+  const terminalRequestId = useRef(0);
   const { 
     zenMode, 
     sidebarVisible, 
     setZenMode,
     setSidebarVisible,
     setStatsModalOpen,
+    terminalOpen,
+    setTerminalOpen,
     statsModalOpen,
   } = useUIState();
 
@@ -107,6 +112,52 @@ const LayoutContent = ({ children }: LayoutProps) => {
     };
   }, [sidebarVisible, setSidebarVisible, setStatsModalOpen]);
 
+  useEffect(() => {
+    const handleNavigate = (event: Event) => {
+      const detail = (event as CustomEvent<{ path?: string }>).detail;
+      if (!detail?.path || !detail.path.startsWith('/')) return;
+      void router.push(detail.path);
+    };
+    window.addEventListener('portfolio:navigate', handleNavigate);
+    return () => {
+      window.removeEventListener('portfolio:navigate', handleNavigate);
+    };
+  }, [router]);
+
+  useEffect(() => {
+    const handleTerminalShortcut = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.key === '`') {
+        event.preventDefault();
+        const opening = !terminalOpen;
+        setTerminalOpen(opening);
+        if (opening) setTerminalLoaded(true);
+        window.dispatchEvent(new CustomEvent('portfolio:interaction', { detail: { name: 'keyboardShortcutUsed', shortcut: 'Ctrl+`' } }));
+      }
+    };
+    window.addEventListener('keydown', handleTerminalShortcut);
+    return () => window.removeEventListener('keydown', handleTerminalShortcut);
+  }, [terminalOpen, setTerminalOpen]);
+
+  useEffect(() => {
+    const handleTerminalRequest = (event: Event) => {
+      const detail = (event as CustomEvent<{ open?: boolean; command?: string }>).detail;
+      if (detail?.open === false) {
+        setTerminalOpen(false);
+        return;
+      }
+
+      setTerminalOpen(true);
+      setTerminalLoaded(true);
+      if (detail?.command) {
+        terminalRequestId.current += 1;
+        setTerminalCommandRequest({ id: terminalRequestId.current, command: detail.command });
+      }
+    };
+
+    window.addEventListener('portfolio:terminal-request', handleTerminalRequest);
+    return () => window.removeEventListener('portfolio:terminal-request', handleTerminalRequest);
+  }, [setTerminalOpen]);
+
   return (
     <>
       <ScrollProgress />
@@ -129,7 +180,7 @@ const LayoutContent = ({ children }: LayoutProps) => {
             </main>
             <BackToTop />
           </div>
-          {!zenMode && <Terminal />}
+          {!zenMode && terminalLoaded && <Terminal commandRequest={terminalCommandRequest} />}
           {!zenMode && <ProblemsPanel />}
           {statsModalOpen && <PortfolioStatsModal />}
         </div>

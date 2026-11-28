@@ -3,7 +3,7 @@ import type { GetStaticPaths, GetStaticProps } from 'next';
 import { VscArrowLeft, VscArrowRight, VscCircuitBoard, VscLinkExternal } from 'react-icons/vsc';
 import { projects, categoryConfig } from '@/data/projects';
 import { projectCaseStudies, type ProjectCaseStudy } from '@/data/projectCaseStudies';
-import { supportedLanguages } from '@/lib/i18n/locales';
+import { getEngineeringProject } from '@/data/engineeringWorkbench';
 import type { Project } from '@/types';
 
 import styles from '@/styles/ProjectCaseStudy.module.css';
@@ -16,6 +16,7 @@ interface ProjectCaseStudyPageProps {
 }
 
 const ProjectCaseStudyPage = ({ project, caseStudy }: ProjectCaseStudyPageProps) => {
+  const appliedSkills = getEngineeringProject(project.slug)?.skills ?? [];
   const architectureSteps = project.architecture
     ?.split('→')
     .map((step) => step.trim())
@@ -50,8 +51,27 @@ const ProjectCaseStudyPage = ({ project, caseStudy }: ProjectCaseStudyPageProps)
               Technical report
             </a>
           )}
+          <Link href={`/evidence/${project.slug}`}>
+            <VscCircuitBoard aria-hidden="true" />
+            Engineering evidence
+          </Link>
         </nav>
       </header>
+
+      {appliedSkills.length > 0 && (
+        <section className={styles.skills} aria-labelledby="applied-skills-heading">
+          <div className={styles.sectionHeading}>
+            <span className={styles.sectionIndex}>00</span>
+            <div>
+              <p className={styles.sectionKicker}>Project connections</p>
+              <h2 id="applied-skills-heading">Applied skills</h2>
+            </div>
+          </div>
+          <div className={styles.skillLinks}>
+            {appliedSkills.map((skill) => <Link key={skill} href={`/skillmatrix?skill=${encodeURIComponent(skill)}`}>{skill}</Link>)}
+          </div>
+        </section>
+      )}
 
       <section className={styles.section} aria-labelledby="architecture-heading">
         <div className={styles.sectionHeading}>
@@ -155,10 +175,8 @@ const ProjectCaseStudyPage = ({ project, caseStudy }: ProjectCaseStudyPageProps)
 };
 
 export const getStaticPaths: GetStaticPaths = async () => ({
-  paths: Object.keys(projectCaseStudies).flatMap((slug) =>
-    supportedLanguages.map(({ locale }) => ({ params: { slug }, locale })),
-  ),
-  fallback: false,
+  paths: Object.keys(projectCaseStudies).map((slug) => ({ params: { slug } })),
+  fallback: 'blocking',
 });
 
 export const getStaticProps: GetStaticProps<ProjectCaseStudyPageProps> = async ({ params }) => {

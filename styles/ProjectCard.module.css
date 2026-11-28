@@ -204,11 +204,17 @@
     letter-spacing: 0.02em;
     transition: all 0.2s ease;
     white-space: nowrap;
+    text-decoration: none;
 }
 
 .skillTag:hover {
     transform: translateY(-1px);
     box-shadow: 0 2px 4px var(--shadow, rgba(0, 0, 0, 0.2));
+}
+
+.skillTag:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
 }
 
 .linkIcons {

@@ -4,6 +4,7 @@ export interface SkillInfo {
   category: string;
   proficiency: 'Advanced' | 'Intermediate' | 'Basic' | 'Beginner';
   color: string;
+  tools?: string;
 }
 
 // Extract skills from existing tech stack
@@ -66,6 +67,19 @@ const skillsData: SkillInfo[] = [
 
 // Create lookup maps for quick access
 const skillsByName = new Map(skillsData.map(skill => [skill.name.toLowerCase(), skill]));
+
+export const getAllSkillNames = (): string[] => Array.from(new Set([
+  ...skillsData.map((skill) => skill.name),
+  ...skillsData.flatMap((skill) => skill.tools?.split(',').map((tool) => tool.trim()).filter(Boolean) ?? []),
+  ...Object.values(projectSkillMappings).flat(),
+]));
+
+export const getRelatedSkillNames = (skillName: string): string[] => {
+  const query = skillName.trim().toLocaleLowerCase();
+  const matches = skillsData.filter((skill) => skill.name.toLocaleLowerCase() === query
+    || skill.tools?.split(',').some((tool) => tool.trim().toLocaleLowerCase() === query));
+  return Array.from(new Set([skillName, ...matches.flatMap((skill) => [skill.name, ...(skill.tools?.split(',').map((tool) => tool.trim()) ?? [])])]));
+};
 
 // Project-specific skill mappings based on analysis
 export const projectSkillMappings: Record<string, string[]> = {

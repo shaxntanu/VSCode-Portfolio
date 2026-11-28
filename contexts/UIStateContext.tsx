@@ -48,6 +48,7 @@ export const UIStateProvider = ({ children }: { children: ReactNode }) => {
   const [sidebarVisible, setSidebarVisible] = useState(true);
   const [bottombarVisible, setBottombarVisible] = useState(true);
 
+
   // When zen mode is enabled, hide all UI chrome
   const handleZenMode = (enabled: boolean) => {
     setZenMode(enabled);

@@ -1,4 +1,6 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useMemo } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -10,6 +12,8 @@ import {
 } from 'chart.js';
 import { Line } from 'react-chartjs-2';
 import styles from '@/styles/SkillMatrix.module.css';
+import { getEngineeringEvidence, getProjectsForSkill } from '@/data/engineeringWorkbench';
+import { emitPortfolioEvent } from '@/lib/portfolioEvents';
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Filler, Tooltip);
 
@@ -90,9 +94,35 @@ const skillData: SkillCategory[] = [
 ];
 
 const SkillMatrix = () => {
+  const router = useRouter();
   const [hoveredSkill, setHoveredSkill] = useState<string | null>(null);
+  const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
   const [animatedScores, setAnimatedScores] = useState<{ [key: string]: number }>({});
   const chartRef = useRef<any>(null);
+
+  useEffect(() => {
+    setSelectedSkill(typeof router.query.skill === 'string' ? router.query.skill : null);
+  }, [router.query.skill]);
+
+  const selectedProjects = useMemo(() => {
+    if (!selectedSkill) return [];
+
+    const matchingSkills = skillData.flatMap((category) => category.skills).filter((skill) =>
+      skill.name.toLocaleLowerCase() === selectedSkill.toLocaleLowerCase()
+      || skill.tools.split(',').some((tool) => tool.trim().toLocaleLowerCase() === selectedSkill.toLocaleLowerCase()),
+    );
+    const tokens = new Set<string>([selectedSkill]);
+    matchingSkills.forEach((skill) => skill.tools.split(',').forEach((tool) => tokens.add(tool.trim())));
+
+    const projectMap = new Map<string, ReturnType<typeof getProjectsForSkill>[number]>();
+    tokens.forEach((token) => getProjectsForSkill(token).forEach((project) => projectMap.set(project.id, project)));
+    return Array.from(projectMap.values());
+  }, [selectedSkill]);
+
+  useEffect(() => {
+    if (!selectedSkill) return;
+    emitPortfolioEvent({ name: 'skillSelected', skill: selectedSkill, count: selectedProjects.length });
+  }, [selectedSkill, selectedProjects.length]);
 
   // Counter animation effect - counts from 0 to target score
   useEffect(() => {
@@ -204,6 +234,43 @@ const SkillMatrix = () => {
         <span className={styles.matrixTitle}>SKILL MATRIX</span>
       </div>
 
+      {selectedSkill && (
+        <section className={styles.skillEvidencePanel} aria-labelledby="selected-skill-title">
+          <div className={styles.skillEvidenceHeader}>
+            <div>
+              <p>Evidence-linked skill</p>
+              <h2 id="selected-skill-title">{selectedSkill}</h2>
+            </div>
+            <button type="button" onClick={() => { setSelectedSkill(null); void router.replace('/skillmatrix', undefined, { shallow: true }); }} aria-label="Close skill details">×</button>
+          </div>
+          <p className={styles.skillEvidenceIntro}>
+            These project associations come from the portfolio&apos;s skill metadata. Follow a project to inspect its repository, reports, hardware inventory, and other recorded evidence.
+          </p>
+          {selectedProjects.length > 0 ? (
+            <div className={styles.skillProjectList}>
+              {selectedProjects.map((project) => {
+                const evidence = getEngineeringEvidence(project.id);
+                return (
+                  <article className={styles.skillProject} key={project.id}>
+                    <div>
+                      <h3>{project.title}</h3>
+                      <p>{project.description}</p>
+                    </div>
+                    <div className={styles.skillEvidenceLinks}>
+                      <Link href={`/projects#${project.id}`}>Project card</Link>
+                      <Link href={`/evidence/${project.id}`}>Inspect evidence ({evidence.length})</Link>
+                      {project.repositoryUrl && <a href={project.repositoryUrl} target="_blank" rel="noopener noreferrer">Source repository</a>}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          ) : (
+            <p className={styles.skillEvidenceEmpty}>No project is currently linked to this skill in the portfolio metadata.</p>
+          )}
+        </section>
+      )}
+
       <div className={styles.content}>
         <div className={styles.skillsColumn}>
           <div className={styles.columnHeader}>SKILL</div>
@@ -223,9 +290,15 @@ const SkillMatrix = () => {
                     onMouseEnter={() => setHoveredSkill(skillKey)}
                     onMouseLeave={() => setHoveredSkill(null)}
                   >
-                    <span className={styles.skillName} style={isHovered ? { color: category.color } : {}}>
+                    <button
+                      type="button"
+                      className={styles.skillName}
+                      style={isHovered ? { color: category.color } : {}}
+                      aria-pressed={selectedSkill === skill.name}
+                      onClick={() => setSelectedSkill(skill.name)}
+                    >
                       {skill.name}
-                    </span>
+                    </button>
                     <span
                       className={styles.scoreBadge}
                       style={{
@@ -257,9 +330,15 @@ const SkillMatrix = () => {
                     onMouseEnter={() => setHoveredSkill(skillKey)}
                     onMouseLeave={() => setHoveredSkill(null)}
                   >
-                    <span className={styles.toolName} style={isHovered ? { color: 'rgba(255, 255, 255, 0.8)' } : {}}>
+                    <button
+                      type="button"
+                      className={styles.toolName}
+                      style={isHovered ? { color: 'rgba(255, 255, 255, 0.8)' } : {}}
+                      aria-pressed={selectedSkill === skill.name}
+                      onClick={() => setSelectedSkill(skill.name)}
+                    >
                       {skill.tools}
-                    </span>
+                    </button>
                   </div>
                 );
               })}

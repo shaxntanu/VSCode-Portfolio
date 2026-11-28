@@ -86,14 +86,9 @@ pub extern "C" fn should_show_message(
     1
 }
 
-/// Choose the next fact interval; lite mode spaces facts twice as far apart.
+/// Choose the next feature-tip interval. Lite mode affects animation, not dialogue timing.
 #[no_mangle]
-pub extern "C" fn next_fact_delay(lite_mode: u32) -> u32 {
+pub extern "C" fn next_fact_delay(_lite_mode: u32) -> u32 {
     let span = FACT_INTERVAL_MAX_MS - FACT_INTERVAL_MIN_MS + 1;
-    let delay = FACT_INTERVAL_MIN_MS + (next_random() % span);
-    if lite_mode != 0 {
-        delay * 2
-    } else {
-        delay
-    }
+    FACT_INTERVAL_MIN_MS + (next_random() % span)
 }

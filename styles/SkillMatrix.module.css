@@ -74,6 +74,9 @@
 }
 
 .skillName {
+    padding: 0;
+    border: 0;
+    background: transparent;
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.8rem;
     font-weight: 300;
@@ -81,6 +84,14 @@
     letter-spacing: -0.03em;
     line-height: 1.1em;
     transition: color 0.15s ease;
+    text-align: left;
+    cursor: pointer;
+}
+
+.skillName:focus-visible,
+.toolName:focus-visible {
+    outline: 2px solid var(--accent-color, #75beff);
+    outline-offset: 2px;
 }
 
 .scoreBadge {
@@ -103,12 +114,102 @@
 }
 
 .toolName {
+    padding: 0;
+    border: 0;
+    background: transparent;
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.75rem;
     color: var(--text-muted);
     line-height: 1em;
     transition: color 0.15s ease;
+    text-align: right;
+    cursor: pointer;
 }
+
+.skillEvidencePanel {
+    margin: 1rem 0;
+    padding: 1rem;
+    border: 1px solid color-mix(in srgb, var(--accent-color, #75beff) 35%, var(--border, transparent));
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--accent-color, #75beff) 6%, var(--article-bg));
+}
+
+.skillEvidenceHeader {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.skillEvidenceHeader p {
+    margin: 0;
+    color: var(--accent-color, #75beff);
+    font: 0.65rem 'JetBrains Mono', monospace;
+    text-transform: uppercase;
+}
+
+.skillEvidenceHeader h2 {
+    margin: 0.3rem 0 0;
+    color: var(--text-color);
+    font-size: 1.1rem;
+}
+
+.skillEvidenceHeader button {
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.2));
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-color);
+    font-size: 1.15rem;
+    cursor: pointer;
+}
+
+.skillEvidenceHeader button:focus-visible {
+    outline: 2px solid var(--accent-color, #75beff);
+    outline-offset: 2px;
+}
+
+.skillEvidenceIntro,
+.skillEvidenceEmpty {
+    margin: 0.65rem 0 0;
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+    line-height: 1.55;
+}
+
+.skillProjectList { display: grid; gap: 0.6rem; margin-top: 0.75rem; }
+
+.skillProject {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem;
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+    border-radius: 8px;
+    background: var(--article-bg);
+}
+
+.skillProject h3 { margin: 0; color: var(--text-color); font-size: 0.85rem; }
+.skillProject p { max-width: 680px; margin: 0.3rem 0 0; color: var(--text-secondary); font-size: 0.72rem; line-height: 1.5; }
+
+.skillEvidenceLinks { display: flex; flex-wrap: wrap; gap: 0.45rem; flex: 0 0 auto; }
+
+.skillEvidenceLinks a {
+    display: inline-flex;
+    min-height: 30px;
+    align-items: center;
+    padding: 0.35rem 0.5rem;
+    border: 1px solid color-mix(in srgb, var(--accent-color, #75beff) 32%, transparent);
+    border-radius: 6px;
+    color: var(--accent-color, #75beff);
+    font: 0.64rem 'JetBrains Mono', monospace;
+    text-decoration: none;
+}
+
+.skillEvidenceLinks a:hover,
+.skillEvidenceLinks a:focus-visible { border-color: var(--accent-color, #75beff); }
 
 .footer {
     margin-top: 1rem;
@@ -169,4 +270,8 @@
     .categoryHeaderSpacer {
         display: none;
     }
+
+    .skillProject { flex-direction: column; }
+
+    .skillEvidenceLinks { flex-basis: auto; }
 }

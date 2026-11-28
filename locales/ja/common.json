@@ -59,7 +59,7 @@
   "status.zenEnter": "集中モードにする（UIを非表示）",
   "status.zenExit": "集中モードを終了",
   "status.buildInfo": "ビルド情報",
-  "status.telemetry": "プロジェクトデータから自動生成されたポートフォリオ情報",
+  "status.telemetry": "掲載データの集計です。デバイスのライブテレメトリではありません",
   "status.deploymentDate": "デプロイ日：",
   "status.deploymentTime": "デプロイ時刻（IST）：",
   "status.version": "バージョン：",

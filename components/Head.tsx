@@ -43,11 +43,16 @@ const CustomHead = ({ title, ogImage, ogDescription }: CustomHeadProps) => {
   };
   const pageKey = pageKeys[router.pathname] ?? 'home';
   const fallbackTitle = title.replace(/^Shantanu\s*[|·-]\s*/, '');
-  const localizedTitle = t(`meta.title.${pageKey}`, {}, fallbackTitle);
+  const isDynamicProjectPage = router.pathname === '/projects/[slug]' || router.pathname === '/evidence/[slug]';
+  const localizedTitle = isDynamicProjectPage
+    ? fallbackTitle
+    : t(`meta.title.${pageKey}`, {}, fallbackTitle);
   const localizedFallback = locale === 'en'
     ? ogDescription ?? defaultDesc
     : `${t('meta.description.default')} ${localizedTitle}.`;
-  const localizedDescription = t(`meta.description.${pageKey}`, {}, localizedFallback);
+  const localizedDescription = isDynamicProjectPage
+    ? ogDescription ?? localizedFallback
+    : t(`meta.description.${pageKey}`, {}, localizedFallback);
   const canonicalPath = router.asPath.split(/[?#]/, 1)[0] || '/';
   const localizedPath = locale === 'en'
     ? canonicalPath
@@ -57,6 +62,14 @@ const CustomHead = ({ title, ogImage, ogDescription }: CustomHeadProps) => {
     en: 'en_US', ja: 'ja_JP', de: 'de_DE', fr: 'fr_FR', ko: 'ko_KR', 'zh-CN': 'zh_CN', hi: 'hi_IN', es: 'es_ES',
   };
   const image = ogImage || defaultImage;
+  const structuredData = isDynamicProjectPage ? {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: localizedTitle,
+    description: localizedDescription,
+    url: siteUrl,
+    creator: { '@type': 'Person', name: 'Shantanu Maratha' },
+  } : null;
   return (
     <Head>
       <title>{`Shantanu | ${localizedTitle}`}</title>
@@ -76,6 +89,12 @@ const CustomHead = ({ title, ogImage, ogDescription }: CustomHeadProps) => {
       <meta property="og:image" content={image} />
       <meta property="og:url" content={siteUrl} />
       <meta property="og:locale" content={openGraphLocale[locale] ?? 'en_US'} />
+      {structuredData && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }}
+        />
+      )}
       <link rel="canonical" href={siteUrl} />
       {supportedLanguages.map((language) => {
         const href = language.locale === 'en'

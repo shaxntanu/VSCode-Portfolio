@@ -132,6 +132,30 @@
   word-break: break-word;
 }
 
+.bubbleActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+
+.bubbleActions button {
+  min-height: 34px;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--accent-color) 42%, transparent);
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--accent-color) 8%, var(--article-bg));
+  color: var(--text-color, #eee);
+  font: 0.68rem 'JetBrains Mono', monospace;
+  cursor: pointer;
+}
+
+.bubbleActions button:hover,
+.bubbleActions button:focus-visible {
+  border-color: var(--accent-color);
+  outline-color: var(--accent-color);
+}
+
 .closeButton {
   position: absolute;
   top: 8px;

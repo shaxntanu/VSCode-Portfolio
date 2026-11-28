@@ -59,7 +59,7 @@
   "status.zenEnter": "ज़ेन मोड चालू करें (UI छिपाएँ)",
   "status.zenExit": "ज़ेन मोड बंद करें",
   "status.buildInfo": "बिल्ड जानकारी",
-  "status.telemetry": "प्रोजेक्ट डेटा से स्वतः तैयार पोर्टफोलियो जानकारी",
+  "status.telemetry": "पोर्टफोलियो रिकॉर्ड की गिनती, लाइव डिवाइस टेलीमेट्री नहीं",
   "status.deploymentDate": "डिप्लॉयमेंट की तारीख:",
   "status.deploymentTime": "डिप्लॉयमेंट का समय (IST):",
   "status.version": "संस्करण:",

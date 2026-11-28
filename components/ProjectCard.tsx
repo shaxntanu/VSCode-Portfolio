@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 import Image from 'next/image';
-import { VscGithubInverted, VscCircuitBoard, VscMortarBoard, VscCode } from 'react-icons/vsc';
+import { VscGithubInverted, VscCircuitBoard, VscMortarBoard, VscCode, VscSearch } from 'react-icons/vsc';
 import { SiVercel, SiNotion, SiStreamlit } from 'react-icons/si';
 import { AnimatePresence } from 'framer-motion';
 import BOMViewer from '@/components/BOMViewer';
@@ -10,6 +10,7 @@ import { getProjectSkills, normalizeSkillName } from '@/utils/skillsMapper';
 
 import { Project, CategoryConfig } from '@/types';
 import { projectCaseStudies } from '@/data/projectCaseStudies';
+import { getEngineeringEvidence } from '@/data/engineeringWorkbench';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 import styles from '@/styles/ProjectCard.module.css';
@@ -140,6 +141,7 @@ const ProjectCard = ({ project, categoryConfig, accented = false }: ProjectCardP
   const notebookIcon = getNotebookIcon();
   const datasetIcon = getDatasetIcon();
   const hasCaseStudy = Boolean(projectCaseStudies[project.slug]);
+  const hasEvidence = getEngineeringEvidence(project.slug).length > 0;
   
   return (
     <div
@@ -203,25 +205,37 @@ const ProjectCard = ({ project, categoryConfig, accented = false }: ProjectCardP
           return (
             <div className={styles.skillTags}>
               {skills.map((skill, index) => (
-                <span
+                <Link
                   key={index}
+                  href={`/skillmatrix?skill=${encodeURIComponent(skill.name)}`}
                   className={styles.skillTag}
                   style={{ 
                     backgroundColor: `${skill.color}20`,
                     color: skill.color,
                     borderColor: `${skill.color}40`
                   }}
-                  title={`${skill.category} - ${skill.proficiency}`}
+                  title={`See projects using ${normalizeSkillName(skill.name)}`}
                 >
                   {normalizeSkillName(skill.name)}
-                </span>
+                </Link>
               ))}
             </div>
           );
         })()}
         
-        {(hasCaseStudy || linkIcon || project.repositoryUrl || reportIcon || certificateIcon || streamlitIcon || notebookIcon || datasetIcon || project.projectReference || (project.components && project.components.length > 0)) && (
+        {(hasEvidence || hasCaseStudy || linkIcon || project.repositoryUrl || reportIcon || certificateIcon || streamlitIcon || notebookIcon || datasetIcon || project.projectReference || (project.components && project.components.length > 0)) && (
           <div className={styles.linkIcons}>
+            {hasEvidence && (
+              <Link
+                href={`/evidence/${project.slug}`}
+                className={styles.iconLink}
+                style={{ color: categoryConfig.color }}
+                title={t('ui.inspectEvidence', {}, 'Inspect engineering evidence')}
+              >
+                <VscSearch aria-hidden="true" />
+                <span>{t('ui.inspectEvidence', {}, 'Inspect evidence')}</span>
+              </Link>
+            )}
             {hasCaseStudy && (
               <Link
                 href={`/projects/${project.slug}`}

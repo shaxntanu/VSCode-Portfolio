@@ -7,6 +7,7 @@ import { motion, AnimatePresence, LayoutGroup } from 'framer-motion';
 import { useFolderContext } from '@/contexts/FolderContext';
 import { rootFile, portfolioFiles, navFolders } from '@/data/navigation';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { emitPortfolioEvent } from '@/lib/portfolioEvents';
 
 import styles from '@/styles/Explorer.module.css';
 
@@ -85,7 +86,10 @@ const Explorer = () => {
 
         <div
           className={styles.heading}
-          onClick={() => setPortfolioOpen(!portfolioOpen)}
+          onClick={() => {
+            if (portfolioOpen) emitPortfolioEvent({ name: 'explorerCollapsed' });
+            setPortfolioOpen(!portfolioOpen);
+          }}
         >
           <VscChevronRight
             className={styles.chevron}
@@ -126,7 +130,10 @@ const Explorer = () => {
                   <motion.div key={folder.id} variants={itemVariants}>
                     <div
                       className={styles.folder}
-                      onClick={() => setFolderOpen(folder.id, !open)}
+                      onClick={() => {
+                        if (open) emitPortfolioEvent({ name: 'explorerCollapsed', folder: folder.id });
+                        setFolderOpen(folder.id, !open);
+                      }}
                     >
                       <VscChevronRight
                         className={styles.chevron}
@@ -192,6 +199,7 @@ const Explorer = () => {
           aria-label={t(allExpanded ? 'shell.collapseFolders' : 'shell.expandFolders')}
           onClick={() => {
             const shouldExpand = !allExpanded;
+            if (!shouldExpand) emitPortfolioEvent({ name: 'explorerCollapsed' });
             setPortfolioOpen(shouldExpand);
             navFolders.forEach((folder) => setFolderOpen(folder.id, shouldExpand));
           }}

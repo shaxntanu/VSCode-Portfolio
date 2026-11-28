@@ -59,7 +59,7 @@
   "status.zenEnter": "进入专注模式（隐藏界面）",
   "status.zenExit": "退出专注模式",
   "status.buildInfo": "构建信息",
-  "status.telemetry": "根据项目数据自动生成的作品集信息",
+  "status.telemetry": "根据作品集记录统计，不是实时设备遥测数据",
   "status.deploymentDate": "部署日期：",
   "status.deploymentTime": "部署时间（IST）：",
   "status.version": "版本：",

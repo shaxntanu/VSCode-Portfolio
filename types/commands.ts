@@ -1,22 +1,62 @@
-import { ComponentType } from 'react';
+import type { ComponentType } from 'react';
+import type { Locale } from '@/lib/i18n/locales';
 
-export interface Command {
-  id: string;
-  title: string;
-  description?: string;
-  icon?: ComponentType<{ size?: number }>;
-  category: CommandCategory;
-  keywords?: string[];
-  action: () => void | Promise<void>;
-}
+export type CommandSource = 'palette' | 'terminal' | 'byte';
 
-export type CommandCategory = 
+export type CommandCategory =
   | 'resume'
   | 'contact'
   | 'portfolio'
   | 'workspace'
   | 'theme'
-  | 'navigation';
+  | 'navigation'
+  | 'projects'
+  | 'evidence'
+  | 'source-control'
+  | 'skills'
+  | 'education'
+  | 'research'
+  | 'publications'
+  | 'settings'
+  | 'terminal'
+  | 'accessibility'
+  | 'byte'
+  | 'help'
+  | 'language';
+
+export type CommandResult = string | string[];
+
+export interface TerminalExecutionContext {
+  source: CommandSource;
+  history: string[];
+  locale: Locale;
+  path: string;
+  t: (key: string, values?: Record<string, string | number>, fallback?: string) => string;
+}
+
+export interface TerminalCommandSpec {
+  syntax: string;
+  aliases?: string[];
+  execute: (args: string[], context: TerminalExecutionContext) => CommandResult;
+  suggestions?: (argumentIndex: number, args: string[], context: TerminalExecutionContext) => string[];
+}
+
+export interface Command {
+  id: string;
+  title: string;
+  titleKey?: string;
+  titleValues?: Record<string, string | number>;
+  description?: string;
+  descriptionKey?: string;
+  icon?: ComponentType<{ size?: number }>;
+  category: CommandCategory;
+  keywords?: string[];
+  aliases?: string[];
+  localizedKeywords?: Partial<Record<Locale, string[]>>;
+  shortcut?: string;
+  action: () => void | Promise<void>;
+  terminal?: TerminalCommandSpec;
+}
 
 export interface CommandGroup {
   category: CommandCategory;

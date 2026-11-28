@@ -1,7 +1,27 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
-import { searchCommands, setNotificationCallback } from '@/data/commands';
-import { Command } from '@/types/commands';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useRouter } from 'next/router';
+import { searchCommands, getCommandTitle, getCommandCategoryLabel, getCommandDescription, executeRegisteredCommand, readRecentCommandIds, setNotificationCallback } from '@/data/commands';
+import { emitPortfolioEvent } from '@/lib/portfolioEvents';
+import { normalizePortfolioPath } from '@/lib/byte/contexts';
+import { useLanguage } from '@/contexts/LanguageContext';
+import type { Command, CommandCategory } from '@/types/commands';
 import styles from '@/styles/CommandPaletteShiftP.module.css';
+
+const categories: CommandCategory[] = [
+  'navigation', 'projects', 'evidence', 'source-control', 'skills', 'education', 'research', 'publications',
+  'theme', 'language', 'settings', 'terminal', 'accessibility', 'byte', 'help', 'resume', 'contact', 'workspace', 'portfolio',
+];
+
+const highlightText = (text: string, query: string) => {
+  const tokens = query.trim().split(/\s+/).filter((token) => token.length > 1);
+  if (!tokens.length) return text;
+  const source = tokens.map((token) => token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+  const matcher = new RegExp('(' + source + ')', 'ig');
+  const exactMatch = new RegExp('^(?:' + source + ')$', 'i');
+  return text.split(matcher).map((part, index) => exactMatch.test(part)
+    ? <mark key={index} className={styles.match}>{part}</mark>
+    : part);
+};
 
 interface Notification {
   id: string;
@@ -14,213 +34,189 @@ const CommandPaletteShiftP = () => {
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [notifications, setNotifications] = useState<Notification[]>([]);
+  const [recentIds, setRecentIds] = useState<string[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
+  const dialogRef = useRef<HTMLElement>(null);
+  const previouslyFocusedRef = useRef<HTMLElement | null>(null);
+  const router = useRouter();
+  const { locale, t } = useLanguage();
+  const currentPath = normalizePortfolioPath(router.asPath);
+  const filtered = useMemo(() => searchCommands(query, { locale, currentPath, recentIds, t }).slice(0, 80), [query, locale, currentPath, recentIds, t]);
 
-  // Setup notification callback
   useEffect(() => {
-    setNotificationCallback((message: string, type: string) => {
-      const id = Math.random().toString(36).substr(2, 9);
-      const notification: Notification = {
-        id,
-        message,
-        type: type as 'success' | 'info' | 'warning' | 'error',
-      };
-      setNotifications(prev => [...prev, notification]);
-      setTimeout(() => {
-        setNotifications(prev => prev.filter(n => n.id !== id));
-      }, 3000);
+    setNotificationCallback((message, type) => {
+      const id = Math.random().toString(36).slice(2, 11);
+      setNotifications((current) => [...current, { id, message, type: type as Notification['type'] }]);
+      window.setTimeout(() => setNotifications((current) => current.filter((notification) => notification.id !== id)), 3000);
     });
+    return () => setNotificationCallback(() => undefined);
   }, []);
 
-  const filtered = searchCommands(query);
-
-  const handleOpen = useCallback(() => {
+  const handleOpen = useCallback((shortcut?: string) => {
+    previouslyFocusedRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setRecentIds(readRecentCommandIds());
     setOpen(true);
     setQuery('');
     setSelectedIndex(0);
+    emitPortfolioEvent({ name: 'commandPaletteOpened', shortcut: shortcut ?? 'Ctrl+Shift+P' });
+    if (shortcut) emitPortfolioEvent({ name: 'keyboardShortcutUsed', shortcut });
   }, []);
 
   const handleClose = useCallback(() => {
     setOpen(false);
     setQuery('');
+    window.setTimeout(() => previouslyFocusedRef.current?.focus(), 0);
   }, []);
 
-  const handleSelect = useCallback(
-    async (cmd: Command) => {
-      try {
-        await cmd.action();
-      } catch (error) {
-        console.error('Command execution error:', error);
-      }
-      handleClose();
-    },
-    [handleClose]
-  );
+  const handleSelect = useCallback(async (command: Command) => {
+    try {
+      await executeRegisteredCommand(command.id, 'palette');
+    } catch (error) {
+      console.error('Command execution error:', error);
+      setNotificationCallback((message, type) => setNotifications((current) => [...current, {
+        id: Date.now().toString(), message, type: type as Notification['type'],
+      }]));
+    }
+    setRecentIds(readRecentCommandIds());
+    handleClose();
+  }, [handleClose]);
 
-  // Keyboard shortcuts
   useEffect(() => {
-    const handler = (e: KeyboardEvent) => {
-      // Ctrl+Shift+P to open
-      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === 'P') {
-        e.preventDefault();
-        if (open) {
-          handleClose();
-        } else {
-          handleOpen();
-        }
-      }
-      // Escape to close
-      if (e.key === 'Escape' && open) {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.shiftKey && event.key.toLowerCase() === 'p') {
+        event.preventDefault();
+        if (open) handleClose();
+        else handleOpen('Ctrl+Shift+P');
+      } else if (event.key === 'Escape' && open) {
+        event.preventDefault();
         handleClose();
       }
     };
-    window.addEventListener('keydown', handler);
-    return () => window.removeEventListener('keydown', handler);
+    const handlePaletteRequest = () => { if (!open) handleOpen(); };
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('portfolio:command-palette-request', handlePaletteRequest);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('portfolio:command-palette-request', handlePaletteRequest);
+    };
   }, [open, handleOpen, handleClose]);
 
-  // Focus input when opened
   useEffect(() => {
-    if (open) {
-      setTimeout(() => inputRef.current?.focus(), 50);
-    }
+    if (!open) return;
+    const focusTimer = window.setTimeout(() => inputRef.current?.focus(), 30);
+    return () => window.clearTimeout(focusTimer);
   }, [open]);
 
-  // Reset selection when query changes
-  useEffect(() => {
-    setSelectedIndex(0);
-  }, [query]);
+  useEffect(() => setSelectedIndex(0), [query]);
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      setSelectedIndex(i => Math.min(i + 1, filtered.length - 1));
-    }
-    if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      setSelectedIndex(i => Math.max(i - 1, 0));
-    }
-    if (e.key === 'Enter' && filtered[selectedIndex]) {
-      e.preventDefault();
-      handleSelect(filtered[selectedIndex]);
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      setSelectedIndex((index) => Math.min(index + 1, filtered.length - 1));
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      setSelectedIndex((index) => Math.max(index - 1, 0));
+    } else if (event.key === 'Enter' && filtered[selectedIndex]) {
+      event.preventDefault();
+      void handleSelect(filtered[selectedIndex]);
     }
   };
 
-  if (!open) {
-    return (
-      <div className={styles.notificationContainer}>
-        {notifications.map(notif => (
-          <div key={notif.id} className={`${styles.notification} ${styles[notif.type]}`}>
-            {notif.type === 'success' && <span className={styles.icon}>✓</span>}
-            {notif.type === 'error' && <span className={styles.icon}>✕</span>}
-            {notif.type === 'warning' && <span className={styles.icon}>⚠</span>}
-            {notif.type === 'info' && <span className={styles.icon}>ℹ</span>}
-            <span className={styles.message}>{notif.message}</span>
-          </div>
-        ))}
-      </div>
-    );
-  }
+  const handleDialogKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
+    if (event.key !== 'Tab') return;
+    const focusable = Array.from(dialogRef.current?.querySelectorAll<HTMLElement>('input:not([disabled]), button:not([disabled]), [tabindex]:not([tabindex="-1"])') ?? []);
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last?.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first?.focus();
+    }
+  };
+
+  useEffect(() => {
+    if (!open) return;
+    const selected = dialogRef.current?.querySelector<HTMLElement>('[aria-selected="true"]');
+    selected?.scrollIntoView?.({ block: 'nearest' });
+  }, [open, selectedIndex]);
+
+  const visibleNotifications = notifications.map((notification) => (
+    <div key={notification.id} className={`${styles.notification} ${styles[notification.type]}`} role="status">
+      <span className={styles.icon} aria-hidden="true">{notification.type === 'success' ? '✓' : notification.type === 'error' ? '✕' : notification.type === 'warning' ? '⚠' : 'ℹ'}</span>
+      <span className={styles.message}>{notification.message}</span>
+    </div>
+  ));
+
+  if (!open) return <div className={styles.notificationContainer}>{visibleNotifications}</div>;
 
   return (
     <>
-      <div className={styles.overlay} onClick={handleClose}>
-        <div className={styles.palette} onClick={e => e.stopPropagation()}>
+      <div className={styles.overlay} onMouseDown={(event) => { if (event.target === event.currentTarget) handleClose(); }}>
+        <section ref={dialogRef} className={styles.palette} role="dialog" aria-modal="true" aria-label={t('commands.paletteLabel', {}, 'Portfolio command palette')} onKeyDown={handleDialogKeyDown} onMouseDown={(event) => event.stopPropagation()}>
           <div className={styles.inputWrapper}>
-            <span className={styles.searchIcon}>›</span>
+            <span className={styles.searchIcon} aria-hidden="true">›</span>
             <input
               ref={inputRef}
               className={styles.input}
-              placeholder="Type a command..."
+              placeholder={t('commands.searchPlaceholder', {}, 'Search commands, projects, evidence, or sections...')}
+              aria-label={t('commands.searchLabel', {}, 'Search portfolio commands')}
+              aria-controls="command-shift-p-results"
+              aria-expanded={filtered.length > 0}
+              role="combobox"
+              aria-autocomplete="list"
               value={query}
-              onChange={e => setQuery(e.target.value)}
+              onChange={(event) => setQuery(event.target.value)}
               onKeyDown={handleKeyDown}
             />
             <kbd className={styles.escKey}>esc</kbd>
           </div>
-
-          <div className={styles.results}>
-            {filtered.length === 0 && (
-              <div className={styles.empty}>No commands found for &quot;{query}&quot;</div>
-            )}
-
-            {filtered.length > 0 && (
-              <>
-                {/* Group by category */}
-                {['resume', 'contact', 'portfolio', 'workspace', 'theme', 'navigation'].map(
-                  category => {
-                    const categoryCommands = filtered.filter(cmd => cmd.category === category);
-                    if (categoryCommands.length === 0) return null;
-
-                    const startIndex = filtered.indexOf(categoryCommands[0]);
-
+          <div className={styles.results} id="command-shift-p-results" role="listbox" aria-label={t('commands.resultsLabel', {}, 'Commands')}>
+            {filtered.length === 0 && <div className={styles.empty} role="status">{t('commands.emptyState', { query }, `No commands match “${query}”. Try a project, skill, or phrase such as “change language”.`)}</div>}
+            {filtered.length > 0 && categories.map((category) => {
+              const group = filtered.filter((command) => command.category === category);
+              if (!group.length) return null;
+              return (
+                <section key={category} className={styles.categoryGroup} aria-label={category}>
+                  <h2 className={styles.categoryHeader}>{getCommandCategoryLabel(category, t)}</h2>
+                  {group.map((command) => {
+                    const index = filtered.indexOf(command);
+                    const title = getCommandTitle(command, t);
                     return (
-                      <div key={category} className={styles.categoryGroup}>
-                        <div className={styles.categoryHeader}>{category.toUpperCase()}</div>
-                        {categoryCommands.map((cmd, idx) => {
-                          const globalIndex = startIndex + idx;
-                          const IconComponent = cmd.icon;
-                          return (
-                            <div
-                              key={cmd.id}
-                              className={`${styles.item} ${
-                                globalIndex === selectedIndex ? styles.selected : ''
-                              }`}
-                              onClick={() => handleSelect(cmd)}
-                              onMouseEnter={() => setSelectedIndex(globalIndex)}
-                            >
-                              <div className={styles.itemLeft}>
-                                {IconComponent && (
-                                  <span className={styles.itemIcon}>
-                                    <IconComponent size={16} />
-                                  </span>
-                                )}
-                                <div className={styles.itemContent}>
-                                  <span className={styles.itemTitle}>{cmd.title}</span>
-                                  {cmd.description && (
-                                    <span className={styles.itemDesc}>{cmd.description}</span>
-                                  )}
-                                </div>
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
+                      <button
+                        type="button"
+                        role="option"
+                        aria-selected={index === selectedIndex}
+                        key={command.id}
+                        className={`${styles.item} ${index === selectedIndex ? styles.selected : ''}`}
+                        onClick={() => void handleSelect(command)}
+                        onMouseEnter={() => setSelectedIndex(index)}
+                      >
+                        <span className={styles.itemLeft}>
+                          <span className={styles.itemIcon} aria-hidden="true">{command.category === 'theme' ? '◐' : command.category === 'terminal' ? '>_' : command.category === 'evidence' ? '◇' : '›'}</span>
+                          <span className={styles.itemContent}>
+                            <span className={styles.itemTitle}>{highlightText(title, query)}</span>
+                            {command.description && <span className={styles.itemDesc}>{highlightText(getCommandDescription(command, t, locale), query)}</span>}
+                          </span>
+                        </span>
+                        {command.shortcut && <kbd className={styles.commandShortcut}>{command.shortcut}</kbd>}
+                      </button>
                     );
-                  }
-                )}
-              </>
-            )}
+                  })}
+                </section>
+              );
+            })}
           </div>
-
-          <div className={styles.footer}>
-            <span>
-              <kbd>↑↓</kbd> navigate
-            </span>
-            <span>
-              <kbd>↵</kbd> execute
-            </span>
-            <span>
-              <kbd>esc</kbd> close
-            </span>
-            <span>
-              <kbd>Ctrl Shift P</kbd> toggle
-            </span>
-          </div>
-        </div>
+          <footer className={styles.footer}>
+            <span><kbd>↑↓</kbd> {t('commands.footer.navigate', {}, 'navigate')}</span>
+            <span><kbd>↵</kbd> {t('commands.footer.run', {}, 'run')}</span>
+            <span><kbd>esc</kbd> {t('commands.footer.close', {}, 'close')}</span>
+            <span><kbd>Ctrl Shift P</kbd> {t('commands.footer.toggle', {}, 'toggle')}</span>
+          </footer>
+        </section>
       </div>
-
-      {/* Notifications */}
-      <div className={styles.notificationContainer}>
-        {notifications.map(notif => (
-          <div key={notif.id} className={`${styles.notification} ${styles[notif.type]}`}>
-            {notif.type === 'success' && <span className={styles.icon}>✓</span>}
-            {notif.type === 'error' && <span className={styles.icon}>✕</span>}
-            {notif.type === 'warning' && <span className={styles.icon}>⚠</span>}
-            {notif.type === 'info' && <span className={styles.icon}>ℹ</span>}
-            <span className={styles.message}>{notif.message}</span>
-          </div>
-        ))}
-      </div>
+      <div className={styles.notificationContainer}>{visibleNotifications}</div>
     </>
   );
 };

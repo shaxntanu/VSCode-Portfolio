@@ -59,7 +59,7 @@
   "status.zenEnter": "Zen-Modus aktivieren (blendet die UI aus)",
   "status.zenExit": "Zen-Modus beenden",
   "status.buildInfo": "Build-Informationen",
-  "status.telemetry": "Portfolio-Metriken, automatisch aus Projektdaten erstellt",
+  "status.telemetry": "Portfolio-Zählungen aus Einträgen; keine Live-Gerätetelemetrie",
   "status.deploymentDate": "Bereitstellungsdatum:",
   "status.deploymentTime": "Bereitstellungszeit (IST):",
   "status.version": "Version:",

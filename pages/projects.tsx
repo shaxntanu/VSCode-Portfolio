@@ -1,15 +1,19 @@
 import { useState, useEffect } from 'react';
+import { useRouter } from 'next/router';
 import { VscInfo } from 'react-icons/vsc';
 import ProjectCard from '@/components/ProjectCard';
 import SoftwareInfoPopup from '@/components/SoftwareInfoPopup';
 import LightModeInfoPopup from '@/components/LightModeInfoPopup';
 import { projects, categoryConfig, projectSubsectionConfig, ProjectCategory } from '@/data/projects';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { filterEngineeringProjects } from '@/data/engineeringWorkbench';
 
 import styles from '@/styles/ProjectsPage.module.css';
 
 const ProjectsPage = () => {
+  const router = useRouter();
   const { t } = useLanguage();
+  const projectFilter = typeof router.query.filter === 'string' ? router.query.filter : '';
   const [showSoftwareInfo, setShowSoftwareInfo] = useState(false);
   const [showLightModeInfo, setShowLightModeInfo] = useState(false);
   const [isLightMode, setIsLightMode] = useState(false);
@@ -38,7 +42,11 @@ const ProjectsPage = () => {
   }, []);
 
   // Group projects by category
+  const allowedSlugs = projectFilter
+    ? new Set(filterEngineeringProjects(projectFilter).map((project) => project.id))
+    : null;
   const groupedProjects = projects.reduce((acc, project) => {
+    if (allowedSlugs && !allowedSlugs.has(project.slug)) return acc;
     if (!acc[project.category]) {
       acc[project.category] = [];
     }
@@ -69,6 +77,13 @@ const ProjectsPage = () => {
       <p className={styles.pageSubtitle}>
         {t('projects.subtitle')}
       </p>
+
+      {projectFilter && (
+        <div className={styles.filterNotice} role="status">
+          <span>{filterEngineeringProjects(projectFilter).length} projects matching “{projectFilter}”</span>
+          <button type="button" onClick={() => void router.push('/projects')}>Show all projects</button>
+        </div>
+      )}
 
       {categoryOrder.map((category) => {
         const categoryProjects = groupedProjects[category];

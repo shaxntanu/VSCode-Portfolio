@@ -59,7 +59,7 @@
   "status.zenEnter": "Activar modo Zen (oculta la interfaz)",
   "status.zenExit": "Salir del modo Zen",
   "status.buildInfo": "Información de compilación",
-  "status.telemetry": "Métricas del portafolio generadas automáticamente a partir de los proyectos",
+  "status.telemetry": "Recuentos del portafolio según sus registros; no son telemetría en vivo",
   "status.deploymentDate": "Fecha de despliegue:",
   "status.deploymentTime": "Hora de despliegue (IST):",
   "status.version": "Versión:",

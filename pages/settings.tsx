@@ -4,11 +4,13 @@ import ThemeSwitch from '@/components/ThemeSwitch';
 
 import styles from '@/styles/SettingsPage.module.css';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { defaultBytePreferences, readBytePreferences, saveBytePreferences, type BytePreferences } from '@/lib/byte/preferences';
 
 const SettingsPage = () => {
   const { t } = useLanguage();
   const [liteMode, setLiteMode] = useState(false);
   const [isLightMode, setIsLightMode] = useState(false);
+  const [bytePreferences, setBytePreferences] = useState<BytePreferences>(defaultBytePreferences);
 
   useEffect(() => {
     const savedLiteMode = localStorage.getItem('liteMode') === 'true';
@@ -17,7 +19,14 @@ const SettingsPage = () => {
     const savedTheme = localStorage.getItem('theme') || 'ayu-dark';
     const lightThemes = ['light', 'light-plus', 'github-light', 'vscode-light'];
     setIsLightMode(lightThemes.includes(savedTheme));
+    setBytePreferences(readBytePreferences());
   }, []);
+
+  const updateBytePreference = (key: keyof BytePreferences, value: BytePreferences[keyof BytePreferences]) => {
+    const updated = { ...bytePreferences, [key]: value } as BytePreferences;
+    setBytePreferences(updated);
+    saveBytePreferences(updated);
+  };
 
   const toggleLiteMode = () => {
     const newLiteMode = !liteMode;
@@ -51,6 +60,50 @@ const SettingsPage = () => {
           </button>
         </div>
       </div>
+
+      <section className={styles.byteSection} aria-labelledby="byte-preferences-heading">
+        <h2 className={styles.sectionTitle} id="byte-preferences-heading">{t('byte.settings.heading')}</h2>
+        <p className={styles.byteDescription}>{t('byte.settings.description')}</p>
+        <div className={styles.bytePreferences}>
+          {([
+            ['enabled', 'byte.settings.enabled'],
+            ['muted', 'byte.settings.muted'],
+            ['contextualMessages', 'byte.settings.contextual'],
+            ['proactiveTips', 'byte.settings.proactive'],
+            ['idleDialogue', 'byte.settings.idle'],
+            ['reducedAnimation', 'byte.settings.reducedMotion'],
+          ] as const).map(([key, labelKey]) => (
+            <label className={styles.bytePreference} key={key}>
+              <span>{t(labelKey)}</span>
+              <input
+                type="checkbox"
+                checked={bytePreferences[key]}
+                onChange={(event) => updateBytePreference(key, event.target.checked)}
+              />
+            </label>
+          ))}
+          <label className={styles.bytePreference}>
+            <span>{t('byte.settings.frequency')}</span>
+            <select
+              value={bytePreferences.tipFrequency}
+              onChange={(event) => updateBytePreference('tipFrequency', event.target.value as BytePreferences['tipFrequency'])}
+              aria-label={t('byte.settings.frequency')}
+            >
+              <option value="low">{t('byte.settings.frequency.low')}</option>
+              <option value="normal">{t('byte.settings.frequency.normal')}</option>
+              <option value="high">{t('byte.settings.frequency.high')}</option>
+            </select>
+          </label>
+        </div>
+        <button
+          type="button"
+          className={styles.resetTipsButton}
+          onClick={() => updateBytePreference('discoveredTips', [])}
+          disabled={bytePreferences.discoveredTips.length === 0}
+        >
+          {t('byte.settings.resetDiscovered', {}, 'Reset discovered feature tips')}
+        </button>
+      </section>
 
       <div className={styles.themesSection}>
         <h2 className={styles.sectionTitle}>{t('settings.themes')}</h2>

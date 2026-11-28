@@ -1,9 +1,14 @@
 import { useEffect, useState, useRef, useCallback } from 'react';
 import { useRouter } from 'next/router';
 import { useUIState } from '@/contexts/UIStateContext';
-import { routeMessages, clickMessages, portfolioFacts, inactivityMessages } from '@/data/companionMessages';
+import { useLanguage } from '@/contexts/LanguageContext';
 import Avatar from '@/components/Avatar/bible-strong/Avatar.jsx';
 import { byteAvatarDefinition } from '@/components/Avatar/freddy.bibleStrong';
+import { getByteRouteContext } from '@/lib/byte/contexts';
+import { defaultBytePreferences, markByteTipDiscovered, readBytePreferences, type BytePreferences } from '@/lib/byte/preferences';
+import { getLanguage } from '@/lib/i18n/locales';
+import { executeRegisteredCommand } from '@/data/commands';
+import { emitPortfolioEvent, subscribePortfolioEvents, type PortfolioEventName } from '@/lib/portfolioEvents';
 import styles from '@/styles/PortfolioCompanion.module.css';
 
 type ByteMood = 'idle' | 'happy' | 'excited' | 'curious' | 'bored' | 'suspicious' | 'angry';
@@ -24,20 +29,34 @@ interface FreddyBehaviorWasm {
 }
 
 const MESSAGE_PRIORITY = {
+  interaction: 120,
   route: 100,
   intro: 90,
-  click: 60,
+  click: 130,
   fact: 50,
   inactivity: 10
 };
 
 const INTRO_KEY = 'byte-intro-shown';
+const DIALOGUE_HISTORY_KEY = 'byte-dialogue-history';
 const INTRO_DELAY_MS = 2000;
 const MESSAGE_DISPLAY_MS = 5000;
 const INACTIVITY_BORED_MS = 50000; // 50 seconds
 const INACTIVITY_ANGRY_MS = 150000; // 2.5 minutes
 const FACT_INTERVAL_MIN_MS = 60000; // 1 minute
 const FACT_INTERVAL_MAX_MS = 120000; // 2 minutes
+const byteClickKeys = ['byte.click.1', 'byte.click.2', 'byte.click.3', 'byte.click.4'];
+const byteFactKeys = ['byte.fact.1', 'byte.fact.2', 'byte.fact.3', 'byte.fact.4'];
+const byteTipKeys = ['byte.tip.navigation', 'byte.tip.commands', 'byte.tip.terminal', 'byte.tip.engineering', 'byte.tip.skills', 'byte.tip.evidence'];
+
+const isWorkspaceBusy = () => {
+  if (typeof document === 'undefined' || document.hidden) return true;
+  if (document.querySelector('[aria-modal="true"]')) return true;
+  const activeElement = document.activeElement;
+  return activeElement instanceof HTMLElement && Boolean(
+    activeElement.matches('input, textarea, select, [contenteditable="true"]'),
+  );
+};
 
 // Enhanced gaze configuration from Sunee's interaction system
 const GAZE_CONFIG = {
@@ -54,12 +73,14 @@ const GAZE_CONFIG = {
 
 export default function PortfolioCompanion() {
   const router = useRouter();
+  const { locale, t } = useLanguage();
   const { zenMode } = useUIState();
   const [isVisible, setIsVisible] = useState(false);
   const [isEntering, setIsEntering] = useState(false);
   const [message, setMessage] = useState<Message | null>(null);
   const [mood, setMood] = useState<ByteMood>('idle');
   const [liteMode, setLiteMode] = useState(true);
+  const [preferences, setPreferences] = useState<BytePreferences>(defaultBytePreferences);
 
   // Refs for timer management
   const avatarRef = useRef<any>(null);
@@ -74,10 +95,22 @@ export default function PortfolioCompanion() {
   const lastActivityRef = useRef(Date.now());
   const lastFactRef = useRef<string | null>(null);
   const lastRouteRef = useRef<string>('');
+  const lastLocaleRef = useRef<string | null>(null);
+  const contextualDialogueActiveRef = useRef(false);
   const messageRef = useRef<Message | null>(null);
+  const dialogueHistoryRef = useRef<string[]>([]);
+  const pendingRouteMessageRef = useRef<{
+    key: string;
+    values: Record<string, string | number>;
+    animation: string;
+    id: string;
+  } | null>(null);
+  const routeMessageTimerRef = useRef<NodeJS.Timeout | null>(null);
   const currentMessageIdRef = useRef<string>('');
   const boredMessageShownRef = useRef(false);
   const freddyBehaviorRef = useRef<FreddyBehaviorWasm | null>(null);
+  const lastClickIndexRef = useRef(-1);
+  const preferencesRef = useRef(preferences);
   
   // Mouse tracking state (wrapper movement - REQUIRED layer)
   const mouseStateRef = useRef({
@@ -105,6 +138,7 @@ export default function PortfolioCompanion() {
 
   messageRef.current = message;
   moodRef.current = mood;
+  preferencesRef.current = preferences;
 
   const moodFromIdle = useCallback((idleMs: number): ByteMood => {
     const result = freddyBehaviorRef.current?.mood_from_idle(idleMs);
@@ -137,7 +171,7 @@ export default function PortfolioCompanion() {
     const baseDelay = Math.floor(
       FACT_INTERVAL_MIN_MS + Math.random() * (FACT_INTERVAL_MAX_MS - FACT_INTERVAL_MIN_MS + 1)
     );
-    return baseDelay * (useLiteMode ? 2 : 1);
+    return baseDelay;
   }, []);
 
   // Clear all timers - defined first to avoid hoisting issues
@@ -155,6 +189,19 @@ export default function PortfolioCompanion() {
     const savedLiteMode = localStorage.getItem('liteMode');
     const isLiteMode = savedLiteMode === null ? true : savedLiteMode === 'true';
     setLiteMode(isLiteMode);
+  }, []);
+
+  useEffect(() => {
+    const syncPreferences = () => setPreferences(readBytePreferences());
+    syncPreferences();
+    window.addEventListener('bytePreferencesChanged', syncPreferences);
+    return () => window.removeEventListener('bytePreferencesChanged', syncPreferences);
+  }, []);
+
+  useEffect(() => {
+    const handleThemeChange = () => emitPortfolioEvent({ name: 'themeChanged' });
+    window.addEventListener('themeChanged', handleThemeChange);
+    return () => window.removeEventListener('themeChanged', handleThemeChange);
   }, []);
 
   // Load the Rust behavior engine compiled to WebAssembly. The companion's
@@ -203,15 +250,15 @@ export default function PortfolioCompanion() {
     };
   }, []);
 
-  // Hide in zen mode
+  // Hide when the companion is disabled or Zen Mode is active.
   useEffect(() => {
-    if (zenMode) {
+    if (zenMode || !preferences.enabled) {
       setIsVisible(false);
       clearAllTimers();
     } else if (!isVisible && !isEntering) {
       setIsVisible(true);
     }
-  }, [zenMode, isVisible, isEntering, clearAllTimers]);
+  }, [zenMode, preferences.enabled, isVisible, isEntering, clearAllTimers]);
 
   const hideMessage = useCallback(() => {
     if (messageTimerRef.current) {
@@ -227,6 +274,10 @@ export default function PortfolioCompanion() {
   }, [moodFromIdle]);
 
   const showMessage = useCallback((candidate: Message, durationMs: number = MESSAGE_DISPLAY_MS) => {
+    if (typeof document !== 'undefined' && document.hidden) return false;
+    const wasRecentlyShown = dialogueHistoryRef.current.slice(-8).includes(candidate.id);
+    if (wasRecentlyShown && candidate.priority <= MESSAGE_PRIORITY.route) return false;
+
     const current = messageRef.current;
 
     const currentPriority = current?.priority ?? -1;
@@ -266,19 +317,76 @@ export default function PortfolioCompanion() {
 
     setMessage(candidate);
     currentMessageIdRef.current = candidate.id;
+    dialogueHistoryRef.current = [...dialogueHistoryRef.current, candidate.id].slice(-20);
+    try {
+      sessionStorage.setItem(DIALOGUE_HISTORY_KEY, JSON.stringify(dialogueHistoryRef.current));
+    } catch {
+      // Dialogue history only prevents repeats for this mounted session when storage is unavailable.
+    }
     
     // Play animation on avatar
-    if (avatarRef.current && candidate.animation) {
+    if (avatarRef.current && candidate.animation && !preferences.reducedAnimation && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       avatarRef.current.play(candidate.animation);
     }
 
     messageTimerRef.current = setTimeout(hideMessage, durationMs);
     return true;
-  }, [hideMessage]);
+  }, [hideMessage, preferences.reducedAnimation]);
+
+  const showLocalizedMessage = useCallback((
+    key: string,
+    values: Record<string, string | number> = {},
+    animation = 'curious',
+    priority = MESSAGE_PRIORITY.interaction,
+    id = key,
+    durationMs = MESSAGE_DISPLAY_MS,
+  ) => showMessage({ text: t(key, values), animation, priority, id }, durationMs), [showMessage, t]);
+
+  const scheduleRouteMessage = useCallback((candidate: {
+    key: string;
+    values: Record<string, string | number>;
+    animation: string;
+    id: string;
+  }) => {
+    pendingRouteMessageRef.current = candidate;
+    if (routeMessageTimerRef.current) clearTimeout(routeMessageTimerRef.current);
+
+    const attempt = () => {
+      const pending = pendingRouteMessageRef.current;
+      if (!pending) return;
+      if (isWorkspaceBusy()) {
+        routeMessageTimerRef.current = setTimeout(attempt, 1000);
+        return;
+      }
+      showLocalizedMessage(pending.key, pending.values, pending.animation, MESSAGE_PRIORITY.route, pending.id);
+      pendingRouteMessageRef.current = null;
+      routeMessageTimerRef.current = null;
+    };
+
+    routeMessageTimerRef.current = setTimeout(attempt, 250);
+  }, [showLocalizedMessage]);
+
+  useEffect(() => {
+    try {
+      const stored = JSON.parse(sessionStorage.getItem(DIALOGUE_HISTORY_KEY) ?? '[]') as unknown;
+      dialogueHistoryRef.current = Array.isArray(stored)
+        ? stored.filter((entry): entry is string => typeof entry === 'string').slice(-20)
+        : [];
+    } catch {
+      dialogueHistoryRef.current = [];
+    }
+    return () => {
+      if (routeMessageTimerRef.current) clearTimeout(routeMessageTimerRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (zenMode || !preferences.enabled || preferences.muted || !preferences.contextualMessages) hideMessage();
+  }, [preferences.enabled, preferences.muted, preferences.contextualMessages, zenMode, hideMessage]);
 
   // Entrance sequence
   useEffect(() => {
-    if (zenMode) return;
+    if (zenMode || !preferences.enabled || preferences.muted || !preferences.contextualMessages) return;
 
     const hasShownIntro = sessionStorage.getItem(INTRO_KEY);
     
@@ -300,8 +408,8 @@ export default function PortfolioCompanion() {
       introTimerRef.current = setTimeout(() => {
         sessionStorage.setItem(INTRO_KEY, '1');
         const introText = liteMode 
-          ? "Hey, I'm Byte. I'll be your guide throughout the portfolio. Lite mode is enabled—disable it in Settings to see my animations!"
-          : "Hey, I'm Byte. I'll be your guide throughout the portfolio.";
+          ? t('byte.introLite')
+          : t('byte.intro');
         showMessage({
           text: introText,
           animation: 'happy',
@@ -315,65 +423,150 @@ export default function PortfolioCompanion() {
       clearTimeout(visibilityTimer);
       if (introTimerRef.current) clearTimeout(introTimerRef.current);
     };
-  }, [zenMode, liteMode, showMessage]);
+  }, [zenMode, liteMode, preferences.enabled, preferences.muted, preferences.contextualMessages, showMessage, t]);
 
-  // Route change reactions - immediate replacement
+  // Route changes include direct loads, locale changes, dynamic project URLs,
+  // Explorer navigation, and browser back/forward updates.
   useEffect(() => {
-    if (zenMode) return;
+    const route = getByteRouteContext(router.asPath);
+    const localeChanged = lastLocaleRef.current !== null && lastLocaleRef.current !== locale;
+    const pathChanged = lastRouteRef.current !== route.path;
+    const contextAllowed = !zenMode && preferences.enabled && !preferences.muted && preferences.contextualMessages;
+    const contextActivated = contextAllowed && !contextualDialogueActiveRef.current;
+    contextualDialogueActiveRef.current = contextAllowed;
+    lastLocaleRef.current = locale;
+    lastRouteRef.current = route.path;
 
-    const currentPath = router.pathname;
-    
-    // Don't react on initial load
-    if (lastRouteRef.current === '' && currentPath === '/') {
-      lastRouteRef.current = currentPath;
-      return;
+    if (pathChanged || localeChanged || !contextAllowed) {
+      if (routeMessageTimerRef.current) clearTimeout(routeMessageTimerRef.current);
+      routeMessageTimerRef.current = null;
+      pendingRouteMessageRef.current = null;
     }
 
-    // Don't react to same route
-    if (lastRouteRef.current === currentPath) {
-      return;
-    }
-
-    lastRouteRef.current = currentPath;
+    if (!contextAllowed) return;
     lastActivityRef.current = Date.now();
     boredMessageShownRef.current = false;
-    
-    // Reset mood to happy on route change
+
+    if (localeChanged) {
+      hideMessage();
+      showLocalizedMessage(
+        'byte.event.languageChanged',
+        { language: getLanguage(locale).nativeName },
+        'happy',
+        MESSAGE_PRIORITY.interaction,
+        `language-${locale}`,
+      );
+      return;
+    }
+
+    if (!pathChanged && !contextActivated) return;
     setMood('happy');
 
-    const routeConfig = routeMessages[currentPath];
-    if (routeConfig) {
-      showMessage({
-        text: routeConfig.message,
-        animation: routeConfig.animation,
-        priority: MESSAGE_PRIORITY.route,
-        id: `route-${currentPath}`
-      }, MESSAGE_DISPLAY_MS);
-    }
-  }, [router.pathname, zenMode, showMessage]);
+    const labelKeys: Record<string, string> = {
+      '/about': 'nav.label.about',
+      '/contact': 'nav.label.contact',
+      '/projects': 'nav.label.projects',
+      '/github': 'meta.title.github',
+      '/engineering': 'nav.label.engineering',
+      '/experience': 'nav.label.experience',
+      '/certificates': 'nav.label.certificates',
+      '/resume': 'nav.label.resume',
+      '/techstack': 'nav.label.techstack',
+      '/skillmatrix': 'nav.label.skillmatrix',
+      '/leetcode': 'nav.label.leetcode',
+      '/keysprint': 'nav.label.keysprint',
+      '/education': 'nav.label.education',
+      '/publications': 'nav.label.publications',
+      '/settings': 'nav.label.settings',
+    };
+    const section = t(labelKeys[route.path] ?? '', {}, route.title);
+    const messageKey = route.path === '/resume'
+      ? 'byte.event.resumeOpened'
+      : route.path === '/settings'
+        ? 'byte.event.settingsOpened'
+        : route.messageKey;
+    const values: Record<string, string | number> = route.projectId
+      ? { project: route.title }
+      : { section };
 
-  // Random facts scheduler
+    scheduleRouteMessage({ key: messageKey, values, animation: route.animation, id: `route-${route.path}` });
+  }, [router.asPath, locale, zenMode, preferences.enabled, preferences.muted, preferences.contextualMessages, showLocalizedMessage, scheduleRouteMessage, hideMessage, t]);
+
+  useEffect(() => subscribePortfolioEvents((event) => {
+    const currentPreferences = preferencesRef.current;
+    const explicitHelpRequest = event.name === 'byteExplainRequested' || event.name === 'byteTipsRequested';
+    if (zenMode || !currentPreferences.enabled || (!explicitHelpRequest && (currentPreferences.muted || !currentPreferences.contextualMessages))) return;
+
+    const eventMessages: Partial<Record<PortfolioEventName, { key: string; animation?: string; values?: Record<string, string | number>; priority?: number }>> = {
+      terminalOpened: { key: 'byte.event.terminalOpened', animation: 'curious' },
+      terminalCommandUnknown: { key: 'byte.event.unknownCommand', animation: 'curious' },
+      terminalAutocompleteAccepted: { key: 'byte.event.autocomplete', animation: 'happy' },
+      commandPaletteOpened: { key: 'byte.event.commandPaletteOpened', animation: 'curious' },
+      settingsOpened: { key: 'byte.event.settingsOpened', animation: 'curious' },
+      themeChanged: { key: 'byte.event.themeChanged', animation: 'happy' },
+      resumeOpened: { key: 'byte.event.resumeOpened', animation: 'happy' },
+      projectOpened: { key: 'byte.event.projectOpened', animation: 'excited', values: { project: String(event.project ?? 'project') } },
+      skillSelected: { key: 'byte.event.skillSelected', animation: 'curious', values: { skill: String(event.skill ?? 'skill'), count: Number(event.count ?? 0) } },
+      evidenceInspectorOpened: { key: 'byte.event.evidenceOpened', animation: 'curious', values: { project: String(event.project ?? 'project') } },
+      engineeringHistoryOpened: { key: 'byte.event.historyOpened', animation: 'curious' },
+      engineeringCommitExpanded: { key: 'byte.event.historyExpanded', animation: 'curious' },
+      explorerCollapsed: { key: 'byte.tip.navigation', animation: 'curious' },
+      idlePeriodDetected: { key: 'byte.event.inactivity', animation: 'bored', priority: MESSAGE_PRIORITY.inactivity },
+    };
+
+    if (event.name === 'byteExplainRequested') {
+      const route = getByteRouteContext(router.asPath);
+      const values: Record<string, string | number> = route.projectId ? { project: route.title } : { section: route.title };
+      showLocalizedMessage(route.messageKey, values, route.animation, MESSAGE_PRIORITY.interaction, 'byte-explain-' + route.path);
+      return;
+    }
+
+    if (event.name === 'byteTipsRequested') {
+      const route = getByteRouteContext(router.asPath);
+      const key = route.path === '/engineering'
+        ? 'byte.tip.engineering'
+        : route.path === '/skillmatrix'
+          ? 'byte.tip.skills'
+          : route.path.startsWith('/evidence/')
+            ? 'byte.tip.evidence'
+            : route.path === '/settings'
+              ? 'byte.tip.commands'
+              : 'byte.tip.terminal';
+      lastActivityRef.current = Date.now();
+      if (showLocalizedMessage(key, {}, 'curious', MESSAGE_PRIORITY.interaction, 'byte-tip-request-' + route.path)) {
+        markByteTipDiscovered(key);
+      }
+      return;
+    }
+
+    const response = eventMessages[event.name];
+    if (!response) return;
+    lastActivityRef.current = Date.now();
+    showLocalizedMessage(response.key, response.values, response.animation, response.priority ?? MESSAGE_PRIORITY.interaction, `event-${event.name}-${Date.now()}`);
+  }), [zenMode, showLocalizedMessage, router.asPath]);
+
+  // Offer each feature-discovery tip once per preference history, then rotate factual notes.
   useEffect(() => {
-    if (zenMode) return;
+    if (zenMode || !preferences.enabled || preferences.muted || !preferences.proactiveTips) return;
 
     const scheduleNextFact = () => {
-      const delay = nextFactDelay(liteMode);
+      const frequencyMultiplier = preferences.tipFrequency === 'low' ? 1.7 : preferences.tipFrequency === 'high' ? 0.8 : 1;
+      const delay = Math.round(nextFactDelay(liteMode) * frequencyMultiplier);
       
       factTimerRef.current = setTimeout(() => {
-        if (!messageRef.current && !document.hidden) {
-          const previousFactIndex = lastFactRef.current
-            ? portfolioFacts.indexOf(lastFactRef.current)
-            : -1;
-          const factIndex = chooseMessageIndex(portfolioFacts.length, previousFactIndex);
-          const fact = portfolioFacts[factIndex];
-          
-          lastFactRef.current = fact;
-          showMessage({
-            text: fact,
-            animation: 'curious',
-            priority: MESSAGE_PRIORITY.fact,
-            id: `fact-${fact.substring(0, 20)}`
-          }, MESSAGE_DISPLAY_MS);
+        if (!messageRef.current && !isWorkspaceBusy()) {
+          const discovered = preferencesRef.current.discoveredTips;
+          const availableTips = byteTipKeys.filter((tip) => !discovered.includes(tip) && !dialogueHistoryRef.current.slice(-8).includes(tip));
+          if (availableTips.length > 0) {
+            const tip = availableTips[chooseMessageIndex(availableTips.length)];
+            if (showLocalizedMessage(tip, {}, 'curious', MESSAGE_PRIORITY.fact, tip)) markByteTipDiscovered(tip);
+          } else {
+            const previousFactIndex = lastFactRef.current ? byteFactKeys.indexOf(lastFactRef.current) : -1;
+            const factIndex = chooseMessageIndex(byteFactKeys.length, previousFactIndex);
+            const fact = byteFactKeys[factIndex];
+            lastFactRef.current = fact;
+            showLocalizedMessage(fact, {}, 'curious', MESSAGE_PRIORITY.fact, fact);
+          }
         }
         
         scheduleNextFact();
@@ -385,7 +578,7 @@ export default function PortfolioCompanion() {
     return () => {
       if (factTimerRef.current) clearTimeout(factTimerRef.current);
     };
-  }, [zenMode, liteMode, showMessage, nextFactDelay, chooseMessageIndex]);
+  }, [zenMode, liteMode, preferences.enabled, preferences.muted, preferences.proactiveTips, preferences.tipFrequency, showLocalizedMessage, nextFactDelay, chooseMessageIndex]);
 
   // Inactivity detection with mood progression
   useEffect(() => {
@@ -405,14 +598,9 @@ export default function PortfolioCompanion() {
         setMood('bored');
         
         // Show bored message only once per bored transition
-        if (!boredMessageShownRef.current && !messageRef.current) {
+        if (!boredMessageShownRef.current && !messageRef.current && preferences.idleDialogue && !isWorkspaceBusy()) {
           boredMessageShownRef.current = true;
-          showMessage({
-            text: inactivityMessages.bored,
-            animation: 'bored',
-            priority: MESSAGE_PRIORITY.inactivity,
-            id: 'bored'
-          }, MESSAGE_DISPLAY_MS);
+          emitPortfolioEvent({ name: 'idlePeriodDetected' });
         } else if (!messageRef.current && avatarRef.current) {
           avatarRef.current.play('bored');
         }
@@ -427,7 +615,7 @@ export default function PortfolioCompanion() {
     return () => {
       if (inactivityCheckRef.current) clearTimeout(inactivityCheckRef.current);
     };
-  }, [zenMode, mood, showMessage, moodFromIdle]);
+  }, [zenMode, mood, preferences.idleDialogue, showLocalizedMessage, moodFromIdle]);
 
   // Activity tracking
   useEffect(() => {
@@ -467,7 +655,7 @@ export default function PortfolioCompanion() {
 
   // Mouse tracking - visible physical wrapper movement (REQUIRED layer).
   useEffect(() => {
-    if (zenMode || liteMode) return;
+    if (zenMode || liteMode || preferences.reducedAnimation) return;
 
     // Check for reduced motion preference
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -546,11 +734,11 @@ export default function PortfolioCompanion() {
       }
       element.style.transform = '';
     };
-  }, [zenMode, liteMode]);
+  }, [zenMode, liteMode, preferences.reducedAnimation]);
 
   // Enhanced eye-gaze tracking with improved throttling and blinking from Sunee
   useEffect(() => {
-    if (zenMode || liteMode) return;
+    if (zenMode || liteMode || preferences.reducedAnimation) return;
     if (typeof window === 'undefined') return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (!GAZE_CONFIG.enabled) return;
@@ -810,7 +998,7 @@ export default function PortfolioCompanion() {
         writePose(0, null, false);
       } catch {}
     };
-  }, [zenMode, liteMode]);
+  }, [zenMode, liteMode, preferences.reducedAnimation]);
 
   // Click interaction
   const handleAvatarClick = useCallback(() => {
@@ -819,14 +1007,10 @@ export default function PortfolioCompanion() {
     lastActivityRef.current = Date.now();
     boredMessageShownRef.current = false;
     
-    const msg = clickMessages[chooseMessageIndex(clickMessages.length)];
-    showMessage({
-      text: msg,
-      animation: 'excited',
-      priority: MESSAGE_PRIORITY.click,
-      id: `click-${Date.now()}`
-    }, MESSAGE_DISPLAY_MS);
-  }, [zenMode, showMessage, chooseMessageIndex]);
+    const messageIndex = chooseMessageIndex(byteClickKeys.length, lastClickIndexRef.current);
+    lastClickIndexRef.current = messageIndex;
+    showLocalizedMessage(byteClickKeys[messageIndex], {}, 'excited', MESSAGE_PRIORITY.click, `click-${Date.now()}`);
+  }, [zenMode, showLocalizedMessage, chooseMessageIndex]);
 
   // Cleanup on unmount
   useEffect(() => {
@@ -835,7 +1019,7 @@ export default function PortfolioCompanion() {
     };
   }, [clearAllTimers]);
 
-  if (zenMode || !isVisible) {
+  if (zenMode || !isVisible || !preferences.enabled) {
     return null;
   }
 
@@ -848,6 +1032,14 @@ export default function PortfolioCompanion() {
       {message && (
         <div className={styles.bubble} role="status" aria-live="polite">
           <p className={styles.bubbleText}>{message.text}</p>
+          <div className={styles.bubbleActions}>
+            <button type="button" onClick={() => void executeRegisteredCommand('palette:open', 'byte')}>
+              {t('byte.action.commands', {}, 'Show commands')}
+            </button>
+            <button type="button" onClick={() => void executeRegisteredCommand('terminal:open', 'byte')}>
+              {t('byte.action.terminal', {}, 'Open terminal')}
+            </button>
+          </div>
           <button
             type="button"
             className={styles.closeButton}
@@ -875,7 +1067,7 @@ export default function PortfolioCompanion() {
               expression={undefined}
               defaultAnimation="idle"
               defaultExpression={undefined}
-              autoplay
+              autoplay={!preferences.reducedAnimation}
               size={96}
               className={undefined}
               style={undefined}

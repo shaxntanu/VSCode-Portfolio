@@ -1,16 +1,13 @@
 import { ActivityBadge } from '@/types/statusbar';
 import { projects } from './projects';
+import { papers } from './publications';
 
-// Count publications from the publications page data
-const publicationsCount = 7; // 5 technical reports + 2 placeholder research papers
-
-// Count certificates from certificates page data
-const certificatesCount = 20; // Certificates and internship documents
+const publicationsCount = papers.length;
 
 // Calculate project count dynamically
 const projectsCount = projects.length;
 
-// GitHub repos count - default placeholder, will be updated dynamically
+// Sidebar supplies this count from GitHub's public user profile endpoint.
 const githubReposCount = 0;
 
 export const activityBadges: ActivityBadge[] = [

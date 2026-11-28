@@ -59,7 +59,7 @@
   "status.zenEnter": "Activer le mode Zen (masque l’interface)",
   "status.zenExit": "Quitter le mode Zen",
   "status.buildInfo": "Informations de build",
-  "status.telemetry": "Statistiques du portfolio générées automatiquement à partir des projets",
+  "status.telemetry": "Comptages issus des données du portfolio, sans télémétrie en direct",
   "status.deploymentDate": "Date de déploiement :",
   "status.deploymentTime": "Heure de déploiement (IST) :",
   "status.version": "Version :",

@@ -7,7 +7,7 @@ interface TerminalOutputProps {
 
 const TerminalOutput = ({ entries }: TerminalOutputProps) => {
   return (
-    <div className={styles.content}>
+    <div className={styles.content} role="log" aria-live="polite" aria-relevant="additions text">
       {entries.map((entry, index) => (
         <div key={index} className={`${styles.entry} ${styles[entry.type]}`}>
           {entry.type === 'input' && (

@@ -2,11 +2,19 @@ import { createContext, useCallback, useContext, useEffect, useMemo } from 'reac
 import { useRouter } from 'next/router';
 import type { ReactNode } from 'react';
 import { normalizeLocale, type Locale } from '@/lib/i18n/locales';
+import { emitPortfolioEvent } from '@/lib/portfolioEvents';
 import { loadMessages, type TranslationMessages } from '@/lib/i18n/loadMessages';
 import englishCommonMessages from '@/locales/en/common.json';
 import englishPageMessages from '@/locales/en/pages.json';
+import englishByteMessages from '@/locales/en/byte.json';
+import englishCommandMessages from '@/locales/en/commands.json';
 
-const englishMessages: TranslationMessages = { ...englishCommonMessages, ...englishPageMessages };
+const englishMessages: TranslationMessages = {
+  ...englishCommonMessages,
+  ...englishPageMessages,
+  ...englishByteMessages,
+  ...englishCommandMessages,
+};
 
 interface LanguageContextValue {
   locale: Locale;
@@ -51,7 +59,18 @@ export const LanguageProvider = ({ children, initialLocale, initialMessages }: L
       router.asPath,
       { locale: nextLocale, scroll: false },
     );
+    emitPortfolioEvent({ name: 'languageChanged', locale: nextLocale });
   }, [router]);
+
+  useEffect(() => {
+    const handleLanguageRequest = (event: Event) => {
+      const detail = (event as CustomEvent<{ locale?: string }>).detail;
+      if (!detail?.locale) return;
+      void changeLanguage(normalizeLocale(detail.locale));
+    };
+    window.addEventListener('portfolio:language-request', handleLanguageRequest);
+    return () => window.removeEventListener('portfolio:language-request', handleLanguageRequest);
+  }, [changeLanguage]);
 
   const value = useMemo(() => ({ locale, messages: initialMessages, t, changeLanguage }), [locale, initialMessages, t, changeLanguage]);
 

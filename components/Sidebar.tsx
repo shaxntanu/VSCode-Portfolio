@@ -11,6 +11,7 @@ import {
   VscFiles,
   VscEdit,
   VscMenu,
+  VscSourceControl,
 } from 'react-icons/vsc';
 import { useFolderContext } from '@/contexts/FolderContext';
 import { getBadgeForPath, formatBadgeCount } from '@/data/badges';
@@ -23,6 +24,7 @@ const sidebarTopItems = [
   { Icon: VscGithubAlt, path: '/github', labelKey: 'meta.title.github' },
   { Icon: VscCode, path: '/projects', labelKey: 'nav.label.projects' },
   { Icon: VscEdit, path: '/publications', labelKey: 'nav.label.publications' },
+  { Icon: VscSourceControl, path: '/engineering', labelKey: 'nav.label.engineering' },
   { Icon: VscMail, path: '/contact', labelKey: 'nav.label.contact' },
 ];
 
@@ -42,8 +44,9 @@ const Sidebar = () => {
     const fetchGitHubRepoCount = async () => {
       try {
         const response = await fetch('https://api.github.com/users/shaxntanu');
-        const data = await response.json();
-        if (data.public_repos) {
+        if (!response.ok) return;
+        const data: unknown = await response.json();
+        if (data && typeof data === 'object' && 'public_repos' in data && typeof data.public_repos === 'number' && Number.isInteger(data.public_repos)) {
           setGithubRepoCount(data.public_repos);
         }
       } catch (error) {
@@ -65,7 +68,7 @@ const Sidebar = () => {
             : badge?.count || 0;
           
           return (
-            <Link href={path} key={path} aria-label={t(labelKey)} title={t(labelKey)}>
+            <Link href={path} key={path} aria-label={t(labelKey, {}, path === '/engineering' ? 'Engineering history' : undefined)} title={t(labelKey, {}, path === '/engineering' ? 'Engineering history' : undefined)}>
               <div
                 className={`${styles.iconContainer} ${
                   router.pathname === path && styles.active

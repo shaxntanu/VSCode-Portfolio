@@ -111,6 +111,39 @@
     margin-top: clamp(2.5rem, 6vw, 4.5rem);
 }
 
+.skills {
+    margin-top: 1.75rem;
+    padding: 1.25rem;
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--case-accent) 6%, var(--article-bg));
+}
+
+.skillLinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.skillLinks a {
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.4rem 0.65rem;
+    border: 1px solid color-mix(in srgb, var(--case-accent) 32%, transparent);
+    border-radius: 999px;
+    color: var(--case-accent);
+    background: color-mix(in srgb, var(--case-accent) 8%, var(--article-bg));
+    font: 0.75rem 'Fira Code', 'Consolas', monospace;
+    text-decoration: none;
+}
+
+.skillLinks a:hover,
+.skillLinks a:focus-visible {
+    border-color: var(--case-accent);
+    outline-color: var(--case-accent);
+}
+
 .sectionHeading {
     display: flex;
     align-items: flex-start;

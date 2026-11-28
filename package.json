@@ -8,13 +8,14 @@
         "build:freddy-wasm": "node scripts/build-freddy-wasm.mjs",
         "start": "next start",
         "lint": "next lint",
-        "validate:i18n": "node scripts/validate-i18n.mjs"
+        "validate:i18n": "node scripts/validate-i18n.mjs",
+        "validate:byte": "node scripts/validate-byte-coverage.mjs",
+        "validate:commands": "node scripts/validate-command-coverage.mjs"
     },
     "dependencies": {
         "@tsparticles/engine": "^4.1.1",
         "@tsparticles/react": "^4.1.1",
         "@tsparticles/slim": "^4.1.1",
-        "@types/prismjs": "^1.26.6",
         "@types/react-syntax-highlighter": "^15.5.13",
         "@vercel/analytics": "^1.6.1",
         "chart.js": "^4.5.1",
@@ -23,17 +24,13 @@
         "lucide-react": "^1.17.0",
         "motion": "^12.23.24",
         "next": "^15.2.3",
-        "prismjs": "^1.30.0",
         "react": "^19.0.0",
+        "react-activity-calendar": "^2.7.10",
         "react-chartjs-2": "^5.3.1",
         "react-dom": "^19.0.0",
-        "react-activity-calendar": "^2.7.10",
-        "react-github-calendar": "^4.5.6",
         "react-icons": "^5.5.0",
         "react-markdown": "^10.1.0",
         "react-syntax-highlighter": "^16.1.1",
-        "recharts": "^3.10.1",
-        "rehype-raw": "^7.0.0",
         "remark-gfm": "^4.0.1"
     },
     "devDependencies": {
@@ -45,5 +42,8 @@
         "eslint-config-next": "^15.2.3",
         "tailwindcss": "^4.3.3",
         "typescript": "^5.8.2"
+    },
+    "overrides": {
+        "postcss": "8.5.31"
     }
 }
