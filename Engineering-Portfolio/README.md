@@ -1,39 +1,27 @@
-# Engineering portfolio working edition
+# Engineering Portfolio
 
-This is version 0.1, a source-derived catalogue. It is not the completed
-evidence-reviewed engineering monograph requested for professional printing.
-The landing page and PDF explicitly identify that limitation.
+The LaTeX edition presents professional engineering work in plain language, with links to the underlying repositories, reports, certificates, articles, and upstream pull requests. It distinguishes merged contributions from open proposals and from an initial proposal that was not merged. It excludes personal writing, reading lists, and private contact details.
 
 ## Build locally
 
-Install XeLaTeX, latexmk and genuine Times New Roman through a licensed setup.
-The build fails if that font is missing. Font files must never be committed.
+Install XeLaTeX, latexmk, and Times New Roman from a licensed font installation. The document fails to compile if Times New Roman is missing. Do not commit font files.
 
-From the repository root:
+From the repository root, run:
 
-```powershell
-node scripts/inventory-engineering-portfolio.mjs
-node scripts/generate-engineering-portfolio.mjs
-Set-Location Engineering-Portfolio
-latexmk -xelatex -interaction=nonstopmode -halt-on-error -outdir=output -jobname=Shantanu_Maratha_Engineering_Portfolio main.tex
-latexmk -xelatex -interaction=nonstopmode -halt-on-error -outdir=output -jobname=Shantanu_Maratha_Engineering_Portfolio_Print -pretex='\def\PrintEdition{1}' -usepretex main.tex
-```
+    node scripts/inventory-engineering-portfolio.mjs
+    node scripts/generate-engineering-portfolio.mjs
+    Set-Location Engineering-Portfolio
+    latexmk -xelatex -interaction=nonstopmode -halt-on-error -outdir=output -jobname=Shantanu_Maratha_Engineering_Portfolio main.tex
+    latexmk -xelatex -interaction=nonstopmode -halt-on-error -outdir=output -jobname=Shantanu_Maratha_Engineering_Portfolio_Print -pretex='\def\PrintEdition{1}' -usepretex main.tex
 
-GitHub Actions installs the Ubuntu Microsoft core-font installer, accepts its
-EULA for installation, verifies Times New Roman and embeds it in the generated
-documents. Raw font files are neither uploaded as artifacts nor deployed.
-See [Microsoft's font FAQ](https://learn.microsoft.com/en-us/typography/fonts/font-faq)
-and [Ubuntu's installer package](https://packages.ubuntu.com/noble/ttf-mscorefonts-installer).
+GitHub Actions installs the Ubuntu Microsoft core-font package, accepts its EULA for installation, verifies Times New Roman, and checks that the font is embedded in both PDFs. Font files are not committed. See [Microsoft's font FAQ](https://learn.microsoft.com/en-us/typography/fonts/font-faq) and [Ubuntu's installer package](https://packages.ubuntu.com/noble/ttf-mscorefonts-installer).
 
-Stable filenames keep existing PDF links working. The official Pages actions
-deploy only the landing page, two PDFs and build-date text. Source inventories
-and local files are not copied to the Pages artifact.
+The workflow publishes the landing page and both PDFs to GitHub Pages, and uploads the PDFs as a workflow artifact. Stable PDF filenames preserve existing shared links. The evidence inventory and source files are not included in the Pages artifact.
 
-## Remaining editorial work
+## Editions
 
-Review the linked repositories and upstream contribution records; verify the
-degree name and disputed dates; add experience, certifications and formal
-publications; deduplicate overlapping projects; add original engineering
-figures; complete page references; inspect every final page and validate QR
-codes. The current print variant has the same catalogue and mirrored A4
-margins, but is not certified PDF/X or a final print-ready deliverable.
+- Digital: Shantanu_Maratha_Engineering_Portfolio.pdf
+- Print: Shantanu_Maratha_Engineering_Portfolio_Print.pdf
+- Pages landing page: <https://shaxntanu.github.io/VSCode-Portfolio/>
+
+The digital edition uses even margins and short, clickable source labels. The print edition uses mirrored A4 margins and prints full source URLs. It is a print-oriented PDF, not a certified PDF/X file.

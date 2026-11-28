@@ -49,8 +49,10 @@ jobs:
           mkdir -p output
           latexmk -xelatex -interaction=nonstopmode -halt-on-error -outdir=output -jobname=Shantanu_Maratha_Engineering_Portfolio main.tex
           latexmk -xelatex -interaction=nonstopmode -halt-on-error -outdir=output -jobname=Shantanu_Maratha_Engineering_Portfolio_Print -pretex='\def\PrintEdition{1}' -usepretex main.tex
-          pdffonts output/Shantanu_Maratha_Engineering_Portfolio.pdf | tee output/fonts.txt
-          grep -i 'TimesNewRoman' output/fonts.txt
+          pdffonts output/Shantanu_Maratha_Engineering_Portfolio.pdf | tee output/fonts-digital.txt
+          pdffonts output/Shantanu_Maratha_Engineering_Portfolio_Print.pdf | tee output/fonts-print.txt
+          grep -E 'TimesNewRoman.*yes' output/fonts-digital.txt
+          grep -E 'TimesNewRoman.*yes' output/fonts-print.txt
           if grep -E 'undefined references|Citation .* undefined' output/*.log; then exit 1; fi
       - name: Prepare Pages files
         run: |

@@ -5,44 +5,45 @@
 \frontmatter
 \begin{titlepage}
 \vspace*{24mm}
-{\color{AccentTeal}\large Projects, Research \& Technical Contributions\par}
+{\color{AccentTeal}\large Projects, Research \& Open-Source Contributions\par}
 \vspace{12mm}
 {\fontsize{38}{44}\selectfont Engineering Portfolio\par}
 \vspace{8mm}
 {\fontsize{32}{38}\selectfont Shantanu Maratha\par}
 \vspace{15mm}
-Electronics \& Communication Engineering\par
-Embedded Systems · IoT · Computer Science\par
+Electronics and Communication Engineering\par
+Embedded Systems, IoT, Software, and Computer Science\par
 \vspace{8mm}
 Thapar Institute of Engineering and Technology\par
 \vfill
 {\color{AccentTeal}\PortfolioEdition}\par
-Compiled \today\par
+Updated \today\par
 \medskip
 \href{https://shantanu-vsc-portfolio.vercel.app}{shantanu-vsc-portfolio.vercel.app}\par
 \end{titlepage}
-\chapter*{About this edition}
-This working edition organizes material already presented in the public portfolio.
-It is a source-derived catalogue, not the completed, independently cross-checked
-engineering monograph. Repository implementation reviews, contribution acceptance
-checks, degree-name verification, original photographs, diagrams and complete
-experience and certificate coverage are still pending. It must not be presented
-as a final publication or a formally certified print-standard PDF.
+\chapter*{Professional Profile}
+I am an Electronics and Communication Engineering student who also studies Computer Science. I build software and embedded projects that connect code with sensors, microcontrollers, and physical devices. My work includes open-source contributions to Adafruit projects, IoT prototypes, developer tools, and team engineering projects.
 
-Project summaries describe the author's portfolio records. They do not establish
-production readiness, independent performance measurements or hardware validation.
-Published article titles retain their original wording. Source links identify the
-portfolio snapshot from which each record was taken.
+This portfolio is written so a reader can understand why each project exists, what I built or changed, and what evidence supports the description. I use plain-language summaries and explain important technical terms in context. It covers professional experience, university work, selected projects, open-source contributions, technical writing, reports, certificates, and my development workstation.
+
+Project summaries are based on public repositories and portfolio records. Test results are identified as project-reported when they have not been independently repeated. Simulations are not described as physical tests. An open pull request is not described as merged, and an initial proposal is distinguished from a later change merged by another contributor.
+
+The degree name follows the official Thapar Institute programme listing. Personal writing, personal reading lists, personal contact details, and unrelated creative work are excluded.
+\begingroup
+\small
 \tableofcontents
+\endgroup
+\ifdefined\PrintEdition\else
+\let\cleardoublepage\clearpage
+\fi
 \mainmatter
 \input{chapters/catalogue}
 \backmatter
-\chapter{Contact}
-\begin{description}
+\chapter{Professional Links}
+\begin{description}[style=nextline,leftmargin=0pt,labelsep=0pt]
 \item[Portfolio] \url{https://shantanu-vsc-portfolio.vercel.app}
 \item[GitHub] \url{https://github.com/shaxntanu}
 \item[LinkedIn] \url{https://www.linkedin.com/in/shantanu-maratha28}
 \item[Hashnode] \url{https://hashnode.com/@shaxntanu}
-\item[Email] \href{mailto:shaxntanu@gmail.com}{shaxntanu@gmail.com}
 \end{description}
 \end{document}
