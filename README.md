@@ -1,11 +1,11 @@
 # VS Code Portfolio
 
-[![Engineering Portfolio](https://img.shields.io/badge/Engineering_Portfolio-View_PDF-287D80?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](https://shaxntanu.github.io/VSCode-Portfolio/)
-[![Deploy Engineering Portfolio](https://github.com/shaxntanu/VSCode-Portfolio/actions/workflows/deploy-portfolio.yml/badge.svg)](https://github.com/shaxntanu/VSCode-Portfolio/actions/workflows/deploy-portfolio.yml)
-
 <div align="center">
 
 ![Portfolio Cover](public/Portfolio%20Cover%20Image.png?v=2)
+
+[![Engineering Portfolio](https://img.shields.io/badge/Engineering_Portfolio-View_PDF-287D80?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](https://shaxntanu.github.io/VSCode-Portfolio/)
+[![Deploy Engineering Portfolio](https://github.com/shaxntanu/VSCode-Portfolio/actions/workflows/deploy-portfolio.yml/badge.svg)](https://github.com/shaxntanu/VSCode-Portfolio/actions/workflows/deploy-portfolio.yml)
 
 ![VS Code Portfolio](https://img.shields.io/badge/VS%20Code-Portfolio-007ACC?style=for-the-badge&logo=visual-studio-code&logoColor=white)
 ![Next.js](https://img.shields.io/badge/Next.js-15.2.3-black?style=for-the-badge&logo=next.js&logoColor=white)
