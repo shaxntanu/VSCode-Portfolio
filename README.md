@@ -1,5 +1,8 @@
 # VS Code Portfolio
 
+[![Engineering Portfolio](https://img.shields.io/badge/Engineering_Portfolio-View_PDF-287D80?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](https://shaxntanu.github.io/VSCode-Portfolio/)
+[![Deploy Engineering Portfolio](https://github.com/shaxntanu/VSCode-Portfolio/actions/workflows/deploy-portfolio.yml/badge.svg)](https://github.com/shaxntanu/VSCode-Portfolio/actions/workflows/deploy-portfolio.yml)
+
 <div align="center">
 
 ![Portfolio Cover](public/Portfolio%20Cover%20Image.png?v=2)

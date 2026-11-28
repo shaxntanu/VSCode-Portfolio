@@ -47,3 +47,8 @@ yarn-error.log*
 
 # local design inspection screenshots and reports
 /.taste-skill/
+
+# Generated engineering portfolio build files
+/Engineering-Portfolio/output/
+/Engineering-Portfolio/chapters/catalogue.tex
+/_site/
