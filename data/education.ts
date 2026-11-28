@@ -296,7 +296,7 @@ const entries: EducationEntry[] = [
     chronologicalOrder: 19,
     status: 'completed',
     milestones: [
-      'Began a Bachelor of Technology in Electronics and Communication Engineering.',
+      'Began a Bachelor of Engineering in Electronics and Communication Engineering.',
       'Developed Zephyr Station, an IoT-based environmental monitoring project.',
       'Zephyr Station was recognised for presentation at a competition organised by the Thapar School of Energy and Environment.',
       'Applied theoretical engineering knowledge to practical hardware and software systems.',

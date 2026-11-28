@@ -266,9 +266,9 @@ Dedicated to promoting a culture of mental well-being and psychological safety a
 ---
 
 ## [EDUCATION] Thapar Institute (TIET)
-**Degree:** B.E. Electrical, Electronics and Communications Engineering (Aug 2025 - 2029)
+**Degree:** Bachelor of Engineering in Electronics and Communication Engineering (Aug 2025 - 2029)
 
-**Degree:** B.E. Computer Software Engineering (Aug 2026 - Dec 2027)
+**Minor:** Computer Science (began in the second academic year)
 
 **Focus:** Embedded Systems, IoT, Circuit Design, Signal Processing`;
 
