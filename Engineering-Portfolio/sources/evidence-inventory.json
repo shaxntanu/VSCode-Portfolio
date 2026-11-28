@@ -1,13 +1,368 @@
 {
-  "revision": "87e63673799add3be06a5c0f382339b9599c69e4",
-  "inventoryScope": "Structured public portfolio data only; page-specific experience, certificates, publications and external sources still require review.",
+  "revision": "ca60f4eab18390da460fbb2f2a573a8b2fb23d6e",
+  "inventoryScope": "Professional portfolio only. Personal articles, reading lists, contact details, and non-professional creative projects are excluded.",
+  "limitations": [
+    "Open-source statuses reflect the linked upstream pull requests as checked on 28 November 2026.",
+    "The Pico W entry distinguishes the author’s closed initial PR from the later merged follow-up by another contributor.",
+    "Project measurements are labeled as project-reported unless independently verified.",
+    "The Stress Management certificate is omitted because its portfolio link duplicates the Interpersonal Skills certificate link."
+  ],
   "items": [
     {
-      "category": "project",
+      "category": "experience",
+      "id": "eleven-october",
+      "title": "Founder at Eleven October",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/pages/experience.tsx",
+      "links": [
+        "https://github.com/ElevenOctober"
+      ],
+      "content": {
+        "id": "eleven-october",
+        "organization": "Eleven October",
+        "role": "Founder",
+        "period": "October 2025 to present",
+        "summary": "Started an open-hardware community for sharing embedded and IoT projects, including their firmware, circuit designs, and build notes.",
+        "work": [
+          "Organize public repositories so other people can inspect how a device is assembled and programmed.",
+          "Develop and document projects across ESP32 and ESP8266 boards, sensors, displays, and custom circuit boards.",
+          "Maintain projects such as Jolt Locator, QUARK, and the RFID Attendance System."
+        ],
+        "source": "pages/experience.tsx",
+        "link": "https://github.com/ElevenOctober"
+      }
+    },
+    {
+      "category": "experience",
+      "id": "ragastra",
+      "title": "Project Engineer, then Project Manager at Ragastra",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/pages/experience.tsx",
+      "links": [
+        "https://github.com/Ragastra"
+      ],
+      "content": {
+        "id": "ragastra",
+        "organization": "Ragastra",
+        "role": "Project Engineer, then Project Manager",
+        "period": "September 2025 to August 2026",
+        "summary": "Worked on a student maglev transportation concept, including wireless power transfer, electromagnetic systems, and the project repository.",
+        "work": [
+          "Designed wireless-power-transfer coil layouts and power-delivery circuit concepts for a moving vehicle.",
+          "Prepared cost, efficiency, and feasibility models for a short-track prototype.",
+          "Maintained the team repository and its firmware, hardware files, and research documentation.",
+          "Coordinated work across electronics, mechanical, and software tasks while serving as project manager from May to August 2026."
+        ],
+        "outcome": "The portfolio records first place in the Ideastorm preliminary round at E-Summit 2026 and selection as a national finalist.",
+        "source": "pages/experience.tsx",
+        "link": "https://github.com/Ragastra"
+      }
+    },
+    {
+      "category": "experience",
+      "id": "grosity",
+      "title": "Frontend Developer, Product Developer, then Product Development Team Lead at Grosity",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/pages/experience.tsx",
+      "links": [],
+      "content": {
+        "id": "grosity",
+        "organization": "Grosity",
+        "role": "Frontend Developer, Product Developer, then Product Development Team Lead",
+        "period": "October 2025 to February 2026",
+        "summary": "Progressed through three roles at an early-stage agritech startup, contributing to its public website and product planning.",
+        "work": [
+          "Built and deployed the company website using React and Next.js.",
+          "Helped plan a fresh-produce marketplace for farmers, vendors, and customers.",
+          "Worked with the team on product direction and digital marketing activities."
+        ],
+        "source": "pages/experience.tsx"
+      }
+    },
+    {
+      "category": "experience",
+      "id": "in-amigos-foundation",
+      "title": "Prompt Engineer, selected through Internshala at InAmigos Foundation",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/pages/experience.tsx",
+      "links": [],
+      "content": {
+        "id": "in-amigos-foundation",
+        "organization": "InAmigos Foundation",
+        "role": "Prompt Engineer, selected through Internshala",
+        "period": "October 2026",
+        "summary": "Worked on prompts used in content and communication workflows.",
+        "work": [
+          "Wrote structured prompts for content drafting, research assistance, and summarization.",
+          "Reviewed generated responses for clarity, accuracy, tone, and fit with the requested task.",
+          "Created reusable prompt templates for recurring work."
+        ],
+        "source": "pages/experience.tsx"
+      }
+    },
+    {
+      "category": "experience",
+      "id": "girlscript-summer-of-code",
+      "title": "Contributor and Mentee at GirlScript Summer of Code",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/pages/experience.tsx",
+      "links": [],
+      "content": {
+        "id": "girlscript-summer-of-code",
+        "organization": "GirlScript Summer of Code",
+        "role": "Contributor and Mentee",
+        "period": "May to October 2026",
+        "summary": "Participated in an open-source program focused on learning collaborative development and maintainer workflows.",
+        "work": [
+          "Worked with Git and GitHub issues, code review, and documentation as part of a contributor program.",
+          "Developed experience collaborating with maintainers and other contributors."
+        ],
+        "source": "pages/experience.tsx"
+      }
+    },
+    {
+      "category": "experience",
+      "id": "iete-students-forum",
+      "title": "Mentor at IETE Students' Forum, Thapar Institute",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/pages/experience.tsx",
+      "links": [],
+      "content": {
+        "id": "iete-students-forum",
+        "organization": "IETE Students' Forum, Thapar Institute",
+        "role": "Mentor",
+        "period": "July 2026 to present",
+        "summary": "Mentor students working on electronics and embedded-systems projects.",
+        "work": [
+          "Help students reason through hardware design and firmware-development decisions.",
+          "Share practical engineering workflows and technical knowledge."
+        ],
+        "source": "pages/experience.tsx"
+      }
+    },
+    {
+      "category": "experience",
+      "id": "electrofusion",
+      "title": "Core Member at ElectroFusion Research Society, Thapar Institute",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/pages/experience.tsx",
+      "links": [],
+      "content": {
+        "id": "electrofusion",
+        "organization": "ElectroFusion Research Society, Thapar Institute",
+        "role": "Core Member",
+        "period": "December 2025 to present",
+        "summary": "Support a student society focused on electronics and technical activities.",
+        "work": [
+          "Contribute to event coordination, technical engagement, and society documentation.",
+          "Take part in project ideation and student outreach."
+        ],
+        "source": "pages/experience.tsx"
+      }
+    },
+    {
+      "category": "experience",
+      "id": "team-oorja",
+      "title": "Member, Electronics and Data Acquisition at Team Oorja",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/pages/experience.tsx",
+      "links": [],
+      "content": {
+        "id": "team-oorja",
+        "organization": "Team Oorja",
+        "role": "Member, Electronics and Data Acquisition",
+        "period": "April to October 2026",
+        "summary": "Learned and contributed to electronics and data-acquisition work in a student engineering team.",
+        "work": [
+          "Worked around electronics, sensor integration, and data-acquisition systems."
+        ],
+        "source": "pages/experience.tsx"
+      }
+    },
+    {
+      "category": "experience",
+      "id": "thapar-counselling-cell",
+      "title": "Mental Health Student Ambassador at Thapar Institute Counselling Cell",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/pages/experience.tsx",
+      "links": [],
+      "content": {
+        "id": "thapar-counselling-cell",
+        "organization": "Thapar Institute Counselling Cell",
+        "role": "Mental Health Student Ambassador",
+        "period": "November 2025 to present",
+        "summary": "Support campus mental-health awareness and help students find professional counselling resources.",
+        "work": [
+          "Promote student well-being and connect students with the institute counselling service."
+        ],
+        "source": "pages/experience.tsx"
+      }
+    },
+    {
+      "category": "university",
+      "id": "thapar-semester-i",
+      "title": "Semester I · First Year",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/education.ts",
+      "links": [
+        "https://eced.thapar.edu/programmes"
+      ],
+      "content": {
+        "id": "thapar-semester-i",
+        "message": "feat: entered the world of engineering",
+        "institution": "Thapar Institute of Engineering and Technology",
+        "location": "Patiala, Punjab, India",
+        "academicLevel": "Semester I · First Year",
+        "academicStage": "university",
+        "branch": "university",
+        "academicYear": "2025",
+        "chronologicalOrder": 19,
+        "status": "completed",
+        "milestones": [
+          "Began a Bachelor of Engineering in Electronics and Communication Engineering.",
+          "Developed Zephyr Station, an IoT-based environmental monitoring project.",
+          "Zephyr Station was recognised for presentation at a competition organised by the Thapar School of Energy and Environment.",
+          "Applied theoretical engineering knowledge to practical hardware and software systems."
+        ],
+        "projectLinks": [
+          {
+            "title": "Zephyr Station",
+            "href": "/projects#zephyr-station"
+          }
+        ],
+        "hash": "75a573e",
+        "author": "shaxntanu"
+      }
+    },
+    {
+      "category": "university",
+      "id": "thapar-semester-ii",
+      "title": "Semester II · First Year",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/education.ts",
+      "links": [
+        "https://eced.thapar.edu/programmes"
+      ],
+      "content": {
+        "id": "thapar-semester-ii",
+        "message": "feat: expanded into hands-on engineering",
+        "institution": "Thapar Institute of Engineering and Technology",
+        "location": "Patiala, Punjab, India",
+        "academicLevel": "Semester II · First Year",
+        "academicStage": "university",
+        "branch": "university",
+        "academicYear": "2026",
+        "chronologicalOrder": 20,
+        "status": "completed",
+        "milestones": [
+          "Continued developing practical engineering projects.",
+          "Expanded experience across electronics, embedded systems, hardware development and software integration.",
+          "Built a stronger understanding of engineering through project-based learning."
+        ],
+        "projectLinks": [
+          {
+            "title": "Electromagnet Controller",
+            "href": "/projects#electromagnet-controller"
+          },
+          {
+            "title": "Inductance Meter",
+            "href": "/projects#inductance-meter"
+          },
+          {
+            "title": "Servo Light Switch",
+            "href": "/projects#servo-light-switch"
+          },
+          {
+            "title": "RFID Attendance System",
+            "href": "/projects#rfid-attendance-system"
+          },
+          {
+            "title": "Shape Detection System",
+            "href": "/projects#shape-detection-system"
+          }
+        ],
+        "hash": "a377df5",
+        "author": "shaxntanu"
+      }
+    },
+    {
+      "category": "university",
+      "id": "thapar-cs-minor",
+      "title": "Second Year · Computer Science Minor",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/education.ts",
+      "links": [
+        "https://eced.thapar.edu/programmes"
+      ],
+      "content": {
+        "id": "thapar-cs-minor",
+        "message": "feat: introduced computer science as a minor",
+        "institution": "Thapar Institute of Engineering and Technology",
+        "location": "Patiala, Punjab, India",
+        "academicLevel": "Second Year · Computer Science Minor",
+        "academicStage": "university",
+        "branch": "university",
+        "academicYear": "2026",
+        "chronologicalOrder": 21,
+        "status": "milestone",
+        "milestones": [
+          "Began pursuing a Minor in Computer Science alongside the primary Electronics and Communication Engineering degree.",
+          "Expanded academic interests beyond the traditional boundaries of Electronics and Communication Engineering.",
+          "Began approaching technical problems through electronics, programming, computer science and systems engineering."
+        ],
+        "hash": "c9c4d00",
+        "author": "shaxntanu"
+      }
+    },
+    {
+      "category": "university",
+      "id": "thapar-semester-iii",
+      "title": "Semester III · Second Year",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/education.ts",
+      "links": [
+        "https://eced.thapar.edu/programmes"
+      ],
+      "content": {
+        "id": "thapar-semester-iii",
+        "message": "feat: embraced interdisciplinary engineering",
+        "institution": "Thapar Institute of Engineering and Technology",
+        "location": "Patiala, Punjab, India",
+        "academicLevel": "Semester III · Second Year",
+        "academicStage": "university",
+        "branch": "university",
+        "academicYear": "2026",
+        "chronologicalOrder": 22,
+        "status": "ongoing",
+        "head": true,
+        "milestones": [
+          "Participated in my first hackathon.",
+          "Made my first open-source contribution.",
+          "Began exploring research-oriented engineering.",
+          "Developed an interdisciplinary approach combining hardware, software and computational techniques.",
+          "Expanded my interests towards integrated technical systems."
+        ],
+        "projectLinks": [
+          {
+            "title": "Competitions and achievements",
+            "href": "/certificates"
+          },
+          {
+            "title": "Open-source contributions",
+            "href": "/journal"
+          },
+          {
+            "title": "Research and technical reports",
+            "href": "/publications"
+          },
+          {
+            "title": "VIGIL-FUSE",
+            "href": "/projects#vigil-fuse"
+          },
+          {
+            "title": "SPECTRA-32",
+            "href": "/projects#vigil-spectra-32"
+          }
+        ],
+        "hash": "15abc94",
+        "author": "shaxntanu"
+      }
+    },
+    {
+      "category": "embedded-project",
       "id": "blind-stick",
       "title": "Blind Stick",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/projects.ts",
+      "links": [
+        "https://crocus-zenobia-863.notion.site/Smart-Blind-Stick-Report-2a01ebfe2064802580bcd52932677de4"
+      ],
       "content": {
         "title": "Blind Stick",
         "description": "Smart mobility aid with obstacle detection and voice alerts.",
@@ -19,15 +374,23 @@
         "year": 2018,
         "fundedPrototype": true,
         "badgeType": "funded",
-        "caseStudy": null
+        "hasSourceCode": false,
+        "explanation": {
+          "purpose": "Demonstrate obstacle alerts for a mobility-aid concept.",
+          "work": "Created a Tinkercad proof of concept using an Arduino, ultrasonic distance sensing, and buzzer output to alert when an obstacle is within a configured range.",
+          "boundary": "The portfolio evidence describes a simulation. It does not establish a tested or safety-certified assistive device."
+        }
       }
     },
     {
-      "category": "project",
+      "category": "software-project",
       "id": "marcus-omega",
       "title": "Marcus Omega",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/projects.ts",
+      "links": [
+        "https://github.com/shaxntanu/Marcus",
+        "https://glyphthoughts.github.io/Marcus-Landing-Page"
+      ],
       "content": {
         "title": "Marcus Omega",
         "description": "A philosophical AI companion with 23 conversation modes, a 10-turn context window, and exportable chats kept only in the browser session.",
@@ -38,15 +401,22 @@
         "category": "SOFTWARE_SYSTEMS",
         "dateRange": "Jul 2025 - Sep 2025",
         "year": 2025,
-        "caseStudy": null
+        "hasSourceCode": false,
+        "explanation": {
+          "purpose": "Offer a philosophy-focused chatbot with several ways to frame a conversation.",
+          "work": "Built a web application around the Gemini API with 23 conversation modes, a bounded 10-turn context, and session-based chat and export controls.",
+          "boundary": "Answers are generated by an AI model and need independent fact-checking."
+        }
       }
     },
     {
-      "category": "project",
+      "category": "software-project",
       "id": "vs-code-portfolio",
       "title": "VS Code Portfolio",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/projects.ts",
+      "links": [
+        "https://vs-code-portfolio-one.vercel.app"
+      ],
       "content": {
         "title": "VS Code Portfolio",
         "description": "Portfolio website styled as VS Code editor.",
@@ -56,15 +426,19 @@
         "category": "SOFTWARE_SYSTEMS",
         "dateRange": "Jul 2025 - Present (Regular Maintenance)",
         "year": 2025,
-        "caseStudy": null
+        "hasSourceCode": false,
+        "explanation": null
       }
     },
     {
-      "category": "project",
+      "category": "flagship-project",
       "id": "zephyr-station",
       "title": "Zephyr Station",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/projects.ts",
+      "links": [
+        "https://github.com/shaxntanu/Zephyr-Station",
+        "https://crocus-zenobia-863.notion.site/Zephyr-Station-Technical-Report-de41e9c0afd3444195afbac904fe2edc"
+      ],
       "content": {
         "title": "Zephyr Station",
         "description": "ESP32 smart-room monitor combining temperature, humidity, pressure, and air-quality sensors with an OLED readout, RTC-timestamped SD-card logs, and threshold alerts.",
@@ -178,31 +552,23 @@
         ],
         "architecture": "ESP32 → [I2C Bus 0: OLED] → [I2C Bus 1: BME280] → [I2C Bus 2: RTC] → [SPI: SD Card] → [1-Wire: DS18B20] → [Analog: MQ-135] → [Digital: Buzzer] → WiFi Cloud Upload",
         "totalCost": "₹1,202",
-        "caseStudy": {
-          "overview": "Zephyr Station is an ESP32 indoor monitor combining environmental sensors, OLED feedback, RTC timestamping, SD-card CSV logging, and buzzer alerts. Its initialization logic keeps the monitor running when an individual sensor is unavailable.",
-          "designSections": [
-            {
-              "title": "Environmental sensing",
-              "description": "The BME280 measures temperature, humidity, and pressure. A DS18B20 is listed as a backup temperature sensor, while an MQ-135 monitors air-quality gases."
-            },
-            {
-              "title": "Local records and feedback",
-              "description": "A DS3231 real-time clock and MicroSD module support timestamped CSV logging. An SSD1306 OLED provides a local readout, and an active buzzer is listed for threshold alerts."
-            },
-            {
-              "title": "Peripheral integration",
-              "description": "The documented design assigns the OLED, BME280, and RTC to separate I²C buses, with SPI for the SD card, 1-Wire for the DS18B20, analog input for the MQ-135, and a digital output for the buzzer."
-            }
-          ]
+        "hasSourceCode": false,
+        "explanation": {
+          "purpose": "Track indoor temperature, humidity, pressure, and air-quality readings over time.",
+          "work": "Integrated an ESP32 with environmental sensors, a local OLED display, a real-time clock, SD-card logging, and threshold alerts. The design keeps the readings available on the device and saves timestamped records for later review.",
+          "evidence": "The project repository reports a 16-day run sampled every 10 seconds, with 34,560 readings per sensor. This is project-reported test data, not an independent certification."
         }
       }
     },
     {
-      "category": "project",
+      "category": "flagship-project",
       "id": "vigil-fuse",
       "title": "FUSE — Firmware & Unified Security Engine",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/projects.ts",
+      "links": [
+        "https://github.com/VIGIL-IoT/VIGIL-FUSE",
+        "https://vigil-fuse.vercel.app"
+      ],
       "content": {
         "title": "FUSE — Firmware & Unified Security Engine",
         "description": "Python CLI for analyzing embedded and IoT repositories. Scans selected source, configuration, and build metadata for security signals, then reports evidence and coverage in text, JSON, and SARIF, with optional dependency and firmware analyzers.",
@@ -214,15 +580,23 @@
         "subsection": "VIGIL_IOT",
         "dateRange": "Oct 2026 - Present",
         "year": 2026,
-        "caseStudy": null
+        "hasSourceCode": false,
+        "explanation": {
+          "purpose": "Inspect embedded and IoT repositories for security-relevant signals with evidence attached to each finding.",
+          "work": "Built a local command-line scanner that reads selected source, configuration, build, firmware, dependency, and hardware-policy files. It can report findings as text, JSON, or SARIF, and it keeps track of which parts of a repository were actually inspected.",
+          "boundary": "It is an analysis tool, not a guarantee that a repository is secure. Optional analyzers and unsupported file types affect coverage."
+        }
       }
     },
     {
-      "category": "project",
+      "category": "flagship-project",
       "id": "vigil-spectra-32",
       "title": "SPECTRA-32",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/projects.ts",
+      "links": [
+        "https://github.com/VIGIL-IoT/VIGIL-Spectra-32",
+        "https://vigil-spectra-32.streamlit.app"
+      ],
       "content": {
         "title": "SPECTRA-32",
         "description": "ESP32 security research testbed pairing a Streamlit scenario console with a separate Python node simulator and an ESP-IDF reference port for future hardware validation.",
@@ -238,15 +612,23 @@
         "subsection": "VIGIL_IOT",
         "dateRange": "Sep 2026 - Nov 2026",
         "year": 2026,
-        "caseStudy": null
+        "hasSourceCode": false,
+        "explanation": {
+          "purpose": "Provide a controlled environment for exploring security experiments around embedded systems.",
+          "work": "Organized the project as a documented testbed with an experiment protocol, safety guidance, data-handling notes, and architecture material.",
+          "boundary": "The repository describes an experimental lab testbed. Do not use it against systems without authorization or treat it as a production security product."
+        }
       }
     },
     {
-      "category": "project",
+      "category": "flagship-project",
       "id": "vigil-aether",
       "title": "Aether",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/projects.ts",
+      "links": [
+        "https://github.com/VIGIL-IoT/Aether",
+        "https://aether-nrf-sim.vercel.app"
+      ],
       "content": {
         "title": "Aether",
         "description": "Portable 2.4 GHz RF learning platform built around an ESP32 and dual NRF24L01+ radios. It supports controlled frequency-hopping, protocol-coexistence, and signal-propagation experiments, with custom hardware and documentation.",
@@ -258,15 +640,23 @@
         "subsection": "VIGIL_IOT",
         "dateRange": "May 2026 - Jul 2026",
         "year": 2026,
-        "caseStudy": null
+        "hasSourceCode": false,
+        "explanation": {
+          "purpose": "Make wireless channel behavior easier to explore without transmitting radio signals.",
+          "work": "Built a deterministic browser simulator for channel selection and documented a KiCad carrier-board design with recorded ERC and DRC checks.",
+          "boundary": "The browser simulation emits no RF. KiCad ERC and DRC checks are design checks, not proof that a manufactured board has been tested."
+        }
       }
     },
     {
-      "category": "project",
+      "category": "flagship-project",
       "id": "jolt-locator",
       "title": "Jolt Locator",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/projects.ts",
+      "links": [
+        "https://github.com/ElevenOctober/Jolt-Locator",
+        "https://crocus-zenobia-863.notion.site/Jolt-Locator-Technical-Report-2d61ebfe20648069a6e1c0589107c909?pvs=73"
+      ],
       "content": {
         "title": "Jolt Locator",
         "description": "ESP32 GPS-and-compass prototype that displays coordinates and heading on an OLED and guides users toward a configured Jolt store location; the project also includes its first KiCad PCB design.",
@@ -380,31 +770,23 @@
         ],
         "architecture": "ESP32 → [UART2: NEO-6M GPS] → [I2C: QMC5883L + OLED] → [GPIO: RGB LED + Buttons] → Display coordinates & heading",
         "totalCost": "₹2,470",
-        "caseStudy": {
-          "overview": "Jolt Locator is an ESP32 GPS-and-compass prototype that displays coordinates and heading on an OLED and guides users toward a configured Jolt store location.",
-          "designSections": [
-            {
-              "title": "Position and heading",
-              "description": "A NEO-6M GPS receiver supplies location over UART2, while a QMC5883L magnetometer supplies compass heading over I²C."
-            },
-            {
-              "title": "On-device guidance",
-              "description": "The SSD1306 OLED is used to display coordinates and heading. An RGB LED indicates GPS lock and movement status, according to the component notes."
-            },
-            {
-              "title": "Physical controls",
-              "description": "One tactile button starts navigation and another stops it. The GPS, compass, OLED, status LED, and buttons connect directly to the ESP32."
-            }
-          ]
+        "hasSourceCode": false,
+        "explanation": {
+          "purpose": "Point toward a configured nearby Jolt store without relying on an online map.",
+          "work": "Connected an ESP32 to a GPS receiver, compass sensor, and OLED. The GPS supplies coordinates; the compass supplies heading; the display presents location and direction for the prototype.",
+          "boundary": "This is a prototype navigation aid. The portfolio does not claim route guidance or validated positional accuracy."
         }
       }
     },
     {
-      "category": "project",
+      "category": "embedded-project",
       "id": "the-ruin-machine",
       "title": "The Ruin Machine",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/projects.ts",
+      "links": [
+        "https://github.com/ElevenOctober/The-Ruin-Machine",
+        "https://crocus-zenobia-863.notion.site/The-Ruin-Machine-Technical-Report-2dc1ebfe2064806a9625f49a9871aaf3?pvs=73"
+      ],
       "content": {
         "title": "The Ruin Machine",
         "description": "ESP32 gambling simulator using hardware-generated randomness to compare Martingale and flat betting, track bankroll and win statistics, and demonstrate house-edge probability on an OLED.",
@@ -473,15 +855,22 @@
         ],
         "architecture": "ESP32 [Hardware RNG] → [I2C: OLED] → [GPIO: Buzzer + Buttons] → Gambling simulation & statistics display",
         "totalCost": "₹1,237",
-        "caseStudy": null
+        "hasSourceCode": false,
+        "explanation": {
+          "purpose": "Make probability and betting outcomes visible through a physical interactive demo.",
+          "work": "Combined an ESP32, OLED, and buzzer in a simulator that lets users see the consequences of betting strategies.",
+          "boundary": "It is an educational demonstration, not a proof about every possible gambling strategy or a financial product."
+        }
       }
     },
     {
-      "category": "project",
+      "category": "embedded-project",
       "id": "electromagnet-controller",
       "title": "Electromagnet Controller",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/projects.ts",
+      "links": [
+        "https://github.com/ElevenOctober/Arduino-Electromagnet-Turns-Controller"
+      ],
       "content": {
         "title": "Electromagnet Controller",
         "description": "Arduino Uno and CNC Shield V3 firmware pulses two stepper motors together to wind an electromagnet coil, with pulse timing controlling the winding speed.",
@@ -542,15 +931,21 @@
         "totalCost": "₹6,080",
         "fundedPrototype": true,
         "badgeType": "funded",
-        "caseStudy": null
+        "hasSourceCode": false,
+        "explanation": {
+          "purpose": "Wind a coil at a controlled speed for an electromagnet project.",
+          "work": "Used an Arduino and CNC Shield V3 to pulse two stepper motors together; changing pulse timing changes the winding speed."
+        }
       }
     },
     {
-      "category": "project",
+      "category": "embedded-project",
       "id": "inductance-meter",
       "title": "Inductance Meter",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/projects.ts",
+      "links": [
+        "https://github.com/ElevenOctober/esp8266-inductance-meter"
+      ],
       "content": {
         "title": "Inductance Meter",
         "description": "ESP8266 meter samples an RL circuit step response, estimates its time constant and total resistance, then calculates coil inductance and displays the readings on an SSD1306 OLED.",
@@ -627,15 +1022,21 @@
         ],
         "architecture": "ESP8266 [GPIO D5] → [Fixed Resistor + Potentiometer] → [Inductor] → GND; A0 measures voltage rise → Calculate τ → Display L = R×τ",
         "totalCost": "₹1,103",
-        "caseStudy": null
+        "hasSourceCode": false,
+        "explanation": {
+          "purpose": "Estimate a coil’s inductance from how an RL circuit responds over time.",
+          "work": "Sampled the circuit response with an ESP8266, estimated its time constant and total resistance, calculated inductance, and displayed the readings on an OLED."
+        }
       }
     },
     {
-      "category": "project",
+      "category": "embedded-project",
       "id": "servo-light-switch",
       "title": "Servo Light Switch",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/projects.ts",
+      "links": [
+        "https://github.com/ElevenOctober/Servo-Light-Switch-Control-ESP8266-and-HC06"
+      ],
       "content": {
         "title": "Servo Light Switch",
         "description": "ESP8266 receives serial commands from an HC-06 Bluetooth link and moves two servos to toggle wall switches, returning each arm to its center position after a command.",
@@ -694,15 +1095,21 @@
         ],
         "architecture": "Bluetooth App → [HC-06] → [UART: ESP8266] → [PWM GPIO14/12: Servos] → Physical switch toggle",
         "totalCost": "₹1,805",
-        "caseStudy": null
+        "hasSourceCode": false,
+        "explanation": {
+          "purpose": "Operate physical wall switches from a Bluetooth-connected controller.",
+          "work": "Sent commands over an HC-06 Bluetooth link to an ESP8266, which moved two servos to toggle switches and return to a resting position."
+        }
       }
     },
     {
-      "category": "project",
+      "category": "embedded-project",
       "id": "rfid-attendance-system",
       "title": "RFID Attendance System",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/projects.ts",
+      "links": [
+        "https://github.com/ElevenOctober/RFID-Attendance-System"
+      ],
       "content": {
         "title": "RFID Attendance System",
         "description": "Two-board attendance logger: an Arduino Nano reads RFID cards and RTC timestamps, while an ESP32 manages registration and duplicate checks, OLED/LED/buzzer feedback, and CSV records on an SD card.",
@@ -836,15 +1243,21 @@
         ],
         "architecture": "Arduino Nano [MFRC522 RFID + DS3231 RTC] → [UART: ESP32] → [I2C: OLED] → [SPI: SD Card] → [GPIO: RGB LED + Buzzer + Button] → Attendance logging",
         "totalCost": "₹3,829",
-        "caseStudy": null
+        "hasSourceCode": false,
+        "explanation": {
+          "purpose": "Register attendance from RFID cards and keep a timestamped record locally.",
+          "work": "Split responsibilities across an Arduino Nano and ESP32: the Nano reads RFID cards and the real-time clock, while the ESP32 handles registration, duplicate checks, display and status feedback, and CSV storage on an SD card."
+        }
       }
     },
     {
-      "category": "project",
+      "category": "software-project",
       "id": "shape-detection-system",
       "title": "Shape Detection System",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/projects.ts",
+      "links": [
+        "https://github.com/shaxntanu/Geometrical-Shape-Detection-and-Recognition-using-Python-in-Image-Processing-ELC-TIET-2029-ECE"
+      ],
       "content": {
         "title": "Shape Detection System",
         "description": "Six Python image-analysis exercises using OpenCV: contour-based geometric shape classification plus image analyses for cookies, cones, trees, and smartwatch displays using thresholding, color segmentation, and circle detection.",
@@ -860,15 +1273,18 @@
         "fundedPrototype": true,
         "badgeType": "college",
         "certificateLink": "https://drive.google.com/file/d/1REfRVbNwPe1F2IFPOBTny1fCYRTbOdnq/view?usp=sharing",
-        "caseStudy": null
+        "hasSourceCode": false,
+        "explanation": null
       }
     },
     {
-      "category": "project",
+      "category": "software-project",
       "id": "android-studio-apps",
       "title": "Android Studio Apps Collection",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/projects.ts",
+      "links": [
+        "https://github.com/shaxntanu/Android-Studio-Apps_Shantanu"
+      ],
       "content": {
         "title": "Android Studio Apps Collection",
         "description": "Year 1 college event project containing two Android Studio apps: EncoderDecoderApp and a Twitter-style social app.",
@@ -880,15 +1296,19 @@
         "year": 2026,
         "fundedPrototype": true,
         "badgeType": "college",
-        "caseStudy": null
+        "hasSourceCode": false,
+        "explanation": null
       }
     },
     {
-      "category": "project",
+      "category": "software-project",
       "id": "energy-consumption-analysis",
       "title": "Energy Consumption Pattern Analysis",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/projects.ts",
+      "links": [
+        "https://github.com/shaxntanu/Energy-Consumption-Pattern-Analysis-using-PCA-and-K-Means",
+        "https://energy-pattern-analysis.streamlit.app/"
+      ],
       "content": {
         "title": "Energy Consumption Pattern Analysis",
         "description": "Python research pipeline for shape-first segmentation of synthetic household load profiles: engineers 51 scale-invariant behavior features, applies PCA and stability-informed K-means, and includes validation, explainability, and interactive dashboards.",
@@ -903,15 +1323,22 @@
         "year": 2026,
         "fundedPrototype": true,
         "badgeType": "college",
-        "caseStudy": null
+        "hasSourceCode": false,
+        "explanation": {
+          "purpose": "Group household electricity-use profiles by their daily shape rather than only by total consumption.",
+          "work": "Created a Python research pipeline that converts synthetic load curves into 51 scale-normalized behavior features, reduces their dimensionality with PCA, and groups similar curves with K-means. The project includes validation and explanation views.",
+          "boundary": "The documented study uses synthetic profiles. It is an exploratory student project, not a validated model of real households or a deployed energy service."
+        }
       }
     },
     {
-      "category": "project",
+      "category": "software-project",
       "id": "roleforge",
       "title": "RoleForge",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/projects.ts",
+      "links": [
+        "https://github.com/shaxntanu/roleforge"
+      ],
       "content": {
         "title": "RoleForge",
         "description": "TypeScript career-preparation CLI and skill that analyzes repositories for sourced candidate evidence, matches that evidence to job requirements, and prepares tailored resumes and CVs with validation and human review.",
@@ -921,15 +1348,23 @@
         "category": "SOFTWARE_SYSTEMS",
         "dateRange": "Sep 2026 - Present",
         "year": 2026,
-        "caseStudy": null
+        "hasSourceCode": false,
+        "explanation": {
+          "purpose": "Help prepare a job application from evidence already present in a developer’s repositories.",
+          "work": "Built a TypeScript command-line tool and skill that collect source-linked project evidence, compare it with job requirements, and prepare tailored resume or CV drafts for human review.",
+          "boundary": "Generated application text still requires the candidate to check every claim. The tool should not invent evidence or submit applications without review."
+        }
       }
     },
     {
-      "category": "project",
+      "category": "software-project",
       "id": "unicode-clean",
       "title": "Unicode Clean",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/projects.ts",
+      "links": [
+        "https://github.com/shaxntanu/unicodeClean",
+        "https://unicodeclean.vercel.app"
+      ],
       "content": {
         "title": "Unicode Clean",
         "description": "Dependency-free Python text sanitizer, browser app, and Codex skill for conservative Unicode and whitespace cleanup. It preserves common Markdown code and URL spans, records its changes, and flags meaning-sensitive edits for human review.",
@@ -940,15 +1375,22 @@
         "category": "SOFTWARE_SYSTEMS",
         "dateRange": "Oct 2026 - Present",
         "year": 2026,
-        "caseStudy": null
+        "hasSourceCode": false,
+        "explanation": {
+          "purpose": "Clean invisible Unicode and spacing problems in text before they cause confusing edits or comparisons.",
+          "work": "Built a Python sanitizer, browser interface, and reusable agent skill. The tool preserves common code and URL spans, shows what it changed, and flags meaning-sensitive edits for review."
+        }
       }
     },
     {
-      "category": "project",
+      "category": "software-project",
       "id": "vanta-morph",
       "title": "Vanta-Morph",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/projects.ts",
+      "links": [
+        "https://github.com/shaxntanu/vantaMorph",
+        "https://vanta-morph-beta.vercel.app"
+      ],
       "content": {
         "title": "Vanta-Morph",
         "description": "Browser-based image-to-particle art editor with depth-aware WebGL motion effects. Tune depth and movement, then export an embeddable particle-cloud element or standalone HTML; image processing stays local in the browser.",
@@ -959,34 +1401,21 @@
         "category": "SOFTWARE_SYSTEMS",
         "dateRange": "Nov 2026 - Present",
         "year": 2026,
-        "caseStudy": null
+        "hasSourceCode": false,
+        "explanation": {
+          "purpose": "Turn a still image into an interactive particle-field visual.",
+          "work": "Built a browser editor with WebGL motion controls and export options for an embeddable element or standalone HTML. Image processing happens in the browser; depth estimation uses the bundled model with a luminance-based fallback."
+        }
       }
     },
     {
-      "category": "project",
-      "id": "computer-always-awake",
-      "title": "Computer Always Awake",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
-      "content": {
-        "title": "Computer Always Awake",
-        "description": "Small PowerShell utility that keeps a Windows PC awake by briefly moving the mouse cursor every ten seconds; stop it with Ctrl+C.",
-        "logo": "/logos/bash_icon.svg",
-        "link": "https://github.com/shaxntanu/Computer-Always-Awake",
-        "slug": "computer-always-awake",
-        "category": "MINI_BUILDS",
-        "miniBuildType": "SOFTWARE",
-        "dateRange": "Utility Script",
-        "year": 2026,
-        "caseStudy": null
-      }
-    },
-    {
-      "category": "project",
+      "category": "embedded-project",
       "id": "arduino-nano-mini-projects",
       "title": "Arduino Nano Mini Projects",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/projects.ts",
+      "links": [
+        "https://github.com/shaxntanu/Arduino-NANO-Mini-Projects"
+      ],
       "content": {
         "title": "Arduino Nano Mini Projects",
         "description": "Two Arduino Nano starter sketches: an SSD1306 I²C OLED text display and an RGB LED color-cycling demo using PWM.",
@@ -997,15 +1426,18 @@
         "miniBuildType": "ELECTRONICS",
         "dateRange": "Learning Projects",
         "year": 2026,
-        "caseStudy": null
+        "hasSourceCode": false,
+        "explanation": null
       }
     },
     {
-      "category": "project",
+      "category": "flagship-project",
       "id": "quark-esp32-c3-monitor",
       "title": "QUARK",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/projects.ts",
+      "links": [
+        "https://github.com/ElevenOctober/quark"
+      ],
       "content": {
         "title": "QUARK",
         "description": "ESP32-C3 desk display for Codex token usage, quotas, and live PC telemetry. A Windows Python companion reads system stats and sends updates to its 128×64 OLED over USB serial.",
@@ -1015,164 +1447,21 @@
         "category": "COMMUNITY_PROJECT",
         "dateRange": "ESP32-C3 Embedded Build",
         "year": 2026,
-        "caseStudy": null
-      }
-    },
-    {
-      "category": "project",
-      "id": "electromagnet-turns-controller-mini",
-      "title": "Arduino Electromagnet Turns Controller",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
-      "content": {
-        "title": "Arduino Electromagnet Turns Controller",
-        "description": "Arduino Uno and CNC Shield V3 firmware pulses two stepper motors together to wind an electromagnet coil, with pulse timing controlling the winding speed.",
-        "logo": "/logos/arduino_icon.svg",
-        "link": "https://github.com/ElevenOctober/Arduino-Electromagnet-Turns-Controller",
-        "slug": "electromagnet-turns-controller-mini",
-        "category": "MINI_BUILDS",
-        "miniBuildType": "ELECTRONICS",
-        "dateRange": "Eleven October",
-        "year": 2026,
-        "caseStudy": null
-      }
-    },
-    {
-      "category": "project",
-      "id": "servo-light-switch-mini",
-      "title": "Servo Light Switch Control",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
-      "content": {
-        "title": "Servo Light Switch Control",
-        "description": "ESP8266 receives serial commands from an HC-06 Bluetooth link and moves two servos to toggle wall switches, returning each arm to its center position after a command.",
-        "logo": "/logos/espressif_icon.svg",
-        "link": "https://github.com/ElevenOctober/Servo-Light-Switch-Control-ESP8266-and-HC06",
-        "slug": "servo-light-switch-mini",
-        "category": "MINI_BUILDS",
-        "miniBuildType": "ELECTRONICS",
-        "dateRange": "Eleven October",
-        "year": 2026,
-        "caseStudy": null
-      }
-    },
-    {
-      "category": "project",
-      "id": "inductance-meter-mini",
-      "title": "ESP8266 Inductance Meter",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
-      "content": {
-        "title": "ESP8266 Inductance Meter",
-        "description": "ESP8266 meter samples an RL circuit step response, estimates its time constant and total resistance, then calculates coil inductance and displays the readings on an SSD1306 OLED.",
-        "logo": "/logos/espressif_icon.svg",
-        "link": "https://github.com/ElevenOctober/esp8266-inductance-meter",
-        "slug": "inductance-meter-mini",
-        "category": "MINI_BUILDS",
-        "miniBuildType": "ELECTRONICS",
-        "dateRange": "Eleven October",
-        "year": 2026,
-        "caseStudy": null
-      }
-    },
-    {
-      "category": "project",
-      "id": "pixelated-mask-touchdesigner",
-      "title": "Pixelated Mask",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
-      "content": {
-        "title": "Pixelated Mask",
-        "description": "TouchDesigner and MediaPipe project that tracks hand landmarks and positions a live pixelated mask between the thumb and index finger, using a webcam and reusable tracking components.",
-        "logo": "/logos/touchdesigner_hand_icon.svg",
-        "link": "https://github.com/shaxntanu/TouchDesigner-Projects",
-        "slug": "pixelated-mask-touchdesigner",
-        "category": "CREATIVE_LAB",
-        "dateRange": "Experimental Work",
-        "year": 2026,
-        "projectReference": "pixelated-mask-touchdesigner",
-        "caseStudy": null
-      }
-    },
-    {
-      "category": "project",
-      "id": "operating-systems-ai-video",
-      "title": "Operating Systems",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
-      "content": {
-        "title": "Operating Systems",
-        "description": "AI-generated educational video exploring fundamental concepts of operating systems through creative visual storytelling.",
-        "logo": "/logos/youtube_icon.svg",
-        "link": "#",
-        "slug": "operating-systems-ai-video",
-        "category": "CREATIVE_LAB",
-        "dateRange": "AI-Generated Content",
-        "year": 2026,
-        "videoEmbed": "https://www.youtube.com/embed/4Lb3VFPhbcs",
-        "caseStudy": null
-      }
-    },
-    {
-      "category": "coursework",
-      "id": "android-studio-apps-coursework",
-      "title": "Android Studio Apps Collection",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/coursework.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
-      "content": {
-        "id": "CW-001",
-        "title": "Android Studio Apps Collection",
-        "description": "Year 1 college event project containing two Android Studio apps: EncoderDecoderApp and a Twitter-style social app.",
-        "year": 1,
-        "type": "College Event Project",
-        "area": "Software Development",
-        "technologies": [
-          "Android Studio",
-          "Java",
-          "Kotlin",
-          "XML"
-        ],
-        "repositoryUrl": "https://github.com/shaxntanu/Android-Studio-Apps_Shantanu",
-        "projectReference": "android-studio-apps",
-        "slug": "android-studio-apps-coursework",
-        "logo": "/logos/android_icon.svg"
-      }
-    },
-    {
-      "category": "coursework",
-      "id": "shape-detection-coursework",
-      "title": "Geometrical Shape Detection and Recognition",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/coursework.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
-      "content": {
-        "id": "CW-002",
-        "title": "Geometrical Shape Detection and Recognition",
-        "description": "Six Python image-analysis exercises using OpenCV: contour-based geometric shape classification plus image analyses for cookies, cones, trees, and smartwatch displays using thresholding, color segmentation, and circle detection.",
-        "year": 1,
-        "type": "College Project",
-        "area": "Image Processing",
-        "technologies": [
-          "Python",
-          "OpenCV",
-          "NumPy",
-          "Matplotlib",
-          "Jupyter"
-        ],
-        "repositoryUrl": "https://github.com/shaxntanu/Geometrical-Shape-Detection-and-Recognition-using-Python-in-Image-Processing-ELC-TIET-2029-ECE",
-        "projectReference": "shape-detection-system",
-        "slug": "shape-detection-coursework",
-        "logo": [
-          "/logos/python_icon.svg",
-          "/logos/jupyter_icon.svg"
-        ]
+        "hasSourceCode": false,
+        "explanation": {
+          "purpose": "Show a compact view of computer and Codex App Server usage on a desk display.",
+          "work": "Built an ESP32-C3 device with a 128 by 64 OLED and a Windows Python companion. The companion reads selected system and usage data, then sends it to the display over USB serial; the repository also contains a KiCad carrier-board design."
+        }
       }
     },
     {
       "category": "coursework",
       "id": "malus-maglev-simulation",
       "title": "Malus and Maglev Simulation",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/coursework.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/coursework.ts",
+      "links": [
+        "https://github.com/shaxntanu/Malus-and-Maglev-Simulation-in-Python"
+      ],
       "content": {
         "id": "CW-003",
         "title": "Malus and Maglev Simulation",
@@ -1195,8 +1484,10 @@
       "category": "coursework",
       "id": "c-mini-projects",
       "title": "C Mini Projects",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/coursework.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/coursework.ts",
+      "links": [
+        "https://github.com/shaxntanu/C-Mini-Projects"
+      ],
       "content": {
         "id": "CW-004",
         "title": "C Mini Projects",
@@ -1218,8 +1509,10 @@
       "category": "coursework",
       "id": "optimization-techniques",
       "title": "Optimization Techniques Lab",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/coursework.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/coursework.ts",
+      "links": [
+        "https://github.com/shaxntanu/UMA035-Optimization-Techniques-MATLAB"
+      ],
       "content": {
         "id": "CW-005",
         "title": "Optimization Techniques Lab",
@@ -1242,8 +1535,10 @@
       "category": "coursework",
       "id": "ai-for-engineers",
       "title": "AI for Engineers Lab",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/coursework.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/coursework.ts",
+      "links": [
+        "https://github.com/shaxntanu/UCS321-AI-For-Engineers"
+      ],
       "content": {
         "id": "CW-006",
         "title": "AI for Engineers Lab",
@@ -1267,8 +1562,10 @@
       "category": "coursework",
       "id": "digital-system-design",
       "title": "Digital System Design Lab",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/coursework.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/coursework.ts",
+      "links": [
+        "https://github.com/shaxntanu/UEC612-Digital-System-Design"
+      ],
       "content": {
         "id": "CW-007",
         "title": "Digital System Design Lab",
@@ -1291,43 +1588,12 @@
     },
     {
       "category": "coursework",
-      "id": "energy-consumption-analysis-coursework",
-      "title": "Energy Consumption Pattern Analysis",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/coursework.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
-      "content": {
-        "id": "CW-007A",
-        "title": "Energy Consumption Pattern Analysis",
-        "description": "Python research pipeline for shape-first segmentation of synthetic household load profiles: engineers 51 scale-invariant behavior features, applies PCA and stability-informed K-means, and includes validation, explainability, and interactive dashboards.",
-        "year": 2,
-        "type": "College Project",
-        "subject": "UCS321 - AI For Engineers Mini Project",
-        "area": "Machine Learning",
-        "technologies": [
-          "Python",
-          "Scikit-Learn",
-          "PCA",
-          "K-Means",
-          "SHAP",
-          "Pandas",
-          "React",
-          "Vercel"
-        ],
-        "repositoryUrl": "https://github.com/shaxntanu/Energy-Consumption-Pattern-Analysis-using-PCA-and-K-Means",
-        "streamlitLink": "https://energy-pattern-analysis.streamlit.app/",
-        "notebookLink": "https://www.kaggle.com/code/shaxntanu/energy-consumption-pattern-analysis-pca-k-means",
-        "datasetLink": "https://www.kaggle.com/datasets/shaxntanu/energy-consumption-pattern-analysis-dataset",
-        "projectReference": "energy-consumption-analysis",
-        "slug": "energy-consumption-analysis-coursework",
-        "logo": "/logos/claude_icon.svg"
-      }
-    },
-    {
-      "category": "coursework",
       "id": "mangonel-edp",
       "title": "Mangonel Engineering Design Project",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/coursework.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/coursework.ts",
+      "links": [
+        "https://github.com/shaxntanu/Mangonel-EDP"
+      ],
       "content": {
         "id": "CW-010",
         "title": "Mangonel Engineering Design Project",
@@ -1349,8 +1615,10 @@
       "category": "coursework",
       "id": "os-shell-commands-ucm002",
       "title": "Operating System Shell Commands",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/coursework.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/coursework.ts",
+      "links": [
+        "https://github.com/shaxntanu/Operating-System-Shell-Commands-UCM002"
+      ],
       "content": {
         "id": "CW-008",
         "title": "Operating System Shell Commands",
@@ -1375,8 +1643,10 @@
       "category": "coursework",
       "id": "data-structures-ucm004",
       "title": "Data Structures Implementation",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/coursework.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/coursework.ts",
+      "links": [
+        "https://github.com/shaxntanu/Data-Structures-UCM004"
+      ],
       "content": {
         "id": "CW-009",
         "title": "Data Structures Implementation",
@@ -1398,90 +1668,14 @@
       }
     },
     {
-      "category": "circuit",
-      "id": "blind-stick-circuit",
-      "title": "Blind Stick Circuit Simulation",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/circuits.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
-      "content": {
-        "title": "Blind Stick Circuit Simulation",
-        "description": "Smart mobility aid circuit with ultrasonic obstacle detection and buzzer alerts. Simulated using Tinkercad for proof-of-concept validation.",
-        "platform": "Arduino",
-        "software": "Tinkercad",
-        "technologies": [
-          "Arduino",
-          "Tinkercad"
-        ],
-        "category": "EMBEDDED",
-        "difficulty": "BEGINNER",
-        "status": "VERIFIED",
-        "link": "https://www.tinkercad.com/things/eSt2stRF85u-blind-stick-circuit-simulation",
-        "embedUrl": "https://www.tinkercad.com/embed/eSt2stRF85u",
-        "schematicLink": "https://drive.google.com/file/d/1E_zLfBYrhrYC4G8KlEbl10jfzuxJiwEL/view?usp=sharing",
-        "hasBuzzer": true,
-        "fundedPrototype": true,
-        "slug": "blind-stick-circuit",
-        "year": 2018,
-        "dateRange": "Jul 2018 - Aug 2018",
-        "overview": "This circuit simulates a smart blind stick that helps visually impaired individuals navigate safely. It uses an ultrasonic sensor to detect obstacles and provides audio feedback through a buzzer when objects are detected within a certain range.",
-        "workingPrinciple": "The HC-SR04 ultrasonic sensor continuously measures the distance to nearby objects. When an obstacle is detected within the threshold distance (typically 50cm), the Arduino triggers the buzzer to alert the user. The closer the obstacle, the faster the buzzer beeps, providing intuitive distance feedback.",
-        "components": [
-          {
-            "name": "Arduino Uno R3",
-            "role": "Main Controller",
-            "interface": "USB",
-            "voltage": "5V",
-            "quantity": 1,
-            "notes": "Processes sensor data and controls outputs",
-            "price": "₹450"
-          },
-          {
-            "name": "Ultrasonic Distance Sensor (4-pin)",
-            "role": "Obstacle Detection",
-            "interface": "Digital (TRIG/ECHO)",
-            "voltage": "5V",
-            "quantity": 1,
-            "notes": "HC-SR04 measures distance using ultrasonic waves",
-            "price": "₹80"
-          },
-          {
-            "name": "Piezo Buzzer",
-            "role": "Audio Alert",
-            "interface": "Digital Output",
-            "voltage": "5V",
-            "quantity": 1,
-            "notes": "Provides audible warnings for obstacles",
-            "price": "₹20"
-          },
-          {
-            "name": "Vibration Motor",
-            "role": "Haptic Feedback",
-            "interface": "Digital Output",
-            "voltage": "5V",
-            "quantity": 1,
-            "notes": "Provides tactile alerts for obstacles",
-            "price": "₹30"
-          },
-          {
-            "name": "Breadboard & Wires",
-            "role": "Prototyping",
-            "interface": "N/A",
-            "voltage": "N/A",
-            "quantity": 1,
-            "notes": "For circuit connections and testing",
-            "price": "₹80"
-          }
-        ],
-        "totalCost": "₹660",
-        "hasSourceCode": true
-      }
-    },
-    {
-      "category": "circuit",
+      "category": "circuit-lab",
       "id": "led-sequence-control",
       "title": "LED Sequence Control Circuit",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/circuits.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/circuits.ts",
+      "links": [
+        "https://www.tinkercad.com/things/h4P9qGZ2TYe",
+        "https://drive.google.com/file/d/1DDgGYsS4s82P186a02RldWV0dseHsoDq/view?usp=sharing"
+      ],
       "content": {
         "title": "LED Sequence Control Circuit",
         "description": "Arduino-based circuit demonstrating sequential LED control with digital output. Five LEDs connected through current-limiting resistors for basic I/O experiments.",
@@ -1582,11 +1776,14 @@
       }
     },
     {
-      "category": "circuit",
+      "category": "circuit-lab",
       "id": "logic-gates-simulator",
       "title": "Logic Gates Simulator Circuit",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/circuits.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/circuits.ts",
+      "links": [
+        "https://www.tinkercad.com/things/aiENaNPlch4",
+        "https://drive.google.com/file/d/1PmNgFs6DdlL-yjWx3rv1YZ4U2Zmwp-Mc/view?usp=sharing"
+      ],
       "content": {
         "title": "Logic Gates Simulator Circuit",
         "description": "Arduino-based logic gate implementation using push buttons and LED. Demonstrates OR, NOR, and XNOR gates using software-defined Boolean logic without dedicated logic ICs.",
@@ -1669,11 +1866,14 @@
       }
     },
     {
-      "category": "circuit",
+      "category": "circuit-lab",
       "id": "74hc08-ic-verification",
       "title": "74HC08 IC Verification Circuit",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/circuits.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/circuits.ts",
+      "links": [
+        "https://www.tinkercad.com/things/3Gh4dBVkqEK-verification-of-74hc08",
+        "https://drive.google.com/file/d/1-p4nFwHIFFKPi7f1j3umwKyTT47ETS2r/view?usp=sharing"
+      ],
       "content": {
         "title": "74HC08 IC Verification Circuit",
         "description": "Digital logic circuit to verify the functionality of 74HC08 Quad 2-input AND gate IC. Demonstrates IC testing using manual input switches and LED output indicators.",
@@ -1764,11 +1964,14 @@
       }
     },
     {
-      "category": "circuit",
+      "category": "circuit-lab",
       "id": "74hc73-ic-verification",
       "title": "74HC73 IC Verification Circuit",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/circuits.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/circuits.ts",
+      "links": [
+        "https://www.tinkercad.com/things/3k6pl1OnIPL-verification-of-74hc73",
+        "https://drive.google.com/file/d/1KaWyD5SmmB60J_5D2lWYv1zuTrwjtZbO/view?usp=sharing"
+      ],
       "content": {
         "title": "74HC73 IC Verification Circuit",
         "description": "Digital sequential circuit to verify the functionality of 74HC73 Dual J-K Flip-Flop IC. Demonstrates flip-flop behavior using Arduino clock input, slide switches for J-K inputs, and LED output indicators.",
@@ -1869,11 +2072,14 @@
       }
     },
     {
-      "category": "circuit",
+      "category": "circuit-lab",
       "id": "cd4511-7segment-decoder",
       "title": "CD4511 BCD to 7-Segment Decoder Circuit",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/circuits.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/circuits.ts",
+      "links": [
+        "https://www.tinkercad.com/things/eygh0dbLKMC-cd4511-and-7-sd-ardunio-uno",
+        "https://drive.google.com/file/d/1syTCvV42XwFwDtunTlat8ZFnKUMCTjcX/view?usp=sharing"
+      ],
       "content": {
         "title": "CD4511 BCD to 7-Segment Decoder Circuit",
         "description": "Arduino-controlled 7-segment display using CD4511 BCD decoder IC. Demonstrates BCD encoding and digit display with counter and single-digit modes.",
@@ -1947,11 +2153,14 @@
       }
     },
     {
-      "category": "circuit",
+      "category": "circuit-lab",
       "id": "distance-measurement-ultrasonic",
       "title": "Distance Measurement Using Ultrasonic Sensor",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/circuits.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/circuits.ts",
+      "links": [
+        "https://www.tinkercad.com/embed/krpqMRencWc",
+        "https://drive.google.com/file/d/1q5TnV-tQk6ouVmCX_CbtMMjDwf3n_awo/view?usp=sharing"
+      ],
       "content": {
         "title": "Distance Measurement Using Ultrasonic Sensor",
         "description": "Arduino-based distance measurement circuit using HC-SR04 ultrasonic sensor. Measures distance to objects and displays results in serial monitor.",
@@ -2007,11 +2216,14 @@
       }
     },
     {
-      "category": "circuit",
+      "category": "circuit-lab",
       "id": "ir-sensor-operation",
       "title": "IR Sensor Operation Using Arduino",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/circuits.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/circuits.ts",
+      "links": [
+        "https://www.tinkercad.com/embed/a0syYJ6pHPV",
+        "https://drive.google.com/file/d/1q5TnV-tQk6ouVmCX_CbtMMjDwf3n_awo/view?usp=sharing"
+      ],
       "content": {
         "title": "IR Sensor Operation Using Arduino",
         "description": "Arduino-based IR sensor circuit for object detection using infrared technology. Detects objects and provides visual feedback through LED.",
@@ -2085,120 +2297,157 @@
       }
     },
     {
-      "category": "circuit",
-      "id": "digital-system-design",
-      "title": "Digital System Design Lab",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/circuits.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "category": "open-source-contribution",
+      "id": "circup-pr-294",
+      "title": "Circup: Pass manual CircuitPython version and board ID together",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/professionalPortfolio.ts",
+      "links": [
+        "https://github.com/adafruit/circup/pull/294",
+        "https://shaxntanu.medium.com/pairing-a-circuitpython-version-with-its-board-id-in-circup-74b173c8eb2d"
+      ],
       "content": {
-        "title": "Digital System Design Lab",
-        "description": "UEC612 Verilog collection with a Boolean-logic module, behavioral and structural 4:1 multiplexers, a 4-bit ripple-carry adder, ALU, and SIPO shift registers, plus testbenches and FPGA files.",
-        "platform": "Verilog HDL",
-        "software": "Verilog HDL",
-        "technologies": [
-          "Verilog",
-          "Digital Logic",
-          "HDL",
-          "Hardware Design"
-        ],
-        "category": "DIGITAL_LOGIC",
-        "difficulty": "INTERMEDIATE",
-        "status": "VERIFIED",
-        "link": "https://github.com/shaxntanu/UEC612-Digital-System-Design",
-        "collegeCourseProject": true,
-        "slug": "digital-system-design",
-        "year": 2024,
-        "dateRange": "Jan 2024 - Jun 2024",
-        "overview": "This UEC612 repository contains Verilog experiments for a Boolean-logic module, behavioral and structural 4:1 multiplexers, a ripple-carry adder, an ALU, and SIPO shift registers. It also includes simulation testbenches and a SIPO implementation with FPGA constraint files.",
-        "workingPrinciple": "The modules describe combinational logic for selection and arithmetic operations, plus clocked flip-flops for serial-in, parallel-out data movement. Testbenches exercise several modules in simulation, and the FPGA SIPO experiment includes its pin-constraint file.",
-        "components": [
-          {
-            "name": "Boolean Logic Module",
-            "role": "Logic Design",
-            "interface": "Combinational Logic",
-            "voltage": "N/A",
-            "quantity": 1,
-            "notes": "Experiment 1 implements a combinational Boolean expression in Verilog",
-            "price": "Free"
-          },
-          {
-            "name": "4:1 Multiplexer",
-            "role": "Data Selection",
-            "interface": "Combinational Logic",
-            "voltage": "N/A",
-            "quantity": 1,
-            "notes": "Selects one of four inputs based on 2-bit select signal",
-            "price": "Free"
-          },
-          {
-            "name": "Ripple Carry Adder",
-            "role": "Multi-bit Addition",
-            "interface": "Combinational Logic",
-            "voltage": "N/A",
-            "quantity": 1,
-            "notes": "Cascaded full adders for n-bit addition",
-            "price": "Free"
-          },
-          {
-            "name": "Arithmetic Logic Unit (ALU)",
-            "role": "Arithmetic Operations",
-            "interface": "Combinational Logic",
-            "voltage": "N/A",
-            "quantity": 1,
-            "notes": "Performs ADD, SUB, AND, OR, XOR operations",
-            "price": "Free"
-          },
-          {
-            "name": "Shift Register (SIPO)",
-            "role": "Serial to Parallel Conversion",
-            "interface": "Sequential Logic",
-            "voltage": "N/A",
-            "quantity": 1,
-            "notes": "Converts serial input data to parallel output",
-            "price": "Free"
-          }
-        ],
-        "hasSourceCode": false
+        "id": "circup-pr-294",
+        "project": "Circup",
+        "title": "Pass manual CircuitPython version and board ID together",
+        "status": "Merged",
+        "plainLanguage": "When users supplied both a CircuitPython version and a board ID manually, Circup needed to keep those two values paired while checking which library build matched the device. This change fixes that update check.",
+        "detail": "Circup is a command-line program that installs and updates CircuitPython libraries on microcontroller boards.",
+        "upstreamUrl": "https://github.com/adafruit/circup/pull/294",
+        "articleUrl": "https://shaxntanu.medium.com/pairing-a-circuitpython-version-with-its-board-id-in-circup-74b173c8eb2d",
+        "articleTitle": "Pairing a CircuitPython Version with Its Board ID in Circup"
       }
     },
     {
-      "category": "article",
-      "id": "BLG-001",
-      "title": "How a Robotics Class Shaped My Engineering Journey",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/journal.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "category": "open-source-contribution",
+      "id": "circup-pr-293",
+      "title": "Circup: Improve terminal color contrast",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/professionalPortfolio.ts",
+      "links": [
+        "https://github.com/adafruit/circup/pull/293",
+        "https://shaxntanu.medium.com/making-circups-terminal-colors-clearer-on-dark-backgrounds-0de0044336ec"
+      ],
       "content": {
-        "id": "BLG-001",
-        "title": "How a Robotics Class Shaped My Engineering Journey",
-        "type": "Personal Reflection",
-        "category": "PERSONAL_WRITING",
-        "date": "2026-05-31",
-        "status": "PUBLISHED",
-        "url": "https://medium.com/@shaxntanu/how-a-robotics-class-shaped-my-engineering-journey-19acd8f99bb4"
+        "id": "circup-pr-293",
+        "project": "Circup",
+        "title": "Improve terminal color contrast",
+        "status": "Merged",
+        "plainLanguage": "Changed Circup status colors to brighter terminal variants so the output is easier to read on dark terminal backgrounds. The article also explains the trade-off: the same colors may be less clear on a white background.",
+        "detail": "ANSI colors are the standard color codes many terminal programs use to style text.",
+        "upstreamUrl": "https://github.com/adafruit/circup/pull/293",
+        "articleUrl": "https://shaxntanu.medium.com/making-circups-terminal-colors-clearer-on-dark-backgrounds-0de0044336ec",
+        "articleTitle": "Making Circup’s Terminal Colors Clearer on Dark Backgrounds"
       }
     },
     {
-      "category": "article",
-      "id": "BLG-002",
-      "title": "Qwen CLI has a sense of humour",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/journal.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "category": "open-source-contribution",
+      "id": "circup-pr-292",
+      "title": "Circup: Add a confirmed local cache cleanup command",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/professionalPortfolio.ts",
+      "links": [
+        "https://github.com/adafruit/circup/pull/292",
+        "https://shaxntanu.medium.com/a-safe-confirmed-way-to-clear-circups-local-cache-d321b465d15d"
+      ],
       "content": {
-        "id": "BLG-002",
-        "title": "Qwen CLI has a sense of humour",
-        "type": "Observation",
-        "category": "PERSONAL_WRITING",
-        "date": "2026-09-29",
-        "status": "PUBLISHED",
-        "url": "https://shaxntanu.medium.com/qwen-cli-has-a-sense-of-humour-159506bd0840"
+        "id": "circup-pr-292",
+        "project": "Circup",
+        "title": "Add a confirmed local cache cleanup command",
+        "status": "Merged",
+        "plainLanguage": "Added `circup clear-cache` so users can remove Circup’s downloaded bundle data and local bundle settings without searching for the folder themselves. Circup asks before deleting it, and the command does not uninstall libraries already copied to a device.",
+        "detail": "The change also refreshed the README help example and added checks that keep that example aligned with the command-line help.",
+        "upstreamUrl": "https://github.com/adafruit/circup/pull/292",
+        "articleUrl": "https://shaxntanu.medium.com/a-safe-confirmed-way-to-clear-circups-local-cache-d321b465d15d",
+        "articleTitle": "A Safe, Confirmed Way to Clear Circup’s Local Cache"
       }
     },
     {
-      "category": "article",
+      "category": "open-source-contribution",
+      "id": "circup-pr-291",
+      "title": "Circup: Show progress during multi-library updates",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/professionalPortfolio.ts",
+      "links": [
+        "https://github.com/adafruit/circup/pull/291",
+        "https://shaxntanu.medium.com/tracking-progress-in-long-circuitpython-library-updates-26578a50161e"
+      ],
+      "content": {
+        "id": "circup-pr-291",
+        "project": "Circup",
+        "title": "Show progress during multi-library updates",
+        "status": "Merged",
+        "plainLanguage": "Added a position such as `5/389` to long update runs, so users can tell how many libraries have been processed and how many remain. The change reuses the existing update list and does not alter which libraries are installed.",
+        "upstreamUrl": "https://github.com/adafruit/circup/pull/291",
+        "articleUrl": "https://shaxntanu.medium.com/tracking-progress-in-long-circuitpython-library-updates-26578a50161e",
+        "articleTitle": "Tracking Progress in Long CircuitPython Library Updates"
+      }
+    },
+    {
+      "category": "open-source-contribution",
+      "id": "tm1814-pr-6",
+      "title": "Adafruit CircuitPython TM1814: Add library metadata for Circup update checks",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/professionalPortfolio.ts",
+      "links": [
+        "https://github.com/adafruit/Adafruit_CircuitPython_TM1814/pull/6",
+        "https://github.com/adafruit/Adafruit_CircuitPython_TM1814/commit/14e6f5e"
+      ],
+      "content": {
+        "id": "tm1814-pr-6",
+        "project": "Adafruit CircuitPython TM1814",
+        "title": "Add library metadata for Circup update checks",
+        "status": "Merged",
+        "plainLanguage": "The library file did not identify its version and source repository in the standard fields Circup reads. I added those fields, matching the version already recorded in the project configuration, so Circup can identify the installed library during update checks.",
+        "validation": "The PR records a successful metadata-extractor check and passing repository hooks. No board hardware was needed for this metadata-only change.",
+        "upstreamUrl": "https://github.com/adafruit/Adafruit_CircuitPython_TM1814/pull/6",
+        "mergedCommitUrl": "https://github.com/adafruit/Adafruit_CircuitPython_TM1814/commit/14e6f5e"
+      }
+    },
+    {
+      "category": "open-source-contribution",
+      "id": "circuitpython-pico-w-ap-info",
+      "title": "Adafruit CircuitPython: Initial implementation proposal for Pico W network details",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/professionalPortfolio.ts",
+      "links": [
+        "https://github.com/adafruit/circuitpython/pull/11625",
+        "https://github.com/adafruit/circuitpython/pull/11646",
+        "https://shaxntanu.medium.com/what-is-my-pico-w-connected-to-28b5c1d31ada"
+      ],
+      "content": {
+        "id": "circuitpython-pico-w-ap-info",
+        "project": "Adafruit CircuitPython",
+        "title": "Initial implementation proposal for Pico W network details",
+        "status": "Initial PR closed without merge; later follow-up merged",
+        "plainLanguage": "I proposed an implementation for `wifi.radio.ap_info`, an API that lets a program ask which Wi-Fi access point a Pico W is connected to. My PR #11625 was closed without being merged. A later PR by another contributor used the same core approach, added fixes for asynchronous connections and stale network addresses, and was merged as PR #11646. The article credits my initial implementation and distinguishes my work from the merged follow-up.",
+        "validation": "The hardware results in the merged follow-up were reported by its author, not run by me. They should not be read as my own hardware test results.",
+        "upstreamUrl": "https://github.com/adafruit/circuitpython/pull/11625",
+        "followUpUrl": "https://github.com/adafruit/circuitpython/pull/11646",
+        "articleUrl": "https://shaxntanu.medium.com/what-is-my-pico-w-connected-to-28b5c1d31ada",
+        "articleTitle": "What Is My Pico W Connected To?"
+      }
+    },
+    {
+      "category": "open-source-contribution",
+      "id": "circup-pr-290",
+      "title": "Circup: Handle updates when a library changes into a package",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/professionalPortfolio.ts",
+      "links": [
+        "https://github.com/adafruit/circup/pull/290"
+      ],
+      "content": {
+        "id": "circup-pr-290",
+        "project": "Circup",
+        "title": "Handle updates when a library changes into a package",
+        "status": "Open when checked on 28 November 2026",
+        "plainLanguage": "A CircuitPython library can change from one file into a folder of related files. This proposed change teaches Circup’s disk and Web update paths to find and install that folder correctly instead of treating it like the old single file.",
+        "validation": "The PR reports four focused regression cases passing on Windows. Linux CI was still pending when checked, so this is recorded as an open proposal, not an accepted contribution.",
+        "upstreamUrl": "https://github.com/adafruit/circup/pull/290"
+      }
+    },
+    {
+      "category": "technical-article",
       "id": "BLG-003",
       "title": "What Is My Pico W Connected To?",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/journal.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/journal.ts",
+      "links": [
+        "https://shaxntanu.medium.com/what-is-my-pico-w-connected-to-28b5c1d31ada"
+      ],
       "content": {
         "id": "BLG-003",
         "title": "What Is My Pico W Connected To?",
@@ -2210,11 +2459,13 @@
       }
     },
     {
-      "category": "article",
+      "category": "technical-article",
       "id": "BLG-004",
       "title": "Pairing a CircuitPython Version with Its Board ID in Circup",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/journal.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/journal.ts",
+      "links": [
+        "https://shaxntanu.medium.com/pairing-a-circuitpython-version-with-its-board-id-in-circup-74b173c8eb2d"
+      ],
       "content": {
         "id": "BLG-004",
         "title": "Pairing a CircuitPython Version with Its Board ID in Circup",
@@ -2226,11 +2477,13 @@
       }
     },
     {
-      "category": "article",
+      "category": "technical-article",
       "id": "BLG-005",
       "title": "Making Circup’s Terminal Colors Clearer on Dark Backgrounds",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/journal.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/journal.ts",
+      "links": [
+        "https://shaxntanu.medium.com/making-circups-terminal-colors-clearer-on-dark-backgrounds-0de0044336ec"
+      ],
       "content": {
         "id": "BLG-005",
         "title": "Making Circup’s Terminal Colors Clearer on Dark Backgrounds",
@@ -2242,11 +2495,13 @@
       }
     },
     {
-      "category": "article",
+      "category": "technical-article",
       "id": "BLG-006",
       "title": "A Safe, Confirmed Way to Clear Circup’s Local Cache",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/journal.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/journal.ts",
+      "links": [
+        "https://shaxntanu.medium.com/a-safe-confirmed-way-to-clear-circups-local-cache-d321b465d15d"
+      ],
       "content": {
         "id": "BLG-006",
         "title": "A Safe, Confirmed Way to Clear Circup’s Local Cache",
@@ -2258,11 +2513,13 @@
       }
     },
     {
-      "category": "article",
+      "category": "technical-article",
       "id": "BLG-007",
       "title": "Tracking Progress in Long CircuitPython Library Updates",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/journal.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/journal.ts",
+      "links": [
+        "https://shaxntanu.medium.com/tracking-progress-in-long-circuitpython-library-updates-26578a50161e"
+      ],
       "content": {
         "id": "BLG-007",
         "title": "Tracking Progress in Long CircuitPython Library Updates",
@@ -2274,680 +2531,431 @@
       }
     },
     {
-      "category": "education",
-      "id": "st-sai-nursery",
-      "title": "init: began academic journey",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/education.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "category": "technical-report",
+      "id": "DOC-SBS-001",
+      "title": "Smart Blind Stick: Ultrasonic Navigation System",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/publications.ts",
+      "links": [
+        "https://crocus-zenobia-863.notion.site/Smart-Blind-Stick-Report-2a01ebfe2064802580bcd52932677de4"
+      ],
       "content": {
-        "id": "st-sai-nursery",
-        "message": "init: began academic journey",
-        "institution": "ST Sai Public School",
-        "location": "Waknaghat, Himachal Pradesh, India",
-        "academicLevel": "Nursery / Pre-primary",
-        "academicStage": "pre-primary",
-        "branch": "school",
-        "chronologicalOrder": 1,
-        "status": "completed",
-        "milestones": [
-          "Started formal education in an engaging, playful learning environment.",
-          "Experienced a balance of classroom learning and recreational activities.",
-          "Developed an early enthusiasm for attending school and learning."
-        ],
-        "hash": "deb1751",
-        "author": "shaxntanu"
+        "id": "DOC-SBS-001",
+        "title": "Smart Blind Stick: Ultrasonic Navigation System",
+        "type": "Technical Report",
+        "date": "2025-11-25",
+        "status": "PUBLISHED",
+        "link": "https://crocus-zenobia-863.notion.site/Smart-Blind-Stick-Report-2a01ebfe2064802580bcd52932677de4",
+        "icon": "notion"
       }
     },
     {
-      "category": "education",
-      "id": "st-lukes-lkg",
-      "title": "feat: began a new academic chapter",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/education.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "category": "technical-report",
+      "id": "DOC-ZPH-002",
+      "title": "Zephyr Station: IoT Environmental Monitor",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/publications.ts",
+      "links": [
+        "https://crocus-zenobia-863.notion.site/Zephyr-Station-Technical-Report-de41e9c0afd3444195afbac904fe2edc"
+      ],
       "content": {
-        "id": "st-lukes-lkg",
-        "message": "feat: began a new academic chapter",
-        "institution": "St Luke's Senior Secondary School",
-        "location": "Solan, Himachal Pradesh, India",
-        "academicLevel": "Lower Kindergarten (LKG)",
-        "academicStage": "pre-primary",
-        "branch": "school",
-        "chronologicalOrder": 2,
-        "status": "completed",
-        "hash": "c4eb4dc",
-        "author": "shaxntanu"
+        "id": "DOC-ZPH-002",
+        "title": "Zephyr Station: IoT Environmental Monitor",
+        "type": "Technical Report",
+        "date": "2025-11-26",
+        "status": "PUBLISHED",
+        "link": "https://crocus-zenobia-863.notion.site/Zephyr-Station-Technical-Report-de41e9c0afd3444195afbac904fe2edc",
+        "icon": "notion"
       }
     },
     {
-      "category": "education",
-      "id": "st-lukes-ukg",
-      "title": "feat: completed kindergarten education",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/education.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "category": "technical-report",
+      "id": "DOC-JLT-003",
+      "title": "Jolt Locator: Technical Report",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/publications.ts",
+      "links": [
+        "https://crocus-zenobia-863.notion.site/Jolt-Locator-Technical-Report-2d61ebfe20648069a6e1c0589107c909?pvs=73"
+      ],
       "content": {
-        "id": "st-lukes-ukg",
-        "message": "feat: completed kindergarten education",
-        "institution": "St Luke's Senior Secondary School",
-        "location": "Solan, Himachal Pradesh, India",
-        "academicLevel": "Upper Kindergarten (UKG)",
-        "academicStage": "pre-primary",
-        "branch": "school",
-        "chronologicalOrder": 3,
-        "status": "completed",
-        "hash": "ff9d047",
-        "author": "shaxntanu"
+        "id": "DOC-JLT-003",
+        "title": "Jolt Locator: Technical Report",
+        "type": "Technical Report",
+        "date": "2025-12-27",
+        "status": "PUBLISHED",
+        "link": "https://crocus-zenobia-863.notion.site/Jolt-Locator-Technical-Report-2d61ebfe20648069a6e1c0589107c909?pvs=73",
+        "icon": "notion"
       }
     },
     {
-      "category": "education",
-      "id": "st-lukes-class-i",
-      "title": "feat: completed first grade",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/education.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "category": "technical-report",
+      "id": "DOC-TRM-004",
+      "title": "The Ruin Machine: Technical Report",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/publications.ts",
+      "links": [
+        "https://crocus-zenobia-863.notion.site/The-Ruin-Machine-Technical-Report-2dc1ebfe2064806a9625f49a9871aaf3?pvs=73"
+      ],
       "content": {
-        "id": "st-lukes-class-i",
-        "message": "feat: completed first grade",
-        "institution": "St Luke's Senior Secondary School",
-        "location": "Solan, Himachal Pradesh, India",
-        "academicLevel": "Class I",
-        "academicStage": "primary",
-        "branch": "school",
-        "chronologicalOrder": 4,
-        "status": "completed",
-        "hash": "38d604c",
-        "author": "shaxntanu"
+        "id": "DOC-TRM-004",
+        "title": "The Ruin Machine: Technical Report",
+        "type": "Technical Report",
+        "date": "2026-01-02",
+        "status": "PUBLISHED",
+        "link": "https://crocus-zenobia-863.notion.site/The-Ruin-Machine-Technical-Report-2dc1ebfe2064806a9625f49a9871aaf3?pvs=73",
+        "icon": "notion"
       }
     },
     {
-      "category": "education",
-      "id": "st-lukes-class-ii",
-      "title": "feat: completed second grade",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/education.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "category": "technical-report",
+      "id": "DOC-WHP-005",
+      "title": "Geometrical Shape Detection and Recognition using Python in Image Processing",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/publications.ts",
+      "links": [
+        "https://docs.google.com/document/d/1vcZLsgmhocHVnUEXxcNuC6xXWtHzbMsU/edit?usp=sharing&ouid=112518546095961555835&rtpof=true&sd=true"
+      ],
       "content": {
-        "id": "st-lukes-class-ii",
-        "message": "feat: completed second grade",
-        "institution": "St Luke's Senior Secondary School",
-        "location": "Solan, Himachal Pradesh, India",
-        "academicLevel": "Class II",
-        "academicStage": "primary",
-        "branch": "school",
-        "chronologicalOrder": 5,
-        "status": "completed",
-        "hash": "c8e5a3f",
-        "author": "shaxntanu"
+        "id": "DOC-WHP-005",
+        "title": "Geometrical Shape Detection and Recognition using Python in Image Processing",
+        "type": "TIET Academic Curriculum",
+        "date": "2026-03-01",
+        "status": "PUBLISHED",
+        "link": "https://docs.google.com/document/d/1vcZLsgmhocHVnUEXxcNuC6xXWtHzbMsU/edit?usp=sharing&ouid=112518546095961555835&rtpof=true&sd=true",
+        "icon": "word"
       }
     },
     {
-      "category": "education",
-      "id": "st-lukes-computer-basics",
-      "title": "feat: explored early computer applications",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/education.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "category": "credential",
+      "id": "elc-thapar-geometrical-shape-detection-using-python",
+      "title": "Geometrical Shape Detection Using Python",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/certificates.ts",
+      "links": [
+        "https://drive.google.com/file/d/1REfRVbNwPe1F2IFPOBTny1fCYRTbOdnq/view?usp=sharing"
+      ],
       "content": {
-        "id": "st-lukes-computer-basics",
-        "message": "feat: explored early computer applications",
-        "institution": "St Luke's Senior Secondary School",
-        "location": "Solan, Himachal Pradesh, India",
-        "academicLevel": "Classes I–II",
-        "academicStage": "primary",
-        "branch": "school",
-        "chronologicalOrder": 6,
-        "status": "milestone",
-        "description": "A shared milestone from Classes I–II; the exact grade is not confirmed.",
-        "milestones": [
-          "Got an introduction to basic computer applications.",
-          "Explored digital creativity using Tux Paint.",
-          "Gained early familiarity with computer-based learning."
-        ],
-        "hash": "a848ef5",
-        "author": "shaxntanu"
-      }
-    },
-    {
-      "category": "education",
-      "id": "st-lukes-class-iii",
-      "title": "feat: completed third grade",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/education.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
-      "content": {
-        "id": "st-lukes-class-iii",
-        "message": "feat: completed third grade",
-        "institution": "St Luke's Senior Secondary School",
-        "location": "Solan, Himachal Pradesh, India",
-        "academicLevel": "Class III",
-        "academicStage": "primary",
-        "branch": "school",
-        "chronologicalOrder": 7,
-        "status": "completed",
-        "hash": "a183562",
-        "author": "shaxntanu"
-      }
-    },
-    {
-      "category": "education",
-      "id": "dps-patiala-class-iv",
-      "title": "feat: began a new chapter at DPS Patiala",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/education.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
-      "content": {
-        "id": "dps-patiala-class-iv",
-        "message": "feat: began a new chapter at DPS Patiala",
-        "institution": "Delhi Public School, Patiala",
-        "location": "Patiala, Punjab, India",
-        "academicLevel": "Class IV",
-        "academicStage": "middle-school",
-        "branch": "school",
-        "chronologicalOrder": 8,
-        "status": "completed",
-        "milestones": [
-          "Transitioned to a new academic environment.",
-          "Began developing stronger social and collaborative skills."
-        ],
-        "hash": "06fddf6",
-        "author": "shaxntanu"
-      }
-    },
-    {
-      "category": "education",
-      "id": "dps-patiala-class-v",
-      "title": "feat: completed fifth grade",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/education.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
-      "content": {
-        "id": "dps-patiala-class-v",
-        "message": "feat: completed fifth grade",
-        "institution": "Delhi Public School, Patiala",
-        "location": "Patiala, Punjab, India",
-        "academicLevel": "Class V",
-        "academicStage": "middle-school",
-        "branch": "school",
-        "chronologicalOrder": 9,
-        "status": "completed",
-        "hash": "198c689",
-        "author": "shaxntanu"
-      }
-    },
-    {
-      "category": "education",
-      "id": "dps-patiala-class-vi-robotics",
-      "title": "feat: discovered robotics",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/education.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
-      "content": {
-        "id": "dps-patiala-class-vi-robotics",
-        "message": "feat: discovered robotics",
-        "institution": "Delhi Public School, Patiala",
-        "location": "Patiala, Punjab, India",
-        "academicLevel": "Class VI",
-        "academicStage": "middle-school",
-        "branch": "school",
-        "chronologicalOrder": 10,
-        "status": "completed",
-        "featured": true,
+        "provider": "ELC Thapar",
+        "category": "technical",
         "tags": [
-          "Key milestone"
-        ],
-        "milestones": [
-          "Attended my first robotics class.",
-          "Became a top-performing student in robotics.",
-          "Developed a strong interest in electronics and robotics.",
-          "This early exposure influenced my eventual decision to pursue Electronics and Communication Engineering."
-        ],
-        "hash": "110d81a",
-        "author": "shaxntanu"
+          "#ComputerVision",
+          "#OpenCV",
+          "#ImageProcessing"
+        ]
       }
     },
     {
-      "category": "education",
-      "id": "dps-patiala-class-vii",
-      "title": "feat: completed seventh grade",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/education.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "category": "credential",
+      "id": "elc-thapar-dc-power-supply-design",
+      "title": "DC Power Supply Design",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/certificates.ts",
+      "links": [
+        "https://drive.google.com/file/d/1FSywrxY8VtJcr7fklcgQwK2qmxjC2p16/view?usp=sharing"
+      ],
       "content": {
-        "id": "dps-patiala-class-vii",
-        "message": "feat: completed seventh grade",
-        "institution": "Delhi Public School, Patiala",
-        "location": "Patiala, Punjab, India",
-        "academicLevel": "Class VII",
-        "academicStage": "middle-school",
-        "branch": "school",
-        "chronologicalOrder": 11,
-        "status": "completed",
-        "hash": "d30926b",
-        "author": "shaxntanu"
-      }
-    },
-    {
-      "category": "education",
-      "id": "dps-patiala-class-viii",
-      "title": "feat: completed middle school education",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/education.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
-      "content": {
-        "id": "dps-patiala-class-viii",
-        "message": "feat: completed middle school education",
-        "institution": "Delhi Public School, Patiala",
-        "location": "Patiala, Punjab, India",
-        "academicLevel": "Class VIII",
-        "academicStage": "middle-school",
-        "branch": "school",
-        "chronologicalOrder": 12,
-        "status": "completed",
-        "hash": "575d926",
-        "author": "shaxntanu"
-      }
-    },
-    {
-      "category": "education",
-      "id": "dps-patiala-computing-period",
-      "title": "feat: built digital and programming foundations",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/education.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
-      "content": {
-        "id": "dps-patiala-computing-period",
-        "message": "feat: built digital and programming foundations",
-        "institution": "Delhi Public School, Patiala",
-        "location": "Patiala, Punjab, India",
-        "academicLevel": "Classes IV–VIII",
-        "academicStage": "middle-school",
-        "branch": "school",
-        "chronologicalOrder": 13,
-        "status": "milestone",
-        "description": "These skills span the Classes IV–VIII period; individual grades are not confirmed.",
-        "milestones": [
-          "Demonstrated a strong aptitude for computer applications and became familiar with Microsoft Excel.",
-          "Explored visual programming with Scratch and introductory programming with QB64.",
-          "Developed an interest in computational thinking and technology."
-        ],
-        "hash": "0caf3ce",
-        "author": "shaxntanu"
-      }
-    },
-    {
-      "category": "education",
-      "id": "dps-indirapuram-class-ix",
-      "title": "feat: began secondary education at DPS Indirapuram",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/education.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
-      "content": {
-        "id": "dps-indirapuram-class-ix",
-        "message": "feat: began secondary education at DPS Indirapuram",
-        "institution": "Delhi Public School, Indirapuram",
-        "location": "Indirapuram, Ghaziabad, Uttar Pradesh, India",
-        "academicLevel": "Class IX",
-        "academicStage": "secondary",
-        "branch": "school",
-        "chronologicalOrder": 14,
-        "status": "completed",
-        "hash": "19e185e",
-        "author": "shaxntanu"
-      }
-    },
-    {
-      "category": "education",
-      "id": "dps-indirapuram-class-x",
-      "title": "feat: completed secondary school education",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/education.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
-      "content": {
-        "id": "dps-indirapuram-class-x",
-        "message": "feat: completed secondary school education",
-        "institution": "Delhi Public School, Indirapuram",
-        "location": "Indirapuram, Ghaziabad, Uttar Pradesh, India",
-        "academicLevel": "Class X",
-        "academicStage": "secondary",
-        "branch": "school",
-        "chronologicalOrder": 15,
-        "status": "completed",
-        "hash": "979d355",
-        "author": "shaxntanu"
-      }
-    },
-    {
-      "category": "education",
-      "id": "dps-indirapuram-secondary-development",
-      "title": "feat: strengthened collaboration and communication",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/education.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
-      "content": {
-        "id": "dps-indirapuram-secondary-development",
-        "message": "feat: strengthened collaboration and communication",
-        "institution": "Delhi Public School, Indirapuram",
-        "location": "Indirapuram, Ghaziabad, Uttar Pradesh, India",
-        "academicLevel": "Classes IX–X",
-        "academicStage": "secondary",
-        "branch": "school",
-        "chronologicalOrder": 16,
-        "status": "milestone",
-        "description": "These developments span Classes IX–X; no individual grade is assigned.",
-        "milestones": [
-          "Developed stronger interpersonal and communication skills.",
-          "Became more socially active and comfortable collaborating with peers."
-        ],
-        "hash": "1ee1c72",
-        "author": "shaxntanu"
-      }
-    },
-    {
-      "category": "education",
-      "id": "dps-patiala-class-xi",
-      "title": "feat: began preparation for engineering education",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/education.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
-      "content": {
-        "id": "dps-patiala-class-xi",
-        "message": "feat: began preparation for engineering education",
-        "institution": "Delhi Public School, Patiala",
-        "location": "Patiala, Punjab, India",
-        "academicLevel": "Class XI",
-        "academicStage": "senior-secondary",
-        "branch": "school",
-        "chronologicalOrder": 17,
-        "status": "completed",
-        "milestones": [
-          "Transitioned into senior secondary education.",
-          "Focused on science and preparation for undergraduate engineering."
-        ],
-        "hash": "f992a6a",
-        "author": "shaxntanu"
-      }
-    },
-    {
-      "category": "education",
-      "id": "dps-patiala-class-xii",
-      "title": "release: completed school education",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/education.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
-      "content": {
-        "id": "dps-patiala-class-xii",
-        "message": "release: completed school education",
-        "institution": "Delhi Public School, Patiala",
-        "location": "Patiala, Punjab, India",
-        "academicLevel": "Class XII",
-        "academicStage": "senior-secondary",
-        "branch": "school",
-        "chronologicalOrder": 18,
-        "status": "completed",
+        "provider": "ELC Thapar",
+        "category": "technical",
         "tags": [
-          "School complete"
-        ],
-        "milestones": [
-          "Continued preparation for undergraduate engineering.",
-          "Concluded formal school education and transitioned towards university-level technical studies."
-        ],
-        "hash": "11d22b9",
-        "author": "shaxntanu"
+          "#PowerElectronics",
+          "#CircuitDesign",
+          "#DC PowerSupply"
+        ]
       }
     },
     {
-      "category": "education",
-      "id": "thapar-semester-i",
-      "title": "feat: entered the world of engineering",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/education.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "category": "credential",
+      "id": "mit-x-santander-introduction-to-generative-ai",
+      "title": "Introduction to Generative AI",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/certificates.ts",
+      "links": [
+        "https://drive.google.com/file/d/1ZVLtjz0xh-Yxdh__egPgba0zjxqEiLeF/view?usp=sharing"
+      ],
       "content": {
-        "id": "thapar-semester-i",
-        "message": "feat: entered the world of engineering",
-        "institution": "Thapar Institute of Engineering and Technology",
-        "location": "Patiala, Punjab, India",
-        "academicLevel": "Semester I · First Year",
-        "academicStage": "university",
-        "branch": "university",
-        "academicYear": "2025",
-        "chronologicalOrder": 19,
-        "status": "completed",
-        "milestones": [
-          "Began a Bachelor of Technology in Electronics and Communication Engineering.",
-          "Developed Zephyr Station, an IoT-based environmental monitoring project.",
-          "Zephyr Station was recognised for presentation at a competition organised by the Thapar School of Energy and Environment.",
-          "Applied theoretical engineering knowledge to practical hardware and software systems."
-        ],
-        "projectLinks": [
-          {
-            "title": "Zephyr Station",
-            "href": "/projects#zephyr-station"
-          }
-        ],
-        "hash": "75a573e",
-        "author": "shaxntanu"
+        "provider": "MIT x Santander",
+        "category": "technical",
+        "tags": [
+          "#GenerativeAI",
+          "#AIFoundations",
+          "#MLBasics"
+        ]
       }
     },
     {
-      "category": "education",
-      "id": "thapar-semester-ii",
-      "title": "feat: expanded into hands-on engineering",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/education.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "category": "credential",
+      "id": "mit-x-santander-iot",
+      "title": "IoT",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/certificates.ts",
+      "links": [
+        "https://drive.google.com/file/d/1yQglfFhR8SS8y3ibK8zGnDyMitvzIPrU/view?usp=sharing"
+      ],
       "content": {
-        "id": "thapar-semester-ii",
-        "message": "feat: expanded into hands-on engineering",
-        "institution": "Thapar Institute of Engineering and Technology",
-        "location": "Patiala, Punjab, India",
-        "academicLevel": "Semester II · First Year",
-        "academicStage": "university",
-        "branch": "university",
-        "academicYear": "2026",
-        "chronologicalOrder": 20,
-        "status": "completed",
-        "milestones": [
-          "Continued developing practical engineering projects.",
-          "Expanded experience across electronics, embedded systems, hardware development and software integration.",
-          "Built a stronger understanding of engineering through project-based learning."
-        ],
-        "projectLinks": [
-          {
-            "title": "Electromagnet Controller",
-            "href": "/projects#electromagnet-controller"
-          },
-          {
-            "title": "Inductance Meter",
-            "href": "/projects#inductance-meter"
-          },
-          {
-            "title": "Servo Light Switch",
-            "href": "/projects#servo-light-switch"
-          },
-          {
-            "title": "RFID Attendance System",
-            "href": "/projects#rfid-attendance-system"
-          },
-          {
-            "title": "Shape Detection System",
-            "href": "/projects#shape-detection-system"
-          }
-        ],
-        "hash": "a377df5",
-        "author": "shaxntanu"
+        "provider": "MIT x Santander",
+        "category": "technical",
+        "tags": [
+          "#InternetOfThings",
+          "#EmbeddedSystems",
+          "#SmartDevices"
+        ]
       }
     },
     {
-      "category": "education",
-      "id": "thapar-cs-minor",
-      "title": "feat: introduced computer science as a minor",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/education.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "category": "credential",
+      "id": "google-x-santander-introduction-to-ai",
+      "title": "Introduction to AI",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/certificates.ts",
+      "links": [
+        "https://drive.google.com/file/d/16lO-SM8k2TGsSAl6qkyhInfl8d3UZnD5/view?usp=sharing"
+      ],
       "content": {
-        "id": "thapar-cs-minor",
-        "message": "feat: introduced computer science as a minor",
-        "institution": "Thapar Institute of Engineering and Technology",
-        "location": "Patiala, Punjab, India",
-        "academicLevel": "Second Year · Computer Science Minor",
-        "academicStage": "university",
-        "branch": "university",
-        "academicYear": "2026",
-        "chronologicalOrder": 21,
-        "status": "milestone",
-        "milestones": [
-          "Began pursuing a Minor in Computer Science alongside the primary Electronics and Communication Engineering degree.",
-          "Expanded academic interests beyond the traditional boundaries of Electronics and Communication Engineering.",
-          "Began approaching technical problems through electronics, programming, computer science and systems engineering."
-        ],
-        "hash": "c9c4d00",
-        "author": "shaxntanu"
+        "provider": "Google x Santander",
+        "category": "technical",
+        "tags": [
+          "#AIProductivity",
+          "#GoogleAI",
+          "#FutureOfWork"
+        ]
       }
     },
     {
-      "category": "education",
-      "id": "thapar-semester-iii",
-      "title": "feat: embraced interdisciplinary engineering",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/education.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "category": "credential",
+      "id": "santander-introduction-to-python",
+      "title": "Introduction to Python",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/certificates.ts",
+      "links": [
+        "https://drive.google.com/file/d/1zmsYr8FqLh2Liwx0VFE2YnlydhGDm2E4/view?usp=sharing"
+      ],
       "content": {
-        "id": "thapar-semester-iii",
-        "message": "feat: embraced interdisciplinary engineering",
-        "institution": "Thapar Institute of Engineering and Technology",
-        "location": "Patiala, Punjab, India",
-        "academicLevel": "Semester III · Second Year",
-        "academicStage": "university",
-        "branch": "university",
-        "academicYear": "2026",
-        "chronologicalOrder": 22,
-        "status": "ongoing",
-        "head": true,
-        "milestones": [
-          "Participated in my first hackathon.",
-          "Made my first open-source contribution.",
-          "Began exploring research-oriented engineering.",
-          "Developed an interdisciplinary approach combining hardware, software and computational techniques.",
-          "Expanded my interests towards integrated technical systems."
-        ],
-        "projectLinks": [
-          {
-            "title": "Competitions and achievements",
-            "href": "/certificates"
-          },
-          {
-            "title": "Open-source contributions",
-            "href": "/journal"
-          },
-          {
-            "title": "Research and technical reports",
-            "href": "/publications"
-          },
-          {
-            "title": "VIGIL-FUSE",
-            "href": "/projects#vigil-fuse"
-          },
-          {
-            "title": "SPECTRA-32",
-            "href": "/projects#vigil-spectra-32"
-          }
-        ],
-        "hash": "15abc94",
-        "author": "shaxntanu"
+        "provider": "Santander",
+        "category": "technical",
+        "tags": [
+          "#PythonProgramming",
+          "#ProgrammingBasics",
+          "#ProblemSolving"
+        ]
       }
     },
     {
-      "category": "reading",
-      "id": "meditations",
-      "title": "Meditations",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/books.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "category": "credential",
+      "id": "dishaai-generative-ai-fundamentals",
+      "title": "Generative AI Fundamentals",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/certificates.ts",
+      "links": [
+        "https://drive.google.com/file/d/16eQ8iMVPF9vurbloSS-g0Fwt-r4MFML1/view?usp=sharing"
+      ],
       "content": {
-        "author": "Marcus Aurelius",
-        "genres": [
-          "Nonfiction"
-        ],
-        "blurb": "A series of personal writings by Marcus Aurelius, Roman Emperor, recording his private notes to himself and ideas on Stoic philosophy."
+        "provider": "DishaAI",
+        "category": "technical",
+        "tags": [
+          "#GenAI",
+          "#AIFundamentals",
+          "#AppliedAI"
+        ]
       }
     },
     {
-      "category": "reading",
-      "id": "subtle-art",
-      "title": "The Subtle Art of Not Giving a F*ck",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/books.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "category": "credential",
+      "id": "humble-coders-android-app-development",
+      "title": "Android App Development",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/certificates.ts",
+      "links": [
+        "https://drive.google.com/file/d/17XK9oVthSAgXq4OPoHJxRYKTchSmWv0x/view?usp=drive_link"
+      ],
       "content": {
-        "author": "Mark Manson",
-        "genres": [
-          "Nonfiction"
-        ],
-        "blurb": "A counterintuitive approach to living a good life that will make you rethink everything you thought you knew about happiness and success."
+        "provider": "Humble Coders",
+        "category": "technical",
+        "tags": [
+          "#AndroidDevelopment",
+          "#Kotlin",
+          "#JetpackCompose"
+        ]
       }
     },
     {
-      "category": "reading",
-      "id": "the-silent-patient",
-      "title": "The Silent Patient",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/books.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "category": "credential",
+      "id": "e-cell-iit-roorkee-ideastorm-2026-ragastra-maglev-pitch",
+      "title": "Ideastorm 2026 - Ragastra Maglev Pitch",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/certificates.ts",
+      "links": [
+        "https://drive.google.com/file/d/1vn5fvfZB6D2pnZbpqawYoXkIzwwhABUb/view?usp=sharing"
+      ],
       "content": {
-        "author": "Alex Michaelides",
-        "genres": [
-          "Mystery & Thriller"
-        ],
-        "blurb": "Alicia Berenson&apos;s life is seemingly perfect until one evening she shoots her husband five times in the face, then never speaks another word."
+        "provider": "E-Cell IIT Roorkee",
+        "category": "achievements",
+        "tags": [
+          "#Innovation",
+          "#MaglevTechnology",
+          "#Entrepreneurship"
+        ]
       }
     },
     {
-      "category": "reading",
-      "id": "atomic-habits",
-      "title": "Atomic Habits",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/books.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "category": "credential",
+      "id": "formula-1-x-santander-high-performance-leadership",
+      "title": "High-Performance Leadership",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/certificates.ts",
+      "links": [
+        "https://drive.google.com/file/d/1xO1YFj5lDT6cGhEAfhUgioW6dyHj9OpC/view?usp=drive_link"
+      ],
       "content": {
-        "author": "James Clear",
-        "genres": [
-          "Nonfiction"
-        ],
-        "blurb": "No matter your goals, Atomic Habits offers a proven framework for improving every day. Learn how tiny changes in behavior can lead to remarkable results."
+        "provider": "Formula 1 x Santander",
+        "category": "softSkills",
+        "tags": [
+          "#LeadershipSkills",
+          "#HighPerformance",
+          "#TeamDynamics"
+        ]
       }
     },
     {
-      "category": "reading",
-      "id": "harry-potter-complete",
-      "title": "Harry Potter - Complete Series",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/books.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "category": "credential",
+      "id": "thapar-institute-counselling-cell-understanding-personality-traits",
+      "title": "Understanding Personality Traits",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/certificates.ts",
+      "links": [
+        "https://drive.google.com/file/d/1kq0KTQisGhxVRJL-GTaoDm3t_e8yfGjk/view?usp=drive_link"
+      ],
       "content": {
-        "author": "J.K. Rowling",
-        "genres": [
-          "Fantasy"
-        ],
-        "blurb": "The complete Harry Potter series follows the young wizard Harry Potter and his friends Ronald Weasley and Hermione Granger as they attend Hogwarts School of Witchcraft and Wizardry."
+        "provider": "Thapar Institute Counselling Cell",
+        "category": "softSkills",
+        "tags": [
+          "#PersonalityDevelopment",
+          "#SelfAwareness",
+          "#BehavioralSkills"
+        ]
       }
     },
     {
-      "category": "reading",
-      "id": "geronimo-stilton",
-      "title": "Geronimo Stilton",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/books.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "category": "credential",
+      "id": "thapar-institute-counselling-cell-executive-skills",
+      "title": "Executive Skills",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/certificates.ts",
+      "links": [
+        "https://drive.google.com/file/d/1iFBvntUKCkd_N5zJ_roYin3OWLhAn9vv/view?usp=drive_link"
+      ],
       "content": {
-        "author": "Geronimo Stilton",
-        "genres": [
-          "Fiction"
-        ],
-        "blurb": "Geronimo Stilton is a best-selling children&apos;s book series featuring a mouse journalist who goes on adventures with his sister Thea and cousin Trap."
+        "provider": "Thapar Institute Counselling Cell",
+        "category": "softSkills",
+        "tags": [
+          "#ExecutiveSkills",
+          "#ProfessionalDevelopment",
+          "#DecisionMaking"
+        ]
       }
     },
     {
-      "category": "reading",
-      "id": "kingdom-of-fantasy",
-      "title": "Kingdom of Fantasy",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/books.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "category": "credential",
+      "id": "thapar-institute-counselling-cell-interpersonal-skills",
+      "title": "Interpersonal Skills",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/certificates.ts",
+      "links": [
+        "https://drive.google.com/file/d/1q1TTpTJ41ckRn_qqkyE-U8yYXceFFcNW/view?usp=drive_link"
+      ],
       "content": {
-        "author": "Geronimo Stilton",
-        "genres": [
-          "Fantasy"
-        ],
-        "blurb": "The Kingdom of Fantasy series follows Geronimo Stilton on magical adventures in a fantasy world filled with dragons, fairies, and other mythical creatures."
+        "provider": "Thapar Institute Counselling Cell",
+        "category": "softSkills",
+        "tags": [
+          "#SocialIntelligence",
+          "#InterpersonalSkills",
+          "#CommunicationSkills"
+        ]
       }
     },
     {
-      "category": "reading",
-      "id": "punk-57",
-      "title": "Punk 57",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/books.ts",
-      "verification": "Portfolio source inspected; external evidence review pending.",
+      "category": "credential",
+      "id": "internshala-certificate-of-selection-cos-",
+      "title": "Certificate of Selection (CoS)",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/certificates.ts",
+      "links": [],
       "content": {
-        "author": "Penelope Douglas",
-        "genres": [
-          "Romance"
-        ],
-        "blurb": "Misha and Ryen have been best friends and pen pals since they were seven, but when they finally meet in person, things don&apos;t go as planned."
+        "provider": "Internshala",
+        "category": "internship",
+        "tags": [
+          "#InAmigosFoundation",
+          "#InternshipSelection"
+        ]
+      }
+    },
+    {
+      "category": "credential",
+      "id": "inamigos-foundation-certificate-of-appreciation",
+      "title": "Certificate of Appreciation",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/certificates.ts",
+      "links": [
+        "https://drive.google.com/file/d/14QzNApAns4CzCBBUIAs_WUOQKnwR7Ctb/view?usp=sharing"
+      ],
+      "content": {
+        "provider": "InAmigos Foundation",
+        "category": "internship",
+        "tags": [
+          "#InAmigosFoundation",
+          "#Recognition"
+        ]
+      }
+    },
+    {
+      "category": "credential",
+      "id": "inamigos-foundation-certificate-of-completion",
+      "title": "Certificate of Completion",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/certificates.ts",
+      "links": [
+        "https://drive.google.com/file/d/1PU0_HF7DRZ_8d2wIXCMgp3iMG6ky7xBb/view?usp=sharing"
+      ],
+      "content": {
+        "provider": "InAmigos Foundation",
+        "category": "internship",
+        "tags": [
+          "#InAmigosFoundation",
+          "#Internship"
+        ]
+      }
+    },
+    {
+      "category": "credential",
+      "id": "inamigos-foundation-letter-of-recommendation",
+      "title": "Letter of Recommendation",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/certificates.ts",
+      "links": [
+        "https://drive.google.com/file/d/1knqLnMWHbWbX7cnEcszX18qwDJfkjxoE/view?usp=sharing"
+      ],
+      "content": {
+        "provider": "InAmigos Foundation",
+        "category": "internship",
+        "tags": [
+          "#InAmigosFoundation",
+          "#Recommendation"
+        ]
+      }
+    },
+    {
+      "category": "credential",
+      "id": "penn-elp-x-santander-english-fundamentals",
+      "title": "English Fundamentals",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/certificates.ts",
+      "links": [
+        "https://drive.google.com/file/d/1AE5whHmGpSl8Z7njfOE6gBEVDHYXP8bh/view?usp=sharing"
+      ],
+      "content": {
+        "provider": "Penn ELP x Santander",
+        "category": "languages",
+        "tags": [
+          "#EnglishCommunication",
+          "#LanguageSkills",
+          "#ProfessionalEnglish"
+        ]
+      }
+    },
+    {
+      "category": "workstation",
+      "id": "workstation-profile",
+      "title": "Development workstation",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/pages/workstation.wcfg.tsx",
+      "links": [
+        "https://github.com/shaxntanu/garuda-shaxntanu"
+      ],
+      "content": {
+        "summary": "The development setup uses Windows 11 as the host and Garuda Linux in a VirtualBox virtual machine stored on a secondary disk.",
+        "device": "HP Victus 15-fa2xxx",
+        "processor": "Intel Core i7-13620H",
+        "memory": "24 GB",
+        "graphics": "NVIDIA RTX 5050 Laptop GPU and Intel UHD Graphics",
+        "internalStorage": "1 TB NVMe SSD",
+        "virtualization": "Oracle VirtualBox 7.2.20",
+        "source": "pages/workstation.wcfg.tsx",
+        "link": "https://github.com/shaxntanu/garuda-shaxntanu"
       }
     }
   ]
