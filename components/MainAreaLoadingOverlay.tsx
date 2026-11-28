@@ -1,11 +1,14 @@
 import styles from '@/styles/MainAreaLoadingOverlay.module.css';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 // Loader artwork adapted from Uiverse.io by Vosoone.
-const MainAreaLoadingOverlay = ({ isVisible }: { isVisible: boolean }) => (
+const MainAreaLoadingOverlay = ({ isVisible }: { isVisible: boolean }) => {
+  const { t } = useLanguage();
+  return (
   <div
     className={`${styles.overlay} ${isVisible ? styles.visible : styles.hidden}`}
     role="status"
-    aria-label="Loading section content"
+    aria-label={t('loading.content')}
     aria-live="polite"
     aria-hidden={!isVisible}
     data-main-loading-overlay
@@ -62,7 +65,7 @@ const MainAreaLoadingOverlay = ({ isVisible }: { isVisible: boolean }) => (
         </g>
 
         <text x="400" y="240" fontFamily="Arial, sans-serif" fontSize="22" fill="url(#main-loader-text-gradient)" textAnchor="middle" alignmentBaseline="middle">
-          Loading
+          {t('loading.label')}
         </text>
 
         <circle cx="100" cy="100" r="5" fill="var(--loader-node)" />
@@ -76,6 +79,7 @@ const MainAreaLoadingOverlay = ({ isVisible }: { isVisible: boolean }) => (
       </svg>
     </div>
   </div>
-);
+  );
+};
 
 export default MainAreaLoadingOverlay;

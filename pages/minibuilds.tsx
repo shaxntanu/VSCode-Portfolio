@@ -1,20 +1,22 @@
 import ProjectCard from '@/components/ProjectCard';
 import { projects, categoryConfig } from '@/data/projects';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 import styles from '@/styles/ProjectsPage.module.css';
 
 const MiniBuildsPage = () => {
+  const { t } = useLanguage();
   const miniBuildsProjects = projects.filter(project => project.category === 'MINI_BUILDS');
   const config = categoryConfig['MINI_BUILDS'];
   const sections = [
     {
       type: 'ELECTRONICS',
-      title: 'ELECTRONICS',
+      title: t('minibuilds.electronics'),
       color: categoryConfig.HARDWARE_MODULES.color,
     },
     {
       type: 'SOFTWARE',
-      title: 'SOFTWARE',
+      title: t('minibuilds.software'),
       color: categoryConfig.SOFTWARE_SYSTEMS.color,
     },
   ] as const;
@@ -23,7 +25,7 @@ const MiniBuildsPage = () => {
     <div className={styles.layout}>
       <h1 className={styles.pageTitle}>minibuilds.cfg</h1>
       <p className={styles.pageSubtitle}>
-        Small experiments and learning projects, organized into electronics builds and software tools.
+        {t('minibuilds.subtitle')}
       </p>
 
       {sections.map((section) => {

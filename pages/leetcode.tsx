@@ -1,4 +1,5 @@
 import styles from '@/styles/LeetCodePage.module.css';
+import { useLanguage } from '@/contexts/LanguageContext';
 import { LeetCodeStats } from '@/types';
 import { Doughnut, Bar } from 'react-chartjs-2';
 import {
@@ -29,6 +30,7 @@ ChartJS.register(
 );
 
 const LeetCodePage = ({ stats, error = false }: LeetCodePageProps) => {
+  const { t } = useLanguage();
   // Calculate progress percentages
   const easyProgress = stats?.easyTotal && stats.easyTotal > 0
     ? (stats.easySolved / stats.easyTotal) * 100
@@ -55,10 +57,10 @@ const LeetCodePage = ({ stats, error = false }: LeetCodePageProps) => {
 
   // Doughnut Chart Data - Difficulty Distribution
   const doughnutData = {
-    labels: ['Easy', 'Medium', 'Hard'],
+    labels: [t('leetcode.easy'), t('leetcode.medium'), t('leetcode.hard')],
     datasets: [
       {
-        label: 'Problems Solved',
+        label: t('leetcode.solved'),
         data: [displayStats.easySolved, displayStats.mediumSolved, displayStats.hardSolved],
         backgroundColor: ['#00b8a3', '#ffc01e', '#ef4743'],
         borderColor: ['#00b8a3', '#ffc01e', '#ef4743'],
@@ -101,17 +103,17 @@ const LeetCodePage = ({ stats, error = false }: LeetCodePageProps) => {
 
   // Bar Chart Data - Progress by Difficulty
   const barData = {
-    labels: ['Easy', 'Medium', 'Hard'],
+    labels: [t('leetcode.easy'), t('leetcode.medium'), t('leetcode.hard')],
     datasets: [
       {
-        label: 'Solved',
+        label: t('leetcode.solved'),
         data: [displayStats.easySolved, displayStats.mediumSolved, displayStats.hardSolved],
         backgroundColor: ['rgba(0, 184, 163, 0.8)', 'rgba(255, 192, 30, 0.8)', 'rgba(239, 71, 67, 0.8)'],
         borderColor: ['#00b8a3', '#ffc01e', '#ef4743'],
         borderWidth: 2,
       },
       {
-        label: 'Total Questions',
+        label: t('leetcode.totalQuestions'),
         data: [displayStats.easyTotal ?? 0, displayStats.mediumTotal ?? 0, displayStats.hardTotal ?? 0],
         backgroundColor: ['rgba(0, 184, 163, 0.2)', 'rgba(255, 192, 30, 0.2)', 'rgba(239, 71, 67, 0.2)'],
         borderColor: ['rgba(0, 184, 163, 0.65)', 'rgba(255, 192, 30, 0.65)', 'rgba(239, 71, 67, 0.65)'],
@@ -182,7 +184,7 @@ const LeetCodePage = ({ stats, error = false }: LeetCodePageProps) => {
       {/* Error State */}
       {error && (
         <div className={styles.errorBanner}>
-          <p>Unable to retrieve LeetCode statistics right now. Please try again later.</p>
+          <p>{t('leetcode.error')}</p>
         </div>
       )}
 
@@ -200,7 +202,7 @@ const LeetCodePage = ({ stats, error = false }: LeetCodePageProps) => {
           <div className={styles.profileInfo}>
             <h1 className={styles.name}>leetcode.stats</h1>
             <p className={styles.bio}>
-              Problems solved across Easy, Medium, and Hard.
+              {t('leetcode.bio')}
             </p>
           </div>
         </div>
@@ -209,21 +211,21 @@ const LeetCodePage = ({ stats, error = false }: LeetCodePageProps) => {
         <div className={styles.statsGrid}>
           <div className={styles.statCard}>
             <span className={styles.statNumber}>{displayStats.easySolved}</span>
-            <span className={styles.statLabel}>Easy</span>
+            <span className={styles.statLabel}>{t('leetcode.easy')}</span>
             {stats?.easyTotal && (
               <span className={styles.statSublabel}>{easyProgress.toFixed(1)}%</span>
             )}
           </div>
           <div className={styles.statCard}>
             <span className={styles.statNumber}>{displayStats.mediumSolved}</span>
-            <span className={styles.statLabel}>Medium</span>
+            <span className={styles.statLabel}>{t('leetcode.medium')}</span>
             {stats?.mediumTotal && (
               <span className={styles.statSublabel}>{mediumProgress.toFixed(1)}%</span>
             )}
           </div>
           <div className={styles.statCard}>
             <span className={styles.statNumber}>{displayStats.hardSolved}</span>
-            <span className={styles.statLabel}>Hard</span>
+            <span className={styles.statLabel}>{t('leetcode.hard')}</span>
             {stats?.hardTotal && (
               <span className={styles.statSublabel}>{hardProgress.toFixed(1)}%</span>
             )}
@@ -232,13 +234,13 @@ const LeetCodePage = ({ stats, error = false }: LeetCodePageProps) => {
             <span className={`${styles.statNumber} ${styles.totalSolvedNumber}`}>
               {displayStats.totalSolved}
             </span>
-            <span className={styles.statLabel}>Total Solved</span>
+            <span className={styles.statLabel}>{t('leetcode.totalSolved')}</span>
           </div>
         </div>
 
         {/* Solved Progress */}
         <div className={styles.progressSection}>
-          <h3 className={styles.sectionTitle}>Solved Progress</h3>
+          <h3 className={styles.sectionTitle}>{t('leetcode.progress')}</h3>
           <div className={styles.progressContainer}>
             <div className={styles.progressBar}>
               <div 
@@ -246,21 +248,21 @@ const LeetCodePage = ({ stats, error = false }: LeetCodePageProps) => {
                 style={{ width: `${totalProgress}%` }}
               />
             </div>
-            <span className={styles.progressText}>{totalProgress.toFixed(1)}% Complete</span>
+            <span className={styles.progressText}>{t('leetcode.complete', { percent: totalProgress.toFixed(1) })}</span>
           </div>
         </div>
 
         {/* Charts Section */}
         <div className={styles.chartsSection}>
           <div className={styles.chartContainer}>
-            <h3 className={styles.sectionTitle}>Difficulty Distribution</h3>
+            <h3 className={styles.sectionTitle}>{t('leetcode.distribution')}</h3>
             <div className={styles.chartWrapper}>
               <Doughnut data={doughnutData} options={doughnutOptions} />
             </div>
           </div>
           
           <div className={styles.chartContainer}>
-            <h3 className={styles.sectionTitle}>Solved vs Total Questions by Difficulty</h3>
+            <h3 className={styles.sectionTitle}>{t('leetcode.comparison')}</h3>
             <div className={styles.chartWrapper}>
               <Bar data={barData} options={barOptions} />
             </div>

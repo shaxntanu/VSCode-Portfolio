@@ -1,4 +1,5 @@
 import styles from '@/styles/ContactCode.module.css';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 const contactCategories = [
   {
@@ -144,6 +145,14 @@ const contactCategories = [
 ];
 
 const ContactCode = () => {
+  const { t } = useLanguage();
+  const categoryKeys: Record<string, string> = {
+    Professional: 'contact.professional',
+    Engineering: 'contact.engineering',
+    'Developer Platforms': 'contact.platforms',
+    Personal: 'contact.personal',
+  };
+
   return (
     <div className={styles.code}>
       <p className={styles.line}>
@@ -152,7 +161,7 @@ const ContactCode = () => {
       {contactCategories.map((category, catIndex) => (
         <div key={catIndex}>
           <p className={`${styles.line} ${styles.category}`}>
-            <span className={styles.categoryName}>{category.category}</span> &#123;
+            <span className={styles.categoryName}>{t(categoryKeys[category.category], {}, category.category)}</span> &#123;
           </p>
           {category.items.map((item, itemIndex) => (
             <p className={`${styles.line} ${styles.property}`} key={itemIndex}>

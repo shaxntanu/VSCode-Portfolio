@@ -1,16 +1,32 @@
 import { useEffect, useState } from 'react';
-import type { AppProps } from 'next/app';
+import App from 'next/app';
+import type { AppContext, AppInitialProps, AppProps } from 'next/app';
 import { Analytics } from '@vercel/analytics/next';
 
 import Layout from '@/components/Layout';
 import Head from '@/components/Head';
 import ClickSpark from '@/components/ClickSpark';
+import { LanguageProvider } from '@/contexts/LanguageContext';
+import { loadMessages } from '@/lib/i18n/loadMessages';
+import { normalizeLocale } from '@/lib/i18n/locales';
+import type { TranslationMessages } from '@/lib/i18n/loadMessages';
 
 import '@/styles/globals.css';
 import '@/styles/themes.css';
 
-function MyApp({ Component, pageProps }: AppProps) {
+interface AppPageProps {
+  __i18n?: {
+    locale: string;
+    messages: TranslationMessages;
+  };
+  title?: string;
+  ogDescription?: string;
+}
+
+function MyApp({ Component, pageProps }: AppProps<AppPageProps>) {
   const [liteMode, setLiteMode] = useState(true);
+  const locale = pageProps.__i18n?.locale ?? 'en';
+  const messages = pageProps.__i18n?.messages ?? {};
 
   useEffect(() => {
     // Set default theme to Ayu Dark
@@ -35,13 +51,15 @@ function MyApp({ Component, pageProps }: AppProps) {
   }, []);
 
   const content = (
-    <Layout>
-      <Head 
-        title={`Shantanu | ${pageProps.title}`} 
-        ogDescription={pageProps.ogDescription}
-      />
-      <Component {...pageProps} />
-    </Layout>
+    <LanguageProvider initialLocale={locale} initialMessages={messages}>
+      <Layout>
+        <Head
+          title={`Shantanu | ${pageProps.title ?? 'Home'}`}
+          ogDescription={pageProps.ogDescription}
+        />
+        <Component {...pageProps} />
+      </Layout>
+    </LanguageProvider>
   );
 
   // Skip ClickSpark in lite mode
@@ -69,5 +87,19 @@ function MyApp({ Component, pageProps }: AppProps) {
     </>
   );
 }
+
+MyApp.getInitialProps = async (appContext: AppContext): Promise<AppInitialProps<AppPageProps>> => {
+  const appProps = await App.getInitialProps(appContext);
+  const locale = normalizeLocale(appContext.ctx.locale ?? appContext.router.locale);
+  const messages = await loadMessages(locale);
+
+  return {
+    ...appProps,
+    pageProps: {
+      ...appProps.pageProps,
+      __i18n: { locale, messages },
+    },
+  };
+};
 
 export default MyApp;

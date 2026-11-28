@@ -3,6 +3,7 @@ import { VscFilter, VscSearch } from 'react-icons/vsc';
 import CourseworkCard from '@/components/CourseworkCard';
 import { courseworkData, getCourseworkByYear, searchCoursework } from '@/data/coursework';
 import { CourseworkYear } from '@/types';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 import styles from '@/styles/CourseworkPage.module.css';
 
@@ -10,6 +11,7 @@ type FilterOption = 'ALL' | CourseworkYear;
 type CSMinorFilter = 'ALL' | 1 | 2 | 3;
 
 const CourseworkPage = () => {
+  const { t } = useLanguage();
   const [selectedYear, setSelectedYear] = useState<FilterOption>('ALL');
   const [selectedCSMinor, setSelectedCSMinor] = useState<CSMinorFilter>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
@@ -71,8 +73,8 @@ const CourseworkPage = () => {
         <span className={styles.emptyFileName}>{getYearLabel(year)}.log</span>
       </div>
       <div className={styles.emptyStateContent}>
-        <p className={styles.emptyStateText}>No entries recorded yet.</p>
-        <p className={styles.emptyStateSubtext}>Awaiting future commits...</p>
+        <p className={styles.emptyStateText}>{t('coursework.noEntries')}</p>
+        <p className={styles.emptyStateSubtext}>{t('coursework.awaiting')}</p>
       </div>
     </div>
   );
@@ -81,22 +83,21 @@ const CourseworkPage = () => {
     <div className={styles.layout}>
       <h1 className={styles.pageTitle}>coursework.log</h1>
       <p className={styles.pageSubtitle}>
-        An archive of academic learning and implementation during my engineering degree. 
-        From mobile app development and image processing to physics simulations and digital logic design.
+        {t('coursework.subtitle')}
       </p>
 
       {/* Filters and Search */}
       <div className={styles.controls}>
         <div className={styles.filters}>
           <VscFilter className={styles.filterIcon} />
-          <span className={styles.filterLabel}>Filter:</span>
+          <span className={styles.filterLabel}>{t('ui.filter')}:</span>
           {(['ALL', 1, 2, 3, 4] as FilterOption[]).map((year) => (
             <button
               key={year}
               className={`${styles.filterButton} ${selectedYear === year ? styles.active : ''}`}
               onClick={() => setSelectedYear(year)}
             >
-              {year === 'ALL' ? 'ALL' : `YEAR ${year}`}
+              {year === 'ALL' ? t('ui.all') : t('coursework.yearLabel', { year }, `YEAR ${year}`)}
             </button>
           ))}
         </div>
@@ -105,7 +106,7 @@ const CourseworkPage = () => {
           <VscSearch className={styles.searchIcon} />
           <input
             type="text"
-            placeholder="Search coursework..."
+            placeholder={t('coursework.searchPlaceholder')}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className={styles.searchInput}
@@ -117,14 +118,14 @@ const CourseworkPage = () => {
       <div className={styles.controls}>
         <div className={styles.filters}>
           <VscFilter className={styles.filterIcon} />
-          <span className={styles.filterLabel}>CS-Minor:</span>
+          <span className={styles.filterLabel}>{t('coursework.csMinorLabel')}:</span>
           {(['ALL', 1, 2, 3] as CSMinorFilter[]).map((sem) => (
             <button
               key={sem}
               className={`${styles.filterButton} ${selectedCSMinor === sem ? styles.active : ''}`}
               onClick={() => setSelectedCSMinor(sem)}
             >
-              {sem === 'ALL' ? 'ALL' : `SEM ${sem}`}
+              {sem === 'ALL' ? t('ui.all') : t('coursework.semesterLabel', { semester: sem }, `SEM ${sem}`)}
             </button>
           ))}
         </div>
@@ -145,7 +146,7 @@ const CourseworkPage = () => {
                 {getYearLabel(year)}
               </span>
               <span className={styles.yearCount}>
-                ({hasContent ? `${yearCoursework.length} entries` : 'empty'})
+                ({hasContent ? t('coursework.entriesCount', { count: yearCoursework.length }) : t('coursework.empty')})
               </span>
             </div>
 
@@ -165,7 +166,7 @@ const CourseworkPage = () => {
                       <span className={styles.comment}>{'// '}</span>
                       <span className={styles.csMinorTitle}>CS_MINOR</span>
                       <span className={styles.yearCount}>
-                        ({csMinorCoursework.length} entries)
+                        ({t('coursework.entriesCount', { count: csMinorCoursework.length })})
                       </span>
                     </div>
                     <div className={styles.courseworkGrid}>
@@ -187,8 +188,8 @@ const CourseworkPage = () => {
         <div className={styles.noResultsState}>
           <div className={styles.noResultsContent}>
             <VscSearch className={styles.noResultsIcon} />
-            <p className={styles.noResultsText}>No coursework found matching &quot;{searchQuery}&quot;</p>
-            <p className={styles.noResultsSubtext}>Try adjusting your search terms or filters</p>
+            <p className={styles.noResultsText}>{t('coursework.noResults', { query: searchQuery })}</p>
+            <p className={styles.noResultsSubtext}>{t('coursework.adjustSearch')}</p>
           </div>
         </div>
       )}

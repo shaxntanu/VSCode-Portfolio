@@ -5,6 +5,7 @@ import { useRouter } from 'next/router';
 import Image from 'next/image';
 
 import styles from '@/styles/CourseworkCard.module.css';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 // Jupyter notebook icon component
 const JupyterIcon = () => (
@@ -77,8 +78,13 @@ const getYearColor = (year: number): string => {
 
 const CourseworkCard = ({ coursework }: CourseworkCardProps) => {
   const router = useRouter();
+  const { t } = useLanguage();
   const yearColor = getYearColor(coursework.year);
   const logos = coursework.logo ? (Array.isArray(coursework.logo) ? coursework.logo : [coursework.logo]) : [];
+  const linkedProjectDescription = coursework.projectReference
+    ? t(`project.${coursework.projectReference}.description`, {}, coursework.description)
+    : coursework.description;
+  const description = t(`coursework.${coursework.slug}.description`, {}, linkedProjectDescription);
 
   const handleProjectReference = () => {
     if (coursework.projectReference) {
@@ -155,12 +161,12 @@ const CourseworkCard = ({ coursework }: CourseworkCardProps) => {
           className={styles.yearBadge}
           style={{ backgroundColor: yearColor }}
         >
-          YEAR {coursework.year}
+          {t('coursework.yearLabel', { year: coursework.year }, `YEAR ${coursework.year}`)}
         </div>
 
         {coursework.csMinorSemester && (
           <div className={styles.csMinorBadge}>
-            CS MINOR · SEM {coursework.csMinorSemester}
+            {t('coursework.csMinorBadge', { semester: coursework.csMinorSemester }, `CS MINOR · SEM ${coursework.csMinorSemester}`)}
           </div>
         )}
         
@@ -171,7 +177,7 @@ const CourseworkCard = ({ coursework }: CourseworkCardProps) => {
         
         {/* Type and Subject */}
         <div className={styles.metaInfo}>
-          <span className={styles.type}>{coursework.type}</span>
+          <span className={styles.type}>{t(`coursework.type.${coursework.type}`, {}, coursework.type)}</span>
           {coursework.subject && (
             <>
               <span className={styles.separator}>•</span>
@@ -181,10 +187,10 @@ const CourseworkCard = ({ coursework }: CourseworkCardProps) => {
         </div>
         
         {/* Area */}
-        <p className={styles.area}>{coursework.area}</p>
+        <p className={styles.area}>{t(`coursework.area.${coursework.area}`, {}, coursework.area)}</p>
         
         {/* Description */}
-        <p className={styles.description}>{coursework.description}</p>
+        <p className={styles.description}>{description}</p>
         
         {/* Technology tags */}
         {renderTechTags()}
@@ -198,7 +204,7 @@ const CourseworkCard = ({ coursework }: CourseworkCardProps) => {
             rel="noopener noreferrer"
             className={styles.primaryButton}
             style={{ color: yearColor }}
-            title="View Repository on GitHub"
+            title={t('ui.viewRepository')}
           >
             <VscGithubInverted />
           </a>
@@ -211,7 +217,7 @@ const CourseworkCard = ({ coursework }: CourseworkCardProps) => {
               rel="noopener noreferrer"
               className={styles.secondaryButton}
               style={{ color: yearColor }}
-              title="View Streamlit App"
+              title={t('ui.openStreamlit')}
             >
               <SiStreamlit />
             </a>
@@ -225,7 +231,7 @@ const CourseworkCard = ({ coursework }: CourseworkCardProps) => {
               rel="noopener noreferrer"
               className={styles.secondaryButton}
               style={{ color: yearColor }}
-              title="View Jupyter Notebook"
+              title={t('ui.openNotebook')}
             >
               <JupyterIcon />
             </a>
@@ -239,7 +245,7 @@ const CourseworkCard = ({ coursework }: CourseworkCardProps) => {
               rel="noopener noreferrer"
               className={styles.secondaryButton}
               style={{ color: yearColor }}
-              title="View Dataset"
+              title={t('ui.openDataset')}
             >
               <KaggleIcon />
             </a>
@@ -251,7 +257,7 @@ const CourseworkCard = ({ coursework }: CourseworkCardProps) => {
               onClick={handleProjectReference}
               className={styles.secondaryButton}
               style={{ color: yearColor }}
-              title="Open in Projects Section"
+              title={t('coursework.openProject')}
             >
               <VscCode />
             </button>
@@ -263,7 +269,7 @@ const CourseworkCard = ({ coursework }: CourseworkCardProps) => {
               onClick={handleCircuitReference}
               className={styles.secondaryButton}
               style={{ color: yearColor }}
-              title="Open in Circuits Section"
+              title={t('coursework.openCircuit')}
             >
               <VscCircuitBoard />
             </button>

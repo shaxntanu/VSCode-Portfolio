@@ -14,24 +14,26 @@ import {
 } from 'react-icons/vsc';
 import { useFolderContext } from '@/contexts/FolderContext';
 import { getBadgeForPath, formatBadgeCount } from '@/data/badges';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 import styles from '@/styles/Sidebar.module.css';
 
 const sidebarTopItems = [
-  { Icon: VscFiles, path: '/' },
-  { Icon: VscGithubAlt, path: '/github' },
-  { Icon: VscCode, path: '/projects' },
-  { Icon: VscEdit, path: '/publications' },
-  { Icon: VscMail, path: '/contact' },
+  { Icon: VscFiles, path: '/', labelKey: 'nav.label.explorer' },
+  { Icon: VscGithubAlt, path: '/github', labelKey: 'meta.title.github' },
+  { Icon: VscCode, path: '/projects', labelKey: 'nav.label.projects' },
+  { Icon: VscEdit, path: '/publications', labelKey: 'nav.label.publications' },
+  { Icon: VscMail, path: '/contact', labelKey: 'nav.label.contact' },
 ];
 
 const sidebarBottomItems = [
-  { Icon: VscAccount, path: '/about' },
-  { Icon: VscSettings, path: '/settings' },
+  { Icon: VscAccount, path: '/about', labelKey: 'nav.label.about' },
+  { Icon: VscSettings, path: '/settings', labelKey: 'nav.label.settings' },
 ];
 
 const Sidebar = () => {
   const router = useRouter();
+  const { t } = useLanguage();
   const { mobileMenuOpen, setMobileMenuOpen } = useFolderContext();
   const [githubRepoCount, setGithubRepoCount] = useState<number>(0);
 
@@ -55,7 +57,7 @@ const Sidebar = () => {
   return (
     <aside className={styles.sidebar}>
       <div className={styles.sidebarTop}>
-        {sidebarTopItems.map(({ Icon, path }) => {
+        {sidebarTopItems.map(({ Icon, path, labelKey }) => {
           const badge = getBadgeForPath(path);
           // Use dynamic GitHub count if it's the GitHub path
           const badgeCount = path === '/github' && githubRepoCount > 0 
@@ -63,7 +65,7 @@ const Sidebar = () => {
             : badge?.count || 0;
           
           return (
-            <Link href={path} key={path}>
+            <Link href={path} key={path} aria-label={t(labelKey)} title={t(labelKey)}>
               <div
                 className={`${styles.iconContainer} ${
                   router.pathname === path && styles.active
@@ -72,7 +74,7 @@ const Sidebar = () => {
                 {path === '/' ? (
                   <Image
                     src="/icons/files_green.svg"
-                    alt="Explorer"
+                    alt={t('nav.label.explorer')}
                     width={16}
                     height={16}
                     className={styles.icon}
@@ -95,7 +97,7 @@ const Sidebar = () => {
             </Link>
           );
         })}
-        <div className={styles.mobileMenuBtn} onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+        <div className={styles.mobileMenuBtn} role="button" tabIndex={0} aria-label={t('shell.explorer')} onClick={() => setMobileMenuOpen(!mobileMenuOpen)} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); setMobileMenuOpen(!mobileMenuOpen); } }}>
           <VscMenu
             size={16}
             fill="rgb(106, 115, 125)"
@@ -104,9 +106,9 @@ const Sidebar = () => {
         </div>
       </div>
       <div className={styles.sidebarBottom}>
-        {sidebarBottomItems.map(({ Icon, path }) => (
+        {sidebarBottomItems.map(({ Icon, path, labelKey }) => (
           <div className={styles.iconContainer} key={path}>
-            <Link href={path}>
+            <Link href={path} aria-label={t(labelKey)} title={t(labelKey)}>
               <Icon
                 fill={
                   router.pathname === path

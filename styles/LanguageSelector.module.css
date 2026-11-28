@@ -1,0 +1,164 @@
+.root {
+  position: relative;
+  z-index: 40;
+  font-family: var(--font-ui, sans-serif);
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+  max-width: 100%;
+  padding: 0 9px;
+  border: 1px solid var(--explorer-border, rgba(128, 128, 128, 0.4));
+  border-radius: 4px;
+  background: var(--article-bg, var(--main-bg));
+  color: var(--text-color);
+  font: inherit;
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+
+.trigger:hover,
+.trigger[aria-expanded='true'] {
+  border-color: var(--accent-color);
+}
+
+.trigger:focus-visible,
+.option:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+.globe {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--accent-color);
+}
+
+.chevron {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  color: var(--text-secondary, var(--text-color));
+  transition: transform 120ms ease;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 232px;
+  max-width: min(232px, calc(100vw - 24px));
+  padding: 5px;
+  border: 1px solid var(--explorer-border, rgba(128, 128, 128, 0.45));
+  border-radius: 5px;
+  background: var(--main-bg);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  color: var(--text-color);
+}
+
+.status .menu {
+  top: auto;
+  bottom: calc(100% + 8px);
+}
+
+.menuTitle {
+  padding: 7px 8px 8px;
+  border-bottom: 1px solid var(--explorer-border, rgba(128, 128, 128, 0.35));
+  color: var(--text-secondary, var(--text-color));
+  font-size: 0.7rem;
+  line-height: 1.35;
+}
+
+.option {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 34px;
+  margin-top: 2px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-color);
+  font: inherit;
+  font-size: 0.78rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.option:hover,
+.selected {
+  border-color: var(--explorer-border, rgba(128, 128, 128, 0.4));
+  background: var(--explorer-hover-bg, var(--article-bg, rgba(128, 128, 128, 0.1)));
+}
+
+.optionCode {
+  color: var(--text-secondary, var(--text-color));
+  font-family: var(--font-code, monospace);
+  font-size: 0.69rem;
+}
+
+.optionName {
+  min-width: 0;
+}
+
+.check {
+  width: 14px;
+  height: 14px;
+  justify-self: end;
+  color: var(--accent-color);
+}
+
+.status .trigger {
+  min-height: 27px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 0.7rem;
+}
+
+.status .trigger:hover,
+.status .trigger[aria-expanded='true'] {
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.status .globe {
+  width: 12px;
+  height: 12px;
+  color: currentColor;
+}
+
+.status .chevron {
+  width: 10px;
+  height: 10px;
+  color: currentColor;
+}
+
+@media (max-width: 600px) {
+  .status .languageName {
+    display: none;
+  }
+
+  .status .trigger {
+    gap: 4px;
+    padding: 0 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron {
+    transition: none;
+  }
+}

@@ -9,6 +9,7 @@ import {
 } from 'react-icons/vsc';
 import { academicStageLabels, educationCommits } from '@/data/education';
 import type { AcademicStage, EducationBranch, EducationCommit } from '@/data/education';
+import { useLanguage } from '@/contexts/LanguageContext';
 import styles from '@/styles/EducationPage.module.css';
 
 type BranchFilter = 'main' | EducationBranch;
@@ -24,10 +25,10 @@ const stages: AcademicStage[] = [
   'university',
 ];
 
-const statusLabels: Record<EducationCommit['status'], string> = {
-  completed: 'Completed',
-  ongoing: 'Ongoing',
-  milestone: 'Milestone',
+const statusKeys: Record<EducationCommit['status'], string> = {
+  completed: 'education.completed',
+  ongoing: 'education.ongoing',
+  milestone: 'education.milestone',
 };
 
 const institutions = Array.from(new Set(educationCommits.map((commit) => commit.institution)));
@@ -36,6 +37,7 @@ const academicYears = Array.from(
 ).sort();
 
 const EducationPage = () => {
+  const { t } = useLanguage();
   const [branch, setBranch] = useState<BranchFilter>('main');
   const [institution, setInstitution] = useState<FilterValue<string>>('all');
   const [stage, setStage] = useState<FilterValue<AcademicStage>>('all');
@@ -101,8 +103,8 @@ const EducationPage = () => {
       <header className={styles.header}>
         <div className={styles.titleRow}>
           <div>
-            <h1 className={styles.title}>Education History</h1>
-            <p className={styles.subtitle}>A version history of my academic journey.</p>
+            <h1 className={styles.title}>{t('education.title')}</h1>
+            <p className={styles.subtitle}>{t('education.subtitle')}</p>
           </div>
           <div className={styles.currentScope}>
             <VscSourceControl aria-hidden="true" />
@@ -112,20 +114,20 @@ const EducationPage = () => {
 
         <section className={styles.degree} aria-label="University degree and minor">
           <div className={styles.degreeLine}>
-            <span className={styles.degreeLabel}>Primary degree</span>
-            <span>Bachelor of Technology in Electronics and Communication Engineering</span>
+            <span className={styles.degreeLabel}>{t('education.degree')}</span>
+            <span>{t('education.degreeName')}</span>
           </div>
           <div className={styles.degreeLine}>
-            <span className={styles.degreeLabel}>Minor</span>
-            <span>Computer Science · began in the second academic year, 2026</span>
+            <span className={styles.degreeLabel}>{t('education.minor')}</span>
+            <span>{t('education.minorDescription')}</span>
           </div>
           <p className={styles.universityName}>Thapar Institute of Engineering and Technology · Patiala, Punjab, India</p>
         </section>
       </header>
 
-      <section className={styles.filters} aria-label="Filter academic history">
+      <section className={styles.filters} aria-label={t('education.filterHistory')}>
         <label className={styles.filterField}>
-          <span>Branch</span>
+          <span>{t('education.branch')}</span>
           <span className={styles.selectWrap}>
             <VscSourceControl aria-hidden="true" />
             <select value={branch} onChange={(event) => setBranch(event.target.value as BranchFilter)}>
@@ -138,10 +140,10 @@ const EducationPage = () => {
         </label>
 
         <label className={styles.filterField}>
-          <span>Institution</span>
+          <span>{t('education.institution')}</span>
           <span className={styles.selectWrap}>
             <select value={institution} onChange={(event) => setInstitution(event.target.value)}>
-              <option value="all">All institutions</option>
+              <option value="all">{t('education.allInstitutions')}</option>
               {institutions.map((name) => <option key={name} value={name}>{name}</option>)}
             </select>
             <VscChevronDown aria-hidden="true" />
@@ -149,48 +151,48 @@ const EducationPage = () => {
         </label>
 
         <label className={styles.filterField}>
-          <span>Academic stage</span>
+          <span>{t('education.academicStage')}</span>
           <span className={styles.selectWrap}>
             <select value={stage} onChange={(event) => setStage(event.target.value as FilterValue<AcademicStage>)}>
-              <option value="all">All stages</option>
-              {stages.map((value) => <option key={value} value={value}>{academicStageLabels[value]}</option>)}
+              <option value="all">{t('education.allStages')}</option>
+              {stages.map((value) => <option key={value} value={value}>{t(`education.stage.${value}`, {}, academicStageLabels[value])}</option>)}
             </select>
             <VscChevronDown aria-hidden="true" />
           </span>
         </label>
 
         <label className={styles.filterField}>
-          <span>Academic year</span>
+          <span>{t('education.academicYear')}</span>
           <span className={styles.selectWrap}>
             <select value={year} onChange={(event) => setYear(event.target.value)}>
-              <option value="all">All years</option>
+              <option value="all">{t('education.allYears')}</option>
               {academicYears.map((value) => <option key={value} value={value}>{value}</option>)}
             </select>
             <VscChevronDown aria-hidden="true" />
           </span>
         </label>
       </section>
-      <p className={styles.yearNote}>Year filters show confirmed university years only; school years are not assigned.</p>
+      <p className={styles.yearNote}>{t('education.yearNote')}</p>
 
       <div className={styles.listHeading}>
-        <p aria-live="polite">{visibleCommits.length} {visibleCommits.length === 1 ? 'entry' : 'entries'}</p>
+        <p aria-live="polite">{t('education.entryCount', { count: visibleCommits.length, entryLabel: t(visibleCommits.length === 1 ? 'education.entry' : 'education.entries') })}</p>
         <label className={styles.sortField}>
-          <span>Order</span>
+          <span>{t('education.order')}</span>
           <select value={sortOrder} onChange={(event) => setSortOrder(event.target.value as SortOrder)}>
-            <option value="newest">Newest first</option>
-            <option value="oldest">Oldest first</option>
+            <option value="newest">{t('education.newest')}</option>
+            <option value="oldest">{t('education.oldest')}</option>
           </select>
           <VscChevronDown aria-hidden="true" />
         </label>
         {hasActiveFilters && (
           <button className={styles.resetButton} onClick={resetFilters} type="button">
-            Clear filters
+            {t('common.clearFilters')}
           </button>
         )}
       </div>
 
       {visibleCommits.length > 0 ? (
-        <ol className={styles.timeline} aria-label="Academic history commits">
+        <ol className={styles.timeline} aria-label={t('education.commitList')}>
           {visibleCommits.map((commit) => {
             const isExpanded = expandedCommit === commit.id;
             const hasDetails = Boolean(commit.description || commit.milestones?.length || commit.projectLinks?.length || commit.media?.length);
@@ -212,23 +214,31 @@ const EducationPage = () => {
                           onClick={() => setExpandedCommit(isExpanded ? null : commit.id)}
                         >
                           <VscChevronDown className={`${styles.expandIcon} ${isExpanded ? styles.expandedIcon : ''}`} aria-hidden="true" />
-                          <span className={styles.commitMessage}>{commit.message}</span>
+                          <span className={styles.commitMessage}>{t(`education.entry.${commit.id}.message`, {}, commit.message)}</span>
                         </button>
                       ) : (
-                        <span className={styles.commitMessageStatic}>{commit.message}</span>
+                        <span className={styles.commitMessageStatic}>{t(`education.entry.${commit.id}.message`, {}, commit.message)}</span>
                       )}
                       {commit.tags?.map((tag) => <span className={styles.commitTag} key={tag}>{tag}</span>)}
                     </div>
 
                     <div className={styles.commitActions}>
-                      {commit.head && <span className={styles.headLabel}>HEAD</span>}
+                      {commit.head && <span className={styles.headLabel}>{t('education.head')}</span>}
                       <span className={styles.author}>{commit.author}</span>
-                      <code className={styles.hash} title="Simulated academic-entry identifier">{commit.hash}</code>
+                      <code className={styles.hash} title={t('education.hashTooltip')}>{commit.hash}</code>
                       <button
                         className={styles.copyButton}
                         type="button"
-                        aria-label={`${copied ? 'Copied' : copyFailed ? 'Could not copy' : 'Copy'} simulated hash ${commit.hash}`}
-                        title={copied ? 'Copied' : copyFailed ? 'Clipboard unavailable' : 'Copy simulated hash'}
+                        aria-label={copied
+                          ? t('education.copiedHash', { hash: commit.hash })
+                          : copyFailed
+                            ? t('education.copyFailed', { hash: commit.hash })
+                            : t('education.copyHash', { hash: commit.hash })}
+                        title={copied
+                          ? t('education.copiedHash', { hash: commit.hash })
+                          : copyFailed
+                            ? t('education.copyFailed', { hash: commit.hash })
+                            : t('education.copyHash', { hash: commit.hash })}
                         onClick={() => void copyHash(commit.hash)}
                       >
                         {copied ? <VscCheck aria-hidden="true" /> : <VscCopy aria-hidden="true" />}
@@ -237,27 +247,27 @@ const EducationPage = () => {
                   </div>
 
                   <div className={styles.commitMeta}>
-                    <span>{commit.academicLevel}</span>
+                    <span>{t(`education.entry.${commit.id}.level`, {}, commit.academicLevel)}</span>
                     <span aria-hidden="true">·</span>
                     <span>{commit.institution}</span>
                     <span className={styles.location}>{commit.location}</span>
                     {commit.academicYear && <span className={styles.academicYear}>{commit.academicYear}</span>}
-                    <span className={styles.status}>{statusLabels[commit.status]}</span>
+                    <span className={styles.status}>{t(statusKeys[commit.status])}</span>
                   </div>
 
                   {hasDetails && (
                     <div className={styles.details} id={`details-${commit.id}`} hidden={!isExpanded}>
-                      {commit.description && <p className={styles.description}>{commit.description}</p>}
+                      {commit.description && <p className={styles.description}>{t(`education.entry.${commit.id}.description`, {}, commit.description)}</p>}
                       {commit.milestones && commit.milestones.length > 0 && (
                         <ul className={styles.milestones}>
-                          {commit.milestones.map((milestone) => (
-                            <li key={milestone}><span aria-hidden="true">+</span>{milestone}</li>
+                          {commit.milestones.map((milestone, index) => (
+                            <li key={milestone}><span aria-hidden="true">+</span>{t(`education.entry.${commit.id}.milestone.${index + 1}`, {}, milestone)}</li>
                           ))}
                         </ul>
                       )}
                       {commit.projectLinks && commit.projectLinks.length > 0 && (
                         <div className={styles.relatedWork}>
-                          <span className={styles.relatedLabel}>Related work</span>
+                          <span className={styles.relatedLabel}>{t('education.relatedWork')}</span>
                           <ul>
                             {commit.projectLinks.map((project) => (
                               <li key={project.href}>
@@ -291,12 +301,12 @@ const EducationPage = () => {
         </ol>
       ) : (
         <div className={styles.emptyState} role="status">
-          <p>No academic entries match these filters.</p>
-          <button type="button" onClick={resetFilters}>Clear filters</button>
+          <p>{t('education.emptyState')}</p>
+          <button type="button" onClick={resetFilters}>{t('common.clearFilters')}</button>
         </div>
       )}
 
-      <p className={styles.hashNote}>Academic hashes are stable display identifiers derived from entry IDs, not repository commits.</p>
+      <p className={styles.hashNote}>{t('education.hashNote')}</p>
     </div>
   );
 };

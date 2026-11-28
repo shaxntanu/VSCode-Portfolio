@@ -10,6 +10,7 @@ import { getProjectSkills, normalizeSkillName } from '@/utils/skillsMapper';
 
 import { Project, CategoryConfig } from '@/types';
 import { projectCaseStudies } from '@/data/projectCaseStudies';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 import styles from '@/styles/ProjectCard.module.css';
 
@@ -38,6 +39,7 @@ interface ProjectCardProps {
 
 const ProjectCard = ({ project, categoryConfig, accented = false }: ProjectCardProps) => {
   const router = useRouter();
+  const { t } = useLanguage();
   const [bomOpen, setBomOpen] = useState(false);
   const [sortBy, setSortBy] = useState<'name' | 'interface' | 'voltage'>('name');
   const [descriptionOverflows, setDescriptionOverflows] = useState(false);
@@ -88,10 +90,22 @@ const ProjectCard = ({ project, categoryConfig, accented = false }: ProjectCardP
 
   const getLinkLabel = () => {
     if (project.link.includes('github.com')) return 'GitHub';
-    if (project.link.includes('vercel.app')) return 'Live demo';
-    if (project.link.includes('notion.site')) return 'Project page';
-    return 'Project site';
+    if (project.link.includes('vercel.app')) return t('ui.liveDemo');
+    if (project.link.includes('notion.site')) return t('ui.viewProject');
+    return t('ui.projectSite');
   };
+
+  const categoryKey = project.subsection === 'VIGIL_IOT'
+    ? 'projects.category.vigil'
+    : ({
+        HARDWARE_MODULES: 'projects.category.hardware',
+        SOFTWARE_SYSTEMS: 'projects.category.software',
+        MISC_LABS: 'projects.category.misc',
+        COMMUNITY_PROJECT: 'projects.category.community',
+        RAGASTRA_PROJECT: 'projects.category.ragastra',
+        MINI_BUILDS: 'projects.category.miniBuilds',
+        CREATIVE_LAB: 'projects.category.creativeLab',
+      } as const)[project.category];
 
   const getReportIcon = () => {
     if (!project.reportLink) return null;
@@ -152,7 +166,7 @@ const ProjectCard = ({ project, categoryConfig, accented = false }: ProjectCardP
           className={styles.categoryBadge}
           style={{ backgroundColor: categoryConfig.color }}
         >
-          {project.subsection ? project.subsection.replace('_', ' ') : project.category.replace('_', ' ')}
+          {t(categoryKey, {}, project.subsection ? project.subsection.replace('_', ' ') : project.category.replace('_', ' '))}
         </div>
         <h3 className={styles.title} style={{ color: categoryConfig.color }}>
           {project.title}
@@ -162,7 +176,7 @@ const ProjectCard = ({ project, categoryConfig, accented = false }: ProjectCardP
           ref={descriptionRef}
           className={`${styles.description} ${descriptionOverflows ? styles.scrollableDescription : ''}`}
         >
-          {project.description}
+          {t(`project.${project.slug}.description`, {}, project.description)}
         </p>
         
         {/* Video Embed */}
@@ -215,7 +229,7 @@ const ProjectCard = ({ project, categoryConfig, accented = false }: ProjectCardP
                 style={{ color: categoryConfig.color }}
               >
                 <VscCode aria-hidden="true" />
-                <span>Case study</span>
+                <span>{t('ui.caseStudy')}</span>
               </Link>
             )}
             {linkIcon && (
@@ -238,7 +252,7 @@ const ProjectCard = ({ project, categoryConfig, accented = false }: ProjectCardP
                 rel="noopener noreferrer"
                 className={styles.iconLink}
                 style={{ color: categoryConfig.color }}
-                title="Open source repository on GitHub"
+                title={t('ui.viewRepository')}
               >
                 <VscGithubInverted aria-hidden="true" />
                 <span>GitHub</span>
@@ -251,10 +265,10 @@ const ProjectCard = ({ project, categoryConfig, accented = false }: ProjectCardP
                 rel="noopener noreferrer"
                 className={styles.iconLink}
                 style={{ color: categoryConfig.color }}
-                title="Open Streamlit app"
+                title={t('ui.openStreamlit')}
               >
                 <span aria-hidden="true">{streamlitIcon}</span>
-                <span>Streamlit app</span>
+                <span>{t('ui.streamlit', {}, 'Streamlit app')}</span>
               </a>
             )}
             {notebookIcon && (
@@ -264,10 +278,10 @@ const ProjectCard = ({ project, categoryConfig, accented = false }: ProjectCardP
                 rel="noopener noreferrer"
                 className={styles.iconLink}
                 style={{ color: categoryConfig.color }}
-                title="Open Jupyter notebook"
+                title={t('ui.openNotebook')}
               >
                 <span aria-hidden="true">{notebookIcon}</span>
-                <span>Notebook</span>
+                <span>{t('ui.notebook', {}, 'Notebook')}</span>
               </a>
             )}
             {datasetIcon && (
@@ -277,10 +291,10 @@ const ProjectCard = ({ project, categoryConfig, accented = false }: ProjectCardP
                 rel="noopener noreferrer"
                 className={styles.iconLink}
                 style={{ color: categoryConfig.color }}
-                title="Open dataset"
+                title={t('ui.openDataset')}
               >
                 <span aria-hidden="true">{datasetIcon}</span>
-                <span>Dataset</span>
+                <span>{t('ui.dataset', {}, 'Dataset')}</span>
               </a>
             )}
             {reportIcon && (
@@ -290,10 +304,10 @@ const ProjectCard = ({ project, categoryConfig, accented = false }: ProjectCardP
                 rel="noopener noreferrer"
                 className={styles.iconLink}
                 style={{ color: categoryConfig.color }}
-                title="Open technical report"
+                title={t('ui.technicalReport')}
               >
                 <span aria-hidden="true">{reportIcon}</span>
-                <span>Report</span>
+                <span>{t('ui.report', {}, 'Report')}</span>
               </a>
             )}
             {certificateIcon && (
@@ -303,10 +317,11 @@ const ProjectCard = ({ project, categoryConfig, accented = false }: ProjectCardP
                 rel="noopener noreferrer"
                 className={styles.iconLink}
                 style={{ color: categoryConfig.color }}
-                title="Open certificate"
+                title={t('ui.certificate')}
               >
                 <span aria-hidden="true">{certificateIcon}</span>
-                <span>Certificate</span>
+                <span>{t('ui.certificate')}
+                </span>
               </a>
             )}
             {project.projectReference && (
@@ -314,10 +329,10 @@ const ProjectCard = ({ project, categoryConfig, accented = false }: ProjectCardP
                 onClick={handleProjectReference}
                 className={styles.iconLink}
                 style={{ color: categoryConfig.color }}
-                title="View related project in the main projects list"
+                title={t('ui.relatedProject')}
               >
                 <VscCode aria-hidden="true" />
-                <span>Related project</span>
+                <span>{t('ui.relatedProject')}</span>
               </button>
             )}
             {project.components && project.components.length > 0 && (
@@ -325,11 +340,11 @@ const ProjectCard = ({ project, categoryConfig, accented = false }: ProjectCardP
                 onClick={() => setBomOpen(!bomOpen)}
                 className={`${styles.iconLink} ${styles.bomButton}`}
                 style={{ color: categoryConfig.color }}
-                title="View Bill of Materials"
+                title={t('ui.billOfMaterials')}
                 aria-expanded={bomOpen}
               >
                 <VscCircuitBoard aria-hidden="true" />
-                <span>Bill of materials</span>
+                <span>{t('ui.billOfMaterials')}</span>
               </button>
             )}
           </div>
@@ -353,7 +368,7 @@ const ProjectCard = ({ project, categoryConfig, accented = false }: ProjectCardP
         {project.fundedPrototype && (
           <div className={styles.fundedBadge}>
             <span className={styles.fundedBadgeText}>
-              {project.badgeType === 'college' ? 'College Project' : 'Funded Prototype'}
+              {project.badgeType === 'college' ? t('ui.collegeProject') : t('ui.fundedPrototype')}
             </span>
           </div>
         )}

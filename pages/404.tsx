@@ -1,8 +1,10 @@
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import styles from '@/styles/404Page.module.css';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 const Custom404 = () => {
+  const { t } = useLanguage();
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -73,10 +75,8 @@ const Custom404 = () => {
           </div>
 
           <div className={styles.errorCode}>404</div>
-          <h1 className={styles.title}>Page Not Found</h1>
-          <p className={styles.message}>
-            The page you&apos;re looking for doesn&apos;t exist or has been moved.
-          </p>
+          <h1 className={styles.title}>{t('notFound.title')}</h1>
+          <p className={styles.message}>{t('notFound.message')}</p>
 
           <div className={styles.actions}>
             <Link href="/">
@@ -84,7 +84,7 @@ const Custom404 = () => {
                 <span className={styles.shadow}></span>
                 <span className={styles.edge}></span>
                 <div className={styles.front}>
-                  <span>← Back to Home</span>
+                  <span>← {t('notFound.backHome')}</span>
                 </div>
               </button>
             </Link>

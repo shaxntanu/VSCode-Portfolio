@@ -47,6 +47,13 @@
     scrollbar-width: none;
 }
 
+.languagePicker {
+    position: absolute;
+    z-index: 5;
+    top: 14px;
+    right: 20px;
+}
+
 .codeSection {
     position: relative;
     z-index: 2;
@@ -704,6 +711,11 @@
 }
 
 @media (max-width: 768px) {
+    .languagePicker {
+        top: 8px;
+        right: 10px;
+    }
+
     .container {
         padding: 1.5rem;
         gap: 2rem;

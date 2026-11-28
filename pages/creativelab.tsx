@@ -2,8 +2,10 @@ import ProjectCard from '@/components/ProjectCard';
 import { projects, categoryConfig } from '@/data/projects';
 
 import styles from '@/styles/ProjectsPage.module.css';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 const CreativeLabPage = () => {
+  const { t } = useLanguage();
   // Filter only CREATIVE_LAB projects
   const creativeLabProjects = projects.filter(project => project.category === 'CREATIVE_LAB');
   
@@ -15,14 +17,12 @@ const CreativeLabPage = () => {
   return (
     <div className={styles.layout}>
       <h1 className={styles.pageTitle}>creative.lab</h1>
-      <p className={styles.pageSubtitle}>
-        Creative experiments and visual work that sits outside the main engineering categories. This is where technical skills meet artistic exploration—real-time rendering, interactive installations, generative art, and experimental audiovisual projects.
-      </p>
+      <p className={styles.pageSubtitle}>{t('creativeLab.subtitle')}</p>
 
       <div className={styles.categorySection}>
         <div className={styles.categoryHeader}>
           <span className={styles.comment}>{config.title}</span>
-          <span style={{ color: config.color }}>Creative Lab</span>
+          <span style={{ color: config.color }}>{t('projects.category.creativeLab')}</span>
         </div>
         <div className={styles.creativeLabContainer}>
           {creativeLabProjects.map((project) => (

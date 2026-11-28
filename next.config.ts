@@ -17,6 +17,10 @@ const buildTime = new Date().toLocaleTimeString('en-IN', {
 }) + ' IST';
 
 const nextConfig: NextConfig = {
+  i18n: {
+    locales: ['en', 'ja', 'de', 'fr', 'ko', 'zh-CN', 'hi', 'es'],
+    defaultLocale: 'en',
+  },
   env: {
     NEXT_PUBLIC_BUILD_DATE: buildDate,
     NEXT_PUBLIC_BUILD_TIME: buildTime,

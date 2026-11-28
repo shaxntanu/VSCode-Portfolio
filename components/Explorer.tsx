@@ -6,6 +6,7 @@ import { SiMedium } from 'react-icons/si';
 import { motion, AnimatePresence, LayoutGroup } from 'framer-motion';
 import { useFolderContext } from '@/contexts/FolderContext';
 import { rootFile, portfolioFiles, navFolders } from '@/data/navigation';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 import styles from '@/styles/Explorer.module.css';
 
@@ -19,6 +20,7 @@ const Explorer = () => {
     setFolderOpen,
   } = useFolderContext();
   const router = useRouter();
+  const { t } = useLanguage();
 
   const allFoldersExpanded = navFolders.every((folder) => folderStates[folder.id]);
   const allExpanded = portfolioOpen && allFoldersExpanded;
@@ -66,7 +68,7 @@ const Explorer = () => {
       />
       
       <div className={`${styles.explorer} ${mobileMenuOpen ? styles.open : ''}`}>
-      <p className={styles.title}>Explorer</p>
+      <p className={styles.title}>{t('shell.explorer')}</p>
       <div className={styles.scrollableContent}>
         {/* main.cpp at root level */}
         <Link href={rootFile.path} prefetch={true} onClick={(e) => handleNavigation(e, rootFile.path)}>
@@ -89,7 +91,7 @@ const Explorer = () => {
             className={styles.chevron}
             style={portfolioOpen ? { transform: 'rotate(90deg)' } : {}}
           />
-          Portfolio
+          {t('shell.portfolio')}
         </div>
         <AnimatePresence initial={false}>
           {portfolioOpen && (
@@ -130,7 +132,7 @@ const Explorer = () => {
                         className={styles.chevron}
                         style={open ? { transform: 'rotate(90deg)' } : {}}
                       />
-                      <p>{folder.label}</p>
+                      <p>{t(`shell.folder.${folder.id}`, {}, folder.label)}</p>
                     </div>
                     <AnimatePresence initial={false}>
                       {open && (
@@ -187,7 +189,7 @@ const Explorer = () => {
         <button 
           className={styles.expandButton}
           type="button"
-          aria-label={allExpanded ? 'Collapse all navigation folders' : 'Expand all navigation folders'}
+          aria-label={t(allExpanded ? 'shell.collapseFolders' : 'shell.expandFolders')}
           onClick={() => {
             const shouldExpand = !allExpanded;
             setPortfolioOpen(shouldExpand);
@@ -198,7 +200,7 @@ const Explorer = () => {
           <span className={styles.buttonEdge}></span>
           <div className={styles.buttonFront}>
             <span className={styles.buttonText}>
-              {allExpanded ? 'Collapse All' : 'Expand All'}
+              {t(allExpanded ? 'shell.collapseAll' : 'shell.expandAll')}
             </span>
           </div>
         </button>

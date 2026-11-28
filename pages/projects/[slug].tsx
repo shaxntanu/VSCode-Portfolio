@@ -3,6 +3,7 @@ import type { GetStaticPaths, GetStaticProps } from 'next';
 import { VscArrowLeft, VscArrowRight, VscCircuitBoard, VscLinkExternal } from 'react-icons/vsc';
 import { projects, categoryConfig } from '@/data/projects';
 import { projectCaseStudies, type ProjectCaseStudy } from '@/data/projectCaseStudies';
+import { supportedLanguages } from '@/lib/i18n/locales';
 import type { Project } from '@/types';
 
 import styles from '@/styles/ProjectCaseStudy.module.css';
@@ -154,7 +155,9 @@ const ProjectCaseStudyPage = ({ project, caseStudy }: ProjectCaseStudyPageProps)
 };
 
 export const getStaticPaths: GetStaticPaths = async () => ({
-  paths: Object.keys(projectCaseStudies).map((slug) => ({ params: { slug } })),
+  paths: Object.keys(projectCaseStudies).flatMap((slug) =>
+    supportedLanguages.map(({ locale }) => ({ params: { slug }, locale })),
+  ),
   fallback: false,
 });
 

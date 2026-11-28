@@ -4,15 +4,17 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { statusBarItems } from '@/data/statusbar';
 import { getStatusBarMetrics } from '@/data/telemetry';
 import { useUIState } from '@/contexts/UIStateContext';
+import { useLanguage } from '@/contexts/LanguageContext';
+import LanguageSelector from '@/components/LanguageSelector';
 import { MdZoomOutMap } from 'react-icons/md';
 import styles from '@/styles/Bottombar.module.css';
 
 const Bottombar = () => {
   const router = useRouter();
+  const { locale, t } = useLanguage();
   const [currentTheme, setCurrentTheme] = useState('Ayu Dark');
   const [liteMode, setLiteMode] = useState(true);
   const [isLightMode, setIsLightMode] = useState(false);
-  const [buildDate, setBuildDate] = useState('Jun 2026');
   const [showBuildInfo, setShowBuildInfo] = useState(false);
   const { zenMode, setZenMode } = useUIState();
   
@@ -62,26 +64,12 @@ const Bottombar = () => {
     };
   }, []);
 
-  // Update build date dynamically
-  useEffect(() => {
-    const updateBuildDate = () => {
-      const buildDateMeta = document.querySelector('meta[name="build-date"]');
-      if (buildDateMeta) {
-        const date = buildDateMeta.getAttribute('content');
-        if (date) {
-          setBuildDate(`Updated: ${date}`);
-        }
-      }
-    };
-
-    // Check immediately
-    updateBuildDate();
-
-    // Check periodically for updates
-    const interval = setInterval(updateBuildDate, 60000); // Check every minute
-
-    return () => clearInterval(interval);
-  }, []);
+  const deployedAt = new Date(process.env.NEXT_PUBLIC_BUILD_TIMESTAMP ?? '2026-06-01T00:00:00Z');
+  const buildDate = new Intl.DateTimeFormat(locale, { month: 'short', year: 'numeric' }).format(deployedAt);
+  const deploymentDate = new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'long', day: 'numeric' }).format(deployedAt);
+  const deploymentTime = `${new Intl.DateTimeFormat(locale, {
+    hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true, timeZone: 'Asia/Kolkata',
+  }).format(deployedAt)} IST`;
 
   // Rotate telemetry metrics every 3 seconds
   useEffect(() => {
@@ -95,11 +83,33 @@ const Bottombar = () => {
   const leftItems = statusBarItems.filter(item => item.side === 'left').sort((a, b) => a.priority - b.priority);
   const rightItems = statusBarItems.filter(item => item.side === 'right').sort((a, b) => a.priority - b.priority);
 
+  const statusTextKeys: Record<string, string> = {
+    'git-branch': 'status.branch',
+    'build-status': 'status.buildSuccess',
+    framework: 'status.framework',
+    language: 'status.language',
+    encoding: 'status.fileEncoding',
+    indentation: 'status.indentation',
+    status: 'status.online',
+    shortcuts: 'status.keyboardShortcuts',
+  };
+
+  const tooltipKeys: Record<string, string> = {
+    'git-branch': 'status.branch',
+    'build-status': 'status.buildSuccess',
+    framework: 'status.framework',
+    language: 'status.language',
+    encoding: 'status.fileEncoding',
+    indentation: 'status.indentation',
+    status: 'status.online',
+    shortcuts: 'status.keyboardShortcuts',
+  };
+
   const renderItem = (item: typeof statusBarItems[0]) => {
     const content = (
       <>
         {item.icon && <item.icon className={styles.icon} />}
-        <span>{item.text}</span>
+        <span>{statusTextKeys[item.id] ? t(statusTextKeys[item.id], {}, item.text) : item.text}</span>
       </>
     );
 
@@ -110,11 +120,12 @@ const Bottombar = () => {
         <div 
           key={item.id} 
           className={className} 
-          title={item.tooltip}
+          title={t('status.lastUpdatedLabel', {}, item.tooltip)}
+          aria-label={t('status.lastUpdated', { date: buildDate })}
           onClick={() => setShowBuildInfo(true)}
           style={{ cursor: 'pointer' }}
         >
-          <span>{buildDate}</span>
+          <span>{t('status.lastUpdated', { date: buildDate })}</span>
         </div>
       );
     }
@@ -127,7 +138,7 @@ const Bottombar = () => {
           target="_blank"
           rel="noreferrer noopener"
           className={className}
-          title={item.tooltip}
+          title={tooltipKeys[item.id] ? t(tooltipKeys[item.id], {}, item.tooltip) : item.tooltip}
         >
           {content}
         </a>
@@ -135,7 +146,7 @@ const Bottombar = () => {
     }
 
     return (
-      <div key={item.id} className={className} title={item.tooltip}>
+      <div key={item.id} className={className} title={tooltipKeys[item.id] ? t(tooltipKeys[item.id], {}, item.tooltip) : item.tooltip}>
         {content}
       </div>
     );
@@ -152,11 +163,12 @@ const Bottombar = () => {
           <button
             className={`${styles.section} ${styles.modeButton}`}
             onClick={() => setZenMode(!zenMode)}
-            title="Exit Zen Mode"
+            title={t('status.zenExit')}
           >
             <MdZoomOutMap className={styles.icon} />
-            <span>Zen</span>
+            <span>{t('status.zen')}</span>
           </button>
+          <LanguageSelector variant="status" />
           {rightItems.map(renderItem)}
         </div>
       </footer>
@@ -171,7 +183,7 @@ const Bottombar = () => {
           {/* Telemetry metrics with smooth rotation */}
           <div 
             className={`${styles.section} ${styles.telemetry}`}
-            title="Portfolio telemetry - Auto-generated from project data"
+            title={t('status.telemetry')}
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.span
@@ -191,10 +203,10 @@ const Bottombar = () => {
           <button
             className={`${styles.section} ${styles.modeButton} ${zenMode ? styles.active : ''}`}
             onClick={() => setZenMode(!zenMode)}
-            title={zenMode ? 'Exit Zen Mode' : 'Enter Zen Mode (Hides all UI)'}
+            title={t(zenMode ? 'status.zenExit' : 'status.zenEnter')}
           >
             <MdZoomOutMap className={styles.icon} />
-            <span>Zen</span>
+            <span>{t('status.zen')}</span>
           </button>
           <div
             className={`${styles.section} ${styles.priority11}`}
@@ -210,7 +222,7 @@ const Bottombar = () => {
             title="Click to open Settings"
             style={{ cursor: 'pointer' }}
           >
-            <span>[{isLightMode ? 'Light' : 'Dark'}]</span>
+            <span>[{t(isLightMode ? 'status.light' : 'status.dark')}]</span>
           </div>
           <div
             className={`${styles.section} ${styles.priority13}`}
@@ -218,8 +230,9 @@ const Bottombar = () => {
             title="Click to open Settings"
             style={{ cursor: 'pointer' }}
           >
-            <span>[{liteMode ? 'Lite' : 'Full'}]</span>
+            <span>[{t(liteMode ? 'shell.liteShort' : 'shell.fullShort')}]</span>
           </div>
+          <LanguageSelector variant="status" />
           {rightItems.map(renderItem)}
         </div>
       </footer>
@@ -244,53 +257,43 @@ const Bottombar = () => {
               onClick={(e) => e.stopPropagation()}
             >
               <div className={styles.modalHeader}>
-                <h3>Build Information</h3>
+                <h3>{t('status.buildInfo')}</h3>
                 <button
                   className={styles.modalClose}
                   onClick={() => setShowBuildInfo(false)}
-                  aria-label="Close"
+                    aria-label={t('common.close')}
                 >
                   ×
                 </button>
               </div>
               <div className={styles.modalContent}>
                 <div className={styles.buildInfoRow}>
-                  <span className={styles.buildLabel}>Last Updated:</span>
-                  <span className={styles.buildValue}>{buildDate.replace('Updated: ', '')}</span>
+                  <span className={styles.buildLabel}>{t('status.lastUpdatedLabel')}</span>
+                  <span className={styles.buildValue}>{buildDate}</span>
                 </div>
                 <div className={styles.buildInfoRow}>
-                  <span className={styles.buildLabel}>Deployment Date:</span>
+                  <span className={styles.buildLabel}>{t('status.deploymentDate')}</span>
                   <span className={styles.buildValue}>
-                    {process.env.NEXT_PUBLIC_BUILD_DATE || new Date().toLocaleDateString('en-US', {
-                      year: 'numeric',
-                      month: 'long',
-                      day: 'numeric'
-                    })}
+                    {deploymentDate}
                   </span>
                 </div>
                 <div className={styles.buildInfoRow}>
-                  <span className={styles.buildLabel}>Deployment Time (IST):</span>
+                  <span className={styles.buildLabel}>{t('status.deploymentTime')}</span>
                   <span className={styles.buildValue}>
-                    {process.env.NEXT_PUBLIC_BUILD_TIME || new Date().toLocaleTimeString('en-IN', {
-                      hour: '2-digit',
-                      minute: '2-digit',
-                      second: '2-digit',
-                      hour12: true,
-                      timeZone: 'Asia/Kolkata'
-                    }) + ' IST'}
+                    {deploymentTime}
                   </span>
                 </div>
                 <div className={styles.buildInfoRow}>
-                  <span className={styles.buildLabel}>Version:</span>
+                  <span className={styles.buildLabel}>{t('status.version')}</span>
                   <span className={styles.buildValue}>v2.0</span>
                 </div>
                 <div className={styles.buildInfoRow}>
-                  <span className={styles.buildLabel}>Framework:</span>
+                  <span className={styles.buildLabel}>{t('status.frameworkLabel')}</span>
                   <span className={styles.buildValue}>Next.js 15</span>
                 </div>
                 <div className={styles.buildInfoRow}>
-                  <span className={styles.buildLabel}>Status:</span>
-                  <span className={styles.buildValue}>✓ Build Successful</span>
+                  <span className={styles.buildLabel}>{t('status.statusLabel')}</span>
+                  <span className={styles.buildValue}>✓ {t('status.buildSuccess')}</span>
                 </div>
               </div>
             </motion.div>

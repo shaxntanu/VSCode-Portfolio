@@ -2,11 +2,13 @@ import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
 import { Maximize, Minimize } from 'lucide-react';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 import styles from '@/styles/Titlebar.module.css';
 
 const Titlebar = () => {
   const router = useRouter();
+  const { t } = useLanguage();
   const [liteMode, setLiteMode] = useState(true);
   const [currentTheme, setCurrentTheme] = useState('Ayu Dark');
   const [isMaximized, setIsMaximized] = useState(false);
@@ -118,24 +120,24 @@ const Titlebar = () => {
         className={styles.icon}
       />
       <div className={styles.items}>
-        <p onClick={() => handleMenuClick('File')}>File</p>
-        <p onClick={() => handleMenuClick('View')}>View</p>
-        <p onClick={() => handleMenuClick('Go')}>Go</p>
-        <p onClick={() => handleMenuClick('Run')}>Run</p>
-        <p onClick={() => handleMenuClick('Terminal')}>Terminal</p>
-        <p onClick={() => handleMenuClick('Help')}>Help</p>
+        <p onClick={() => handleMenuClick('File')}>{t('shell.menu.file')}</p>
+        <p onClick={() => handleMenuClick('View')}>{t('shell.menu.view')}</p>
+        <p onClick={() => handleMenuClick('Go')}>{t('shell.menu.go')}</p>
+        <p onClick={() => handleMenuClick('Run')}>{t('shell.menu.run')}</p>
+        <p onClick={() => handleMenuClick('Terminal')}>{t('shell.menu.terminal')}</p>
+        <p onClick={() => handleMenuClick('Help')}>{t('shell.menu.help')}</p>
       </div>
       <div className={styles.title}>
         <span className={styles.titleName}>
-          <span className={styles.fullTitleName}>Shantanu - Visual Studio Code</span>
-          <span className={styles.compactTitleName}>Shantanu - VS Code</span>
+          <span className={styles.fullTitleName}>{t('shell.title.full')}</span>
+          <span className={styles.compactTitleName}>{t('shell.title.compact')}</span>
         </span>
         <button
           type="button"
           className={styles.themeIndicator}
           onClick={() => router.push('/settings')}
-          aria-label={`Open settings. Current theme: ${currentTheme}`}
-          title={`Open settings — current theme: ${currentTheme}`}
+          aria-label={t('shell.settingsTheme', { theme: currentTheme })}
+          title={t('shell.settingsTheme', { theme: currentTheme })}
         >
           <span className={styles.fullIndicator}>[{currentTheme}]</span>
           <span className={styles.compactIndicator}>[{compactThemeName[currentTheme] || currentTheme}]</span>
@@ -144,18 +146,18 @@ const Titlebar = () => {
           type="button"
           className={styles.modeIndicator}
           onClick={() => router.push('/settings')}
-          aria-label={`Open settings. Current mode: ${liteMode ? 'Lite Mode' : 'Full Mode'}`}
-          title={`Open settings — current mode: ${liteMode ? 'Lite Mode' : 'Full Mode'}`}
+          aria-label={t('shell.settingsMode', { mode: t(liteMode ? 'shell.liteMode' : 'shell.fullMode') })}
+          title={t('shell.settingsMode', { mode: t(liteMode ? 'shell.liteMode' : 'shell.fullMode') })}
         >
-          <span className={styles.fullIndicator}>[{liteMode ? 'Lite Mode' : 'Full Mode'}]</span>
-          <span className={styles.compactIndicator}>[{liteMode ? 'Lite' : 'Full'}]</span>
+          <span className={styles.fullIndicator}>[{t(liteMode ? 'shell.liteMode' : 'shell.fullMode')}]</span>
+          <span className={styles.compactIndicator}>[{t(liteMode ? 'shell.liteShort' : 'shell.fullShort')}]</span>
         </button>
       </div>
       <div className={styles.windowButtons}>
         <button 
           className={styles.maximize} 
           onClick={handleMaximize}
-          title={isMaximized ? "Exit Fullscreen" : "Enter Fullscreen"}
+          title={t(isMaximized ? 'shell.fullscreen.exit' : 'shell.fullscreen.enter')}
         >
           {isMaximized ? (
             <Minimize size={8} />

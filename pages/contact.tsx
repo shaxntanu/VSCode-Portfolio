@@ -1,13 +1,15 @@
 import ContactCode from '@/components/ContactCode';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 import styles from '@/styles/ContactPage.module.css';
 
 const ContactPage = () => {
+  const { t } = useLanguage();
   return (
     <div className={styles.layout}>
-      <h1 className={styles.pageTitle}>My Socials</h1>
+      <h1 className={styles.pageTitle}>{t('contact.title')}</h1>
       <p className={styles.pageSubtitle}>
-        These are my social media handles where you can find me online, follow my work, and connect with me across different platforms.
+        {t('contact.subtitle')}
       </p>
       <div className={styles.container}>
         <div className={styles.contactContainer}>

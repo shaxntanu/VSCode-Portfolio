@@ -3,8 +3,10 @@ import ThemeInfo from '@/components/ThemeInfo';
 import ThemeSwitch from '@/components/ThemeSwitch';
 
 import styles from '@/styles/SettingsPage.module.css';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 const SettingsPage = () => {
+  const { t } = useLanguage();
   const [liteMode, setLiteMode] = useState(false);
   const [isLightMode, setIsLightMode] = useState(false);
 
@@ -35,27 +37,27 @@ const SettingsPage = () => {
   return (
     <div className={styles.layout}>
       <div className={styles.performanceSection}>
-        <h2 className={styles.sectionTitle}>Performance</h2>
+        <h2 className={styles.sectionTitle}>{t('settings.performance')}</h2>
         <div className={styles.performanceCard}>
           <div className={styles.performanceInfo}>
-            <h3>Lite Mode</h3>
-            <p>Disable animations and effects for better performance</p>
+            <h3>{t('settings.lightMode')}</h3>
+            <p>{t('settings.liteDescription')}</p>
           </div>
           <button
             onClick={toggleLiteMode}
             className={`${styles.toggleButton} ${liteMode ? styles.active : ''}`}
           >
-            {liteMode ? 'Enabled' : 'Disabled'}
+            {t(liteMode ? 'settings.enabled' : 'settings.disabled')}
           </button>
         </div>
       </div>
 
       <div className={styles.themesSection}>
-        <h2 className={styles.sectionTitle}>Themes</h2>
+        <h2 className={styles.sectionTitle}>{t('settings.themes')}</h2>
         <div className={styles.themeToggleContainer}>
           <div className={styles.themeToggleInfo}>
-            <h3>Dark / Light Mode</h3>
-            <p>Toggle between dark and light theme</p>
+            <h3>{t('settings.darkLight')}</h3>
+            <p>{t('settings.toggleTheme')}</p>
           </div>
           <ThemeSwitch />
         </div>
@@ -99,12 +101,12 @@ const SettingsPage = () => {
         </div>
         {isLightMode && (
           <p className={styles.lightModeNotice}>
-            Themes are only available in Dark Mode.
+            {t('settings.themesDarkOnly')}
           </p>
         )}
         {isLightMode && (
           <p className={styles.themeCredit}>
-            Light Mode inspired by{' '}
+            {t('settings.lightModeCredit')}{' '}
             <a 
               href="https://github.com/atom/one-light-ui" 
               target="_blank" 

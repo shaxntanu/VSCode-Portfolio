@@ -2,6 +2,7 @@ import { VscLinkExternal } from 'react-icons/vsc';
 import { SiNotion, SiMedium } from 'react-icons/si';
 import Image from 'next/image';
 import styles from '@/styles/ResearchPage.module.css';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 const papers = [
   {
@@ -52,15 +53,16 @@ const papers = [
 ];
 
 const PublicationsPage = () => {
+  const { t } = useLanguage();
   return (
     <div className={styles.container}>
-      <h1 className={styles.pageTitle}>Publications & Technical Writing</h1>
+      <h1 className={styles.pageTitle}>{t('publications.title')}</h1>
       <p className={styles.pageSubtitle}>
-        Technical documentation, research papers, and engineering articles on my projects and innovations.
+        {t('publications.subtitle')}
       </p>
 
       <div className={styles.section}>
-        <h2 className={styles.sectionTitle}>Technical Reports and Articles</h2>
+        <h2 className={styles.sectionTitle}>{t('publications.reports')}</h2>
         <div className={styles.grid}>
           {papers.map((paper) => (
             <a
@@ -88,11 +90,11 @@ const PublicationsPage = () => {
                 <h3 className={styles.cardTitle}>{paper.title}</h3>
                 <div className={styles.cardMeta}>
                   <span className={styles.cardId}>{paper.id}</span>
-                  <span className={styles.cardType}>{paper.type}</span>
+                  <span className={styles.cardType}>{t(`publications.type.${paper.id}`, {}, paper.type)}</span>
                 </div>
                 <div className={styles.cardFooter}>
                   <span className={styles.cardDate}>{paper.date}</span>
-                  <span className={styles.statusBadge}>{paper.status}</span>
+                  <span className={styles.statusBadge}>{t('publications.published')}</span>
                 </div>
               </div>
               <div className={styles.cardLink}>
@@ -104,9 +106,9 @@ const PublicationsPage = () => {
       </div>
 
       <div className={styles.section}>
-        <h2 className={styles.sectionTitle}>Research Papers</h2>
+        <h2 className={styles.sectionTitle}>{t('publications.research')}</h2>
         <div className={styles.comingSoon}>
-          <p>Coming Soon</p>
+          <p>{t('publications.comingSoon')}</p>
         </div>
       </div>
     </div>

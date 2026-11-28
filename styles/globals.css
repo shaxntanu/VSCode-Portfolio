@@ -5,7 +5,7 @@
 @import "tailwindcss/utilities.css" layer(utilities);
 
 @theme inline {
-    --font-ui: "Source Sans Pro", sans-serif;
+    --font-ui: "Source Sans Pro", "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Malgun Gothic", "Microsoft YaHei", "Nirmala UI", sans-serif;
     --font-code: "JetBrains Mono", monospace;
 }
 
@@ -33,6 +33,7 @@
 
 /* Make all text unselectable */
 body {
+    font-family: "Source Sans Pro", "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Malgun Gothic", "Microsoft YaHei", "Nirmala UI", sans-serif;
     -webkit-user-select: none;
     -moz-user-select: none;
     -ms-user-select: none;

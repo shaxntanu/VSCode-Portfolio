@@ -4,10 +4,12 @@ import ProjectCard from '@/components/ProjectCard';
 import SoftwareInfoPopup from '@/components/SoftwareInfoPopup';
 import LightModeInfoPopup from '@/components/LightModeInfoPopup';
 import { projects, categoryConfig, projectSubsectionConfig, ProjectCategory } from '@/data/projects';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 import styles from '@/styles/ProjectsPage.module.css';
 
 const ProjectsPage = () => {
+  const { t } = useLanguage();
   const [showSoftwareInfo, setShowSoftwareInfo] = useState(false);
   const [showLightModeInfo, setShowLightModeInfo] = useState(false);
   const [isLightMode, setIsLightMode] = useState(false);
@@ -51,12 +53,21 @@ const ProjectsPage = () => {
 
   // Define category order: Hardware first, then Eleven October, then Ragastra, then Software (exclude CREATIVE_LAB)
   const categoryOrder: ProjectCategory[] = ['HARDWARE_MODULES', 'COMMUNITY_PROJECT', 'RAGASTRA_PROJECT', 'SOFTWARE_SYSTEMS', 'MISC_LABS'];
+  const categoryLabels: Record<ProjectCategory, string> = {
+    HARDWARE_MODULES: 'projects.category.hardware',
+    SOFTWARE_SYSTEMS: 'projects.category.software',
+    MISC_LABS: 'projects.category.misc',
+    COMMUNITY_PROJECT: 'projects.category.community',
+    RAGASTRA_PROJECT: 'projects.category.ragastra',
+    MINI_BUILDS: 'projects.category.miniBuilds',
+    CREATIVE_LAB: 'projects.category.creativeLab',
+  };
 
   return (
     <div className={styles.layout}>
       <h1 className={styles.pageTitle}>firmware.ino</h1>
       <p className={styles.pageSubtitle}>
-        A collection of hardware and software projects spanning embedded systems, IoT devices, and intelligent applications. From environmental monitoring stations and navigation systems to AI-powered chatbots and web dashboards, each project represents hands-on engineering work across the full technology stack.
+        {t('projects.subtitle')}
       </p>
 
       {categoryOrder.map((category) => {
@@ -83,31 +94,31 @@ const ProjectsPage = () => {
                   className={styles.categoryLink}
                   style={{ color: config.color }}
                 >
-                  {config.titleHighlight}
+                  {t(categoryLabels[category], {}, config.titleHighlight)}
                 </a>
               ) : (
-                <span style={{ color: config.color }}>{config.titleHighlight}</span>
+                <span style={{ color: config.color }}>{t(categoryLabels[category], {}, config.titleHighlight)}</span>
               )}
               {category === 'SOFTWARE_SYSTEMS' && (
                 <button
                   className={styles.infoButton}
                   onClick={() => setShowSoftwareInfo(true)}
-                  aria-label="Why these projects info"
-                  title="Click for more info"
+                  aria-label={t('projects.softwareInfo')}
+                  title={t('projects.softwareInfo')}
                 >
                   <VscInfo />
-                  <span className={styles.infoText}>Why These Projects?</span>
+                  <span className={styles.infoText}>{t('projects.softwareInfo')}</span>
                 </button>
               )}
               {isLightMode && category === 'SOFTWARE_SYSTEMS' && (
                 <button
                   className={styles.infoButton}
                   onClick={() => setShowLightModeInfo(true)}
-                  aria-label="About Light Mode info"
-                  title="Click for more info"
+                  aria-label={t('projects.lightModeInfo')}
+                  title={t('projects.lightModeInfo')}
                 >
                   <VscInfo />
-                  <span className={styles.infoText}>About Light Mode</span>
+                  <span className={styles.infoText}>{t('projects.lightModeInfo')}</span>
                 </button>
               )}
             </div>

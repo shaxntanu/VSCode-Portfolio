@@ -4,12 +4,14 @@ import { VscChevronLeft, VscChevronRight, VscClose } from 'react-icons/vsc';
 import Tab from '@/components/Tab';
 import { useRecentTabs } from '@/hooks/useRecentTabs';
 import { rootFile } from '@/data/navigation';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 import styles from '@/styles/Tabsbar.module.css';
 
 const Tabsbar = () => {
   const { tabs, closeTab } = useRecentTabs();
   const router = useRouter();
+  const { t } = useLanguage();
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
@@ -83,7 +85,7 @@ const Tabsbar = () => {
         className={`${styles.scrollButton} ${styles.scrollButtonLeft}`}
         onClick={() => scroll('left')}
         disabled={!canScrollLeft}
-        aria-label="Scroll tabs left"
+        aria-label={t('shell.scrollTabsLeft')}
       >
         <VscChevronLeft />
       </button>
@@ -117,7 +119,7 @@ const Tabsbar = () => {
                   e.stopPropagation();
                   closeTab(tab.path);
                 }}
-                aria-label={`Close ${tab.name}`}
+                aria-label={t('shell.closeTab', { file: tab.name })}
               >
                 <VscClose aria-hidden="true" />
               </button>
@@ -134,7 +136,7 @@ const Tabsbar = () => {
         className={`${styles.scrollButton} ${styles.scrollButtonRight}`}
         onClick={() => scroll('right')}
         disabled={!canScrollRight}
-        aria-label="Scroll tabs right"
+        aria-label={t('shell.scrollTabsRight')}
       >
         <VscChevronRight />
       </button>
