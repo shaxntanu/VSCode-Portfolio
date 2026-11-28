@@ -1,0 +1,2954 @@
+{
+  "revision": "87e63673799add3be06a5c0f382339b9599c69e4",
+  "inventoryScope": "Structured public portfolio data only; page-specific experience, certificates, publications and external sources still require review.",
+  "items": [
+    {
+      "category": "project",
+      "id": "blind-stick",
+      "title": "Blind Stick",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "title": "Blind Stick",
+        "description": "Smart mobility aid with obstacle detection and voice alerts.",
+        "logo": "/logos/notion_icon.svg",
+        "link": "https://crocus-zenobia-863.notion.site/Smart-Blind-Stick-Report-2a01ebfe2064802580bcd52932677de4",
+        "slug": "blind-stick",
+        "category": "COMMUNITY_PROJECT",
+        "dateRange": "Jul 2018 - Aug 2018",
+        "year": 2018,
+        "fundedPrototype": true,
+        "badgeType": "funded",
+        "caseStudy": null
+      }
+    },
+    {
+      "category": "project",
+      "id": "marcus-omega",
+      "title": "Marcus Omega",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "title": "Marcus Omega",
+        "description": "A philosophical AI companion with 23 conversation modes, a 10-turn context window, and exportable chats kept only in the browser session.",
+        "logo": "/logos/vercel_icon.svg",
+        "link": "https://glyphthoughts.github.io/Marcus-Landing-Page",
+        "repositoryUrl": "https://github.com/shaxntanu/Marcus",
+        "slug": "marcus-omega",
+        "category": "SOFTWARE_SYSTEMS",
+        "dateRange": "Jul 2025 - Sep 2025",
+        "year": 2025,
+        "caseStudy": null
+      }
+    },
+    {
+      "category": "project",
+      "id": "vs-code-portfolio",
+      "title": "VS Code Portfolio",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "title": "VS Code Portfolio",
+        "description": "Portfolio website styled as VS Code editor.",
+        "logo": "/logos/vscode_icon.svg",
+        "link": "https://vs-code-portfolio-one.vercel.app",
+        "slug": "vs-code-portfolio",
+        "category": "SOFTWARE_SYSTEMS",
+        "dateRange": "Jul 2025 - Present (Regular Maintenance)",
+        "year": 2025,
+        "caseStudy": null
+      }
+    },
+    {
+      "category": "project",
+      "id": "zephyr-station",
+      "title": "Zephyr Station",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "title": "Zephyr Station",
+        "description": "ESP32 smart-room monitor combining temperature, humidity, pressure, and air-quality sensors with an OLED readout, RTC-timestamped SD-card logs, and threshold alerts.",
+        "logo": "/logos/espressif_icon.svg",
+        "link": "https://github.com/shaxntanu/Zephyr-Station",
+        "slug": "zephyr-station",
+        "category": "HARDWARE_MODULES",
+        "dateRange": "Aug 2025 - Nov 2025",
+        "year": 2025,
+        "reportLink": "https://crocus-zenobia-863.notion.site/Zephyr-Station-Technical-Report-de41e9c0afd3444195afbac904fe2edc",
+        "components": [
+          {
+            "name": "ESP32 DevKit V1",
+            "role": "Main Controller & WiFi",
+            "interface": "WiFi/Bluetooth",
+            "voltage": "3.3V/5V",
+            "quantity": 1,
+            "notes": "Dual-core Xtensa processor, built-in WiFi and Bluetooth",
+            "price": "₹300"
+          },
+          {
+            "name": "SSD1306 OLED Display",
+            "role": "Real-time Visualization",
+            "interface": "I2C (0x3C)",
+            "voltage": "3.3V",
+            "quantity": 1,
+            "notes": "0.96\" 128x64 monochrome display on I2C Bus 0",
+            "price": "₹150"
+          },
+          {
+            "name": "BME280",
+            "role": "Environmental Sensor",
+            "interface": "I2C (0x76/0x77)",
+            "voltage": "3.3V",
+            "quantity": 1,
+            "notes": "Temperature, humidity & pressure sensor on I2C Bus 1",
+            "price": "₹200"
+          },
+          {
+            "name": "DS18B20",
+            "role": "Backup Temperature Sensor",
+            "interface": "1-Wire",
+            "voltage": "3.3V-5V",
+            "quantity": 1,
+            "notes": "Waterproof digital temperature sensor with 4.7kΩ pull-up",
+            "price": "₹120"
+          },
+          {
+            "name": "DS3231 RTC Module",
+            "role": "Real-Time Clock",
+            "interface": "I2C",
+            "voltage": "3.3V-5V",
+            "quantity": 1,
+            "notes": "High precision RTC with battery backup on I2C Bus 2",
+            "price": "₹80"
+          },
+          {
+            "name": "MicroSD Card Module",
+            "role": "Data Logging Storage",
+            "interface": "SPI",
+            "voltage": "3.3V-5V",
+            "quantity": 1,
+            "notes": "SD card reader for CSV data logging via SPI interface",
+            "price": "₹50"
+          },
+          {
+            "name": "MQ-135 Gas Sensor",
+            "role": "Air Quality Monitor",
+            "interface": "Analog",
+            "voltage": "5V",
+            "quantity": 1,
+            "notes": "Detects NH3, NOx, alcohol, benzene, smoke, CO2",
+            "price": "₹100"
+          },
+          {
+            "name": "Active Buzzer 5V",
+            "role": "Audio Alerts",
+            "interface": "Digital Output",
+            "voltage": "5V",
+            "quantity": 1,
+            "notes": "Alert buzzer for threshold violations",
+            "price": "₹20"
+          },
+          {
+            "name": "4.7kΩ Resistor",
+            "role": "DS18B20 Pull-up",
+            "interface": "Passive",
+            "voltage": "N/A",
+            "quantity": 1,
+            "notes": "Pull-up resistor for 1-Wire communication",
+            "price": "₹2"
+          },
+          {
+            "name": "Breadboard & Jumper Wires",
+            "role": "Prototyping",
+            "interface": "N/A",
+            "voltage": "N/A",
+            "quantity": 1,
+            "notes": "For circuit connections and testing",
+            "price": "₹80"
+          },
+          {
+            "name": "5V 2A USB Power Supply",
+            "role": "System Power",
+            "interface": "USB",
+            "voltage": "5V",
+            "quantity": 1,
+            "notes": "Powers ESP32 and all peripherals",
+            "price": "₹100"
+          }
+        ],
+        "architecture": "ESP32 → [I2C Bus 0: OLED] → [I2C Bus 1: BME280] → [I2C Bus 2: RTC] → [SPI: SD Card] → [1-Wire: DS18B20] → [Analog: MQ-135] → [Digital: Buzzer] → WiFi Cloud Upload",
+        "totalCost": "₹1,202",
+        "caseStudy": {
+          "overview": "Zephyr Station is an ESP32 indoor monitor combining environmental sensors, OLED feedback, RTC timestamping, SD-card CSV logging, and buzzer alerts. Its initialization logic keeps the monitor running when an individual sensor is unavailable.",
+          "designSections": [
+            {
+              "title": "Environmental sensing",
+              "description": "The BME280 measures temperature, humidity, and pressure. A DS18B20 is listed as a backup temperature sensor, while an MQ-135 monitors air-quality gases."
+            },
+            {
+              "title": "Local records and feedback",
+              "description": "A DS3231 real-time clock and MicroSD module support timestamped CSV logging. An SSD1306 OLED provides a local readout, and an active buzzer is listed for threshold alerts."
+            },
+            {
+              "title": "Peripheral integration",
+              "description": "The documented design assigns the OLED, BME280, and RTC to separate I²C buses, with SPI for the SD card, 1-Wire for the DS18B20, analog input for the MQ-135, and a digital output for the buzzer."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "project",
+      "id": "vigil-fuse",
+      "title": "FUSE — Firmware & Unified Security Engine",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "title": "FUSE — Firmware & Unified Security Engine",
+        "description": "Python CLI for analyzing embedded and IoT repositories. Scans selected source, configuration, and build metadata for security signals, then reports evidence and coverage in text, JSON, and SARIF, with optional dependency and firmware analyzers.",
+        "logo": "/logos/python_icon.svg",
+        "link": "https://vigil-fuse.vercel.app",
+        "repositoryUrl": "https://github.com/VIGIL-IoT/VIGIL-FUSE",
+        "slug": "vigil-fuse",
+        "category": "HARDWARE_MODULES",
+        "subsection": "VIGIL_IOT",
+        "dateRange": "Oct 2026 - Present",
+        "year": 2026,
+        "caseStudy": null
+      }
+    },
+    {
+      "category": "project",
+      "id": "vigil-spectra-32",
+      "title": "SPECTRA-32",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "title": "SPECTRA-32",
+        "description": "ESP32 security research testbed pairing a Streamlit scenario console with a separate Python node simulator and an ESP-IDF reference port for future hardware validation.",
+        "logo": [
+          "/logos/espressif_icon.svg",
+          "/logos/python_icon.svg"
+        ],
+        "link": "#",
+        "repositoryUrl": "https://github.com/VIGIL-IoT/VIGIL-Spectra-32",
+        "streamlitLink": "https://vigil-spectra-32.streamlit.app",
+        "slug": "vigil-spectra-32",
+        "category": "HARDWARE_MODULES",
+        "subsection": "VIGIL_IOT",
+        "dateRange": "Sep 2026 - Nov 2026",
+        "year": 2026,
+        "caseStudy": null
+      }
+    },
+    {
+      "category": "project",
+      "id": "vigil-aether",
+      "title": "Aether",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "title": "Aether",
+        "description": "Portable 2.4 GHz RF learning platform built around an ESP32 and dual NRF24L01+ radios. It supports controlled frequency-hopping, protocol-coexistence, and signal-propagation experiments, with custom hardware and documentation.",
+        "logo": "/logos/espressif_icon.svg",
+        "link": "https://aether-nrf-sim.vercel.app",
+        "repositoryUrl": "https://github.com/VIGIL-IoT/Aether",
+        "slug": "vigil-aether",
+        "category": "HARDWARE_MODULES",
+        "subsection": "VIGIL_IOT",
+        "dateRange": "May 2026 - Jul 2026",
+        "year": 2026,
+        "caseStudy": null
+      }
+    },
+    {
+      "category": "project",
+      "id": "jolt-locator",
+      "title": "Jolt Locator",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "title": "Jolt Locator",
+        "description": "ESP32 GPS-and-compass prototype that displays coordinates and heading on an OLED and guides users toward a configured Jolt store location; the project also includes its first KiCad PCB design.",
+        "logo": "/logos/espressif_icon.svg",
+        "link": "https://github.com/ElevenOctober/Jolt-Locator",
+        "slug": "jolt-locator",
+        "category": "COMMUNITY_PROJECT",
+        "dateRange": "Nov 2025 - Dec 2025",
+        "year": 2025,
+        "reportLink": "https://crocus-zenobia-863.notion.site/Jolt-Locator-Technical-Report-2d61ebfe20648069a6e1c0589107c909?pvs=73",
+        "components": [
+          {
+            "name": "ESP32 DevKit V1",
+            "role": "Main Controller",
+            "interface": "WiFi/Bluetooth",
+            "voltage": "3.3V/5V",
+            "quantity": 1,
+            "notes": "Dual-core processor with WiFi/Bluetooth",
+            "price": "₹475"
+          },
+          {
+            "name": "NEO-6M GPS Module",
+            "role": "GPS Tracking",
+            "interface": "UART2",
+            "voltage": "3.3V-5V",
+            "quantity": 1,
+            "notes": "GPS receiver on GPIO 16/17",
+            "price": "₹760"
+          },
+          {
+            "name": "QMC5883L Magnetometer",
+            "role": "Digital Compass",
+            "interface": "I2C",
+            "voltage": "3.3V",
+            "quantity": 1,
+            "notes": "3-axis magnetic sensor for heading",
+            "price": "₹238"
+          },
+          {
+            "name": "SSD1306 OLED Display",
+            "role": "Real-time Visualization",
+            "interface": "I2C",
+            "voltage": "3.3V",
+            "quantity": 1,
+            "notes": "0.96\" 128x64 monochrome display",
+            "price": "₹380"
+          },
+          {
+            "name": "RGB LED (Common Cathode)",
+            "role": "Status Indicator",
+            "interface": "Digital Output",
+            "voltage": "3.3V",
+            "quantity": 1,
+            "notes": "GPS lock & movement status on GPIO 25/26/27",
+            "price": "₹48"
+          },
+          {
+            "name": "6mm Tactile Buttons",
+            "role": "User Input",
+            "interface": "Digital Input",
+            "voltage": "3.3V",
+            "quantity": 2,
+            "notes": "Mode switch & calibration on GPIO 32/33",
+            "price": "₹19"
+          },
+          {
+            "name": "330Ω Resistor",
+            "role": "LED Current Limiting",
+            "interface": "Passive",
+            "voltage": "N/A",
+            "quantity": 3,
+            "notes": "For RGB LED protection",
+            "price": "₹10"
+          },
+          {
+            "name": "4.7kΩ Resistor",
+            "role": "I2C Pull-up",
+            "interface": "Passive",
+            "voltage": "N/A",
+            "quantity": 2,
+            "notes": "Pull-up resistors for I2C bus",
+            "price": "₹5"
+          },
+          {
+            "name": "100nF Capacitor",
+            "role": "Decoupling",
+            "interface": "Passive",
+            "voltage": "N/A",
+            "quantity": 3,
+            "notes": "Power supply filtering",
+            "price": "₹10"
+          },
+          {
+            "name": "10µF Capacitor",
+            "role": "Power Filtering",
+            "interface": "Passive",
+            "voltage": "16V",
+            "quantity": 1,
+            "notes": "Main power supply smoothing",
+            "price": "₹5"
+          },
+          {
+            "name": "Breadboard & Wires",
+            "role": "Prototyping",
+            "interface": "N/A",
+            "voltage": "N/A",
+            "quantity": 1,
+            "notes": "For circuit connections",
+            "price": "₹475"
+          }
+        ],
+        "architecture": "ESP32 → [UART2: NEO-6M GPS] → [I2C: QMC5883L + OLED] → [GPIO: RGB LED + Buttons] → Display coordinates & heading",
+        "totalCost": "₹2,470",
+        "caseStudy": {
+          "overview": "Jolt Locator is an ESP32 GPS-and-compass prototype that displays coordinates and heading on an OLED and guides users toward a configured Jolt store location.",
+          "designSections": [
+            {
+              "title": "Position and heading",
+              "description": "A NEO-6M GPS receiver supplies location over UART2, while a QMC5883L magnetometer supplies compass heading over I²C."
+            },
+            {
+              "title": "On-device guidance",
+              "description": "The SSD1306 OLED is used to display coordinates and heading. An RGB LED indicates GPS lock and movement status, according to the component notes."
+            },
+            {
+              "title": "Physical controls",
+              "description": "One tactile button starts navigation and another stops it. The GPS, compass, OLED, status LED, and buttons connect directly to the ESP32."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "project",
+      "id": "the-ruin-machine",
+      "title": "The Ruin Machine",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "title": "The Ruin Machine",
+        "description": "ESP32 gambling simulator using hardware-generated randomness to compare Martingale and flat betting, track bankroll and win statistics, and demonstrate house-edge probability on an OLED.",
+        "logo": "/logos/espressif_icon.svg",
+        "link": "https://github.com/ElevenOctober/The-Ruin-Machine",
+        "slug": "the-ruin-machine",
+        "category": "COMMUNITY_PROJECT",
+        "dateRange": "Dec 2025 - Jan 2026",
+        "year": 2025,
+        "reportLink": "https://crocus-zenobia-863.notion.site/The-Ruin-Machine-Technical-Report-2dc1ebfe2064806a9625f49a9871aaf3?pvs=73",
+        "components": [
+          {
+            "name": "ESP32 DevKit V1",
+            "role": "Main Controller & RNG",
+            "interface": "WiFi/Bluetooth",
+            "voltage": "3.3V/5V",
+            "quantity": 1,
+            "notes": "Hardware random number generator for true randomness",
+            "price": "₹475"
+          },
+          {
+            "name": "SSD1306 OLED Display",
+            "role": "Real-time Visualization",
+            "interface": "I2C (0x3C)",
+            "voltage": "3.3V",
+            "quantity": 1,
+            "notes": "0.96\" 128x64 display on GPIO 21/22",
+            "price": "₹380"
+          },
+          {
+            "name": "Active Buzzer 5V",
+            "role": "Audio Feedback",
+            "interface": "Digital Output",
+            "voltage": "5V",
+            "quantity": 1,
+            "notes": "Win/loss alerts on GPIO 4",
+            "price": "₹48"
+          },
+          {
+            "name": "6mm Tactile Buttons",
+            "role": "User Input",
+            "interface": "Digital Input",
+            "voltage": "3.3V",
+            "quantity": 2,
+            "notes": "BET button (GPIO 13) & MODE button (GPIO 12)",
+            "price": "₹19"
+          },
+          {
+            "name": "10kΩ Resistor",
+            "role": "Button Pull-up",
+            "interface": "Passive",
+            "voltage": "N/A",
+            "quantity": 2,
+            "notes": "Optional external pull-ups for buttons",
+            "price": "₹5"
+          },
+          {
+            "name": "Breadboard & Wires",
+            "role": "Prototyping",
+            "interface": "N/A",
+            "voltage": "N/A",
+            "quantity": 1,
+            "notes": "For circuit connections",
+            "price": "₹285"
+          }
+        ],
+        "architecture": "ESP32 [Hardware RNG] → [I2C: OLED] → [GPIO: Buzzer + Buttons] → Gambling simulation & statistics display",
+        "totalCost": "₹1,237",
+        "caseStudy": null
+      }
+    },
+    {
+      "category": "project",
+      "id": "electromagnet-controller",
+      "title": "Electromagnet Controller",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "title": "Electromagnet Controller",
+        "description": "Arduino Uno and CNC Shield V3 firmware pulses two stepper motors together to wind an electromagnet coil, with pulse timing controlling the winding speed.",
+        "logo": "/logos/arduino_icon.svg",
+        "link": "https://github.com/ElevenOctober/Arduino-Electromagnet-Turns-Controller",
+        "slug": "electromagnet-controller",
+        "category": "RAGASTRA_PROJECT",
+        "dateRange": "Jan 2026 - Feb 2026",
+        "year": 2026,
+        "components": [
+          {
+            "name": "Arduino UNO",
+            "role": "Main Controller",
+            "interface": "USB",
+            "voltage": "5V",
+            "quantity": 1,
+            "notes": "Controls stepper motor drivers",
+            "price": "₹1,900"
+          },
+          {
+            "name": "CNC Shield V3",
+            "role": "Stepper Driver Interface",
+            "interface": "Digital I/O",
+            "voltage": "12V-24V",
+            "quantity": 1,
+            "notes": "Shields for easy stepper connection",
+            "price": "₹475"
+          },
+          {
+            "name": "A4988/DRV8825 Stepper Drivers",
+            "role": "Motor Control",
+            "interface": "Step/Dir",
+            "voltage": "12V-24V",
+            "quantity": 2,
+            "notes": "X-axis and Y-axis motor drivers",
+            "price": "₹380"
+          },
+          {
+            "name": "Stepper Motors",
+            "role": "Winding Mechanism",
+            "interface": "4-wire",
+            "voltage": "12V",
+            "quantity": 2,
+            "notes": "Synchronous rotation for even coil winding",
+            "price": "₹1,900"
+          },
+          {
+            "name": "Power Supply 12V-24V",
+            "role": "Motor Power",
+            "interface": "DC",
+            "voltage": "12V-24V",
+            "quantity": 1,
+            "notes": "Powers stepper drivers and motors",
+            "price": "₹1,425"
+          }
+        ],
+        "architecture": "Arduino UNO → [CNC Shield V3] → [Step/Dir: A4988 Drivers] → [Stepper Motors X & Y] → Synchronous coil winding",
+        "totalCost": "₹6,080",
+        "fundedPrototype": true,
+        "badgeType": "funded",
+        "caseStudy": null
+      }
+    },
+    {
+      "category": "project",
+      "id": "inductance-meter",
+      "title": "Inductance Meter",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "title": "Inductance Meter",
+        "description": "ESP8266 meter samples an RL circuit step response, estimates its time constant and total resistance, then calculates coil inductance and displays the readings on an SSD1306 OLED.",
+        "logo": "/logos/espressif_icon.svg",
+        "link": "https://github.com/ElevenOctober/esp8266-inductance-meter",
+        "slug": "inductance-meter",
+        "category": "RAGASTRA_PROJECT",
+        "dateRange": "Jan 2026 - Jan 2026",
+        "year": 2026,
+        "components": [
+          {
+            "name": "ESP8266 NodeMCU",
+            "role": "Main Controller & ADC",
+            "interface": "WiFi",
+            "voltage": "3.3V",
+            "quantity": 1,
+            "notes": "Measures time constant via analog pin A0",
+            "price": "₹380"
+          },
+          {
+            "name": "SSD1306 OLED Display",
+            "role": "Real-time Display",
+            "interface": "I2C",
+            "voltage": "3.3V",
+            "quantity": 1,
+            "notes": "128x64 display on GPIO4/5 (D2/D1)",
+            "price": "₹380"
+          },
+          {
+            "name": "10kΩ Potentiometer",
+            "role": "Variable Resistance",
+            "interface": "Analog",
+            "voltage": "N/A",
+            "quantity": 1,
+            "notes": "Adjusts total resistance for measurement",
+            "price": "₹48"
+          },
+          {
+            "name": "330Ω Fixed Resistor",
+            "role": "Known Resistance",
+            "interface": "Passive",
+            "voltage": "N/A",
+            "quantity": 1,
+            "notes": "Series resistance with potentiometer",
+            "price": "₹5"
+          },
+          {
+            "name": "0.1µF Capacitor",
+            "role": "ADC Smoothing",
+            "interface": "Passive",
+            "voltage": "16V",
+            "quantity": 1,
+            "notes": "Stabilizes analog readings on A0",
+            "price": "₹5"
+          },
+          {
+            "name": "Air-core Inductor (Test coil)",
+            "role": "Device Under Test",
+            "interface": "Passive",
+            "voltage": "N/A",
+            "quantity": 1,
+            "notes": "Coil being measured",
+            "price": "Variable"
+          },
+          {
+            "name": "Breadboard & Wires",
+            "role": "Prototyping",
+            "interface": "N/A",
+            "voltage": "N/A",
+            "quantity": 1,
+            "notes": "For circuit connections",
+            "price": "₹285"
+          }
+        ],
+        "architecture": "ESP8266 [GPIO D5] → [Fixed Resistor + Potentiometer] → [Inductor] → GND; A0 measures voltage rise → Calculate τ → Display L = R×τ",
+        "totalCost": "₹1,103",
+        "caseStudy": null
+      }
+    },
+    {
+      "category": "project",
+      "id": "servo-light-switch",
+      "title": "Servo Light Switch",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "title": "Servo Light Switch",
+        "description": "ESP8266 receives serial commands from an HC-06 Bluetooth link and moves two servos to toggle wall switches, returning each arm to its center position after a command.",
+        "logo": "/logos/espressif_icon.svg",
+        "link": "https://github.com/ElevenOctober/Servo-Light-Switch-Control-ESP8266-and-HC06",
+        "slug": "servo-light-switch",
+        "category": "COMMUNITY_PROJECT",
+        "dateRange": "Jan 2026 - Jan 2026",
+        "year": 2026,
+        "components": [
+          {
+            "name": "ESP8266 NodeMCU",
+            "role": "Main Controller",
+            "interface": "WiFi/UART",
+            "voltage": "3.3V",
+            "quantity": 1,
+            "notes": "Receives Bluetooth commands and controls servos",
+            "price": "₹380"
+          },
+          {
+            "name": "HC-06 Bluetooth Module",
+            "role": "Wireless Communication",
+            "interface": "UART",
+            "voltage": "3.3V",
+            "quantity": 1,
+            "notes": "Bluetooth serial interface for remote control",
+            "price": "₹285"
+          },
+          {
+            "name": "SG90/MG90S Servo Motors",
+            "role": "Switch Actuation",
+            "interface": "PWM",
+            "voltage": "5V",
+            "quantity": 2,
+            "notes": "Physical switch togglers on GPIO14/12 (D5/D6)",
+            "price": "₹380"
+          },
+          {
+            "name": "5V External Power Supply",
+            "role": "Servo Power",
+            "interface": "DC",
+            "voltage": "5V",
+            "quantity": 1,
+            "notes": "Powers servos independently from ESP",
+            "price": "₹475"
+          },
+          {
+            "name": "Breadboard & Wires",
+            "role": "Prototyping",
+            "interface": "N/A",
+            "voltage": "N/A",
+            "quantity": 1,
+            "notes": "For circuit connections",
+            "price": "₹285"
+          }
+        ],
+        "architecture": "Bluetooth App → [HC-06] → [UART: ESP8266] → [PWM GPIO14/12: Servos] → Physical switch toggle",
+        "totalCost": "₹1,805",
+        "caseStudy": null
+      }
+    },
+    {
+      "category": "project",
+      "id": "rfid-attendance-system",
+      "title": "RFID Attendance System",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "title": "RFID Attendance System",
+        "description": "Two-board attendance logger: an Arduino Nano reads RFID cards and RTC timestamps, while an ESP32 manages registration and duplicate checks, OLED/LED/buzzer feedback, and CSV records on an SD card.",
+        "logo": [
+          "/logos/arduino_icon.svg",
+          "/logos/espressif_icon.svg"
+        ],
+        "link": "https://github.com/ElevenOctober/RFID-Attendance-System",
+        "slug": "rfid-attendance-system",
+        "category": "COMMUNITY_PROJECT",
+        "dateRange": "Jan 2026 - Feb 2026",
+        "year": 2026,
+        "components": [
+          {
+            "name": "Arduino Nano",
+            "role": "RFID & RTC Handler",
+            "interface": "UART/I2C/SPI",
+            "voltage": "5V",
+            "quantity": 1,
+            "notes": "Handles RFID reading and timekeeping",
+            "price": "₹950"
+          },
+          {
+            "name": "ESP32 Development Board",
+            "role": "Display & Storage Logic",
+            "interface": "UART/I2C/SPI",
+            "voltage": "3.3V/5V",
+            "quantity": 1,
+            "notes": "Manages OLED, SD card, and attendance logic",
+            "price": "₹475"
+          },
+          {
+            "name": "MFRC522 RFID Reader",
+            "role": "Card Scanner",
+            "interface": "SPI",
+            "voltage": "3.3V",
+            "quantity": 1,
+            "notes": "Reads RFID cards on Arduino SPI pins",
+            "price": "₹285"
+          },
+          {
+            "name": "DS3231 RTC Module",
+            "role": "Real-Time Clock",
+            "interface": "I2C",
+            "voltage": "5V",
+            "quantity": 1,
+            "notes": "Accurate timestamps with battery backup",
+            "price": "₹190"
+          },
+          {
+            "name": "SSD1306 OLED Display",
+            "role": "Visual Feedback",
+            "interface": "I2C",
+            "voltage": "3.3V",
+            "quantity": 1,
+            "notes": "128x64 display on ESP32 GPIO21/22",
+            "price": "₹380"
+          },
+          {
+            "name": "SD Card Module",
+            "role": "Data Storage",
+            "interface": "SPI",
+            "voltage": "3.3V-5V",
+            "quantity": 1,
+            "notes": "Stores student and attendance CSV files",
+            "price": "₹190"
+          },
+          {
+            "name": "RGB LED (Common Cathode)",
+            "role": "Status Indicator",
+            "interface": "Digital Output",
+            "voltage": "3.3V",
+            "quantity": 1,
+            "notes": "Visual feedback on ESP32 GPIO25/26/27",
+            "price": "₹48"
+          },
+          {
+            "name": "Active Buzzer",
+            "role": "Audio Feedback",
+            "interface": "Digital Output",
+            "voltage": "5V",
+            "quantity": 1,
+            "notes": "Attendance confirmation on ESP32 GPIO33",
+            "price": "₹48"
+          },
+          {
+            "name": "6mm Tactile Button",
+            "role": "User Input",
+            "interface": "Digital Input",
+            "voltage": "3.3V",
+            "quantity": 1,
+            "notes": "Add user & reset functions on ESP32 GPIO14",
+            "price": "₹10"
+          },
+          {
+            "name": "Resistors (330Ω, 10kΩ)",
+            "role": "Current Limiting & Pull-ups",
+            "interface": "Passive",
+            "voltage": "N/A",
+            "quantity": 5,
+            "notes": "For LED protection and button pull-ups",
+            "price": "₹19"
+          },
+          {
+            "name": "Breadboard & Wires",
+            "role": "Prototyping",
+            "interface": "N/A",
+            "voltage": "N/A",
+            "quantity": 1,
+            "notes": "For circuit connections",
+            "price": "₹475"
+          },
+          {
+            "name": "RFID Cards",
+            "role": "Student IDs",
+            "interface": "13.56MHz",
+            "voltage": "N/A",
+            "quantity": 10,
+            "notes": "For attendance tracking",
+            "price": "₹475"
+          },
+          {
+            "name": "MicroSD Card",
+            "role": "Storage Medium",
+            "interface": "FAT32",
+            "voltage": "N/A",
+            "quantity": 1,
+            "notes": "Stores CSV data files",
+            "price": "₹285"
+          }
+        ],
+        "architecture": "Arduino Nano [MFRC522 RFID + DS3231 RTC] → [UART: ESP32] → [I2C: OLED] → [SPI: SD Card] → [GPIO: RGB LED + Buzzer + Button] → Attendance logging",
+        "totalCost": "₹3,829",
+        "caseStudy": null
+      }
+    },
+    {
+      "category": "project",
+      "id": "shape-detection-system",
+      "title": "Shape Detection System",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "title": "Shape Detection System",
+        "description": "Six Python image-analysis exercises using OpenCV: contour-based geometric shape classification plus image analyses for cookies, cones, trees, and smartwatch displays using thresholding, color segmentation, and circle detection.",
+        "logo": [
+          "/logos/python_icon.svg",
+          "/logos/jupyter_icon.svg"
+        ],
+        "link": "https://github.com/shaxntanu/Geometrical-Shape-Detection-and-Recognition-using-Python-in-Image-Processing-ELC-TIET-2029-ECE",
+        "slug": "shape-detection-system",
+        "category": "SOFTWARE_SYSTEMS",
+        "dateRange": "Feb 2026 - Feb 2026",
+        "year": 2026,
+        "fundedPrototype": true,
+        "badgeType": "college",
+        "certificateLink": "https://drive.google.com/file/d/1REfRVbNwPe1F2IFPOBTny1fCYRTbOdnq/view?usp=sharing",
+        "caseStudy": null
+      }
+    },
+    {
+      "category": "project",
+      "id": "android-studio-apps",
+      "title": "Android Studio Apps Collection",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "title": "Android Studio Apps Collection",
+        "description": "Year 1 college event project containing two Android Studio apps: EncoderDecoderApp and a Twitter-style social app.",
+        "logo": "/logos/android_icon.svg",
+        "link": "https://github.com/shaxntanu/Android-Studio-Apps_Shantanu",
+        "slug": "android-studio-apps",
+        "category": "SOFTWARE_SYSTEMS",
+        "dateRange": "Year 1 - College Event Project",
+        "year": 2026,
+        "fundedPrototype": true,
+        "badgeType": "college",
+        "caseStudy": null
+      }
+    },
+    {
+      "category": "project",
+      "id": "energy-consumption-analysis",
+      "title": "Energy Consumption Pattern Analysis",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "title": "Energy Consumption Pattern Analysis",
+        "description": "Python research pipeline for shape-first segmentation of synthetic household load profiles: engineers 51 scale-invariant behavior features, applies PCA and stability-informed K-means, and includes validation, explainability, and interactive dashboards.",
+        "logo": "/logos/claude_icon.svg",
+        "link": "https://github.com/shaxntanu/Energy-Consumption-Pattern-Analysis-using-PCA-and-K-Means",
+        "streamlitLink": "https://energy-pattern-analysis.streamlit.app/",
+        "notebookLink": "https://www.kaggle.com/code/shaxntanu/energy-consumption-pattern-analysis-pca-k-means",
+        "datasetLink": "https://www.kaggle.com/datasets/shaxntanu/energy-consumption-pattern-analysis-dataset",
+        "slug": "energy-consumption-analysis",
+        "category": "SOFTWARE_SYSTEMS",
+        "dateRange": "Year 2 - AI/ML Mini Project",
+        "year": 2026,
+        "fundedPrototype": true,
+        "badgeType": "college",
+        "caseStudy": null
+      }
+    },
+    {
+      "category": "project",
+      "id": "roleforge",
+      "title": "RoleForge",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "title": "RoleForge",
+        "description": "TypeScript career-preparation CLI and skill that analyzes repositories for sourced candidate evidence, matches that evidence to job requirements, and prepares tailored resumes and CVs with validation and human review.",
+        "logo": "/logos/claude_icon.svg",
+        "link": "https://github.com/shaxntanu/roleforge",
+        "slug": "roleforge",
+        "category": "SOFTWARE_SYSTEMS",
+        "dateRange": "Sep 2026 - Present",
+        "year": 2026,
+        "caseStudy": null
+      }
+    },
+    {
+      "category": "project",
+      "id": "unicode-clean",
+      "title": "Unicode Clean",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "title": "Unicode Clean",
+        "description": "Dependency-free Python text sanitizer, browser app, and Codex skill for conservative Unicode and whitespace cleanup. It preserves common Markdown code and URL spans, records its changes, and flags meaning-sensitive edits for human review.",
+        "logo": "/logos/python_icon.svg",
+        "link": "https://unicodeclean.vercel.app",
+        "repositoryUrl": "https://github.com/shaxntanu/unicodeClean",
+        "slug": "unicode-clean",
+        "category": "SOFTWARE_SYSTEMS",
+        "dateRange": "Oct 2026 - Present",
+        "year": 2026,
+        "caseStudy": null
+      }
+    },
+    {
+      "category": "project",
+      "id": "vanta-morph",
+      "title": "Vanta-Morph",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "title": "Vanta-Morph",
+        "description": "Browser-based image-to-particle art editor with depth-aware WebGL motion effects. Tune depth and movement, then export an embeddable particle-cloud element or standalone HTML; image processing stays local in the browser.",
+        "logo": "/logos/js_icon.svg",
+        "link": "https://vanta-morph-beta.vercel.app",
+        "repositoryUrl": "https://github.com/shaxntanu/vantaMorph",
+        "slug": "vanta-morph",
+        "category": "SOFTWARE_SYSTEMS",
+        "dateRange": "Nov 2026 - Present",
+        "year": 2026,
+        "caseStudy": null
+      }
+    },
+    {
+      "category": "project",
+      "id": "computer-always-awake",
+      "title": "Computer Always Awake",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "title": "Computer Always Awake",
+        "description": "Small PowerShell utility that keeps a Windows PC awake by briefly moving the mouse cursor every ten seconds; stop it with Ctrl+C.",
+        "logo": "/logos/bash_icon.svg",
+        "link": "https://github.com/shaxntanu/Computer-Always-Awake",
+        "slug": "computer-always-awake",
+        "category": "MINI_BUILDS",
+        "miniBuildType": "SOFTWARE",
+        "dateRange": "Utility Script",
+        "year": 2026,
+        "caseStudy": null
+      }
+    },
+    {
+      "category": "project",
+      "id": "arduino-nano-mini-projects",
+      "title": "Arduino Nano Mini Projects",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "title": "Arduino Nano Mini Projects",
+        "description": "Two Arduino Nano starter sketches: an SSD1306 I²C OLED text display and an RGB LED color-cycling demo using PWM.",
+        "logo": "/logos/arduino_icon.svg",
+        "link": "https://github.com/shaxntanu/Arduino-NANO-Mini-Projects",
+        "slug": "arduino-nano-mini-projects",
+        "category": "MINI_BUILDS",
+        "miniBuildType": "ELECTRONICS",
+        "dateRange": "Learning Projects",
+        "year": 2026,
+        "caseStudy": null
+      }
+    },
+    {
+      "category": "project",
+      "id": "quark-esp32-c3-monitor",
+      "title": "QUARK",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "title": "QUARK",
+        "description": "ESP32-C3 desk display for Codex token usage, quotas, and live PC telemetry. A Windows Python companion reads system stats and sends updates to its 128×64 OLED over USB serial.",
+        "logo": "/logos/espressif_icon.svg",
+        "link": "https://github.com/ElevenOctober/quark",
+        "slug": "quark-esp32-c3-monitor",
+        "category": "COMMUNITY_PROJECT",
+        "dateRange": "ESP32-C3 Embedded Build",
+        "year": 2026,
+        "caseStudy": null
+      }
+    },
+    {
+      "category": "project",
+      "id": "electromagnet-turns-controller-mini",
+      "title": "Arduino Electromagnet Turns Controller",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "title": "Arduino Electromagnet Turns Controller",
+        "description": "Arduino Uno and CNC Shield V3 firmware pulses two stepper motors together to wind an electromagnet coil, with pulse timing controlling the winding speed.",
+        "logo": "/logos/arduino_icon.svg",
+        "link": "https://github.com/ElevenOctober/Arduino-Electromagnet-Turns-Controller",
+        "slug": "electromagnet-turns-controller-mini",
+        "category": "MINI_BUILDS",
+        "miniBuildType": "ELECTRONICS",
+        "dateRange": "Eleven October",
+        "year": 2026,
+        "caseStudy": null
+      }
+    },
+    {
+      "category": "project",
+      "id": "servo-light-switch-mini",
+      "title": "Servo Light Switch Control",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "title": "Servo Light Switch Control",
+        "description": "ESP8266 receives serial commands from an HC-06 Bluetooth link and moves two servos to toggle wall switches, returning each arm to its center position after a command.",
+        "logo": "/logos/espressif_icon.svg",
+        "link": "https://github.com/ElevenOctober/Servo-Light-Switch-Control-ESP8266-and-HC06",
+        "slug": "servo-light-switch-mini",
+        "category": "MINI_BUILDS",
+        "miniBuildType": "ELECTRONICS",
+        "dateRange": "Eleven October",
+        "year": 2026,
+        "caseStudy": null
+      }
+    },
+    {
+      "category": "project",
+      "id": "inductance-meter-mini",
+      "title": "ESP8266 Inductance Meter",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "title": "ESP8266 Inductance Meter",
+        "description": "ESP8266 meter samples an RL circuit step response, estimates its time constant and total resistance, then calculates coil inductance and displays the readings on an SSD1306 OLED.",
+        "logo": "/logos/espressif_icon.svg",
+        "link": "https://github.com/ElevenOctober/esp8266-inductance-meter",
+        "slug": "inductance-meter-mini",
+        "category": "MINI_BUILDS",
+        "miniBuildType": "ELECTRONICS",
+        "dateRange": "Eleven October",
+        "year": 2026,
+        "caseStudy": null
+      }
+    },
+    {
+      "category": "project",
+      "id": "pixelated-mask-touchdesigner",
+      "title": "Pixelated Mask",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "title": "Pixelated Mask",
+        "description": "TouchDesigner and MediaPipe project that tracks hand landmarks and positions a live pixelated mask between the thumb and index finger, using a webcam and reusable tracking components.",
+        "logo": "/logos/touchdesigner_hand_icon.svg",
+        "link": "https://github.com/shaxntanu/TouchDesigner-Projects",
+        "slug": "pixelated-mask-touchdesigner",
+        "category": "CREATIVE_LAB",
+        "dateRange": "Experimental Work",
+        "year": 2026,
+        "projectReference": "pixelated-mask-touchdesigner",
+        "caseStudy": null
+      }
+    },
+    {
+      "category": "project",
+      "id": "operating-systems-ai-video",
+      "title": "Operating Systems",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/projects.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "title": "Operating Systems",
+        "description": "AI-generated educational video exploring fundamental concepts of operating systems through creative visual storytelling.",
+        "logo": "/logos/youtube_icon.svg",
+        "link": "#",
+        "slug": "operating-systems-ai-video",
+        "category": "CREATIVE_LAB",
+        "dateRange": "AI-Generated Content",
+        "year": 2026,
+        "videoEmbed": "https://www.youtube.com/embed/4Lb3VFPhbcs",
+        "caseStudy": null
+      }
+    },
+    {
+      "category": "coursework",
+      "id": "android-studio-apps-coursework",
+      "title": "Android Studio Apps Collection",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/coursework.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "id": "CW-001",
+        "title": "Android Studio Apps Collection",
+        "description": "Year 1 college event project containing two Android Studio apps: EncoderDecoderApp and a Twitter-style social app.",
+        "year": 1,
+        "type": "College Event Project",
+        "area": "Software Development",
+        "technologies": [
+          "Android Studio",
+          "Java",
+          "Kotlin",
+          "XML"
+        ],
+        "repositoryUrl": "https://github.com/shaxntanu/Android-Studio-Apps_Shantanu",
+        "projectReference": "android-studio-apps",
+        "slug": "android-studio-apps-coursework",
+        "logo": "/logos/android_icon.svg"
+      }
+    },
+    {
+      "category": "coursework",
+      "id": "shape-detection-coursework",
+      "title": "Geometrical Shape Detection and Recognition",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/coursework.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "id": "CW-002",
+        "title": "Geometrical Shape Detection and Recognition",
+        "description": "Six Python image-analysis exercises using OpenCV: contour-based geometric shape classification plus image analyses for cookies, cones, trees, and smartwatch displays using thresholding, color segmentation, and circle detection.",
+        "year": 1,
+        "type": "College Project",
+        "area": "Image Processing",
+        "technologies": [
+          "Python",
+          "OpenCV",
+          "NumPy",
+          "Matplotlib",
+          "Jupyter"
+        ],
+        "repositoryUrl": "https://github.com/shaxntanu/Geometrical-Shape-Detection-and-Recognition-using-Python-in-Image-Processing-ELC-TIET-2029-ECE",
+        "projectReference": "shape-detection-system",
+        "slug": "shape-detection-coursework",
+        "logo": [
+          "/logos/python_icon.svg",
+          "/logos/jupyter_icon.svg"
+        ]
+      }
+    },
+    {
+      "category": "coursework",
+      "id": "malus-maglev-simulation",
+      "title": "Malus and Maglev Simulation",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/coursework.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "id": "CW-003",
+        "title": "Malus and Maglev Simulation",
+        "description": "Two interactive Python simulations: a slider-controlled Malus’s Law polarization display and an animated magnetic-levitation model with adjustable magnet strength and mass.",
+        "year": 1,
+        "type": "Academic Simulation",
+        "area": "Scientific Computing",
+        "technologies": [
+          "Python",
+          "Matplotlib",
+          "NumPy",
+          "Physics Simulation"
+        ],
+        "repositoryUrl": "https://github.com/shaxntanu/Malus-and-Maglev-Simulation-in-Python",
+        "slug": "malus-maglev-simulation",
+        "logo": "/logos/python_icon.svg"
+      }
+    },
+    {
+      "category": "coursework",
+      "id": "c-mini-projects",
+      "title": "C Mini Projects",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/coursework.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "id": "CW-004",
+        "title": "C Mini Projects",
+        "description": "Standalone C console exercises including calculators, a number-guessing game, password-attempt logic, prime and parity checks, BMI and age tools, quadratic roots, and ASCII conversion.",
+        "year": 1,
+        "type": "Course Repository",
+        "area": "Programming Fundamentals",
+        "technologies": [
+          "C",
+          "Programming",
+          "Algorithms"
+        ],
+        "repositoryUrl": "https://github.com/shaxntanu/C-Mini-Projects",
+        "slug": "c-mini-projects",
+        "logo": "/logos/c_icon.svg"
+      }
+    },
+    {
+      "category": "coursework",
+      "id": "optimization-techniques",
+      "title": "Optimization Techniques Lab",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/coursework.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "id": "CW-005",
+        "title": "Optimization Techniques Lab",
+        "description": "MATLAB lab scripts exploring linear programming, including a basic-feasible-solution search and plots of constraints and corner points to compare objective values.",
+        "year": 2,
+        "type": "Course Repository",
+        "subject": "UMA035 - Optimization Techniques",
+        "area": "Mathematical Optimization",
+        "technologies": [
+          "MATLAB",
+          "Linear Programming",
+          "Optimization"
+        ],
+        "repositoryUrl": "https://github.com/shaxntanu/UMA035-Optimization-Techniques-MATLAB",
+        "slug": "optimization-techniques",
+        "logo": "/logos/matlab_icon.svg"
+      }
+    },
+    {
+      "category": "coursework",
+      "id": "ai-for-engineers",
+      "title": "AI for Engineers Lab",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/coursework.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "id": "CW-006",
+        "title": "AI for Engineers Lab",
+        "description": "Python labs progressing from fundamentals and house-price linear regression to missing-data preprocessing, list operations, and McCulloch–Pitts neuron models for logic gates.",
+        "year": 2,
+        "type": "Course Repository",
+        "subject": "UCS321 - AI For Engineers",
+        "area": "Artificial Intelligence",
+        "technologies": [
+          "Python",
+          "Pandas",
+          "Machine Learning",
+          "Data Science"
+        ],
+        "repositoryUrl": "https://github.com/shaxntanu/UCS321-AI-For-Engineers",
+        "slug": "ai-for-engineers",
+        "logo": "/logos/python_icon.svg"
+      }
+    },
+    {
+      "category": "coursework",
+      "id": "digital-system-design",
+      "title": "Digital System Design Lab",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/coursework.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "id": "CW-007",
+        "title": "Digital System Design Lab",
+        "description": "UEC612 Verilog collection with a Boolean-logic module, behavioral and structural 4:1 multiplexers, a 4-bit ripple-carry adder, ALU, and SIPO shift registers, plus testbenches and FPGA files.",
+        "year": 2,
+        "type": "Course Repository",
+        "subject": "UEC612 - Digital System Design",
+        "area": "Digital Logic Design",
+        "technologies": [
+          "Verilog",
+          "Digital Logic",
+          "HDL",
+          "Hardware Design"
+        ],
+        "repositoryUrl": "https://github.com/shaxntanu/UEC612-Digital-System-Design",
+        "circuitReference": "digital-system-design",
+        "slug": "digital-system-design",
+        "logo": "/logos/verilog_icon.svg"
+      }
+    },
+    {
+      "category": "coursework",
+      "id": "energy-consumption-analysis-coursework",
+      "title": "Energy Consumption Pattern Analysis",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/coursework.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "id": "CW-007A",
+        "title": "Energy Consumption Pattern Analysis",
+        "description": "Python research pipeline for shape-first segmentation of synthetic household load profiles: engineers 51 scale-invariant behavior features, applies PCA and stability-informed K-means, and includes validation, explainability, and interactive dashboards.",
+        "year": 2,
+        "type": "College Project",
+        "subject": "UCS321 - AI For Engineers Mini Project",
+        "area": "Machine Learning",
+        "technologies": [
+          "Python",
+          "Scikit-Learn",
+          "PCA",
+          "K-Means",
+          "SHAP",
+          "Pandas",
+          "React",
+          "Vercel"
+        ],
+        "repositoryUrl": "https://github.com/shaxntanu/Energy-Consumption-Pattern-Analysis-using-PCA-and-K-Means",
+        "streamlitLink": "https://energy-pattern-analysis.streamlit.app/",
+        "notebookLink": "https://www.kaggle.com/code/shaxntanu/energy-consumption-pattern-analysis-pca-k-means",
+        "datasetLink": "https://www.kaggle.com/datasets/shaxntanu/energy-consumption-pattern-analysis-dataset",
+        "projectReference": "energy-consumption-analysis",
+        "slug": "energy-consumption-analysis-coursework",
+        "logo": "/logos/claude_icon.svg"
+      }
+    },
+    {
+      "category": "coursework",
+      "id": "mangonel-edp",
+      "title": "Mangonel Engineering Design Project",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/coursework.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "id": "CW-010",
+        "title": "Mangonel Engineering Design Project",
+        "description": "Engineering Design Project resource repository containing the Lab 0 Mangonel spreadsheet workbook.",
+        "year": 2,
+        "type": "College Project",
+        "area": "Engineering Design",
+        "technologies": [
+          "Engineering Design",
+          "Mechanical Systems",
+          "Spreadsheet Modeling"
+        ],
+        "repositoryUrl": "https://github.com/shaxntanu/Mangonel-EDP",
+        "slug": "mangonel-edp",
+        "logo": "/logos/circuit_icon.svg"
+      }
+    },
+    {
+      "category": "coursework",
+      "id": "os-shell-commands-ucm002",
+      "title": "Operating System Shell Commands",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/coursework.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "id": "CW-008",
+        "title": "Operating System Shell Commands",
+        "description": "Lab-wise Linux shell notes and runnable shell/C examples covering navigation, file operations and redirection, process system calls, and pthread-based concurrency.",
+        "year": 2,
+        "type": "Course Repository",
+        "subject": "UCM002 - Operating Systems",
+        "area": "System Administration",
+        "technologies": [
+          "Bash",
+          "Shell Scripting",
+          "Linux",
+          "Unix"
+        ],
+        "repositoryUrl": "https://github.com/shaxntanu/Operating-System-Shell-Commands-UCM002",
+        "slug": "os-shell-commands-ucm002",
+        "logo": "/logos/linux_icon.svg",
+        "csMinorSemester": 1
+      }
+    },
+    {
+      "category": "coursework",
+      "id": "data-structures-ucm004",
+      "title": "Data Structures Implementation",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/coursework.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "id": "CW-009",
+        "title": "Data Structures Implementation",
+        "description": "Data Structures coursework repository containing an array-backed C++ queue exercise and a PDF assignment focused on arrays.",
+        "year": 2,
+        "type": "Course Repository",
+        "subject": "UCM004 - Data Structures",
+        "area": "Data Structures & Algorithms",
+        "technologies": [
+          "C",
+          "C++",
+          "Data Structures",
+          "Algorithms"
+        ],
+        "repositoryUrl": "https://github.com/shaxntanu/Data-Structures-UCM004",
+        "slug": "data-structures-ucm004",
+        "logo": "/logos/cpp_icon.svg",
+        "csMinorSemester": 1
+      }
+    },
+    {
+      "category": "circuit",
+      "id": "blind-stick-circuit",
+      "title": "Blind Stick Circuit Simulation",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/circuits.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "title": "Blind Stick Circuit Simulation",
+        "description": "Smart mobility aid circuit with ultrasonic obstacle detection and buzzer alerts. Simulated using Tinkercad for proof-of-concept validation.",
+        "platform": "Arduino",
+        "software": "Tinkercad",
+        "technologies": [
+          "Arduino",
+          "Tinkercad"
+        ],
+        "category": "EMBEDDED",
+        "difficulty": "BEGINNER",
+        "status": "VERIFIED",
+        "link": "https://www.tinkercad.com/things/eSt2stRF85u-blind-stick-circuit-simulation",
+        "embedUrl": "https://www.tinkercad.com/embed/eSt2stRF85u",
+        "schematicLink": "https://drive.google.com/file/d/1E_zLfBYrhrYC4G8KlEbl10jfzuxJiwEL/view?usp=sharing",
+        "hasBuzzer": true,
+        "fundedPrototype": true,
+        "slug": "blind-stick-circuit",
+        "year": 2018,
+        "dateRange": "Jul 2018 - Aug 2018",
+        "overview": "This circuit simulates a smart blind stick that helps visually impaired individuals navigate safely. It uses an ultrasonic sensor to detect obstacles and provides audio feedback through a buzzer when objects are detected within a certain range.",
+        "workingPrinciple": "The HC-SR04 ultrasonic sensor continuously measures the distance to nearby objects. When an obstacle is detected within the threshold distance (typically 50cm), the Arduino triggers the buzzer to alert the user. The closer the obstacle, the faster the buzzer beeps, providing intuitive distance feedback.",
+        "components": [
+          {
+            "name": "Arduino Uno R3",
+            "role": "Main Controller",
+            "interface": "USB",
+            "voltage": "5V",
+            "quantity": 1,
+            "notes": "Processes sensor data and controls outputs",
+            "price": "₹450"
+          },
+          {
+            "name": "Ultrasonic Distance Sensor (4-pin)",
+            "role": "Obstacle Detection",
+            "interface": "Digital (TRIG/ECHO)",
+            "voltage": "5V",
+            "quantity": 1,
+            "notes": "HC-SR04 measures distance using ultrasonic waves",
+            "price": "₹80"
+          },
+          {
+            "name": "Piezo Buzzer",
+            "role": "Audio Alert",
+            "interface": "Digital Output",
+            "voltage": "5V",
+            "quantity": 1,
+            "notes": "Provides audible warnings for obstacles",
+            "price": "₹20"
+          },
+          {
+            "name": "Vibration Motor",
+            "role": "Haptic Feedback",
+            "interface": "Digital Output",
+            "voltage": "5V",
+            "quantity": 1,
+            "notes": "Provides tactile alerts for obstacles",
+            "price": "₹30"
+          },
+          {
+            "name": "Breadboard & Wires",
+            "role": "Prototyping",
+            "interface": "N/A",
+            "voltage": "N/A",
+            "quantity": 1,
+            "notes": "For circuit connections and testing",
+            "price": "₹80"
+          }
+        ],
+        "totalCost": "₹660",
+        "hasSourceCode": true
+      }
+    },
+    {
+      "category": "circuit",
+      "id": "led-sequence-control",
+      "title": "LED Sequence Control Circuit",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/circuits.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "title": "LED Sequence Control Circuit",
+        "description": "Arduino-based circuit demonstrating sequential LED control with digital output. Five LEDs connected through current-limiting resistors for basic I/O experiments.",
+        "platform": "Arduino",
+        "software": "Tinkercad",
+        "technologies": [
+          "Arduino",
+          "Tinkercad"
+        ],
+        "category": "EDUCATIONAL",
+        "difficulty": "BEGINNER",
+        "status": "VERIFIED",
+        "link": "https://www.tinkercad.com/things/h4P9qGZ2TYe",
+        "embedUrl": "https://www.tinkercad.com/embed/h4P9qGZ2TYe",
+        "schematicLink": "https://drive.google.com/file/d/1DDgGYsS4s82P186a02RldWV0dseHsoDq/view?usp=sharing",
+        "collegeCourseProject": true,
+        "slug": "led-sequence-control",
+        "year": 2026,
+        "dateRange": "Aug 2026",
+        "overview": "This circuit consists of an Arduino Uno connected to a breadboard to perform two experiments. In the first experiment, five LEDs are connected to digital pins D2–D6 through 220 Ω current-limiting resistors. The Arduino sequentially turns each LED ON and OFF to demonstrate basic digital output control.",
+        "workingPrinciple": "The Arduino uses digitalWrite() to sequentially turn each LED ON and OFF in a pattern. Each LED is connected to a digital pin through a 220Ω resistor for current limiting. The program cycles through pins D2-D6, creating a chasing light effect that demonstrates basic digital I/O operations.",
+        "components": [
+          {
+            "name": "Arduino Uno R3",
+            "role": "Main Controller",
+            "interface": "USB",
+            "voltage": "5V",
+            "quantity": 1,
+            "notes": "Controls LED sequence through digital pins",
+            "price": "₹450"
+          },
+          {
+            "name": "Blue LED",
+            "role": "Visual Indicator",
+            "interface": "Digital Output (D2)",
+            "voltage": "5V",
+            "quantity": 1,
+            "notes": "First LED in sequence",
+            "price": "₹5"
+          },
+          {
+            "name": "Orange LED",
+            "role": "Visual Indicator",
+            "interface": "Digital Output (D3)",
+            "voltage": "5V",
+            "quantity": 1,
+            "notes": "Second LED in sequence",
+            "price": "₹5"
+          },
+          {
+            "name": "White LED",
+            "role": "Visual Indicator",
+            "interface": "Digital Output (D4)",
+            "voltage": "5V",
+            "quantity": 1,
+            "notes": "Third LED in sequence",
+            "price": "₹5"
+          },
+          {
+            "name": "Red LED",
+            "role": "Visual Indicator",
+            "interface": "Digital Output (D5)",
+            "voltage": "5V",
+            "quantity": 1,
+            "notes": "Fourth LED in sequence",
+            "price": "₹5"
+          },
+          {
+            "name": "Green LED",
+            "role": "Visual Indicator",
+            "interface": "Digital Output (D6)",
+            "voltage": "5V",
+            "quantity": 1,
+            "notes": "Fifth LED in sequence",
+            "price": "₹5"
+          },
+          {
+            "name": "220 Ω Resistor",
+            "role": "Current Limiting",
+            "interface": "Passive",
+            "voltage": "N/A",
+            "quantity": 5,
+            "notes": "Protects LEDs from excessive current",
+            "price": "₹10"
+          },
+          {
+            "name": "Breadboard & Wires",
+            "role": "Prototyping",
+            "interface": "N/A",
+            "voltage": "N/A",
+            "quantity": 1,
+            "notes": "For circuit connections and testing",
+            "price": "₹80"
+          }
+        ],
+        "totalCost": "₹565",
+        "hasSourceCode": true
+      }
+    },
+    {
+      "category": "circuit",
+      "id": "logic-gates-simulator",
+      "title": "Logic Gates Simulator Circuit",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/circuits.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "title": "Logic Gates Simulator Circuit",
+        "description": "Arduino-based logic gate implementation using push buttons and LED. Demonstrates OR, NOR, and XNOR gates using software-defined Boolean logic without dedicated logic ICs.",
+        "platform": "Arduino",
+        "software": "Tinkercad",
+        "technologies": [
+          "Arduino",
+          "Tinkercad"
+        ],
+        "category": "EDUCATIONAL",
+        "difficulty": "BEGINNER",
+        "status": "VERIFIED",
+        "link": "https://www.tinkercad.com/things/aiENaNPlch4",
+        "embedUrl": "https://www.tinkercad.com/embed/aiENaNPlch4",
+        "schematicLink": "https://drive.google.com/file/d/1PmNgFs6DdlL-yjWx3rv1YZ4U2Zmwp-Mc/view?usp=sharing",
+        "collegeCourseProject": true,
+        "slug": "logic-gates-simulator",
+        "year": 2026,
+        "dateRange": "Aug 2026",
+        "overview": "This circuit uses an Arduino Uno, two push buttons, and an LED to simulate basic logic gates without using logic ICs. The push buttons provide digital inputs, while the Arduino processes the selected logic function (OR, NOR, or XNOR) and controls the output LED accordingly. The circuit demonstrates the implementation of Boolean logic using software and simple electronic components.",
+        "workingPrinciple": "Two push buttons act as digital inputs A and B. The Arduino reads these inputs and applies Boolean logic operations (OR, NOR, XNOR) to determine the LED output state. Pressing one or both buttons changes the inputs, and the LED illuminates based on the logic gate truth table. The code can be easily modified to test different logic functions.",
+        "components": [
+          {
+            "name": "Arduino Uno R3",
+            "role": "Logic Processor",
+            "interface": "USB",
+            "voltage": "5V",
+            "quantity": 1,
+            "notes": "Implements Boolean logic in software",
+            "price": "₹450"
+          },
+          {
+            "name": "Pushbutton",
+            "role": "Digital Input A & B",
+            "interface": "Digital Input (D2, D3)",
+            "voltage": "5V",
+            "quantity": 2,
+            "notes": "Provides two logic gate inputs",
+            "price": "₹10"
+          },
+          {
+            "name": "Red LED",
+            "role": "Logic Output Indicator",
+            "interface": "Digital Output (D8)",
+            "voltage": "5V",
+            "quantity": 1,
+            "notes": "Shows result of logic operation",
+            "price": "₹5"
+          },
+          {
+            "name": "220 Ω Resistor",
+            "role": "LED Current Limiting",
+            "interface": "Passive",
+            "voltage": "N/A",
+            "quantity": 1,
+            "notes": "Protects LED from excessive current",
+            "price": "₹2"
+          },
+          {
+            "name": "10 kΩ Resistor",
+            "role": "Button Pull-down",
+            "interface": "Passive",
+            "voltage": "N/A",
+            "quantity": 2,
+            "notes": "Ensures stable LOW state for push buttons",
+            "price": "₹4"
+          },
+          {
+            "name": "Breadboard & Wires",
+            "role": "Prototyping",
+            "interface": "N/A",
+            "voltage": "N/A",
+            "quantity": 1,
+            "notes": "For circuit connections and testing",
+            "price": "₹80"
+          }
+        ],
+        "totalCost": "₹551",
+        "hasSourceCode": true
+      }
+    },
+    {
+      "category": "circuit",
+      "id": "74hc08-ic-verification",
+      "title": "74HC08 IC Verification Circuit",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/circuits.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "title": "74HC08 IC Verification Circuit",
+        "description": "Digital logic circuit to verify the functionality of 74HC08 Quad 2-input AND gate IC. Demonstrates IC testing using manual input switches and LED output indicators.",
+        "platform": "Digital IC",
+        "software": "Tinkercad",
+        "technologies": [
+          "Tinkercad"
+        ],
+        "category": "EDUCATIONAL",
+        "difficulty": "BEGINNER",
+        "status": "VERIFIED",
+        "link": "https://www.tinkercad.com/things/3Gh4dBVkqEK-verification-of-74hc08",
+        "embedUrl": "https://www.tinkercad.com/embed/3Gh4dBVkqEK",
+        "schematicLink": "https://drive.google.com/file/d/1-p4nFwHIFFKPi7f1j3umwKyTT47ETS2r/view?usp=sharing",
+        "collegeCourseProject": true,
+        "slug": "74hc08-ic-verification",
+        "year": 2026,
+        "dateRange": "Aug 2026",
+        "overview": "This circuit verifies the operation of the 74HC08 quad 2-input AND gate integrated circuit. Using switches to provide input combinations and LEDs to display outputs, students can manually verify the AND gate truth table for all four gates within the IC.",
+        "workingPrinciple": "The 74HC08 IC contains four independent 2-input AND gates. Each gate has two input pins and one output pin. By toggling the input switches through all possible combinations (00, 01, 10, 11), the output LED illuminates only when both inputs are HIGH, demonstrating the AND gate logic function. This hands-on verification helps understand IC pinout and Boolean logic.",
+        "components": [
+          {
+            "name": "74HC08 IC",
+            "role": "Quad 2-Input AND Gate",
+            "interface": "14-pin DIP",
+            "voltage": "5V",
+            "quantity": 1,
+            "notes": "Contains four independent AND gates",
+            "price": "₹15"
+          },
+          {
+            "name": "Push Button Switch",
+            "role": "Input Control",
+            "interface": "Digital Input",
+            "voltage": "5V",
+            "quantity": 2,
+            "notes": "Provides logic inputs A and B for testing",
+            "price": "₹10"
+          },
+          {
+            "name": "LED",
+            "role": "Output Indicator",
+            "interface": "Digital Output",
+            "voltage": "5V",
+            "quantity": 1,
+            "notes": "Displays AND gate output state",
+            "price": "₹5"
+          },
+          {
+            "name": "220 Ω Resistor",
+            "role": "LED Current Limiting",
+            "interface": "Passive",
+            "voltage": "N/A",
+            "quantity": 1,
+            "notes": "Limits current through LED",
+            "price": "₹2"
+          },
+          {
+            "name": "10 kΩ Resistor",
+            "role": "Pull-down Resistor",
+            "interface": "Passive",
+            "voltage": "N/A",
+            "quantity": 2,
+            "notes": "Ensures stable LOW state for switches",
+            "price": "₹4"
+          },
+          {
+            "name": "5V Power Supply",
+            "role": "Power Source",
+            "interface": "Power",
+            "voltage": "5V",
+            "quantity": 1,
+            "notes": "Powers the IC and components",
+            "price": "₹0"
+          },
+          {
+            "name": "Breadboard & Wires",
+            "role": "Prototyping",
+            "interface": "N/A",
+            "voltage": "N/A",
+            "quantity": 1,
+            "notes": "For circuit connections and testing",
+            "price": "₹80"
+          }
+        ],
+        "totalCost": "₹116",
+        "hasSourceCode": false
+      }
+    },
+    {
+      "category": "circuit",
+      "id": "74hc73-ic-verification",
+      "title": "74HC73 IC Verification Circuit",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/circuits.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "title": "74HC73 IC Verification Circuit",
+        "description": "Digital sequential circuit to verify the functionality of 74HC73 Dual J-K Flip-Flop IC. Demonstrates flip-flop behavior using Arduino clock input, slide switches for J-K inputs, and LED output indicators.",
+        "platform": "Arduino & Digital IC",
+        "software": "Tinkercad",
+        "technologies": [
+          "Arduino",
+          "Tinkercad"
+        ],
+        "category": "EDUCATIONAL",
+        "difficulty": "INTERMEDIATE",
+        "status": "VERIFIED",
+        "link": "https://www.tinkercad.com/things/3k6pl1OnIPL-verification-of-74hc73",
+        "embedUrl": "https://www.tinkercad.com/embed/3k6pl1OnIPL",
+        "schematicLink": "https://drive.google.com/file/d/1KaWyD5SmmB60J_5D2lWYv1zuTrwjtZbO/view?usp=sharing",
+        "collegeCourseProject": true,
+        "slug": "74hc73-ic-verification",
+        "year": 2026,
+        "dateRange": "Aug 2026",
+        "overview": "This circuit verifies the operation of the 74HC73 dual negative-edge-triggered J-K flip-flop integrated circuit. Using an Arduino to generate clock pulses, slide switches for J and K inputs, and a pushbutton for reset, students can manually verify the flip-flop truth table and observe state transitions.",
+        "workingPrinciple": "The 74HC73 IC contains two independent J-K flip-flops with clear inputs. The Arduino provides clock pulses, and slide switches control the J and K inputs. When the clock transitions from HIGH to LOW (negative edge), the flip-flop updates its output based on J-K input combinations: J=0 K=0 (hold), J=0 K=1 (reset), J=1 K=0 (set), J=1 K=1 (toggle). The LED displays the Q output state, demonstrating sequential logic behavior.",
+        "components": [
+          {
+            "name": "74HC73 IC",
+            "role": "Dual J-K Flip-Flop",
+            "interface": "14-pin DIP",
+            "voltage": "5V",
+            "quantity": 1,
+            "notes": "Negative-edge-triggered flip-flop with clear",
+            "price": "₹20"
+          },
+          {
+            "name": "Arduino Uno R3",
+            "role": "Clock Generator",
+            "interface": "USB",
+            "voltage": "5V",
+            "quantity": 1,
+            "notes": "Generates clock pulses for flip-flop",
+            "price": "₹450"
+          },
+          {
+            "name": "Yellow LED",
+            "role": "Output Indicator",
+            "interface": "Digital Output",
+            "voltage": "5V",
+            "quantity": 1,
+            "notes": "Displays Q output state",
+            "price": "₹5"
+          },
+          {
+            "name": "Slide Switch",
+            "role": "J-K Input Control",
+            "interface": "Digital Input",
+            "voltage": "5V",
+            "quantity": 2,
+            "notes": "Controls J and K inputs for flip-flop",
+            "price": "₹15"
+          },
+          {
+            "name": "220 Ω Resistor",
+            "role": "LED Current Limiting",
+            "interface": "Passive",
+            "voltage": "N/A",
+            "quantity": 1,
+            "notes": "Limits current through LED",
+            "price": "₹2"
+          },
+          {
+            "name": "Pushbutton",
+            "role": "Clear/Reset Input",
+            "interface": "Digital Input",
+            "voltage": "5V",
+            "quantity": 1,
+            "notes": "Resets flip-flop to known state",
+            "price": "₹5"
+          },
+          {
+            "name": "10 kΩ Resistor",
+            "role": "Pull-down Resistor",
+            "interface": "Passive",
+            "voltage": "N/A",
+            "quantity": 3,
+            "notes": "Ensures stable LOW state for inputs",
+            "price": "₹6"
+          },
+          {
+            "name": "Breadboard & Wires",
+            "role": "Prototyping",
+            "interface": "N/A",
+            "voltage": "N/A",
+            "quantity": 1,
+            "notes": "For circuit connections and testing",
+            "price": "₹80"
+          }
+        ],
+        "totalCost": "₹583",
+        "hasSourceCode": false
+      }
+    },
+    {
+      "category": "circuit",
+      "id": "cd4511-7segment-decoder",
+      "title": "CD4511 BCD to 7-Segment Decoder Circuit",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/circuits.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "title": "CD4511 BCD to 7-Segment Decoder Circuit",
+        "description": "Arduino-controlled 7-segment display using CD4511 BCD decoder IC. Demonstrates BCD encoding and digit display with counter and single-digit modes.",
+        "platform": "Arduino & Digital IC",
+        "software": "Tinkercad",
+        "technologies": [
+          "Arduino",
+          "Tinkercad"
+        ],
+        "category": "EDUCATIONAL",
+        "difficulty": "INTERMEDIATE",
+        "status": "VERIFIED",
+        "link": "https://www.tinkercad.com/things/eygh0dbLKMC-cd4511-and-7-sd-ardunio-uno",
+        "embedUrl": "https://www.tinkercad.com/embed/eygh0dbLKMC",
+        "schematicLink": "https://drive.google.com/file/d/1syTCvV42XwFwDtunTlat8ZFnKUMCTjcX/view?usp=sharing",
+        "collegeCourseProject": true,
+        "slug": "cd4511-7segment-decoder",
+        "year": 2026,
+        "dateRange": "Aug 2026",
+        "overview": "This circuit demonstrates BCD (Binary-Coded Decimal) to 7-segment decoding using the CD4511 IC. The Arduino sends 4-bit BCD values (0000-1001) to the decoder, which drives a common-cathode 7-segment display. Two modes showcase counting from 0-9 and displaying a fixed digit.",
+        "workingPrinciple": "The CD4511 is a BCD-to-7-segment decoder/driver IC. The Arduino outputs a 4-bit binary number on pins D2-D5 (representing bits A-D). The CD4511 decodes this BCD input and activates the appropriate segments (a-g) on the 7-segment display through current-limiting resistors. The bitRead() function extracts individual bits from decimal numbers for BCD conversion.",
+        "components": [
+          {
+            "name": "Arduino Uno R3",
+            "role": "BCD Generator",
+            "interface": "USB",
+            "voltage": "5V",
+            "quantity": 1,
+            "notes": "Generates BCD signals for decoder",
+            "price": "₹450"
+          },
+          {
+            "name": "CD4511 IC",
+            "role": "7-Segment Decoder",
+            "interface": "16-pin DIP",
+            "voltage": "5V",
+            "quantity": 1,
+            "notes": "BCD to 7-segment decoder/driver",
+            "price": "₹25"
+          },
+          {
+            "name": "Common Cathode 7-Segment Display",
+            "role": "Visual Output",
+            "interface": "Digital Output",
+            "voltage": "5V",
+            "quantity": 1,
+            "notes": "Displays decimal digits 0-9",
+            "price": "₹15"
+          },
+          {
+            "name": "220 Ω Resistor",
+            "role": "Segment Current Limiting",
+            "interface": "Passive",
+            "voltage": "N/A",
+            "quantity": 7,
+            "notes": "Limits current for each segment (a-g)",
+            "price": "₹14"
+          },
+          {
+            "name": "Breadboard & Wires",
+            "role": "Prototyping",
+            "interface": "N/A",
+            "voltage": "N/A",
+            "quantity": 1,
+            "notes": "For circuit connections and testing",
+            "price": "₹80"
+          }
+        ],
+        "totalCost": "₹584",
+        "hasSourceCode": true
+      }
+    },
+    {
+      "category": "circuit",
+      "id": "distance-measurement-ultrasonic",
+      "title": "Distance Measurement Using Ultrasonic Sensor",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/circuits.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "title": "Distance Measurement Using Ultrasonic Sensor",
+        "description": "Arduino-based distance measurement circuit using HC-SR04 ultrasonic sensor. Measures distance to objects and displays results in serial monitor.",
+        "platform": "Arduino",
+        "software": "Tinkercad",
+        "technologies": [
+          "Arduino",
+          "Tinkercad"
+        ],
+        "category": "EDUCATIONAL",
+        "difficulty": "BEGINNER",
+        "status": "VERIFIED",
+        "link": "https://www.tinkercad.com/embed/krpqMRencWc",
+        "embedUrl": "https://www.tinkercad.com/embed/krpqMRencWc",
+        "schematicLink": "https://drive.google.com/file/d/1q5TnV-tQk6ouVmCX_CbtMMjDwf3n_awo/view?usp=sharing",
+        "collegeCourseProject": true,
+        "slug": "distance-measurement-ultrasonic",
+        "year": 2026,
+        "dateRange": "Aug 2026",
+        "overview": "This circuit demonstrates distance measurement using an HC-SR04 ultrasonic sensor connected to an Arduino. The sensor emits ultrasonic waves and measures the time it takes for the echo to return, calculating the distance to objects.",
+        "workingPrinciple": "The HC-SR04 ultrasonic sensor works by sending a 10μs trigger pulse from the Arduino. The sensor then emits 8 cycles of ultrasonic bursts at 40kHz and detects the echo. The Arduino measures the time between trigger and echo using pulseIn(), then calculates distance using the formula: distance = (duration × speed of sound) / 2. The speed of sound is approximately 0.0343 cm/μs.",
+        "components": [
+          {
+            "name": "Arduino Uno R3",
+            "role": "Main Controller",
+            "interface": "USB",
+            "voltage": "5V",
+            "quantity": 1,
+            "notes": "Processes ultrasonic sensor data and calculates distance",
+            "price": "₹450"
+          },
+          {
+            "name": "Ultrasonic Distance Sensor (4-pin)",
+            "role": "Distance Measurement",
+            "interface": "Digital (TRIG/ECHO)",
+            "voltage": "5V",
+            "quantity": 1,
+            "notes": "Emits ultrasonic waves and measures echo return time",
+            "price": "₹80"
+          },
+          {
+            "name": "Breadboard Small",
+            "role": "Prototyping",
+            "interface": "N/A",
+            "voltage": "N/A",
+            "quantity": 1,
+            "notes": "For circuit connections and testing",
+            "price": "₹80"
+          }
+        ],
+        "totalCost": "₹610",
+        "hasSourceCode": true
+      }
+    },
+    {
+      "category": "circuit",
+      "id": "ir-sensor-operation",
+      "title": "IR Sensor Operation Using Arduino",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/circuits.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "title": "IR Sensor Operation Using Arduino",
+        "description": "Arduino-based IR sensor circuit for object detection using infrared technology. Detects objects and provides visual feedback through LED.",
+        "platform": "Arduino",
+        "software": "Tinkercad",
+        "technologies": [
+          "Arduino",
+          "Tinkercad"
+        ],
+        "category": "EDUCATIONAL",
+        "difficulty": "BEGINNER",
+        "status": "VERIFIED",
+        "link": "https://www.tinkercad.com/embed/a0syYJ6pHPV",
+        "embedUrl": "https://www.tinkercad.com/embed/a0syYJ6pHPV",
+        "schematicLink": "https://drive.google.com/file/d/1q5TnV-tQk6ouVmCX_CbtMMjDwf3n_awo/view?usp=sharing",
+        "collegeCourseProject": true,
+        "slug": "ir-sensor-operation",
+        "year": 2026,
+        "dateRange": "Aug 2026",
+        "overview": "This circuit demonstrates object detection using an IR (Infrared) sensor connected to an Arduino. The IR sensor detects objects by emitting and receiving infrared light, providing digital output that indicates object presence.",
+        "workingPrinciple": "The IR sensor consists of an IR LED and a photodetector. When an object is in front of the sensor, the IR light from the LED reflects off the object and is detected by the photodetector. The sensor outputs a LOW signal when an object is detected and HIGH when no object is present. The Arduino reads this digital signal and controls an LED to provide visual feedback of detection status.",
+        "components": [
+          {
+            "name": "Arduino Uno R3",
+            "role": "Main Controller",
+            "interface": "USB",
+            "voltage": "5V",
+            "quantity": 1,
+            "notes": "Processes IR sensor data and controls LED output",
+            "price": "₹450"
+          },
+          {
+            "name": "IR sensor",
+            "role": "Object Detection",
+            "interface": "Digital Input",
+            "voltage": "5V",
+            "quantity": 1,
+            "notes": "Detects objects using infrared reflection",
+            "price": "₹40"
+          },
+          {
+            "name": "Yellow LED",
+            "role": "Visual Indicator",
+            "interface": "Digital Output",
+            "voltage": "5V",
+            "quantity": 1,
+            "notes": "Indicates object detection status",
+            "price": "₹5"
+          },
+          {
+            "name": "220 Ω Resistor",
+            "role": "LED Current Limiting",
+            "interface": "Passive",
+            "voltage": "N/A",
+            "quantity": 1,
+            "notes": "Protects LED from excessive current",
+            "price": "₹2"
+          },
+          {
+            "name": "Breadboard Small",
+            "role": "Prototyping",
+            "interface": "N/A",
+            "voltage": "N/A",
+            "quantity": 1,
+            "notes": "For circuit connections and testing",
+            "price": "₹80"
+          }
+        ],
+        "totalCost": "₹577",
+        "hasSourceCode": true
+      }
+    },
+    {
+      "category": "circuit",
+      "id": "digital-system-design",
+      "title": "Digital System Design Lab",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/circuits.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "title": "Digital System Design Lab",
+        "description": "UEC612 Verilog collection with a Boolean-logic module, behavioral and structural 4:1 multiplexers, a 4-bit ripple-carry adder, ALU, and SIPO shift registers, plus testbenches and FPGA files.",
+        "platform": "Verilog HDL",
+        "software": "Verilog HDL",
+        "technologies": [
+          "Verilog",
+          "Digital Logic",
+          "HDL",
+          "Hardware Design"
+        ],
+        "category": "DIGITAL_LOGIC",
+        "difficulty": "INTERMEDIATE",
+        "status": "VERIFIED",
+        "link": "https://github.com/shaxntanu/UEC612-Digital-System-Design",
+        "collegeCourseProject": true,
+        "slug": "digital-system-design",
+        "year": 2024,
+        "dateRange": "Jan 2024 - Jun 2024",
+        "overview": "This UEC612 repository contains Verilog experiments for a Boolean-logic module, behavioral and structural 4:1 multiplexers, a ripple-carry adder, an ALU, and SIPO shift registers. It also includes simulation testbenches and a SIPO implementation with FPGA constraint files.",
+        "workingPrinciple": "The modules describe combinational logic for selection and arithmetic operations, plus clocked flip-flops for serial-in, parallel-out data movement. Testbenches exercise several modules in simulation, and the FPGA SIPO experiment includes its pin-constraint file.",
+        "components": [
+          {
+            "name": "Boolean Logic Module",
+            "role": "Logic Design",
+            "interface": "Combinational Logic",
+            "voltage": "N/A",
+            "quantity": 1,
+            "notes": "Experiment 1 implements a combinational Boolean expression in Verilog",
+            "price": "Free"
+          },
+          {
+            "name": "4:1 Multiplexer",
+            "role": "Data Selection",
+            "interface": "Combinational Logic",
+            "voltage": "N/A",
+            "quantity": 1,
+            "notes": "Selects one of four inputs based on 2-bit select signal",
+            "price": "Free"
+          },
+          {
+            "name": "Ripple Carry Adder",
+            "role": "Multi-bit Addition",
+            "interface": "Combinational Logic",
+            "voltage": "N/A",
+            "quantity": 1,
+            "notes": "Cascaded full adders for n-bit addition",
+            "price": "Free"
+          },
+          {
+            "name": "Arithmetic Logic Unit (ALU)",
+            "role": "Arithmetic Operations",
+            "interface": "Combinational Logic",
+            "voltage": "N/A",
+            "quantity": 1,
+            "notes": "Performs ADD, SUB, AND, OR, XOR operations",
+            "price": "Free"
+          },
+          {
+            "name": "Shift Register (SIPO)",
+            "role": "Serial to Parallel Conversion",
+            "interface": "Sequential Logic",
+            "voltage": "N/A",
+            "quantity": 1,
+            "notes": "Converts serial input data to parallel output",
+            "price": "Free"
+          }
+        ],
+        "hasSourceCode": false
+      }
+    },
+    {
+      "category": "article",
+      "id": "BLG-001",
+      "title": "How a Robotics Class Shaped My Engineering Journey",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/journal.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "id": "BLG-001",
+        "title": "How a Robotics Class Shaped My Engineering Journey",
+        "type": "Personal Reflection",
+        "category": "PERSONAL_WRITING",
+        "date": "2026-05-31",
+        "status": "PUBLISHED",
+        "url": "https://medium.com/@shaxntanu/how-a-robotics-class-shaped-my-engineering-journey-19acd8f99bb4"
+      }
+    },
+    {
+      "category": "article",
+      "id": "BLG-002",
+      "title": "Qwen CLI has a sense of humour",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/journal.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "id": "BLG-002",
+        "title": "Qwen CLI has a sense of humour",
+        "type": "Observation",
+        "category": "PERSONAL_WRITING",
+        "date": "2026-09-29",
+        "status": "PUBLISHED",
+        "url": "https://shaxntanu.medium.com/qwen-cli-has-a-sense-of-humour-159506bd0840"
+      }
+    },
+    {
+      "category": "article",
+      "id": "BLG-003",
+      "title": "What Is My Pico W Connected To?",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/journal.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "id": "BLG-003",
+        "title": "What Is My Pico W Connected To?",
+        "type": "Technical Blog · Open Source Contribution",
+        "category": "TECHNICAL_BLOG",
+        "date": "2026-10-26",
+        "status": "PUBLISHED",
+        "url": "https://shaxntanu.medium.com/what-is-my-pico-w-connected-to-28b5c1d31ada"
+      }
+    },
+    {
+      "category": "article",
+      "id": "BLG-004",
+      "title": "Pairing a CircuitPython Version with Its Board ID in Circup",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/journal.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "id": "BLG-004",
+        "title": "Pairing a CircuitPython Version with Its Board ID in Circup",
+        "type": "Circup Contribution",
+        "category": "OPEN_SOURCE_CONTRIBUTION",
+        "date": "2026-11-23",
+        "status": "PUBLISHED",
+        "url": "https://shaxntanu.medium.com/pairing-a-circuitpython-version-with-its-board-id-in-circup-74b173c8eb2d"
+      }
+    },
+    {
+      "category": "article",
+      "id": "BLG-005",
+      "title": "Making Circup’s Terminal Colors Clearer on Dark Backgrounds",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/journal.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "id": "BLG-005",
+        "title": "Making Circup’s Terminal Colors Clearer on Dark Backgrounds",
+        "type": "Circup Contribution",
+        "category": "OPEN_SOURCE_CONTRIBUTION",
+        "date": "2026-11-23",
+        "status": "PUBLISHED",
+        "url": "https://shaxntanu.medium.com/making-circups-terminal-colors-clearer-on-dark-backgrounds-0de0044336ec"
+      }
+    },
+    {
+      "category": "article",
+      "id": "BLG-006",
+      "title": "A Safe, Confirmed Way to Clear Circup’s Local Cache",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/journal.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "id": "BLG-006",
+        "title": "A Safe, Confirmed Way to Clear Circup’s Local Cache",
+        "type": "Circup Contribution",
+        "category": "OPEN_SOURCE_CONTRIBUTION",
+        "date": "2026-11-23",
+        "status": "PUBLISHED",
+        "url": "https://shaxntanu.medium.com/a-safe-confirmed-way-to-clear-circups-local-cache-d321b465d15d"
+      }
+    },
+    {
+      "category": "article",
+      "id": "BLG-007",
+      "title": "Tracking Progress in Long CircuitPython Library Updates",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/journal.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "id": "BLG-007",
+        "title": "Tracking Progress in Long CircuitPython Library Updates",
+        "type": "Circup Contribution",
+        "category": "OPEN_SOURCE_CONTRIBUTION",
+        "date": "2026-11-23",
+        "status": "PUBLISHED",
+        "url": "https://shaxntanu.medium.com/tracking-progress-in-long-circuitpython-library-updates-26578a50161e"
+      }
+    },
+    {
+      "category": "education",
+      "id": "st-sai-nursery",
+      "title": "init: began academic journey",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/education.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "id": "st-sai-nursery",
+        "message": "init: began academic journey",
+        "institution": "ST Sai Public School",
+        "location": "Waknaghat, Himachal Pradesh, India",
+        "academicLevel": "Nursery / Pre-primary",
+        "academicStage": "pre-primary",
+        "branch": "school",
+        "chronologicalOrder": 1,
+        "status": "completed",
+        "milestones": [
+          "Started formal education in an engaging, playful learning environment.",
+          "Experienced a balance of classroom learning and recreational activities.",
+          "Developed an early enthusiasm for attending school and learning."
+        ],
+        "hash": "deb1751",
+        "author": "shaxntanu"
+      }
+    },
+    {
+      "category": "education",
+      "id": "st-lukes-lkg",
+      "title": "feat: began a new academic chapter",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/education.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "id": "st-lukes-lkg",
+        "message": "feat: began a new academic chapter",
+        "institution": "St Luke's Senior Secondary School",
+        "location": "Solan, Himachal Pradesh, India",
+        "academicLevel": "Lower Kindergarten (LKG)",
+        "academicStage": "pre-primary",
+        "branch": "school",
+        "chronologicalOrder": 2,
+        "status": "completed",
+        "hash": "c4eb4dc",
+        "author": "shaxntanu"
+      }
+    },
+    {
+      "category": "education",
+      "id": "st-lukes-ukg",
+      "title": "feat: completed kindergarten education",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/education.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "id": "st-lukes-ukg",
+        "message": "feat: completed kindergarten education",
+        "institution": "St Luke's Senior Secondary School",
+        "location": "Solan, Himachal Pradesh, India",
+        "academicLevel": "Upper Kindergarten (UKG)",
+        "academicStage": "pre-primary",
+        "branch": "school",
+        "chronologicalOrder": 3,
+        "status": "completed",
+        "hash": "ff9d047",
+        "author": "shaxntanu"
+      }
+    },
+    {
+      "category": "education",
+      "id": "st-lukes-class-i",
+      "title": "feat: completed first grade",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/education.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "id": "st-lukes-class-i",
+        "message": "feat: completed first grade",
+        "institution": "St Luke's Senior Secondary School",
+        "location": "Solan, Himachal Pradesh, India",
+        "academicLevel": "Class I",
+        "academicStage": "primary",
+        "branch": "school",
+        "chronologicalOrder": 4,
+        "status": "completed",
+        "hash": "38d604c",
+        "author": "shaxntanu"
+      }
+    },
+    {
+      "category": "education",
+      "id": "st-lukes-class-ii",
+      "title": "feat: completed second grade",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/education.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "id": "st-lukes-class-ii",
+        "message": "feat: completed second grade",
+        "institution": "St Luke's Senior Secondary School",
+        "location": "Solan, Himachal Pradesh, India",
+        "academicLevel": "Class II",
+        "academicStage": "primary",
+        "branch": "school",
+        "chronologicalOrder": 5,
+        "status": "completed",
+        "hash": "c8e5a3f",
+        "author": "shaxntanu"
+      }
+    },
+    {
+      "category": "education",
+      "id": "st-lukes-computer-basics",
+      "title": "feat: explored early computer applications",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/education.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "id": "st-lukes-computer-basics",
+        "message": "feat: explored early computer applications",
+        "institution": "St Luke's Senior Secondary School",
+        "location": "Solan, Himachal Pradesh, India",
+        "academicLevel": "Classes I–II",
+        "academicStage": "primary",
+        "branch": "school",
+        "chronologicalOrder": 6,
+        "status": "milestone",
+        "description": "A shared milestone from Classes I–II; the exact grade is not confirmed.",
+        "milestones": [
+          "Got an introduction to basic computer applications.",
+          "Explored digital creativity using Tux Paint.",
+          "Gained early familiarity with computer-based learning."
+        ],
+        "hash": "a848ef5",
+        "author": "shaxntanu"
+      }
+    },
+    {
+      "category": "education",
+      "id": "st-lukes-class-iii",
+      "title": "feat: completed third grade",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/education.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "id": "st-lukes-class-iii",
+        "message": "feat: completed third grade",
+        "institution": "St Luke's Senior Secondary School",
+        "location": "Solan, Himachal Pradesh, India",
+        "academicLevel": "Class III",
+        "academicStage": "primary",
+        "branch": "school",
+        "chronologicalOrder": 7,
+        "status": "completed",
+        "hash": "a183562",
+        "author": "shaxntanu"
+      }
+    },
+    {
+      "category": "education",
+      "id": "dps-patiala-class-iv",
+      "title": "feat: began a new chapter at DPS Patiala",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/education.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "id": "dps-patiala-class-iv",
+        "message": "feat: began a new chapter at DPS Patiala",
+        "institution": "Delhi Public School, Patiala",
+        "location": "Patiala, Punjab, India",
+        "academicLevel": "Class IV",
+        "academicStage": "middle-school",
+        "branch": "school",
+        "chronologicalOrder": 8,
+        "status": "completed",
+        "milestones": [
+          "Transitioned to a new academic environment.",
+          "Began developing stronger social and collaborative skills."
+        ],
+        "hash": "06fddf6",
+        "author": "shaxntanu"
+      }
+    },
+    {
+      "category": "education",
+      "id": "dps-patiala-class-v",
+      "title": "feat: completed fifth grade",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/education.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "id": "dps-patiala-class-v",
+        "message": "feat: completed fifth grade",
+        "institution": "Delhi Public School, Patiala",
+        "location": "Patiala, Punjab, India",
+        "academicLevel": "Class V",
+        "academicStage": "middle-school",
+        "branch": "school",
+        "chronologicalOrder": 9,
+        "status": "completed",
+        "hash": "198c689",
+        "author": "shaxntanu"
+      }
+    },
+    {
+      "category": "education",
+      "id": "dps-patiala-class-vi-robotics",
+      "title": "feat: discovered robotics",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/education.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "id": "dps-patiala-class-vi-robotics",
+        "message": "feat: discovered robotics",
+        "institution": "Delhi Public School, Patiala",
+        "location": "Patiala, Punjab, India",
+        "academicLevel": "Class VI",
+        "academicStage": "middle-school",
+        "branch": "school",
+        "chronologicalOrder": 10,
+        "status": "completed",
+        "featured": true,
+        "tags": [
+          "Key milestone"
+        ],
+        "milestones": [
+          "Attended my first robotics class.",
+          "Became a top-performing student in robotics.",
+          "Developed a strong interest in electronics and robotics.",
+          "This early exposure influenced my eventual decision to pursue Electronics and Communication Engineering."
+        ],
+        "hash": "110d81a",
+        "author": "shaxntanu"
+      }
+    },
+    {
+      "category": "education",
+      "id": "dps-patiala-class-vii",
+      "title": "feat: completed seventh grade",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/education.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "id": "dps-patiala-class-vii",
+        "message": "feat: completed seventh grade",
+        "institution": "Delhi Public School, Patiala",
+        "location": "Patiala, Punjab, India",
+        "academicLevel": "Class VII",
+        "academicStage": "middle-school",
+        "branch": "school",
+        "chronologicalOrder": 11,
+        "status": "completed",
+        "hash": "d30926b",
+        "author": "shaxntanu"
+      }
+    },
+    {
+      "category": "education",
+      "id": "dps-patiala-class-viii",
+      "title": "feat: completed middle school education",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/education.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "id": "dps-patiala-class-viii",
+        "message": "feat: completed middle school education",
+        "institution": "Delhi Public School, Patiala",
+        "location": "Patiala, Punjab, India",
+        "academicLevel": "Class VIII",
+        "academicStage": "middle-school",
+        "branch": "school",
+        "chronologicalOrder": 12,
+        "status": "completed",
+        "hash": "575d926",
+        "author": "shaxntanu"
+      }
+    },
+    {
+      "category": "education",
+      "id": "dps-patiala-computing-period",
+      "title": "feat: built digital and programming foundations",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/education.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "id": "dps-patiala-computing-period",
+        "message": "feat: built digital and programming foundations",
+        "institution": "Delhi Public School, Patiala",
+        "location": "Patiala, Punjab, India",
+        "academicLevel": "Classes IV–VIII",
+        "academicStage": "middle-school",
+        "branch": "school",
+        "chronologicalOrder": 13,
+        "status": "milestone",
+        "description": "These skills span the Classes IV–VIII period; individual grades are not confirmed.",
+        "milestones": [
+          "Demonstrated a strong aptitude for computer applications and became familiar with Microsoft Excel.",
+          "Explored visual programming with Scratch and introductory programming with QB64.",
+          "Developed an interest in computational thinking and technology."
+        ],
+        "hash": "0caf3ce",
+        "author": "shaxntanu"
+      }
+    },
+    {
+      "category": "education",
+      "id": "dps-indirapuram-class-ix",
+      "title": "feat: began secondary education at DPS Indirapuram",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/education.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "id": "dps-indirapuram-class-ix",
+        "message": "feat: began secondary education at DPS Indirapuram",
+        "institution": "Delhi Public School, Indirapuram",
+        "location": "Indirapuram, Ghaziabad, Uttar Pradesh, India",
+        "academicLevel": "Class IX",
+        "academicStage": "secondary",
+        "branch": "school",
+        "chronologicalOrder": 14,
+        "status": "completed",
+        "hash": "19e185e",
+        "author": "shaxntanu"
+      }
+    },
+    {
+      "category": "education",
+      "id": "dps-indirapuram-class-x",
+      "title": "feat: completed secondary school education",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/education.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "id": "dps-indirapuram-class-x",
+        "message": "feat: completed secondary school education",
+        "institution": "Delhi Public School, Indirapuram",
+        "location": "Indirapuram, Ghaziabad, Uttar Pradesh, India",
+        "academicLevel": "Class X",
+        "academicStage": "secondary",
+        "branch": "school",
+        "chronologicalOrder": 15,
+        "status": "completed",
+        "hash": "979d355",
+        "author": "shaxntanu"
+      }
+    },
+    {
+      "category": "education",
+      "id": "dps-indirapuram-secondary-development",
+      "title": "feat: strengthened collaboration and communication",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/education.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "id": "dps-indirapuram-secondary-development",
+        "message": "feat: strengthened collaboration and communication",
+        "institution": "Delhi Public School, Indirapuram",
+        "location": "Indirapuram, Ghaziabad, Uttar Pradesh, India",
+        "academicLevel": "Classes IX–X",
+        "academicStage": "secondary",
+        "branch": "school",
+        "chronologicalOrder": 16,
+        "status": "milestone",
+        "description": "These developments span Classes IX–X; no individual grade is assigned.",
+        "milestones": [
+          "Developed stronger interpersonal and communication skills.",
+          "Became more socially active and comfortable collaborating with peers."
+        ],
+        "hash": "1ee1c72",
+        "author": "shaxntanu"
+      }
+    },
+    {
+      "category": "education",
+      "id": "dps-patiala-class-xi",
+      "title": "feat: began preparation for engineering education",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/education.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "id": "dps-patiala-class-xi",
+        "message": "feat: began preparation for engineering education",
+        "institution": "Delhi Public School, Patiala",
+        "location": "Patiala, Punjab, India",
+        "academicLevel": "Class XI",
+        "academicStage": "senior-secondary",
+        "branch": "school",
+        "chronologicalOrder": 17,
+        "status": "completed",
+        "milestones": [
+          "Transitioned into senior secondary education.",
+          "Focused on science and preparation for undergraduate engineering."
+        ],
+        "hash": "f992a6a",
+        "author": "shaxntanu"
+      }
+    },
+    {
+      "category": "education",
+      "id": "dps-patiala-class-xii",
+      "title": "release: completed school education",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/education.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "id": "dps-patiala-class-xii",
+        "message": "release: completed school education",
+        "institution": "Delhi Public School, Patiala",
+        "location": "Patiala, Punjab, India",
+        "academicLevel": "Class XII",
+        "academicStage": "senior-secondary",
+        "branch": "school",
+        "chronologicalOrder": 18,
+        "status": "completed",
+        "tags": [
+          "School complete"
+        ],
+        "milestones": [
+          "Continued preparation for undergraduate engineering.",
+          "Concluded formal school education and transitioned towards university-level technical studies."
+        ],
+        "hash": "11d22b9",
+        "author": "shaxntanu"
+      }
+    },
+    {
+      "category": "education",
+      "id": "thapar-semester-i",
+      "title": "feat: entered the world of engineering",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/education.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "id": "thapar-semester-i",
+        "message": "feat: entered the world of engineering",
+        "institution": "Thapar Institute of Engineering and Technology",
+        "location": "Patiala, Punjab, India",
+        "academicLevel": "Semester I · First Year",
+        "academicStage": "university",
+        "branch": "university",
+        "academicYear": "2025",
+        "chronologicalOrder": 19,
+        "status": "completed",
+        "milestones": [
+          "Began a Bachelor of Technology in Electronics and Communication Engineering.",
+          "Developed Zephyr Station, an IoT-based environmental monitoring project.",
+          "Zephyr Station was recognised for presentation at a competition organised by the Thapar School of Energy and Environment.",
+          "Applied theoretical engineering knowledge to practical hardware and software systems."
+        ],
+        "projectLinks": [
+          {
+            "title": "Zephyr Station",
+            "href": "/projects#zephyr-station"
+          }
+        ],
+        "hash": "75a573e",
+        "author": "shaxntanu"
+      }
+    },
+    {
+      "category": "education",
+      "id": "thapar-semester-ii",
+      "title": "feat: expanded into hands-on engineering",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/education.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "id": "thapar-semester-ii",
+        "message": "feat: expanded into hands-on engineering",
+        "institution": "Thapar Institute of Engineering and Technology",
+        "location": "Patiala, Punjab, India",
+        "academicLevel": "Semester II · First Year",
+        "academicStage": "university",
+        "branch": "university",
+        "academicYear": "2026",
+        "chronologicalOrder": 20,
+        "status": "completed",
+        "milestones": [
+          "Continued developing practical engineering projects.",
+          "Expanded experience across electronics, embedded systems, hardware development and software integration.",
+          "Built a stronger understanding of engineering through project-based learning."
+        ],
+        "projectLinks": [
+          {
+            "title": "Electromagnet Controller",
+            "href": "/projects#electromagnet-controller"
+          },
+          {
+            "title": "Inductance Meter",
+            "href": "/projects#inductance-meter"
+          },
+          {
+            "title": "Servo Light Switch",
+            "href": "/projects#servo-light-switch"
+          },
+          {
+            "title": "RFID Attendance System",
+            "href": "/projects#rfid-attendance-system"
+          },
+          {
+            "title": "Shape Detection System",
+            "href": "/projects#shape-detection-system"
+          }
+        ],
+        "hash": "a377df5",
+        "author": "shaxntanu"
+      }
+    },
+    {
+      "category": "education",
+      "id": "thapar-cs-minor",
+      "title": "feat: introduced computer science as a minor",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/education.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "id": "thapar-cs-minor",
+        "message": "feat: introduced computer science as a minor",
+        "institution": "Thapar Institute of Engineering and Technology",
+        "location": "Patiala, Punjab, India",
+        "academicLevel": "Second Year · Computer Science Minor",
+        "academicStage": "university",
+        "branch": "university",
+        "academicYear": "2026",
+        "chronologicalOrder": 21,
+        "status": "milestone",
+        "milestones": [
+          "Began pursuing a Minor in Computer Science alongside the primary Electronics and Communication Engineering degree.",
+          "Expanded academic interests beyond the traditional boundaries of Electronics and Communication Engineering.",
+          "Began approaching technical problems through electronics, programming, computer science and systems engineering."
+        ],
+        "hash": "c9c4d00",
+        "author": "shaxntanu"
+      }
+    },
+    {
+      "category": "education",
+      "id": "thapar-semester-iii",
+      "title": "feat: embraced interdisciplinary engineering",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/education.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "id": "thapar-semester-iii",
+        "message": "feat: embraced interdisciplinary engineering",
+        "institution": "Thapar Institute of Engineering and Technology",
+        "location": "Patiala, Punjab, India",
+        "academicLevel": "Semester III · Second Year",
+        "academicStage": "university",
+        "branch": "university",
+        "academicYear": "2026",
+        "chronologicalOrder": 22,
+        "status": "ongoing",
+        "head": true,
+        "milestones": [
+          "Participated in my first hackathon.",
+          "Made my first open-source contribution.",
+          "Began exploring research-oriented engineering.",
+          "Developed an interdisciplinary approach combining hardware, software and computational techniques.",
+          "Expanded my interests towards integrated technical systems."
+        ],
+        "projectLinks": [
+          {
+            "title": "Competitions and achievements",
+            "href": "/certificates"
+          },
+          {
+            "title": "Open-source contributions",
+            "href": "/journal"
+          },
+          {
+            "title": "Research and technical reports",
+            "href": "/publications"
+          },
+          {
+            "title": "VIGIL-FUSE",
+            "href": "/projects#vigil-fuse"
+          },
+          {
+            "title": "SPECTRA-32",
+            "href": "/projects#vigil-spectra-32"
+          }
+        ],
+        "hash": "15abc94",
+        "author": "shaxntanu"
+      }
+    },
+    {
+      "category": "reading",
+      "id": "meditations",
+      "title": "Meditations",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/books.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "author": "Marcus Aurelius",
+        "genres": [
+          "Nonfiction"
+        ],
+        "blurb": "A series of personal writings by Marcus Aurelius, Roman Emperor, recording his private notes to himself and ideas on Stoic philosophy."
+      }
+    },
+    {
+      "category": "reading",
+      "id": "subtle-art",
+      "title": "The Subtle Art of Not Giving a F*ck",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/books.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "author": "Mark Manson",
+        "genres": [
+          "Nonfiction"
+        ],
+        "blurb": "A counterintuitive approach to living a good life that will make you rethink everything you thought you knew about happiness and success."
+      }
+    },
+    {
+      "category": "reading",
+      "id": "the-silent-patient",
+      "title": "The Silent Patient",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/books.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "author": "Alex Michaelides",
+        "genres": [
+          "Mystery & Thriller"
+        ],
+        "blurb": "Alicia Berenson&apos;s life is seemingly perfect until one evening she shoots her husband five times in the face, then never speaks another word."
+      }
+    },
+    {
+      "category": "reading",
+      "id": "atomic-habits",
+      "title": "Atomic Habits",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/books.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "author": "James Clear",
+        "genres": [
+          "Nonfiction"
+        ],
+        "blurb": "No matter your goals, Atomic Habits offers a proven framework for improving every day. Learn how tiny changes in behavior can lead to remarkable results."
+      }
+    },
+    {
+      "category": "reading",
+      "id": "harry-potter-complete",
+      "title": "Harry Potter - Complete Series",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/books.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "author": "J.K. Rowling",
+        "genres": [
+          "Fantasy"
+        ],
+        "blurb": "The complete Harry Potter series follows the young wizard Harry Potter and his friends Ronald Weasley and Hermione Granger as they attend Hogwarts School of Witchcraft and Wizardry."
+      }
+    },
+    {
+      "category": "reading",
+      "id": "geronimo-stilton",
+      "title": "Geronimo Stilton",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/books.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "author": "Geronimo Stilton",
+        "genres": [
+          "Fiction"
+        ],
+        "blurb": "Geronimo Stilton is a best-selling children&apos;s book series featuring a mouse journalist who goes on adventures with his sister Thea and cousin Trap."
+      }
+    },
+    {
+      "category": "reading",
+      "id": "kingdom-of-fantasy",
+      "title": "Kingdom of Fantasy",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/books.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "author": "Geronimo Stilton",
+        "genres": [
+          "Fantasy"
+        ],
+        "blurb": "The Kingdom of Fantasy series follows Geronimo Stilton on magical adventures in a fantasy world filled with dragons, fairies, and other mythical creatures."
+      }
+    },
+    {
+      "category": "reading",
+      "id": "punk-57",
+      "title": "Punk 57",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/87e63673799add3be06a5c0f382339b9599c69e4/data/books.ts",
+      "verification": "Portfolio source inspected; external evidence review pending.",
+      "content": {
+        "author": "Penelope Douglas",
+        "genres": [
+          "Romance"
+        ],
+        "blurb": "Misha and Ryen have been best friends and pen pals since they were seven, but when they finally meet in person, things don&apos;t go as planned."
+      }
+    }
+  ]
+}
