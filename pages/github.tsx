@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import RepoCard from '@/components/RepoCard';
+import RepoCard, { type RepoCardData } from '@/components/RepoCard';
 import type { Activity } from 'react-activity-calendar';
 import ActivityTerrain from '@/components/ActivityTerrain';
 import GithubSkeleton from '@/components/GithubSkeleton';
@@ -26,10 +26,16 @@ interface OrganizationRepositoryGroup {
   repos: Repo[];
 }
 
+interface OrganizationRepositoryCards {
+  name: string;
+  url: string;
+  repos: RepoCardData[];
+}
+
 interface GithubPageProps {
-  repos?: Repo[];
-  organizationRepositories?: OrganizationRepositoryGroup[];
-  user?: User;
+  repos?: RepoCardData[];
+  organizationRepositories?: OrganizationRepositoryCards[];
+  user?: Pick<User, 'login' | 'name' | 'avatar_url' | 'html_url' | 'bio' | 'public_repos' | 'followers' | 'following'>;
   totalStars?: number;
   totalForks?: number;
   languages?: LanguageData[];
@@ -39,6 +45,18 @@ interface GithubPageProps {
 }
 
 const excludedRepositoryFullNames = new Set(['shaxntanu/about-arceus-labs']);
+
+const toRepoCard = (repo: Repo): RepoCardData => ({
+  id: repo.id,
+  name: repo.name,
+  description: repo.description || '',
+  language: repo.language || '',
+  watchers: repo.watchers || 0,
+  forks: repo.forks || 0,
+  stargazers_count: repo.stargazers_count || 0,
+  html_url: repo.html_url,
+  homepage: repo.homepage || '',
+});
 
 const GithubPage = ({ 
   repos = [], 
@@ -295,7 +313,7 @@ const GithubPage = ({
               </div>
             </div>
             <p className={styles.sectionSubtitle}>
-              Primary languages across my public repositories and the public repositories of VIGIL IoT and Eleven October. Every public repository is checked once; private repositories are excluded. Percentages are based on repositories with a detected primary language.
+              Primary languages across my public repositories and the public repositories of VIGIL IoT and Eleven October. All included public repositories are checked once; private repositories are excluded. Percentages are based on repositories with a detected primary language.
             </p>
             
             <LanguageTreemap languages={languages} />
@@ -410,9 +428,21 @@ export async function getStaticProps() {
       props: { 
         title: 'Github',
         ogDescription: 'GitHub stats, contribution graph, and repositories for shaxntanu.',
-        repos: visiblePublicRepos.slice(0, 10),
-        organizationRepositories,
-        user: user?.login ? user : null,
+        repos: visiblePublicRepos.slice(0, 10).map(toRepoCard),
+        organizationRepositories: organizationRepositories.map((organization) => ({
+          ...organization,
+          repos: organization.repos.map(toRepoCard),
+        })),
+        user: user?.login ? {
+          login: user.login,
+          name: user.name,
+          avatar_url: user.avatar_url,
+          html_url: user.html_url,
+          bio: user.bio,
+          public_repos: user.public_repos,
+          followers: user.followers,
+          following: user.following,
+        } : null,
         totalStars,
         totalForks,
         languages,

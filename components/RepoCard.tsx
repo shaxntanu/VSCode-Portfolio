@@ -7,12 +7,17 @@ import {
   VscTypeHierarchy,
 } from 'react-icons/vsc';
 
-import { Repo } from '@/types';
+import type { Repo } from '@/types';
 
 import styles from '@/styles/RepoCard.module.css';
 
+export type RepoCardData = Pick<Repo,
+  'id' | 'name' | 'description' | 'language' | 'watchers' | 'forks' |
+  'stargazers_count' | 'html_url' | 'homepage'
+>;
+
 interface RepoCardProps {
-  repo: Repo;
+  repo: RepoCardData;
 }
 
 const RepoCard = ({ repo }: RepoCardProps) => {
