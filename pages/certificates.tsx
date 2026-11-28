@@ -1,4 +1,5 @@
 import styles from '@/styles/CertificatesPage.module.css';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 interface Course {
   name: string;
@@ -12,13 +13,13 @@ interface Certificate {
 }
 
 interface CertificateCategory {
-  category: string;
+  categoryKey: 'technical' | 'achievements' | 'softSkills' | 'internship' | 'languages';
   certificates: Certificate[];
 }
 
 const certificateData: CertificateCategory[] = [
   {
-    category: "Technical Skills",
+    categoryKey: 'technical',
     certificates: [
       {
         provider: "ELC Thapar",
@@ -61,7 +62,7 @@ const certificateData: CertificateCategory[] = [
     ]
   },
   {
-    category: "Competitions & Achievements",
+    categoryKey: 'achievements',
     certificates: [
       {
         provider: "Unstop",
@@ -78,7 +79,7 @@ const certificateData: CertificateCategory[] = [
     ]
   },
   {
-    category: "Soft Skills",
+    categoryKey: 'softSkills',
     certificates: [
       {
         provider: "Formula 1 x Santander",
@@ -98,7 +99,7 @@ const certificateData: CertificateCategory[] = [
     ]
   },
   {
-    category: "Internship & Selection",
+    categoryKey: 'internship',
     certificates: [
       {
         provider: "Internshala",
@@ -117,7 +118,7 @@ const certificateData: CertificateCategory[] = [
     ]
   },
   {
-    category: "Language Skills",
+    categoryKey: 'languages',
     certificates: [
       {
         provider: "Penn ELP x Santander",
@@ -130,25 +131,27 @@ const certificateData: CertificateCategory[] = [
 ];
 
 const CertificatesPage = () => {
+  const { t } = useLanguage();
+
   return (
     <div className={styles.container}>
-      <h1 className={styles.pageTitle}>upgrades.yaml</h1>
+      <h1 className={styles.pageTitle}>{t('certificates.title')}</h1>
       <p className={styles.pageSubtitle}>
-        A comprehensive collection of professional certifications and training programs spanning technical skills, soft skills, and language proficiency. From AI and IoT courses by MIT and Google to leadership training by Formula 1, these credentials reflect continuous learning and skill development across multiple domains.
+        {t('certificates.subtitle')}
       </p>
       <div className={styles.yamlContent}>
         <div className={styles.yamlLine}>
-          <span className={styles.comment}># Professional Certifications & Training Programs</span>
+          <span className={styles.comment}># {t('certificates.comment')}</span>
         </div>
         <div className={styles.yamlLine}>
-          <span className={styles.comment}># Last Updated: October 2026</span>
+          <span className={styles.comment}># {t('certificates.lastUpdated')}</span>
         </div>
         <div className={styles.yamlLine}></div>
         
         {certificateData.map((category, catIndex) => (
           <div key={catIndex} className={styles.categoryBlock}>
             <div className={styles.yamlLine}>
-              <span className={styles.key}>{category.category.toLowerCase().replace(' ', '_')}:</span>
+                  <span className={styles.key}>{t(`certificates.category.${category.categoryKey}`)}:</span>
             </div>
             {category.certificates.map((cert, certIndex) => (
               <div key={certIndex} className={styles.certBlock}>

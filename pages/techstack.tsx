@@ -1,4 +1,47 @@
 import styles from '@/styles/TechstackPage.module.css';
+import { useLanguage } from '@/contexts/LanguageContext';
+
+const tableLabelKeys: Record<string, string> = {
+  ID: 'techstack.header.id',
+  COMPONENT: 'techstack.header.component',
+  CATEGORY: 'techstack.header.category',
+  PROFICIENCY: 'techstack.header.proficiency',
+  STATUS: 'techstack.header.status',
+  'PCB Design': 'techstack.category.pcbDesign',
+  Microcontroller: 'techstack.category.microcontroller',
+  Sensors: 'techstack.category.sensors',
+  Actuator: 'techstack.category.actuator',
+  Measurement: 'techstack.category.measurement',
+  Protocol: 'techstack.category.protocol',
+  Language: 'techstack.category.language',
+  HDL: 'techstack.category.hdl',
+  Debugging: 'techstack.category.debugging',
+  IDE: 'techstack.category.ide',
+  Simulation: 'techstack.category.simulation',
+  'Version Control': 'techstack.category.versionControl',
+  Documentation: 'techstack.category.documentation',
+  'Web Frontend': 'techstack.category.webFrontend',
+  'Web Framework': 'techstack.category.webFramework',
+  Database: 'techstack.category.database',
+  Deployment: 'techstack.category.deployment',
+  'CAD Design': 'techstack.category.cadDesign',
+  'College Curriculum': 'techstack.category.collegeCurriculum',
+  Advanced: 'techstack.proficiency.advanced',
+  Intermediate: 'techstack.proficiency.intermediate',
+  Beginner: 'techstack.proficiency.beginner',
+  Basic: 'techstack.proficiency.basic',
+  'Schematic Only': 'techstack.status.schematicOnly',
+  'Daily Driver': 'techstack.status.dailyDriver',
+  Deployed: 'techstack.status.deployed',
+  Active: 'techstack.status.active',
+  Applied: 'techstack.status.applied',
+  'Library Use': 'techstack.status.libraryUse',
+  Firmware: 'techstack.status.firmware',
+  Learning: 'techstack.status.learning',
+  Prototyping: 'techstack.status.prototyping',
+  'AI-Assisted': 'techstack.status.aiAssisted',
+  Curriculum: 'techstack.status.curriculum',
+};
 
 const csvData = `ID,COMPONENT,CATEGORY,PROFICIENCY,STATUS
 001,KiCAD,PCB Design,Intermediate,Schematic Only
@@ -31,6 +74,7 @@ const csvData = `ID,COMPONENT,CATEGORY,PROFICIENCY,STATUS
 028,Verilog HDL,College Curriculum,Beginner,Curriculum`;
 
 const TechStackPage = () => {
+  const { t } = useLanguage();
   // Parse CSV
   const lines = csvData.trim().split('\n');
   const headers = lines[0].split(',');
@@ -51,7 +95,7 @@ const TechStackPage = () => {
     <div className={styles.container}>
       <div className={styles.header}>
         <h1 className={styles.title}># SM_TECHSTACK.CSV</h1>
-        <p className={styles.subtitle}>Skill Matrix: Technical Component Inventory</p>
+        <p className={styles.subtitle}>{t('techstack.subtitle')}</p>
       </div>
 
       <div className={styles.tableWrapper}>
@@ -60,7 +104,7 @@ const TechStackPage = () => {
             <tr>
               {headers.map((header, index) => (
                 <th key={index} className={styles.th}>
-                  {header}
+                  {t(tableLabelKeys[header], {}, header)}
                 </th>
               ))}
             </tr>
@@ -75,7 +119,7 @@ const TechStackPage = () => {
                       cellIndex === 4 ? getStatusColor(cell) : ''
                     }`}
                   >
-                    {cell}
+                    {t(tableLabelKeys[cell], {}, cell)}
                   </td>
                 ))}
               </tr>
