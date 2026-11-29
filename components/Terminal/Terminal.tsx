@@ -53,7 +53,7 @@ const Terminal = ({ commandRequest }: TerminalProps) => {
     path: normalizePortfolioPath(router.asPath),
     t,
   }), [history, locale, router.asPath, t]);
-  const suggestions = useMemo(() => suggestionsDismissed ? [] : getTerminalSuggestions(input, context), [input, context, suggestionsDismissed]);
+  const suggestions = useMemo(() => suggestionsDismissed || !input.trim() ? [] : getTerminalSuggestions(input, context), [input, context, suggestionsDismissed]);
 
   useEffect(() => {
     if (outputRef.current) outputRef.current.scrollTop = outputRef.current.scrollHeight;
