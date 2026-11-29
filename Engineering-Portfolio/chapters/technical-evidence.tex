@@ -59,27 +59,6 @@ The following status chart counts portfolio contribution records, not pull reque
 
 These excerpts are taken from the linked public pull request or project source. Imports and surrounding application code are omitted where they are not needed to understand the example.
 
-\subsection{Confirmed Circup cache cleanup}
-
-This Circup change checks for an empty cache, asks before deleting local data, and reports the result.
-
-\begin{lstlisting}[language=Python,caption={Circup cache cleanup command}]
-@main.command("clear-cache")
-def clear_cache():
-    """Remove downloaded bundles and locally saved Circup data."""
-    if not os.path.exists(DATA_DIR):
-        click.echo("Circup cache is already empty.")
-        return
-
-    click.confirm(
-        "This removes downloaded bundles and local bundle settings. Continue?",
-        abort=True,
-    )
-    shutil.rmtree(DATA_DIR)
-    click.echo("Circup cache cleared.")
-\end{lstlisting}
-\PortfolioLink{Circup pull request source}{https://github.com/adafruit/circup/pull/292}
-
 \needspace{18\baselineskip}
 \subsection{QUARK connection-state check}
 

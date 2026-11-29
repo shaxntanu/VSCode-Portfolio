@@ -11,13 +11,14 @@ From the repository root, run:
     node scripts/inventory-engineering-portfolio.mjs
     node scripts/generate-engineering-portfolio.mjs
     py -3 Engineering-Portfolio/scripts/generate_contribution_chart.py
+    py -3 Engineering-Portfolio/scripts/generate_contribution_figures.py
     Set-Location Engineering-Portfolio
     latexmk -xelatex -interaction=nonstopmode -halt-on-error -outdir=output -jobname=Shantanu_Maratha_Engineering_Portfolio main.tex
     latexmk -xelatex -interaction=nonstopmode -halt-on-error -outdir=output -jobname=Shantanu_Maratha_Engineering_Portfolio_Print -pretex='\def\PrintEdition{1}' -usepretex main.tex
 
 GitHub Actions installs the Ubuntu Microsoft core-font package, accepts its EULA for installation, verifies Times New Roman, and checks that the font is embedded in both PDFs. Font files are not committed. See [Microsoft's font FAQ](https://learn.microsoft.com/en-us/typography/fonts/font-faq) and [Ubuntu's installer package](https://packages.ubuntu.com/noble/ttf-mscorefonts-installer).
 
-The contribution chart is generated from the evidence inventory with Matplotlib. The workflow installs the free Ubuntu python3-matplotlib package before generating it.
+The contribution status chart and seven contribution-specific diagrams are generated with Matplotlib. The diagrams are embedded beside the corresponding explanations and source excerpts in the Open-Source Contributions chapter. The workflow installs the free Ubuntu python3-matplotlib package before generating them.
 
 For a local build, install Matplotlib for Python 3 with py -3 -m pip install matplotlib.
 

@@ -54,6 +54,7 @@ jobs:
           node scripts/inventory-engineering-portfolio.mjs
           node scripts/generate-engineering-portfolio.mjs
           python3 Engineering-Portfolio/scripts/generate_contribution_chart.py
+          python3 Engineering-Portfolio/scripts/generate_contribution_figures.py
       - name: Compile both editions
         working-directory: Engineering-Portfolio
         run: |
