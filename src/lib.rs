@@ -17,6 +17,39 @@ const ENCODER_MODEL: &[u8] = include_bytes!("../api/_byte_model/encoder_model_in
 const DECODER_MODEL: &[u8] = include_bytes!("../api/_byte_model/decoder_model_merged_int8.onnx");
 const TOKENIZER_JSON: &[u8] = include_bytes!("../api/_byte_model/tokenizer.json");
 
+pub fn initialize_environment() -> Result<ort::environment::Environment, String> {
+    #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+    let builder = {
+        // Keep the private runtime file alive for the process; Vercel only permits writes in /tmp.
+        static RUNTIME: std::sync::OnceLock<Result<tempfile::TempDir, String>> =
+            std::sync::OnceLock::new();
+        let directory = RUNTIME
+            .get_or_init(|| {
+                let directory = tempfile::Builder::new()
+                    .prefix("portfolio-byte-ort-")
+                    .tempdir()
+                    .map_err(|error| error.to_string())?;
+                std::fs::write(
+                    directory.path().join("libonnxruntime.so.1.23.2"),
+                    include_bytes!("../api/_byte_runtime/libonnxruntime.so.1.23.2"),
+                )
+                .map_err(|error| error.to_string())?;
+                Ok(directory)
+            })
+            .as_ref()
+            .map_err(Clone::clone)?;
+        ort::init_from(directory.path().join("libonnxruntime.so.1.23.2"))
+            .map_err(|error| error.to_string())?
+    };
+    #[cfg(not(all(target_os = "linux", target_arch = "x86_64")))]
+    let builder = ort::init();
+
+    builder
+        .with_name("portfolio-byte")
+        .build()
+        .map_err(|error| error.to_string())
+}
+
 const ALLOWED_CONTEXTS: &[&str] = &[
     "home",
     "about",
@@ -404,10 +437,7 @@ pub struct ByteEngine {
 impl ByteEngine {
     pub fn load() -> Result<Self, String> {
         let started = Instant::now();
-        let environment = ort::init()
-            .with_name("portfolio-byte")
-            .build()
-            .map_err(|error| error.to_string())?;
+        let environment = initialize_environment()?;
 
         let encoder = Session::builder(&environment)
             .map_err(|error| error.to_string())?

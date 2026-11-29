@@ -1,9 +1,10 @@
-use ort::{init, session::Session};
+use byte_inference::initialize_environment;
+use ort::session::Session;
 use std::path::Path;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let model_dir = Path::new("api/_byte_model");
-    let environment = init().with_name("byte-model-inspection").build()?;
+    let environment = initialize_environment()?;
 
     for filename in ["encoder_model_int8.onnx", "decoder_model_merged_int8.onnx"] {
         let path = model_dir.join(filename);

@@ -14,12 +14,18 @@ path = "api/byte.rs"
 [dependencies]
 http-body-util = "0.1"
 http = "1"
-ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "download-binaries", "tls-native", "copy-dylibs", "api-31"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 tokenizers = { version = "=0.23.1", default-features = false, features = ["fancy-regex"] }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 vercel_runtime = "=2.4.1"
+
+[target.'cfg(all(target_os = "linux", target_arch = "x86_64"))'.dependencies]
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "load-dynamic", "api-23"] }
+tempfile = "3"
+
+[target.'cfg(not(all(target_os = "linux", target_arch = "x86_64")))'.dependencies]
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "download-binaries", "tls-native", "copy-dylibs", "api-31"] }
 
 [profile.release]
 codegen-units = 1

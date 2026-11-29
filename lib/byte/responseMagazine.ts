@@ -16,6 +16,10 @@ export const BYTE_MAGAZINE_TEMPLATE_KEYS = [
 
 const MAGAZINE_STORAGE_KEY = 'byte-response-magazine-v1';
 const RESPONSE_HISTORY_PREFIX = 'byte-response-history-v1:';
+const REFILL_BUDGET_KEY = 'byte-refill-budget-v1';
+const REFILL_INTERVAL_MS = 5 * 60 * 1000;
+const REFILL_FAILURE_BACKOFF_MS = 15 * 60 * 1000;
+const MAX_SESSION_REFILLS = 3;
 const supportedContextIds = new Set([
   'home', 'about', 'contact', 'projects', 'minibuilds', 'circuits', 'coursework',
   'github', 'engineering', 'experience', 'certificates', 'resume', 'techstack',
@@ -232,6 +236,17 @@ export const refillByteResponseMagazine = async (request: ByteModelRequest) => {
 
   const key = magazineKey(request.locale, request.contextId);
   if (pendingRefills.has(key) || getGeneratedResponseCount(request.locale, request.contextId) > BYTE_MAGAZINE_CONFIG.refillThreshold) return;
+  let refillCount: number;
+  try {
+    const budget = JSON.parse(sessionStorage.getItem(REFILL_BUDGET_KEY) ?? '{"count":0,"nextAt":0}');
+    if (!Number.isInteger(budget.count) || budget.count < 0 || !Number.isFinite(budget.nextAt)) return;
+    if (budget.count >= MAX_SESSION_REFILLS || Date.now() < budget.nextAt) return;
+    refillCount = budget.count + 1;
+    // Reserve before fetching so concurrent route events and reloads share the same limit.
+    sessionStorage.setItem(REFILL_BUDGET_KEY, JSON.stringify({ count: refillCount, nextAt: Date.now() + REFILL_FAILURE_BACKOFF_MS }));
+  } catch {
+    return;
+  }
   pendingRefills.add(key);
   const abortController = new AbortController();
   const timeout = setTimeout(() => abortController.abort(), 12000);
@@ -256,8 +271,10 @@ export const refillByteResponseMagazine = async (request: ByteModelRequest) => {
       && !wasByteResponseShown(text, request.locale)
       && !existing.some((entry) => normalizeResponse(entry) === normalizeResponse(text)),
     );
+    if (additions.length === 0) return;
     magazine[key] = [...existing, ...additions].slice(0, BYTE_MAGAZINE_CONFIG.targetGeneratedBuffer);
     saveMagazine(magazine);
+    sessionStorage.setItem(REFILL_BUDGET_KEY, JSON.stringify({ count: refillCount, nextAt: Date.now() + REFILL_INTERVAL_MS }));
   } catch {
     // The bundled response already appeared; inference is only a progressive enhancement.
   } finally {

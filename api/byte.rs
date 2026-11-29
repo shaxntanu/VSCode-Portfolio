@@ -267,9 +267,15 @@ fn take_cached_responses(key: &str, count: usize) -> Vec<String> {
         return Vec::new();
     };
     queue.retain(|response| now.duration_since(response.created_at) <= PROCESS_RESPONSE_TTL);
-    (0..count)
-        .filter_map(|_| queue.pop_front().map(|response| response.text))
-        .collect()
+    let responses = queue
+        .iter()
+        .take(count)
+        .map(|response| response.text.clone())
+        .collect();
+    if !queue.is_empty() {
+        queue.rotate_left(count.min(queue.len()));
+    }
+    responses
 }
 
 fn cache_responses(key: &str, responses: impl IntoIterator<Item = String>) {
@@ -296,7 +302,24 @@ fn get_or_load_engine() -> Result<&'static Mutex<ByteEngine>, &'static str> {
 
 #[cfg(test)]
 mod tests {
-    use super::{is_same_origin_request, within_rate_limit};
+    use super::{
+        cache_responses, is_same_origin_request, take_cached_responses, within_rate_limit,
+    };
+
+    #[test]
+    fn warm_cache_reuses_responses_across_requests() {
+        let key = "byte-cache-reuse-unit-test";
+        cache_responses(
+            key,
+            [
+                "First reviewed response.".to_owned(),
+                "Second reviewed response.".to_owned(),
+            ],
+        );
+        assert_eq!(take_cached_responses(key, 1), ["First reviewed response."]);
+        assert_eq!(take_cached_responses(key, 1), ["Second reviewed response."]);
+        assert_eq!(take_cached_responses(key, 3).len(), 2);
+    }
 
     #[test]
     fn origin_allowlist_matches_only_expected_hosts() {

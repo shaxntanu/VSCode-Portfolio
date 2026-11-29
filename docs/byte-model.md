@@ -38,6 +38,8 @@ The eight model inputs total **97,391,831 bytes**. Each file is an ordinary Git 
 5. Server output validation checks length, one-sentence shape, URLs, markup, prompt leakage, repeated words, and lexical overlap with the selected route's verified facts. Low-quality candidates are discarded. A process-local response cache and a per-tab `sessionStorage` buffer avoid immediate repeated output.
 6. The client accepts only valid, non-recent responses, stores no more than five generated responses per route and locale, and continues to use the local fallback when inference is unavailable.
 
+Refills are limited to three requests per browser tab session, at least five minutes apart. Failed or malformed requests reserve a fifteen-minute backoff. If session storage is unavailable, Byte uses bundled responses without requesting inference. Warm processes retain and rotate accepted responses across requests instead of consuming the cache on the first request. These are usage reductions, not an account-wide quota or billing control.
+
 The current model is enabled only for English generation. The model has not been quality-validated for the other seven portfolio locales, so Japanese, German, French, Korean, Chinese, Hindi, and Spanish use reviewed local responses without sending inference requests. LanguageContext remains the only source of the active locale.
 
 Terminal parsing, command execution, command-palette matching, navigation, and settings changes remain deterministic application logic. The model cannot execute commands or modify portfolio state.
@@ -54,31 +56,45 @@ Run `npm run validate:byte` to compare navigation metadata, route messages, dyna
 
 The ONNX files are embedded in the Rust executable rather than relying on Next.js output tracing. This keeps them server-only and makes them part of the Rust function artifact. Vercel currently documents its Rust runtime as Beta and sets a 250 MB uncompressed limit on the standard Function path ([Rust runtime](https://vercel.com/docs/functions/runtimes/rust), [Function size limits](https://vercel.com/docs/functions/limitations)). A local release build provides a lower-bound package measurement, not proof of Vercel's final function bundle. The Vercel Preview was not run in this implementation because the local environment has no authenticated Vercel project configuration.
 
-The model implementation uses `ort` `2.0.0-rc.15`, `tokenizers` `0.23.1`, and Vercel's `vercel_runtime` `2.4.1`. The Rust runtime is currently documented by Vercel as Beta. Runtime and full function-bundle measurements are recorded in the task report after local builds; do not infer hosted cold-start or warm-request latency from local results.
+The model implementation uses `ort` `2.0.0-rc.15`, `tokenizers` `0.23.1`, and Vercel's `vercel_runtime` `2.4.1`. On Linux x86-64, `ort` uses API 23 and dynamic loading of Microsoft's CPU ONNX Runtime 1.23.2. The library is embedded in the executable, extracted once into a private temporary directory, and loaded without a runtime download. This avoids the newer glibc and libstdc++ symbols in the default Pyke static archive, which caused the Vercel link failure. Other development platforms retain the existing native runtime configuration.
+
+`api/_byte_runtime/provenance.json` records the official PyPI wheel URL, archive checksum, and extracted file checksums. `scripts/prepare-byte-runtime.py` restores those files from the pinned wheel; it verifies SHA-256 before extraction. The runtime's MIT license and third-party notices are included. Python is a maintenance tool and is not required to serve Byte. `npm run validate:byte-model` verifies the native runtime as well as the unchanged model inputs.
 
 ## Measurements and limitations
 
-Local baseline measured on 2026-11-29 in Ubuntu 24.04.3 on x86-64 with Rust 1.100.1. Do not copy local timings to Vercel performance claims.
+Replacement runtime measured locally on 2026-11-29. Release builds used the `rust:1-bookworm` container; inference ran on Amazon Linux 2023 (glibc 2.34) with immediate symbol binding. These are local measurements, not hosted Vercel timings.
 
 | Measurement | Result |
 | --- | ---: |
-| `cargo test --all-targets` | 8 passed, 0 failed |
-| Model initialization | 766 ms |
-| Encoder, two candidates | 9 ms and 11 ms |
-| Decoder, two candidates | 558 ms and 227 ms |
-| Grounded smoke responses | 1 accepted from 2 candidates |
-| Linux release function binary | 126,202,312 bytes (120.4 MiB) |
+| `cargo test --all-targets` | 9 passed, 0 failed |
+| Model initialization | 955 ms |
+| Encoder, two candidates | 15 ms and 7 ms |
+| Decoder, two candidates | 490 ms and 227 ms |
+| Grounded education smoke responses | 0 accepted from 2 candidates; quality check failed |
+| Linux release function binary, including embedded runtime and weights | 124,406,712 bytes (118.6 MiB) |
+| Extracted temporary runtime | 22,326,072 bytes |
 
-The Linux release output contained one `byte` executable and no separate ONNX Runtime shared library; `ldd` showed only the system C/C++ runtime libraries. The measured executable is below the standard 250 MB function limit, but Vercel's final bundle size, layers, and deployment behavior remain unverified until a Preview build is available.
+The official runtime's imported glibc symbol versions go up to 2.27. The measured executable is below the standard 250 MB function limit; Vercel's final artifact is still unverified. The education smoke candidates were both rejected by the quality gate; inference executes, but this baseline model's output quality remains insufficient to call generation reliable. The smoke example intentionally exits unsuccessfully when no candidate is accepted. Keep that failure visible and use reviewed fallback replies; do not weaken the gate to accept hallucinations.
 
-The smoke measurements above came from `cargo run --release --example byte-smoke`; the function binary was produced by `cargo build --release --bin byte`.
+The smoke measurements above came from running the release `byte-smoke` example inside Amazon Linux 2023; the function binary was produced by `cargo build --release --bin byte`.
 
 ```sh
 cargo test --all-targets
 cargo run --release --example byte-smoke
 cargo build --release --bin byte
+node scripts/test-byte-budget.cjs
 ```
 
-The smoke example loads one engine, requests two English education responses, and reports the candidates that pass both response-shape and groundedness checks. Some candidates can be rejected; the client continues to show its reviewed local fallback. `byte_model_load_ms`, `byte_encoder_ms`, and `byte_decoder_ms` are written to stderr by the inference code. The release output directory contains the Rust function executable and any copied ONNX Runtime shared library; measure those files together when comparing to the function limit.
+The smoke example loads one engine, requests two English education responses, and reports each candidate and whether it passes both response-shape and groundedness checks. Some candidates can be rejected; the client continues to show its reviewed local fallback. `byte_model_load_ms`, `byte_encoder_ms`, and `byte_decoder_ms` are written to stderr by the inference code. The release output directory contains the Rust function executable and any copied ONNX Runtime shared library; measure those files together when comparing to the function limit.
 
-Limitations: FLAN-T5-small is not fine-tuned for Byte's personality, factual precision, or this portfolio. Local smoke inference produced both unusable and fact-grounded candidates; the quality gate rejects the former, and the reviewed dialogue remains the dependable path. Generated text is an optional variation layer, not authoritative project content. A dedicated Byte model and broader locale validation are future work; fine-tuning is outside this change.
+Limitations: FLAN-T5-small is not fine-tuned for Byte's personality, factual precision, or this portfolio. The latest local smoke inference produced no accepted candidates; the reviewed dialogue remains the dependable path. Generated text is an optional variation layer, not authoritative project content. A dedicated Byte model and broader locale validation are future work; fine-tuning is outside this change.
+
+## COST AUDIT
+
+- Plan used: existing free Vercel Hobby, confirmed by the owner on 2026-11-29. The account billing dashboard was not independently inspected. No plan or billing configuration was changed.
+- Paid services added: NONE. Paid APIs added: NONE. Services requiring a billing account added: NONE.
+- Inference provider: repository model executed by the Rust function on existing Vercel compute. Hosted inference remains enabled by default; no external AI provider, API key, database, or shared cache is required.
+- Required recurring, AI API, database, and model-hosting charges on Hobby: $0. Visitor-side ML compute: none.
+- Vercel states that Hobby usage is capped and cannot purchase additional usage ([pricing](https://vercel.com/pricing), [Hobby plan](https://vercel.com/docs/plans/hobby)). Inference errors, quota errors, timeouts, rejected outputs, and unavailable storage retain local replies. Platform-wide quota exhaustion may pause the entire hosted deployment; application fallback cannot override a platform pause.
+- This code does not upgrade plans, enable overages, configure paid infrastructure, or purchase resources. A later move to Pro/Enterprise can make the same function traffic billable; repository code cannot enforce an account's plan. Keep the deployment on Hobby to preserve the zero-mandatory-cost boundary.
+- Resource limitations: standard 250 MB function bundle, free shared compute quotas, English-only generation, and the model quality failure described above. No larger-function or paid tier was enabled to bypass a limit.

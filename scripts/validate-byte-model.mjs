@@ -32,6 +32,11 @@ for (const [filename, [expectedBytes, expectedHash]] of Object.entries(expected)
 }
 
 const publicRoot = path.join(root, 'public');
+const runtimeRoot = path.join(root, 'api/_byte_runtime');
+const runtimeBytes = fs.readFileSync(path.join(runtimeRoot, 'libonnxruntime.so.1.23.2'));
+if (runtimeBytes.length !== 22326072 || createHash('sha256').update(runtimeBytes).digest('hex') !== '718c3fb0785d5ea06061b92c32ce4ad35be1bd4c71ae6192efe06f1ab21f0f8a') {
+  failures.push('ONNX Runtime: size or SHA-256 mismatch');
+}
 for (const filename of ['decoder_model_merged_int8.onnx', 'encoder_model_int8.onnx']) {
   if (fs.existsSync(path.join(publicRoot, filename))) failures.push(`${filename}: model weight must not be in public/`);
 }

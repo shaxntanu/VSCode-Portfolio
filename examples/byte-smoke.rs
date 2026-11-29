@@ -1,5 +1,5 @@
 use byte_inference::{
-    ByteEngine, ByteModelRequest, generate_batch, is_grounded_generated_response,
+    ByteEngine, ByteModelRequest, build_prompt, is_grounded_generated_response,
     is_valid_generated_response,
 };
 
@@ -12,11 +12,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         count: 2,
     };
     let mut engine = ByteEngine::load()?;
-    let responses = generate_batch(&mut engine, &request);
-
-    for (variation, response) in responses.iter().enumerate() {
-        let valid = is_valid_generated_response(response)
-            && is_grounded_generated_response(response, &request);
+    let mut accepted = 0;
+    for variation in 0..request.count {
+        let response =
+            engine.generate(&build_prompt(&request, variation).ok_or("invalid context")?)?;
+        let valid = is_valid_generated_response(&response)
+            && is_grounded_generated_response(&response, &request);
+        accepted += usize::from(valid);
         println!(
             "response={} valid={} output={}",
             variation + 1,
@@ -25,7 +27,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         );
     }
 
-    if responses.is_empty() {
+    if accepted == 0 {
         return Err("the model produced no response that passed the quality gate".into());
     }
 
