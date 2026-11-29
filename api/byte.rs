@@ -114,7 +114,8 @@ async fn handler(mut request: Request) -> Result<Response<ResponseBody>, Error> 
 
     let key = process_cache_key(&request);
     let mut responses = take_cached_responses(&key, request.count);
-    if responses.len() < request.count {
+    // A partial warm batch is useful too; do not spend compute topping it up.
+    if responses.is_empty() {
         let mut generation_request = request.clone();
         generation_request.count -= responses.len();
         let generated = tokio::task::spawn_blocking(move || {
