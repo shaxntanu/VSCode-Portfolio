@@ -1,9 +1,21 @@
 .page {
     --case-accent: var(--accent-color, #75beff);
     width: min(100%, 1080px);
+    height: var(--page-height);
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    box-sizing: border-box;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
     margin: 0 auto;
     padding: 2rem clamp(1rem, 4vw, 3rem) 4rem;
     color: var(--text-color, #d4d4d4);
+}
+
+.page::-webkit-scrollbar {
+    display: none;
 }
 
 .backLink {
