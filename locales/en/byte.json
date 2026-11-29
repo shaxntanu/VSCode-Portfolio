@@ -37,6 +37,7 @@
   "byte.tip.commands": "Press Ctrl+Shift+P to search for actions with phrases like show circuit diagrams.",
   "byte.tip.palette": "Press Ctrl+Shift+P to search actions by intent, like showing circuits or changing language.",
   "byte.tip.terminal": "Open Terminal, type help to list commands, and press Tab to autocomplete.",
+  "byte.tip.options": "Want shortcuts? Use these options to browse commands or open the terminal.",
   "byte.settings.heading": "Byte preferences",
   "byte.settings.description": "Control when Byte speaks. Muting stops automatic dialogue, while clicking Byte still asks for a message.",
   "byte.settings.enabled": "Show Byte",

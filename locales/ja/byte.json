@@ -37,6 +37,7 @@
   "byte.tip.commands": "Ctrl+Shift+Pを押し、回路図を表示などの目的からコマンドを検索してください。",
   "byte.tip.palette": "Ctrl+Shift+Pで、回路を表示や言語を変更など、目的から操作を検索できます。",
   "byte.tip.terminal": "ターミナルを開いて help と入力するとコマンド一覧が表示され、Tab キーで補完できます。",
+  "byte.tip.options": "コマンドを表示したりターミナルを開いたりするには、下のオプションを使ってください。",
   "byte.settings.heading": "Byteの設定",
   "byte.settings.description": "Byteが話すタイミングを設定できます。ミュート中もByteをクリックするとメッセージを表示します。",
   "byte.settings.enabled": "Byteを表示",

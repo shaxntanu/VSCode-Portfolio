@@ -37,6 +37,7 @@
   "byte.tip.commands": "Appuyez sur Ctrl+Shift+P et cherchez une phrase comme afficher les schémas.",
   "byte.tip.palette": "Appuie sur Ctrl+Shift+P pour chercher une action, comme afficher les circuits ou changer de langue.",
   "byte.tip.terminal": "Ouvre le terminal, saisis help pour voir les commandes et appuie sur Tab pour les compléter.",
+  "byte.tip.options": "Besoin de raccourcis ? Utilise ces options pour afficher les commandes ou ouvrir le terminal.",
   "byte.settings.heading": "Préférences de Byte",
   "byte.settings.description": "Choisissez quand Byte intervient. Le mode muet arrête les messages automatiques, mais un clic sur Byte affiche toujours un message.",
   "byte.settings.enabled": "Afficher Byte",

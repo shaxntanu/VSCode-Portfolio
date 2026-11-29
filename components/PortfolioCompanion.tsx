@@ -27,6 +27,7 @@ interface Message {
   animation: string;
   priority: number;
   id: string;
+  showActions?: boolean;
 }
 
 interface FreddyBehaviorWasm {
@@ -40,13 +41,12 @@ interface FreddyBehaviorWasm {
 const MESSAGE_PRIORITY = {
   interaction: 120,
   route: 100,
-  intro: 90,
+  intro: 110,
   click: 130,
   fact: 50,
   inactivity: 10
 };
 
-const INTRO_KEY = 'byte-intro-shown';
 const DIALOGUE_HISTORY_KEY = 'byte-dialogue-history';
 const INTRO_DELAY_MS = 2000;
 const MESSAGE_DISPLAY_MS = 5000;
@@ -55,7 +55,7 @@ const INACTIVITY_ANGRY_MS = 150000; // 2.5 minutes
 const FACT_INTERVAL_MIN_MS = 60000; // 1 minute
 const FACT_INTERVAL_MAX_MS = 120000; // 2 minutes
 const byteTipKeys = [
-  'byte.tip.navigation', 'byte.tip.commands', 'byte.tip.palette', 'byte.tip.terminal',
+  'byte.tip.navigation', 'byte.tip.commands', 'byte.tip.palette', 'byte.tip.terminal', 'byte.tip.options',
   'byte.tip.engineering', 'byte.tip.skills', 'byte.tip.evidence', 'byte.tip.language',
   'byte.tip.theme', 'byte.tip.settings', 'byte.tip.keyboard',
 ];
@@ -99,6 +99,7 @@ export default function PortfolioCompanion() {
   const moodRef = useRef<ByteMood>('idle');
   const messageTimerRef = useRef<NodeJS.Timeout | null>(null);
   const introTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const introShownRef = useRef(false);
   const factTimerRef = useRef<NodeJS.Timeout | null>(null);
   const inactivityCheckRef = useRef<NodeJS.Timeout | null>(null);
   const mouseAnimFrameRef = useRef<number | null>(null);
@@ -344,7 +345,7 @@ export default function PortfolioCompanion() {
     priority = MESSAGE_PRIORITY.interaction,
     id = key,
     durationMs = MESSAGE_DISPLAY_MS,
-  ) => showMessage({ text: t(key, values), animation, priority, id }, durationMs), [showMessage, t]);
+  ) => showMessage({ text: t(key, values), animation, priority, id, showActions: key === 'byte.tip.options' }, durationMs), [showMessage, t]);
 
   const showContextualMessage = useCallback((
     route: ReturnType<typeof getByteRouteContext>,
@@ -399,10 +400,7 @@ export default function PortfolioCompanion() {
   useEffect(() => {
     if (zenMode || !preferences.enabled || preferences.muted || !preferences.contextualMessages) return;
 
-    const hasShownIntro = sessionStorage.getItem(INTRO_KEY);
-    
-    // Make visible immediately or after short delay
-    const visibilityDelay = hasShownIntro ? 500 : 1000;
+    const visibilityDelay = 1000;
     const visibilityTimer = setTimeout(() => {
       setIsVisible(true);
       setIsEntering(true);
@@ -414,10 +412,9 @@ export default function PortfolioCompanion() {
       }, liteMode ? 0 : 600);
     }, visibilityDelay);
 
-    // Show intro if first time
-    if (!hasShownIntro) {
+    if (!introShownRef.current) {
       introTimerRef.current = setTimeout(() => {
-        sessionStorage.setItem(INTRO_KEY, '1');
+        introShownRef.current = true;
         const introText = liteMode 
           ? t('byte.introLite')
           : t('byte.intro');
@@ -1048,14 +1045,16 @@ export default function PortfolioCompanion() {
       {message && (
         <div className={styles.bubble} role="status" aria-live="polite">
           <p className={styles.bubbleText}>{message.text}</p>
-          <div className={styles.bubbleActions}>
-            <button type="button" onClick={() => void executeRegisteredCommand('palette:open', 'byte')}>
-              {t('byte.action.commands', {}, 'Show commands')}
-            </button>
-            <button type="button" onClick={() => void executeRegisteredCommand('terminal:open', 'byte')}>
-              {t('byte.action.terminal', {}, 'Open terminal')}
-            </button>
-          </div>
+          {message.showActions && (
+            <div className={styles.bubbleActions}>
+              <button type="button" onClick={() => void executeRegisteredCommand('palette:open', 'byte')}>
+                {t('byte.action.commands', {}, 'Show commands')}
+              </button>
+              <button type="button" onClick={() => void executeRegisteredCommand('terminal:open', 'byte')}>
+                {t('byte.action.terminal', {}, 'Open terminal')}
+              </button>
+            </div>
+          )}
           <button
             type="button"
             className={styles.closeButton}

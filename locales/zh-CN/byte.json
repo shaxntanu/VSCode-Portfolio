@@ -37,6 +37,7 @@
   "byte.tip.commands": "按 Ctrl+Shift+P，然后搜索显示电路图等短语。",
   "byte.tip.palette": "按 Ctrl+Shift+P，按意图搜索操作，例如显示电路图或更改语言。",
   "byte.tip.terminal": "打开终端并输入 help 查看命令，再按 Tab 自动补全。",
+  "byte.tip.options": "想查看命令或打开终端？可以使用下面的选项。",
   "byte.settings.heading": "Byte 偏好设置",
   "byte.settings.description": "设置 Byte 何时发言。静音会停止自动消息，但点击 Byte 仍可查看一条消息。",
   "byte.settings.enabled": "显示 Byte",

@@ -93,6 +93,10 @@ const localizedCategoryKeywords: Record<Locale, Partial<Record<CommandCategory, 
   },
 };
 const quoteArgument = (value: string) => /\s/.test(value) ? '"' + value.replaceAll('"', '\\"') + '"' : value;
+const languageNames: Record<Locale, string> = {
+  en: 'English', ja: 'Japanese', de: 'German', fr: 'French', ko: 'Korean',
+  'zh-CN': 'Chinese', hi: 'Hindi', es: 'Spanish',
+};
 
 const allNavigationFiles = [rootFile, ...portfolioFiles, ...navFolders.flatMap((folder) => folder.files)];
 const uniqueNavigationFiles = allNavigationFiles.filter((file, index) =>
@@ -155,11 +159,34 @@ const changeTheme = (themeQuery?: string): CommandResult => {
 const changeLanguage = (languageQuery?: string): CommandResult => {
   if (!languageQuery) return 'Choose a language: ' + supportedLanguages.map(({ locale, nativeName }) => locale + ' (' + nativeName + ')').join(', ');
   const language = supportedLanguages.find(({ locale, nativeName, code }) =>
-    normalize(locale) === normalize(languageQuery) || normalize(nativeName) === normalize(languageQuery) || normalize(code) === normalize(languageQuery),
+    normalize(locale) === normalize(languageQuery) || normalize(nativeName) === normalize(languageQuery)
+      || normalize(code) === normalize(languageQuery) || normalize(languageNames[locale]) === normalize(languageQuery),
   );
   if (!language) return 'Language not supported: ' + languageQuery + '. Available codes: ' + supportedLanguages.map(({ locale }) => locale).join(', ');
   requestPortfolioLanguage(language.locale);
   return 'Switching language to ' + language.nativeName + '…';
+};
+
+const changeDisplayMode = (modeQuery?: string): CommandResult => {
+  if (typeof window === 'undefined') return 'Display mode changes require a browser session.';
+
+  try {
+    const currentIsLite = window.localStorage.getItem('liteMode') !== 'false';
+    if (!modeQuery) return 'Display mode: ' + (currentIsLite ? 'Lite' : 'Full') + '. Use mode lite or mode full.';
+
+    const mode = normalize(modeQuery);
+    if (mode !== 'lite' && mode !== 'full') return 'Usage: mode <lite|full>.';
+    const nextIsLite = mode === 'lite';
+    if (nextIsLite === currentIsLite) return 'Display mode is already ' + (nextIsLite ? 'Lite' : 'Full') + '.';
+
+    window.localStorage.setItem('liteMode', String(nextIsLite));
+    if (nextIsLite) document.documentElement.setAttribute('data-lite-mode', 'true');
+    else document.documentElement.removeAttribute('data-lite-mode');
+    window.setTimeout(() => window.location.reload(), 300);
+    return 'Switching display mode to ' + (nextIsLite ? 'Lite' : 'Full') + '…';
+  } catch {
+    return 'Could not save the display mode in this browser.';
+  }
 };
 
 const updateByteMuted = (muted: boolean): CommandResult => {
@@ -358,22 +385,28 @@ const utilityCommands: Command[] = [
   makeCommand({
     id: 'theme:set', title: 'Appearance: Change theme', description: 'Switch to one of the available workspace themes.', category: 'theme',
     keywords: ['theme', 'appearance', 'color scheme', 'change theme'], action: () => navigate('/settings'),
-    terminal: { syntax: 'theme [list|set <theme>]', aliases: ['theme'], execute: (args) => {
+    terminal: { syntax: 'theme [list|<theme>]', aliases: ['theme'], execute: (args) => {
       if (!args.length || normalize(args[0]) === 'list') return supportedThemes.map(({ id, name, mode }) => id + ' (' + name + ', ' + mode + ')');
       if (normalize(args[0]) === 'set' && args.length < 2) return 'Usage: theme set <theme-id>.';
       const target = normalize(args[0]) === 'set' ? args.slice(1).join(' ') : args.join(' ');
       return changeTheme(target);
-    }, suggestions: (index, args) => index === 0 ? ['list', 'set'] : supportedThemes.map(({ id }) => id) },
+    }, suggestions: (index) => index === 0 ? supportedThemes.map(({ name }) => name) : [] },
   }),
   makeCommand({
     id: 'language:set', title: 'Language: Change workspace language', description: 'Choose one of the supported portfolio languages.', category: 'language',
     keywords: ['language', 'locale', 'translate', 'change language', 'switch language'], action: () => navigate('/settings'),
-    terminal: { syntax: 'language [list|set <language>]', aliases: ['language', 'lang'], execute: (args) => {
+    terminal: { syntax: 'language [list|<language>]', aliases: ['language', 'lang'], execute: (args) => {
       if (!args.length || normalize(args[0]) === 'list') return supportedLanguages.map(({ locale, nativeName }) => locale + ' (' + nativeName + ')');
       if (normalize(args[0]) === 'set' && args.length < 2) return 'Usage: language set <language-code-or-name>.';
       const target = normalize(args[0]) === 'set' ? args.slice(1).join(' ') : args.join(' ');
       return changeLanguage(target);
-    }, suggestions: (index) => index === 0 ? ['list', 'set'] : supportedLanguages.flatMap(({ locale, nativeName }) => [locale, quoteArgument(nativeName)]) },
+    }, suggestions: (index) => index === 0 ? supportedLanguages.map(({ locale }) => languageNames[locale]) : [] },
+  }),
+  makeCommand({
+    id: 'mode:set', title: 'Appearance: Change display mode', description: 'Switch between Lite and Full display modes.', category: 'settings',
+    keywords: ['mode', 'lite', 'full', 'display mode', 'performance mode'], action: () => navigate('/settings'),
+    terminal: { syntax: 'mode [lite|full]', aliases: ['mode', 'display mode'], execute: (args) => changeDisplayMode(args.join(' ')),
+      suggestions: (index) => index === 0 ? ['lite', 'full'] : [] },
   }),
   makeCommand({
     id: 'settings:open', title: 'Preferences: Open settings', description: 'Configure appearance, language, and Byte preferences.', category: 'settings',

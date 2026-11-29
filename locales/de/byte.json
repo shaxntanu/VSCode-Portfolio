@@ -37,6 +37,7 @@
   "byte.tip.commands": "Drücke Ctrl+Shift+P und suche nach Formulierungen wie Schaltpläne anzeigen.",
   "byte.tip.palette": "Drücke Ctrl+Shift+P und suche nach Aktionen, etwa Schaltpläne anzeigen oder die Sprache ändern.",
   "byte.tip.terminal": "Öffne das Terminal, gib help für die Befehle ein und nutze Tab zur automatischen Vervollständigung.",
+  "byte.tip.options": "Möchtest du Abkürzungen? Mit diesen Optionen kannst du Befehle anzeigen oder das Terminal öffnen.",
   "byte.settings.heading": "Byte-Einstellungen",
   "byte.settings.description": "Lege fest, wann Byte spricht. Stummschalten stoppt automatische Meldungen; ein Klick auf Byte zeigt weiterhin einen Hinweis.",
   "byte.settings.enabled": "Byte anzeigen",

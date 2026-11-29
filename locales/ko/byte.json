@@ -37,6 +37,7 @@
   "byte.tip.commands": "Ctrl+Shift+P를 누르고 회로도 표시와 같은 문장으로 검색해 보세요.",
   "byte.tip.palette": "Ctrl+Shift+P를 눌러 회로 보기나 언어 변경처럼 원하는 작업을 검색하세요.",
   "byte.tip.terminal": "터미널을 열고 help를 입력해 명령을 확인한 뒤 Tab을 눌러 자동 완성하세요.",
+  "byte.tip.options": "명령을 확인하거나 터미널을 열려면 아래 옵션을 사용하세요.",
   "byte.settings.heading": "Byte 설정",
   "byte.settings.description": "Byte가 말하는 시점을 설정하세요. 음소거는 자동 메시지를 멈추지만 Byte를 클릭하면 메시지를 볼 수 있습니다.",
   "byte.settings.enabled": "Byte 표시",

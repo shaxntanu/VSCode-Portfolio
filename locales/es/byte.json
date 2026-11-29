@@ -37,6 +37,7 @@
   "byte.tip.commands": "Pulsa Ctrl+Shift+P y busca frases como mostrar esquemas.",
   "byte.tip.palette": "Pulsa Ctrl+Shift+P y busca acciones por intención, como mostrar circuitos o cambiar el idioma.",
   "byte.tip.terminal": "Abre Terminal, escribe help para ver los comandos y pulsa Tab para completarlos.",
+  "byte.tip.options": "¿Quieres atajos? Usa estas opciones para ver los comandos o abrir la terminal.",
   "byte.settings.heading": "Preferencias de Byte",
   "byte.settings.description": "Controla cuándo habla Byte. El modo silencio detiene los mensajes automáticos, pero al hacer clic en Byte se muestra un mensaje.",
   "byte.settings.enabled": "Mostrar Byte",
