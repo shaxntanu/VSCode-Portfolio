@@ -87,7 +87,7 @@ const contributionDetails = {
   },
   'circup-pr-291': {
     problem: 'A user updating a large set of CircuitPython libraries could see update messages but had no indication of where the current library sat in the full update list.',
-    implementation: 'The update loop now enumerates the selected candidates from one and adds the current position and total to each successful update message, for example `5/389 Updated adafruit_gps`. The regression test checks the displayed positions for multiple mock modules.',
+    implementation: 'The update loop now enumerates the selected candidates from one and adds the current position and total to each successful update message, for example `5/389 Updated adafruit_gps`. The PR records a focused check using two mock modules; the final diff changes the loop and output statement without adding a test file.',
     outcome: 'Merged in Circup. The index describes a module\'s position in the selected update list; it does not change which modules Circup selects or how updates are applied.',
     figure: 'assets/contribution-circup-update-progress.png',
     figureCaption: 'Each successful update message identifies its position in the selected batch.',
@@ -126,6 +126,59 @@ const contributionDetails = {
     codeCaption: 'Prefer a package directory when a library has migrated from a single file',
     code: `package_path = os.path.join(search_path, self.name)\nif os.path.isdir(package_path):\n    self.bundle_path = package_path\nelse:\n    self.bundle_path = os.path.join(search_path, self.file)`,
   },
+};
+
+const writingDetails = {
+  'circuitpython-pico-w-ap-info': {
+    code: `wifi_network_obj_t *ap_info = mp_obj_malloc(wifi_network_obj_t, &wifi_network_type);\nap_info->record = record;\nreturn MP_OBJ_FROM_PTR(ap_info);`,
+    codeCaption: 'Wrap the collected CYW43 connection record as a CircuitPython network object',
+    mechanism: 'An SSID is the network name, a BSSID identifies the access point, RSSI describes received signal strength, and the channel identifies the radio channel in use. I worked in the Raspberry Pi port\'s C hardware-abstraction layer, where the public Python API reaches the CYW43 driver. The implementation first checks whether a connection exists. It then requests BSSID, RSSI and channel data and returns None if the driver cannot supply them. On success, it combines those values with the stored SSID and authentication state in a network object. This makes connection inspection available through the same Python interface used on other supported boards.',
+    validation: 'The initial PR records a successful mpy-cross build and whitespace check. A board firmware build was blocked by the installed compiler version, and no board was attached for a hardware run. The later merged follow-up explicitly credits the initial approach, but its author supplied the subsequent asynchronous-connection fixes and hardware results. Those results are not my own measurements.',
+    lesson: 'This work connects Python API design with C driver integration. The engineering lesson is that returning connection details requires correct state handling as well as reading radio registers. The write-up also records the contribution trail so readers can distinguish my implementation proposal from the additional work that reached the upstream project.',
+  },
+  'circup-pr-294': {
+    mechanism: 'The failure sits at the boundary between command-line options and backend code. A string and a tuple can both be indexed in Python, so passing a version string into code expecting a pair can produce a plausible-looking but incorrect first element. I constructed version_override as (cpy_version, board_id) only when both options are present; otherwise it remains None. I then supplied that value to both backend constructors. This preserves the backend\'s expected data contract and keeps disk access and Web Workflow consistent.',
+    validation: 'The regression test invokes the command with an explicit version and board ID and checks the arguments received by the disk backend. The PR records passing changed-file hooks. Its full local Windows run reported 65 passing tests and five failures in existing path-format and install-command assertions. These are the results recorded during the contribution, not tests rerun while preparing this portfolio.',
+    lesson: 'The article follows a user-visible update problem back to a mismatched internal data shape. It shows how a small change at an interface can remove a failure across multiple commands, and why a regression test should inspect the values passed between components rather than only checking the final message.',
+  },
+  'circup-pr-293': {
+    mechanism: 'Click translates names such as red and bright_red into terminal escape sequences. I changed the affected red and green messages to bright_red and bright_green across commands, bundle management, device backends and the Web Workflow shell. The text of an error still tells the user what happened; color supplies an additional visual cue. The article explains that a terminal maps ANSI codes to its own palette, so the change cannot guarantee a particular RGB value or the same appearance on every background.',
+    validation: 'Focused CLI tests request colored output and check for the bright-red and bright-green escape codes. The PR records two focused color tests passing, repository hooks passing, and successful upstream CI. It also records a side-by-side rendering for review on a light background. The full local Windows run had five unrelated assertion failures, so the write-up does not present that local run as an entirely passing suite.',
+    lesson: 'This contribution treats terminal readability as part of developer-tool usability. It explains both the implementation and the design trade-off: a stronger dark-background color may behave differently on a light theme. The test verifies the emitted terminal protocol, while the visual review addresses the experience the protocol creates.',
+  },
+  'circup-pr-292': {
+    mechanism: 'Circup keeps downloaded bundles and local bundle configuration in DATA_DIR on the computer. I registered clear-cache as a command that can run without a board. It checks whether that directory exists before doing any work, reports an empty cache directly, and uses click.confirm with abort=True before calling shutil.rmtree. Declining the prompt exits before deletion. I also refreshed the README help block and added a comparison against generated CLI help so the documentation stays aligned as commands change.',
+    validation: 'The regression cases cover deletion after confirmation, preservation after cancellation and the README help output. The PR records the focused checks and changed-file hooks passing. Its full local Windows run had 67 passes and five failures in unchanged path-format and install-error assertions. The command operates on the computer-side directory and does not uninstall the libraries already stored on a microcontroller.',
+    lesson: 'The article explains how to make a destructive maintenance operation understandable and deliberate: identify the target, explain what will be removed, ask for confirmation, and test refusal as well as success. It also connects implementation work with documentation maintenance, because a useful command needs discoverable and accurate help.',
+  },
+  'circup-pr-291': {
+    mechanism: 'Circup already creates a modules_to_update list. I reused that list and changed the loop to enumerate candidates starting at one. After a successful backend update, the message includes the current index and len(modules_to_update). For example, 5/389 means the fifth candidate in a list of 389; it does not mean five updates have succeeded. Skipped or failed earlier candidates still have positions in the list. This distinction matters because the counter communicates location in a batch rather than a count of successful installations.',
+    validation: 'The PR description records a focused check using two mock modules and passing formatting, lint and whitespace hooks. The final upstream diff is limited to the enumeration and output changes in commands.py; it does not contain a committed regression-test file. The full local Windows run recorded 65 passes and five pre-existing failures. The change was merged into Circup.',
+    lesson: 'This is a deliberately small usability improvement to a long-running operation. The article shows how to use information already present in a program to explain progress without adding a separate tracking system. It also clarifies the counter\'s meaning so the interface does not imply success or completion that has not occurred.',
+  },
+  'circup-pr-290': {
+    mechanism: 'A Python package is a directory of modules, typically with an __init__.py entry point. A device may still contain an older .py or .mpy file when the next library bundle ships that directory structure. I proposed checking the bundle for a directory matching the library name before falling back to the legacy file path. The disk backend copies the package tree, while the Web Workflow backend uploads package contents through its file operations. Both must remove the old installed shape and resolve the new source shape consistently.',
+    validation: 'The proposal uses a public EMC2101 package fixture and checks both disk and Web backends, including install --update. Its PR records four focused Windows regression cases passing and five failures in unchanged tests in the full local suite. Upstream CI is successful, but the reviewer requested changes to test methodology. As checked on 30 November 2026, the PR is open and unmerged. Passing CI does not mean maintainer acceptance.',
+    lesson: 'The article develops the problem from a file-copy failure into a compatibility issue between old installed state and new release structure. It demonstrates reasoning across a model object, two storage backends and regression fixtures. The review status remains visible as part of the collaboration record, including the work still subject to maintainer review.',
+  },
+};
+
+const reportProjects = {
+  'DOC-SBS-001': { id: 'blind-stick',
+    method: 'The prototype uses an Arduino in a Tinkercad circuit to trigger an ultrasonic sensor, interpret the returned distance signal and drive a buzzer when an obstacle falls inside the configured range. This connects a measured input to an alert a user can notice. The report belongs to the early sensor-and-feedback part of my engineering work.',
+    lesson: 'The central design question is how a distance reading becomes a clear alert. A simulation can illustrate that signal path, but it cannot establish real-world detection reliability, accessibility or safety for an assistive device.' },
+  'DOC-ZPH-002': { id: 'zephyr-station',
+    method: 'I integrated an ESP32 with environmental sensors, a local OLED, an RTC and SD-card storage. Sensor values are displayed locally, stored with timestamps and compared with alert thresholds. The documented hardware combines I2C devices, SPI storage, a 1-Wire temperature sensor and an analog gas sensor. Timestamped records allow a reader to examine trends instead of relying on a single display reading.',
+    lesson: 'This stage of my work brings sensing, persistent data and local feedback into one system. The repository reports a 16-day run at 10-second intervals with 34,560 readings per sensor. That duration is a project-reported observation; it does not establish calibrated accuracy for every sensor or an independent certification.' },
+  'DOC-JLT-003': { id: 'jolt-locator',
+    method: 'I connected an ESP32 to a NEO-6M GPS receiver over UART and a QMC5883L compass and OLED over I2C. The GPS supplies position, the magnetometer supplies heading, and the display presents information for the configured destination. The project also includes a KiCad PCB design, extending the work from connected modules into a documented board layout.',
+    lesson: 'This project combines two different kinds of navigation information: location and orientation. The documented outcome is a directional prototype and PCB design. It does not claim validated route guidance or a measured positioning accuracy.' },
+  'DOC-TRM-004': { id: 'the-ruin-machine',
+    method: 'The ESP32 simulation compares Martingale betting with a fixed-bet approach. It generates trial outcomes, updates bankroll and win statistics, and uses an OLED, buttons and buzzer to make the sequence interactive. Martingale increases the next stake after a loss; with finite funds, repeated losses make the required stake grow quickly. The device turns that sequence into an observable demonstration.',
+    lesson: 'This report connects embedded interaction with probabilistic reasoning. A strategy can change the path of a bankroll without removing the underlying house edge. The prototype is an educational simulation, and a displayed run is not a statistical proof about all possible strategies.' },
+  'DOC-WHP-005': { id: 'shape-detection-system',
+    method: 'The coursework contains six Python and OpenCV image-analysis exercises. The approaches include thresholding to separate foreground from background, contours for geometric classification, color segmentation and circle detection. Exercises cover geometric shapes and examples involving cookies, cones, trees and smartwatch displays. The work uses explicit image-processing steps that can be inspected and adjusted.',
+    lesson: 'This work expands my journey from physical sensor inputs to image data. The engineering task is to choose a representation that makes the desired object distinguishable. The portfolio describes coursework implementations and does not claim a benchmark accuracy or robustness across arbitrary lighting and backgrounds.' },
 };
 
 let output = `% Generated from professional evidence inventory ${inventory.revision}.\n`;
@@ -239,22 +292,47 @@ for (const [index, entry] of contributions.entries()) {
 }
 
 output += '\\chapter{Technical Writing and Reports}\n';
-output += '\\section*{Technical articles}\n';
+output += 'My technical writing records the engineering decisions behind my work. The project reports below cover sensor integration, data logging, navigation, embedded simulation and computer vision from November 2025 to March 2026. The later contribution articles explain work in the CircuitPython ecosystem: driver integration, command-line interfaces, compatibility bugs, maintenance commands and upstream review. The descriptions include the implementation and available evidence so a printed copy can stand on its own.\\par\n';
+output += '\\textbf{2025: documenting embedded systems.} The Smart Blind Stick record explains a sensor-to-alert simulation. Zephyr Station brings multiple sensors, persistent logging and a local display into one device, while Jolt Locator combines positioning and heading with a first PCB design. These records show the system components and explain what their outputs mean.\\par\n';
+output += '\\textbf{Early 2026: explaining computation through working projects.} The Ruin Machine connects an interactive embedded demonstration with probability and bankroll behavior. The image-processing coursework uses Python and OpenCV to make geometric structure visible in image data. These projects extend the same input-processing-output reasoning into simulation and computer vision.\\par\n';
+output += '\\textbf{Late 2026: contributing within an upstream ecosystem.} The CircuitPython and Circup articles trace problems through existing APIs, backends and release structures. They document focused fixes, validation, review and the difference between an initial proposal and accepted upstream work. The writing makes the reasoning behind small code changes available to another developer or recruiter.\\par\n';
+output += '\\section{Technical articles: implementation and engineering decisions}\n';
+output += 'CircuitPython runs Python on microcontroller boards. Circup manages the libraries installed on those boards from a computer. The articles connect a developer-facing problem to the underlying code, then explain what was validated and where the contribution stands.\\par\n';
 for (const entry of articles) {
   const content = entry.content;
-  output += `\\subsection*{${escape(content.title)}}\n`;
+  const contribution = contributions.find((item) => item.content.articleUrl === content.url);
+  const detail = contribution && contributionDetails[contribution.id];
+  const writing = contribution && writingDetails[contribution.id];
+  if (!detail || !writing) throw new Error(`Missing standalone article detail for ${entry.id}`);
+  output += '\\clearpage\n';
+  output += `\\needspace{14\\baselineskip}\n\\subsection{${escape(content.title)}}\n`;
   const articleMetadata = [content.type, content.date].filter(Boolean).map(escape).join(' | ');
-  if (articleMetadata) output += `\\textit{${articleMetadata}}\\par\n`;
-  output += `This article explains the related technical change or engineering topic in more detail.\\par\n`;
-  output += linksFor(entry, ['Read the article']) + portfolioSource(entry);
+  if (articleMetadata) output += `\\textit{${articleMetadata} | \\href{${content.url}}{Published on Hashnode}}\\par\n`;
+  output += `\\textbf{Problem and context:} ${inlineText(detail.problem)}\\par\n`;
+  output += `\\textbf{What I changed:} ${inlineText(detail.implementation)}\\par\n`;
+  output += `\\textbf{How it works:} ${inlineText(writing.mechanism)}\\par\n`;
+  output += `\\textbf{Validation and contribution status:} ${inlineText(writing.validation)}\\par\n`;
+  output += `\\textbf{What this work demonstrates:} ${inlineText(writing.lesson)}\\par\n`;
+  output += `\\begin{center}\\begin{minipage}{\\textwidth}\n\\includegraphics[width=\\textwidth,height=2.25in,keepaspectratio]{${detail.figure}}\\par\n{\\small\\textit{${escape(detail.figureCaption)}}}\n\\end{minipage}\\end{center}\n`;
+  output += `\\begin{lstlisting}[language=${detail.codeLanguage},caption={${escape(writing.codeCaption ?? detail.codeCaption)}}]\n${writing.code ?? detail.code}\n\\end{lstlisting}\n`;
+  output += `\\textbf{Related contribution in this document:} Section~\\ref{item:${contribution.id}}, page~\\pageref{item:${contribution.id}}.\\par\n`;
 }
-output += '\\section*{Technical reports and academic documentation}\n';
-output += 'These are project reports and course documents. They are not presented as peer-reviewed research papers.\\par\n\n';
+output += '\\clearpage\n\\section{Technical reports and academic documentation}\n';
+output += 'These entries explain the underlying projects using their documented portfolio records. The report dates describe the publication record, not necessarily when a prototype was built. They are project and course documentation, with the implementation and evidence summarized here for readers of the printed edition.\\par\n\n';
 for (const entry of reports) {
   const content = entry.content;
-  output += `\\subsection*{${escape(content.title)}}\n`;
+  const report = reportProjects[entry.id];
+  const project = inventory.items.find((item) => item.id === report?.id);
+  if (!report || !project) throw new Error(`Missing project context for report ${entry.id}`);
+  const explanation = project.content.explanation;
+  output += `\\needspace{18\\baselineskip}\n\\subsection{${escape(content.title)}}\n`;
   output += `\\textit{${escape(content.type)} | ${escape(content.date)} | ${escape(content.status)}}\\par\n`;
-  output += linksFor(entry, ['Open the report or document']) + portfolioSource(entry);
+  output += `\\textbf{Purpose:} ${inlineText(explanation?.purpose ?? project.content.description)}\\par\n`;
+  if (explanation) output += `\\textbf{My implementation:} ${inlineText(explanation.work)}\\par\n`;
+  output += `\\textbf{Method and system design:} ${inlineText(report.method)}\\par\n`;
+  output += `\\textbf{Outcome and engineering lesson:} ${inlineText(report.lesson)}\\par\n`;
+  output += `\\textbf{Related project in this document:} Section~\\ref{item:${project.id}}, page~\\pageref{item:${project.id}}.\\par\n`;
+  output += linksFor(entry, ['Original report (optional online reference)']);
 }
 
 output += '\\chapter{Professional Learning and Recognition}\n';
