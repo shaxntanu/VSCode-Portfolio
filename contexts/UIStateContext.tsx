@@ -62,10 +62,11 @@ export const UIStateProvider = ({ children }: { children: ReactNode }) => {
       
       // Scroll to bottom to show the exit zen button after a short delay
       setTimeout(() => {
-        const mainEditor = document.getElementById('main-editor');
-        if (mainEditor) {
-          mainEditor.scrollTo({
-            top: mainEditor.scrollHeight,
+        const pageViewport = document.querySelector<HTMLElement>('[data-page-scroll-viewport]');
+        const scrollArea = pageViewport ?? document.getElementById('main-editor');
+        if (scrollArea) {
+          scrollArea.scrollTo({
+            top: scrollArea.scrollHeight,
             behavior: 'smooth'
           });
         }

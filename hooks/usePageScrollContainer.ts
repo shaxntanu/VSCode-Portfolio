@@ -16,6 +16,8 @@ const isScrollable = (element: HTMLElement) => {
 const findPageScrollContainer = (): HTMLElement | null => {
   const mainEditor = document.getElementById('main-editor');
   if (!mainEditor) return null;
+  const pageViewport = mainEditor.querySelector<HTMLElement>('[data-page-scroll-viewport]');
+  if (!pageViewport) return null;
 
   const visible = (element: HTMLElement) => {
     const rect = element.getBoundingClientRect();
@@ -23,7 +25,7 @@ const findPageScrollContainer = (): HTMLElement | null => {
     return display !== 'none' && visibility !== 'hidden' && rect.width > 0 && rect.height > 0;
   };
 
-  const pageRoots = Array.from(mainEditor.children).filter(
+  const pageRoots = Array.from(pageViewport.children).filter(
     (element): element is HTMLElement =>
       element instanceof HTMLElement && !element.classList.contains('jp-matrix'),
   );
@@ -33,7 +35,9 @@ const findPageScrollContainer = (): HTMLElement | null => {
     return scrollablePageRoots.sort((left, right) => getScrollRange(right) - getScrollRange(left))[0];
   }
 
-  const candidates = [mainEditor, ...Array.from(mainEditor.querySelectorAll<HTMLElement>('*'))]
+  if (visible(pageViewport) && isScrollable(pageViewport)) return pageViewport;
+
+  const candidates = Array.from(pageViewport.querySelectorAll<HTMLElement>('*'))
     .filter((element) => visible(element) && isScrollable(element));
 
   // Keep only the outermost scrollable areas so a nested widget cannot take
@@ -106,10 +110,11 @@ export const usePageScrollContainer = () => {
 
     const observePageElements = () => {
       if (!resizeObserver) return;
-      Array.from(mainEditor.children).forEach((element) => {
-        if (element instanceof HTMLElement && !element.classList.contains('jp-matrix')) {
-          resizeObserver.observe(element);
-        }
+      const pageViewport = mainEditor.querySelector<HTMLElement>('[data-page-scroll-viewport]');
+      if (!pageViewport) return;
+      resizeObserver.observe(pageViewport);
+      Array.from(pageViewport.children).forEach((element) => {
+        if (element instanceof HTMLElement) resizeObserver.observe(element);
       });
     };
     observePageElements();
