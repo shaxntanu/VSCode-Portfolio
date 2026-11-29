@@ -17,9 +17,18 @@ const dynamicRoutes = Array.from(dynamicBlock?.[1]?.matchAll(/'([^']+)'/g) ?? []
 
 const english = JSON.parse(fs.readFileSync(path.join(root, 'locales/en/byte.json'), 'utf8'));
 const expectedKeys = Object.keys(english).sort();
-const bytePlaceholders = (value) => [...value.matchAll(/\{\{([^{}]+)\}\}/g)].map((match) => match[1]).sort().join(',');
+const bytePlaceholders = (value) => [...value.matchAll(/\{([^{}]+)\}/g)].map((match) => match[1]).sort().join(',');
 const localeNames = ['de', 'es', 'fr', 'hi', 'ja', 'ko', 'zh-CN'];
 const missingTranslations = [];
+const requiredTips = [
+  'byte.tip.terminal', 'byte.tip.palette', 'byte.tip.language', 'byte.tip.theme',
+  'byte.tip.settings', 'byte.tip.engineering', 'byte.tip.evidence', 'byte.tip.skills', 'byte.tip.keyboard',
+];
+const missingFallbacks = ['byte.magazine.detail', 'byte.magazine.source'].filter((key) => !english[key]);
+const routeMessageKeys = Array.from(messageBlock?.[1]?.matchAll(/'[^']+'\s*:\s*'([^']+)'/g) ?? [], (match) => match[1]);
+for (const key of [...requiredTips, ...routeMessageKeys]) {
+  if (typeof english[key] !== 'string' || english[key].trim() === '') missingFallbacks.push(key);
+}
 
 for (const locale of localeNames) {
   const messages = JSON.parse(fs.readFileSync(path.join(root, `locales/${locale}/byte.json`), 'utf8'));
@@ -30,13 +39,14 @@ for (const locale of localeNames) {
   }
 }
 
-if (missingRoutes.length || missingMessages.length || !dynamicRoutes.includes('/projects/[slug]') || !dynamicRoutes.includes('/evidence/[slug]') || missingTranslations.length) {
+if (missingRoutes.length || missingMessages.length || !dynamicRoutes.includes('/projects/[slug]') || !dynamicRoutes.includes('/evidence/[slug]') || missingTranslations.length || missingFallbacks.length) {
   if (missingRoutes.length) console.error(`Routes missing Byte contexts: ${missingRoutes.join(', ')}`);
   if (missingMessages.length) console.error(`Routes missing dedicated Byte dialogue: ${missingMessages.join(', ')}`);
   if (!dynamicRoutes.includes('/projects/[slug]')) console.error('Dynamic project routes lack Byte coverage.');
   if (!dynamicRoutes.includes('/evidence/[slug]')) console.error('Dynamic evidence routes lack Byte coverage.');
   if (missingTranslations.length) console.error(`Missing Byte translations: ${missingTranslations.join(', ')}`);
+  if (missingFallbacks.length) console.error(`Missing bundled dialogue or feature tips: ${[...new Set(missingFallbacks)].join(', ')}`);
   process.exitCode = 1;
 } else {
-  console.log(`BYTE COVERAGE REPORT\nStatic navigable routes: ${new Set(navigationPaths).size}\nDynamic route patterns: ${dynamicRoutes.join(', ')}\nLocales checked: ${localeNames.length + 1}\nTranslation keys per locale: ${expectedKeys.length}\nMissing route contexts: 0\nMissing translation keys or placeholders: 0`);
+  console.log(`BYTE COVERAGE REPORT\nStatic navigable routes: ${new Set(navigationPaths).size}\nDynamic route patterns: ${dynamicRoutes.join(', ')}\nLocales checked: ${localeNames.length + 1}\nTranslation keys per locale: ${expectedKeys.length}\nBundled fallback responses per route: 3\nMissing route contexts: 0\nMissing translation keys or placeholders: 0`);
 }

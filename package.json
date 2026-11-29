@@ -10,6 +10,7 @@
         "lint": "next lint",
         "validate:i18n": "node scripts/validate-i18n.mjs",
         "validate:byte": "node scripts/validate-byte-coverage.mjs",
+        "validate:byte-model": "node scripts/validate-byte-model.mjs",
         "validate:commands": "node scripts/validate-command-coverage.mjs"
     },
     "dependencies": {

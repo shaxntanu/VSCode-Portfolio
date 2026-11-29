@@ -13,6 +13,7 @@
 /out/
 
 # Rust build output
+/target/
 /rust/freddy-behavior/target/
 
 # production

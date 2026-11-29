@@ -5,8 +5,16 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import Avatar from '@/components/Avatar/bible-strong/Avatar.jsx';
 import { byteAvatarDefinition } from '@/components/Avatar/freddy.bibleStrong';
 import { getByteRouteContext } from '@/lib/byte/contexts';
+import {
+  clearIncompatibleByteResponses,
+  consumeGeneratedByteResponse,
+  getByteModelRequest,
+  getBundledByteResponses,
+  refillByteResponseMagazine,
+  rememberByteResponse,
+  selectBundledByteResponse,
+} from '@/lib/byte/responseMagazine';
 import { defaultBytePreferences, markByteTipDiscovered, readBytePreferences, type BytePreferences } from '@/lib/byte/preferences';
-import { getLanguage } from '@/lib/i18n/locales';
 import { executeRegisteredCommand } from '@/data/commands';
 import { emitPortfolioEvent, subscribePortfolioEvents, type PortfolioEventName } from '@/lib/portfolioEvents';
 import styles from '@/styles/PortfolioCompanion.module.css';
@@ -47,7 +55,11 @@ const FACT_INTERVAL_MIN_MS = 60000; // 1 minute
 const FACT_INTERVAL_MAX_MS = 120000; // 2 minutes
 const byteClickKeys = ['byte.click.1', 'byte.click.2', 'byte.click.3', 'byte.click.4'];
 const byteFactKeys = ['byte.fact.1', 'byte.fact.2', 'byte.fact.3', 'byte.fact.4'];
-const byteTipKeys = ['byte.tip.navigation', 'byte.tip.commands', 'byte.tip.terminal', 'byte.tip.engineering', 'byte.tip.skills', 'byte.tip.evidence'];
+const byteTipKeys = [
+  'byte.tip.navigation', 'byte.tip.commands', 'byte.tip.palette', 'byte.tip.terminal',
+  'byte.tip.engineering', 'byte.tip.skills', 'byte.tip.evidence', 'byte.tip.language',
+  'byte.tip.theme', 'byte.tip.settings', 'byte.tip.keyboard',
+];
 
 const isWorkspaceBusy = () => {
   if (typeof document === 'undefined' || document.hidden) return true;
@@ -99,13 +111,6 @@ export default function PortfolioCompanion() {
   const contextualDialogueActiveRef = useRef(false);
   const messageRef = useRef<Message | null>(null);
   const dialogueHistoryRef = useRef<string[]>([]);
-  const pendingRouteMessageRef = useRef<{
-    key: string;
-    values: Record<string, string | number>;
-    animation: string;
-    id: string;
-  } | null>(null);
-  const routeMessageTimerRef = useRef<NodeJS.Timeout | null>(null);
   const currentMessageIdRef = useRef<string>('');
   const boredMessageShownRef = useRef(false);
   const freddyBehaviorRef = useRef<FreddyBehaviorWasm | null>(null);
@@ -266,6 +271,7 @@ export default function PortfolioCompanion() {
       messageTimerRef.current = null;
     }
     setMessage(null);
+    messageRef.current = null;
     currentMessageIdRef.current = '';
     
     // Return to appropriate mood based on activity
@@ -342,29 +348,38 @@ export default function PortfolioCompanion() {
     durationMs = MESSAGE_DISPLAY_MS,
   ) => showMessage({ text: t(key, values), animation, priority, id }, durationMs), [showMessage, t]);
 
-  const scheduleRouteMessage = useCallback((candidate: {
-    key: string;
-    values: Record<string, string | number>;
-    animation: string;
-    id: string;
-  }) => {
-    pendingRouteMessageRef.current = candidate;
-    if (routeMessageTimerRef.current) clearTimeout(routeMessageTimerRef.current);
+  const showContextualMessage = useCallback((
+    route: ReturnType<typeof getByteRouteContext>,
+    key: string,
+    values: Record<string, string | number>,
+    eventId: 'route-opened' | 'explain-requested' = 'route-opened',
+    priority = MESSAGE_PRIORITY.route,
+  ) => {
+    const request = getByteModelRequest({ path: route.path, projectId: route.projectId }, locale, eventId);
+    const generated = consumeGeneratedByteResponse(request.locale, request.contextId);
+    const bundled = getBundledByteResponses(request.contextId, request.locale, key, values, t);
+    const response = generated ?? selectBundledByteResponse(
+      bundled,
+      dialogueHistoryRef.current.slice(-8),
+      request.locale,
+      chooseMessageIndex,
+    );
 
-    const attempt = () => {
-      const pending = pendingRouteMessageRef.current;
-      if (!pending) return;
-      if (isWorkspaceBusy()) {
-        routeMessageTimerRef.current = setTimeout(attempt, 1000);
-        return;
-      }
-      showLocalizedMessage(pending.key, pending.values, pending.animation, MESSAGE_PRIORITY.route, pending.id);
-      pendingRouteMessageRef.current = null;
-      routeMessageTimerRef.current = null;
-    };
+    const didShow = showMessage({
+      text: response.text,
+      animation: route.animation,
+      priority,
+      id: response.id,
+    });
+    if (didShow) rememberByteResponse(response.text, request.locale);
 
-    routeMessageTimerRef.current = setTimeout(attempt, 250);
-  }, [showLocalizedMessage]);
+    // The curated response above is synchronous. Inference only replenishes the
+    // session buffer after the visitor already has a message on screen.
+    if (preferencesRef.current.enabled && !preferencesRef.current.muted && preferencesRef.current.contextualMessages) {
+      void refillByteResponseMagazine(request);
+    }
+    return didShow;
+  }, [chooseMessageIndex, locale, showMessage, t]);
 
   useEffect(() => {
     try {
@@ -375,9 +390,6 @@ export default function PortfolioCompanion() {
     } catch {
       dialogueHistoryRef.current = [];
     }
-    return () => {
-      if (routeMessageTimerRef.current) clearTimeout(routeMessageTimerRef.current);
-    };
   }, []);
 
   useEffect(() => {
@@ -437,29 +449,16 @@ export default function PortfolioCompanion() {
     lastLocaleRef.current = locale;
     lastRouteRef.current = route.path;
 
-    if (pathChanged || localeChanged || !contextAllowed) {
-      if (routeMessageTimerRef.current) clearTimeout(routeMessageTimerRef.current);
-      routeMessageTimerRef.current = null;
-      pendingRouteMessageRef.current = null;
-    }
-
     if (!contextAllowed) return;
     lastActivityRef.current = Date.now();
     boredMessageShownRef.current = false;
 
     if (localeChanged) {
       hideMessage();
-      showLocalizedMessage(
-        'byte.event.languageChanged',
-        { language: getLanguage(locale).nativeName },
-        'happy',
-        MESSAGE_PRIORITY.interaction,
-        `language-${locale}`,
-      );
-      return;
+      clearIncompatibleByteResponses(locale);
     }
 
-    if (!pathChanged && !contextActivated) return;
+    if (!pathChanged && !contextActivated && !localeChanged) return;
     setMood('happy');
 
     const labelKeys: Record<string, string> = {
@@ -489,8 +488,8 @@ export default function PortfolioCompanion() {
       ? { project: route.title }
       : { section };
 
-    scheduleRouteMessage({ key: messageKey, values, animation: route.animation, id: `route-${route.path}` });
-  }, [router.asPath, locale, zenMode, preferences.enabled, preferences.muted, preferences.contextualMessages, showLocalizedMessage, scheduleRouteMessage, hideMessage, t]);
+    showContextualMessage(route, messageKey, values);
+  }, [router.asPath, locale, zenMode, preferences.enabled, preferences.muted, preferences.contextualMessages, showContextualMessage, hideMessage, t]);
 
   useEffect(() => subscribePortfolioEvents((event) => {
     const currentPreferences = preferencesRef.current;
@@ -517,21 +516,28 @@ export default function PortfolioCompanion() {
     if (event.name === 'byteExplainRequested') {
       const route = getByteRouteContext(router.asPath);
       const values: Record<string, string | number> = route.projectId ? { project: route.title } : { section: route.title };
-      showLocalizedMessage(route.messageKey, values, route.animation, MESSAGE_PRIORITY.interaction, 'byte-explain-' + route.path);
+      showContextualMessage(route, route.messageKey, values, 'explain-requested', MESSAGE_PRIORITY.interaction);
       return;
     }
 
     if (event.name === 'byteTipsRequested') {
       const route = getByteRouteContext(router.asPath);
-      const key = route.path === '/engineering'
+      const preferredTip = route.path === '/engineering' || route.path === '/github'
         ? 'byte.tip.engineering'
         : route.path === '/skillmatrix'
           ? 'byte.tip.skills'
           : route.path.startsWith('/evidence/')
             ? 'byte.tip.evidence'
             : route.path === '/settings'
-              ? 'byte.tip.commands'
-              : 'byte.tip.terminal';
+              ? 'byte.tip.settings'
+              : null;
+      const candidates = preferredTip ? [preferredTip, ...byteTipKeys] : byteTipKeys;
+      const availableTips = candidates.filter((tip, index) =>
+        candidates.indexOf(tip) === index
+        && !preferencesRef.current.discoveredTips.includes(tip)
+        && !dialogueHistoryRef.current.slice(-8).includes(tip),
+      );
+      const key = availableTips[0] ?? preferredTip ?? byteTipKeys[0];
       lastActivityRef.current = Date.now();
       if (showLocalizedMessage(key, {}, 'curious', MESSAGE_PRIORITY.interaction, 'byte-tip-request-' + route.path)) {
         markByteTipDiscovered(key);
@@ -543,7 +549,7 @@ export default function PortfolioCompanion() {
     if (!response) return;
     lastActivityRef.current = Date.now();
     showLocalizedMessage(response.key, response.values, response.animation, response.priority ?? MESSAGE_PRIORITY.interaction, `event-${event.name}-${Date.now()}`);
-  }), [zenMode, showLocalizedMessage, router.asPath]);
+  }), [zenMode, showLocalizedMessage, showContextualMessage, router.asPath]);
 
   // Offer each feature-discovery tip once per preference history, then rotate factual notes.
   useEffect(() => {
