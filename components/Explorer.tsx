@@ -2,7 +2,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
 import { VscChevronRight } from 'react-icons/vsc';
-import { SiMedium } from 'react-icons/si';
 import { motion, AnimatePresence, LayoutGroup } from 'framer-motion';
 import { useFolderContext } from '@/contexts/FolderContext';
 import { rootFile, portfolioFiles, navFolders } from '@/data/navigation';
@@ -154,11 +153,7 @@ const Explorer = () => {
                             <motion.div key={item.name} variants={itemVariants}>
                               <Link href={item.path} prefetch={true} onClick={(e) => handleNavigation(e, item.path)}>
                                 <div className={`${styles.file} ${router.pathname === item.path ? styles.activeFile : ''}`}>
-                                  {item.iconType === 'component' ? (
-                                    item.icon === 'medium' ? (
-                                      <SiMedium />
-                                    ) : null
-                                  ) : item.iconType === 'svg' ? (
+                                  {item.iconType === 'svg' ? (
                                     <Image
                                       src={item.icon}
                                       alt={item.name}

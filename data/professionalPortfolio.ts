@@ -120,7 +120,7 @@ export const openSourceContributions = [
     plainLanguage: 'When users supplied both a CircuitPython version and a board ID manually, Circup needed to keep those two values paired while checking which library build matched the device. This change fixes that update check.',
     detail: 'Circup is a command-line program that installs and updates CircuitPython libraries on microcontroller boards.',
     upstreamUrl: 'https://github.com/adafruit/circup/pull/294',
-    articleUrl: 'https://shaxntanu.medium.com/pairing-a-circuitpython-version-with-its-board-id-in-circup-74b173c8eb2d',
+    articleUrl: 'https://shaxntanu.hashnode.dev/pairing-a-circuitpython-version-with-its-board-id-in-circup',
     articleTitle: 'Pairing a CircuitPython Version with Its Board ID in Circup',
   },
   {
@@ -131,7 +131,7 @@ export const openSourceContributions = [
     plainLanguage: 'Changed Circup status colors to brighter terminal variants so the output is easier to read on dark terminal backgrounds. The article also explains the trade-off: the same colors may be less clear on a white background.',
     detail: 'ANSI colors are the standard color codes many terminal programs use to style text.',
     upstreamUrl: 'https://github.com/adafruit/circup/pull/293',
-    articleUrl: 'https://shaxntanu.medium.com/making-circups-terminal-colors-clearer-on-dark-backgrounds-0de0044336ec',
+    articleUrl: 'https://shaxntanu.hashnode.dev/making-circup-s-terminal-colors-clearer-on-dark-backgrounds',
     articleTitle: 'Making Circup’s Terminal Colors Clearer on Dark Backgrounds',
   },
   {
@@ -142,7 +142,7 @@ export const openSourceContributions = [
     plainLanguage: 'Added `circup clear-cache` so users can remove Circup’s downloaded bundle data and local bundle settings without searching for the folder themselves. Circup asks before deleting it, and the command does not uninstall libraries already copied to a device.',
     detail: 'The change also refreshed the README help example and added checks that keep that example aligned with the command-line help.',
     upstreamUrl: 'https://github.com/adafruit/circup/pull/292',
-    articleUrl: 'https://shaxntanu.medium.com/a-safe-confirmed-way-to-clear-circups-local-cache-d321b465d15d',
+    articleUrl: 'https://shaxntanu.hashnode.dev/a-safe-confirmed-way-to-clear-circup-s-local-cache',
     articleTitle: 'A Safe, Confirmed Way to Clear Circup’s Local Cache',
   },
   {
@@ -152,7 +152,7 @@ export const openSourceContributions = [
     status: 'Merged',
     plainLanguage: 'Added a position such as `5/389` to long update runs, so users can tell how many libraries have been processed and how many remain. The change reuses the existing update list and does not alter which libraries are installed.',
     upstreamUrl: 'https://github.com/adafruit/circup/pull/291',
-    articleUrl: 'https://shaxntanu.medium.com/tracking-progress-in-long-circuitpython-library-updates-26578a50161e',
+    articleUrl: 'https://shaxntanu.hashnode.dev/tracking-progress-in-long-circuitpython-library-updates',
     articleTitle: 'Tracking Progress in Long CircuitPython Library Updates',
   },
   {
@@ -174,17 +174,19 @@ export const openSourceContributions = [
     validation: 'The hardware results in the merged follow-up were reported by its author, not run by me. They should not be read as my own hardware test results.',
     upstreamUrl: 'https://github.com/adafruit/circuitpython/pull/11625',
     followUpUrl: 'https://github.com/adafruit/circuitpython/pull/11646',
-    articleUrl: 'https://shaxntanu.medium.com/what-is-my-pico-w-connected-to-28b5c1d31ada',
+    articleUrl: 'https://shaxntanu.hashnode.dev/what-is-my-pico-w-connected-to',
     articleTitle: 'What Is My Pico W Connected To?',
   },
   {
     id: 'circup-pr-290',
     project: 'Circup',
     title: 'Handle updates when a library changes into a package',
-    status: 'Open when checked on 28 November 2026',
+    status: 'Open and unmerged when checked on 29 November 2026',
     plainLanguage: 'A CircuitPython library can change from one file into a folder of related files. This proposed change teaches Circup’s disk and Web update paths to find and install that folder correctly instead of treating it like the old single file.',
-    validation: 'The PR reports four focused regression cases passing on Windows. Linux CI was still pending when checked, so this is recorded as an open proposal, not an accepted contribution.',
+    validation: 'A reviewer requested changes. This remains a proposed contribution and is not recorded as accepted or merged.',
     upstreamUrl: 'https://github.com/adafruit/circup/pull/290',
+    articleUrl: 'https://shaxntanu.hashnode.dev/when-a-circuitpython-module-becomes-a-package-fixing-circup-updates',
+    articleTitle: 'When a CircuitPython Module Becomes a Package: Fixing Circup Updates',
   },
 ];
 

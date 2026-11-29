@@ -19,7 +19,7 @@ function readData(filename) {
 const { projects } = readData('projects.ts');
 const { courseworkData } = readData('coursework.ts');
 const { circuits } = readData('circuits.ts');
-const { mediumArticles } = readData('journal.ts');
+const { articles } = readData('journal.ts');
 const { educationCommits } = readData('education.ts');
 const { certificateData } = readData('certificates.ts');
 const { papers } = readData('publications.ts');
@@ -75,7 +75,7 @@ const circuitRecords = circuits
     hasSourceCode: Boolean(code || codeVariants),
   }, [circuit.link, circuit.schematicLink]));
 
-const articleRecords = mediumArticles
+const articleRecords = articles
   .filter((article) => article.category !== 'PERSONAL_WRITING')
   .map((article) => record('technical-article', article.id, article.title, 'data/journal.ts', article, [article.url]));
 
@@ -161,7 +161,7 @@ writeFileSync(join(destination, 'evidence-inventory.json'), JSON.stringify({
   revision,
   inventoryScope: 'Professional portfolio only. Personal articles, reading lists, contact details, and non-professional creative projects are excluded.',
   limitations: [
-    'Open-source statuses reflect the linked upstream pull requests as checked on 28 November 2026.',
+    'Open-source statuses are recorded per contribution using the linked upstream pull request.',
     'The Pico W entry distinguishes the author’s closed initial PR from the later merged follow-up by another contributor.',
     'Project measurements are labeled as project-reported unless independently verified.',
     'The Stress Management certificate is omitted because its portfolio link duplicates the Interpersonal Skills certificate link.',

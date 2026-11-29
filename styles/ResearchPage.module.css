@@ -72,6 +72,38 @@
     border-left: 3px solid var(--accent-color);
 }
 
+.articleSectionHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.hashnodeProfileLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--text-color);
+    background: var(--article-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.65rem 0.85rem;
+    font-size: 0.8rem;
+    font-family: 'JetBrains Mono', monospace;
+    text-decoration: none;
+    transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.hashnodeProfileLink:hover {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+    transform: translateY(-1px);
+}
+
+.hashnodeProfileLink img {
+    flex-shrink: 0;
+}
+
 .grid {
     display: flex;
     flex-direction: column;
@@ -119,6 +151,17 @@
     font-family: 'JetBrains Mono', monospace;
 }
 
+.cardTitleLink {
+    display: inline-block;
+    color: inherit;
+    text-decoration: none;
+}
+
+.cardTitleLink:hover .cardTitle,
+.cardTitleLink:focus-visible .cardTitle {
+    color: var(--accent-color);
+}
+
 .cardMeta {
     display: flex;
     gap: 1rem;
@@ -142,6 +185,38 @@
     gap: 1rem;
 }
 
+.articleLinks {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 0.7rem;
+}
+
+.relatedPullRequest {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    text-decoration: none;
+}
+
+.relatedPullRequest:hover,
+.relatedPullRequest:focus-visible {
+    color: var(--accent-color);
+}
+
+.reviewBadge {
+    color: #fbbf24;
+    background: rgba(251, 191, 36, 0.14);
+    border-radius: 4px;
+    padding: 0.2rem 0.5rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+}
+
 .cardDate {
     font-size: 0.8rem;
     color: var(--text-color);
@@ -158,6 +233,8 @@
 }
 
 .cardLink {
+    display: inline-flex;
+    align-items: center;
     font-size: 1.25rem;
     color: var(--text-muted);
     flex-shrink: 0;
@@ -168,9 +245,13 @@
     color: var(--accent-color);
 }
 
-.mediumArticles .cardLink,
-.mediumArticles .card:hover .cardLink {
+.articleCards .cardLink,
+.articleCards .card:hover .cardLink {
     color: var(--text-color);
+}
+
+.articleCards .card {
+    cursor: default;
 }
 
 .comingSoon {
@@ -197,14 +278,24 @@
         font-size: 1.5rem;
     }
 
+    .articleSectionHeader {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
     .card {
         flex-direction: column;
         text-align: center;
     }
 
     .cardMeta,
-    .cardFooter {
+    .cardFooter,
+    .articleLinks {
         justify-content: center;
+    }
+
+    .cardTitleLink {
+        max-width: 100%;
     }
 
     .cardIcon {

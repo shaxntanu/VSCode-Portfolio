@@ -69,7 +69,7 @@ export const navFolders: NavFolder[] = [
       { name: 'education.git', path: '/education', icon: '/logos/git_branch_icon.svg' },
       { name: 'whitepapers.pdf', path: '/publications', icon: '/logos/pdf_icon.svg' },
       { name: 'creative.lab', path: '/creativelab', icon: '/icons/creative_lab_icon.svg' },
-      { name: 'blog.md', path: '/journal', icon: 'medium', iconType: 'component' },
+      { name: 'blog.md', path: '/journal', icon: '/logos/hashnode.svg', iconType: 'svg' },
       { name: 'library.md', path: '/journal/library', icon: '/icons/library.svg', iconType: 'svg' },
     ],
   },

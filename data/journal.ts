@@ -1,18 +1,21 @@
-// Journal data structure for Medium articles, Library project, and reading list
+// Journal data structure for articles, the library project, and reading list
 
-export interface MediumArticle {
+export type ArticleCategory = 'PERSONAL_WRITING' | 'TECHNICAL_BLOG' | 'OPEN_SOURCE_CONTRIBUTION';
+
+export interface JournalArticle {
   id: string;
   title: string;
   type: string;
-  category: MediumArticleCategory;
-  date: string;
+  category: ArticleCategory;
+  date?: string;
   status: string;
   url: string;
+  platform: 'medium' | 'hashnode';
+  relatedPullRequest?: string;
+  underReview?: boolean;
 }
 
-export type MediumArticleCategory = 'PERSONAL_WRITING' | 'TECHNICAL_BLOG' | 'OPEN_SOURCE_CONTRIBUTION';
-
-export const mediumArticleGroups: { category: MediumArticleCategory; title: string }[] = [
+export const articleGroups: { category: ArticleCategory; title: string }[] = [
   { category: 'OPEN_SOURCE_CONTRIBUTION', title: 'Open Source Contributions' },
   { category: 'TECHNICAL_BLOG', title: 'Technical Blogs' },
   { category: 'PERSONAL_WRITING', title: 'Personal Writing' },
@@ -52,7 +55,7 @@ export interface Book {
   spineImage?: string;
 }
 
-export const mediumArticles: MediumArticle[] = [
+export const articles: JournalArticle[] = [
   {
     id: 'BLG-001',
     title: 'How a Robotics Class Shaped My Engineering Journey',
@@ -61,24 +64,28 @@ export const mediumArticles: MediumArticle[] = [
     date: '2026-05-31',
     status: 'PUBLISHED',
     url: 'https://medium.com/@shaxntanu/how-a-robotics-class-shaped-my-engineering-journey-19acd8f99bb4',
+    platform: 'medium',
   },
   {
     id: 'BLG-002',
-    title: 'Qwen CLI has a sense of humour',
+    title: 'Qwen CLI Has a Sense of Humour',
     type: 'Observation',
     category: 'PERSONAL_WRITING',
     date: '2026-09-29',
     status: 'PUBLISHED',
-    url: 'https://shaxntanu.medium.com/qwen-cli-has-a-sense-of-humour-159506bd0840',
+    url: 'https://shaxntanu.hashnode.dev/qwen-cli-has-a-sense-of-humour',
+    platform: 'hashnode',
   },
   {
     id: 'BLG-003',
     title: 'What Is My Pico W Connected To?',
     type: 'Technical Blog · Open Source Contribution',
-    category: 'TECHNICAL_BLOG',
+    category: 'OPEN_SOURCE_CONTRIBUTION',
     date: '2026-10-26',
     status: 'PUBLISHED',
-    url: 'https://shaxntanu.medium.com/what-is-my-pico-w-connected-to-28b5c1d31ada',
+    url: 'https://shaxntanu.hashnode.dev/what-is-my-pico-w-connected-to',
+    platform: 'hashnode',
+    relatedPullRequest: 'https://github.com/adafruit/circuitpython/pull/11646',
   },
   {
     id: 'BLG-004',
@@ -87,7 +94,9 @@ export const mediumArticles: MediumArticle[] = [
     category: 'OPEN_SOURCE_CONTRIBUTION',
     date: '2026-11-23',
     status: 'PUBLISHED',
-    url: 'https://shaxntanu.medium.com/pairing-a-circuitpython-version-with-its-board-id-in-circup-74b173c8eb2d',
+    url: 'https://shaxntanu.hashnode.dev/pairing-a-circuitpython-version-with-its-board-id-in-circup',
+    platform: 'hashnode',
+    relatedPullRequest: 'https://github.com/adafruit/circup/pull/294',
   },
   {
     id: 'BLG-005',
@@ -96,7 +105,9 @@ export const mediumArticles: MediumArticle[] = [
     category: 'OPEN_SOURCE_CONTRIBUTION',
     date: '2026-11-23',
     status: 'PUBLISHED',
-    url: 'https://shaxntanu.medium.com/making-circups-terminal-colors-clearer-on-dark-backgrounds-0de0044336ec',
+    url: 'https://shaxntanu.hashnode.dev/making-circup-s-terminal-colors-clearer-on-dark-backgrounds',
+    platform: 'hashnode',
+    relatedPullRequest: 'https://github.com/adafruit/circup/pull/293',
   },
   {
     id: 'BLG-006',
@@ -105,7 +116,9 @@ export const mediumArticles: MediumArticle[] = [
     category: 'OPEN_SOURCE_CONTRIBUTION',
     date: '2026-11-23',
     status: 'PUBLISHED',
-    url: 'https://shaxntanu.medium.com/a-safe-confirmed-way-to-clear-circups-local-cache-d321b465d15d',
+    url: 'https://shaxntanu.hashnode.dev/a-safe-confirmed-way-to-clear-circup-s-local-cache',
+    platform: 'hashnode',
+    relatedPullRequest: 'https://github.com/adafruit/circup/pull/292',
   },
   {
     id: 'BLG-007',
@@ -114,7 +127,20 @@ export const mediumArticles: MediumArticle[] = [
     category: 'OPEN_SOURCE_CONTRIBUTION',
     date: '2026-11-23',
     status: 'PUBLISHED',
-    url: 'https://shaxntanu.medium.com/tracking-progress-in-long-circuitpython-library-updates-26578a50161e',
+    url: 'https://shaxntanu.hashnode.dev/tracking-progress-in-long-circuitpython-library-updates',
+    platform: 'hashnode',
+    relatedPullRequest: 'https://github.com/adafruit/circup/pull/291',
+  },
+  {
+    id: 'BLG-008',
+    title: 'When a CircuitPython Module Becomes a Package: Fixing Circup Updates',
+    type: 'Circup Contribution',
+    category: 'OPEN_SOURCE_CONTRIBUTION',
+    status: 'PUBLISHED',
+    url: 'https://shaxntanu.hashnode.dev/when-a-circuitpython-module-becomes-a-package-fixing-circup-updates',
+    platform: 'hashnode',
+    relatedPullRequest: 'https://github.com/adafruit/circup/pull/290',
+    underReview: true,
   },
 ];
 
