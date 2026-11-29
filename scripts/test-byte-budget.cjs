@@ -13,7 +13,7 @@ function client({ fail = false, storageFailure = false, responses = ['Engineerin
   let calls = 0;
   const context = {
     exports: {},
-    require: () => ({ normalizeLocale: (value) => value }),
+    require: (name) => name.includes('observations') ? { recordByteRefill: () => undefined } : { normalizeLocale: (value) => value },
     window: {}, document: { hidden: false }, navigator: { onLine: true },
     sessionStorage: {
       getItem: (key) => { if (storageFailure) throw Error('blocked'); return store.get(key) ?? null; },

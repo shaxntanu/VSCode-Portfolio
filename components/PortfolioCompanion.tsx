@@ -5,6 +5,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import Avatar from '@/components/Avatar/bible-strong/Avatar.jsx';
 import { byteAvatarDefinition } from '@/components/Avatar/freddy.bibleStrong';
 import { getByteRouteContext } from '@/lib/byte/contexts';
+import { isByteTipRelevant, nextByteDialogueKind, recordFeatureDiscovery } from '@/lib/byte/discovery';
 import {
   clearIncompatibleByteResponses,
   consumeGeneratedByteResponse,
@@ -53,8 +54,6 @@ const INACTIVITY_BORED_MS = 50000; // 50 seconds
 const INACTIVITY_ANGRY_MS = 150000; // 2.5 minutes
 const FACT_INTERVAL_MIN_MS = 60000; // 1 minute
 const FACT_INTERVAL_MAX_MS = 120000; // 2 minutes
-const byteClickKeys = ['byte.click.1', 'byte.click.2', 'byte.click.3', 'byte.click.4'];
-const byteFactKeys = ['byte.fact.1', 'byte.fact.2', 'byte.fact.3', 'byte.fact.4'];
 const byteTipKeys = [
   'byte.tip.navigation', 'byte.tip.commands', 'byte.tip.palette', 'byte.tip.terminal',
   'byte.tip.engineering', 'byte.tip.skills', 'byte.tip.evidence', 'byte.tip.language',
@@ -105,7 +104,7 @@ export default function PortfolioCompanion() {
   const mouseAnimFrameRef = useRef<number | null>(null);
   const gazeFrameRef = useRef<number | null>(null);
   const lastActivityRef = useRef(Date.now());
-  const lastFactRef = useRef<string | null>(null);
+  const lastEventReactionRef = useRef<Record<string, number>>({});
   const lastRouteRef = useRef<string>('');
   const lastLocaleRef = useRef<string | null>(null);
   const contextualDialogueActiveRef = useRef(false);
@@ -114,7 +113,6 @@ export default function PortfolioCompanion() {
   const currentMessageIdRef = useRef<string>('');
   const boredMessageShownRef = useRef(false);
   const freddyBehaviorRef = useRef<FreddyBehaviorWasm | null>(null);
-  const lastClickIndexRef = useRef(-1);
   const preferencesRef = useRef(preferences);
   
   // Mouse tracking state (wrapper movement - REQUIRED layer)
@@ -354,6 +352,7 @@ export default function PortfolioCompanion() {
     values: Record<string, string | number>,
     eventId: 'route-opened' | 'explain-requested' = 'route-opened',
     priority = MESSAGE_PRIORITY.route,
+    replenish = true,
   ) => {
     const request = getByteModelRequest({ path: route.path, projectId: route.projectId }, locale, eventId);
     const generated = consumeGeneratedByteResponse(request.locale, request.contextId);
@@ -375,7 +374,7 @@ export default function PortfolioCompanion() {
 
     // The curated response above is synchronous. Inference only replenishes the
     // session buffer after the visitor already has a message on screen.
-    if (preferencesRef.current.enabled && !preferencesRef.current.muted && preferencesRef.current.contextualMessages) {
+    if (replenish && preferencesRef.current.enabled && !preferencesRef.current.muted && preferencesRef.current.contextualMessages) {
       void refillByteResponseMagazine(request);
     }
     return didShow;
@@ -441,6 +440,9 @@ export default function PortfolioCompanion() {
   // Explorer navigation, and browser back/forward updates.
   useEffect(() => {
     const route = getByteRouteContext(router.asPath);
+    if (route.path === '/settings') recordFeatureDiscovery({ name: 'settingsOpened' });
+    if (route.path === '/engineering') recordFeatureDiscovery({ name: 'engineeringHistoryOpened' });
+    if (route.path.startsWith('/evidence/')) recordFeatureDiscovery({ name: 'evidenceInspectorOpened' });
     const localeChanged = lastLocaleRef.current !== null && lastLocaleRef.current !== locale;
     const pathChanged = lastRouteRef.current !== route.path;
     const contextAllowed = !zenMode && preferences.enabled && !preferences.muted && preferences.contextualMessages;
@@ -495,6 +497,14 @@ export default function PortfolioCompanion() {
     const currentPreferences = preferencesRef.current;
     const explicitHelpRequest = event.name === 'byteExplainRequested' || event.name === 'byteTipsRequested';
     if (zenMode || !currentPreferences.enabled || (!explicitHelpRequest && (currentPreferences.muted || !currentPreferences.contextualMessages))) return;
+    if (event.previouslyDiscovered && ['terminalOpened', 'commandPaletteOpened', 'terminalAutocompleteAccepted', 'settingsOpened'].includes(event.name)) return;
+    if (event.name === 'systemHealthChecked') {
+      const previous = lastEventReactionRef.current.health ?? 0;
+      if (event.state === 'fallback' && event.fallbackReady && Date.now() - previous >= 10 * 60 * 1000 && !messageRef.current) {
+        if (showLocalizedMessage('byte.event.healthFallback')) lastEventReactionRef.current.health = Date.now();
+      }
+      return;
+    }
 
     const eventMessages: Partial<Record<PortfolioEventName, { key: string; animation?: string; values?: Record<string, string | number>; priority?: number }>> = {
       terminalOpened: { key: 'byte.event.terminalOpened', animation: 'curious' },
@@ -534,10 +544,11 @@ export default function PortfolioCompanion() {
       const candidates = preferredTip ? [preferredTip, ...byteTipKeys] : byteTipKeys;
       const availableTips = candidates.filter((tip, index) =>
         candidates.indexOf(tip) === index
+        && isByteTipRelevant(tip)
         && !preferencesRef.current.discoveredTips.includes(tip)
         && !dialogueHistoryRef.current.slice(-8).includes(tip),
       );
-      const key = availableTips[0] ?? preferredTip ?? byteTipKeys[0];
+      const key = availableTips[0] ?? 'byte.tip.keyboard';
       lastActivityRef.current = Date.now();
       if (showLocalizedMessage(key, {}, 'curious', MESSAGE_PRIORITY.interaction, 'byte-tip-request-' + route.path)) {
         markByteTipDiscovered(key);
@@ -547,11 +558,12 @@ export default function PortfolioCompanion() {
 
     const response = eventMessages[event.name];
     if (!response) return;
+    if (Date.now() - (lastEventReactionRef.current[event.name] ?? 0) < 60_000) return;
     lastActivityRef.current = Date.now();
-    showLocalizedMessage(response.key, response.values, response.animation, response.priority ?? MESSAGE_PRIORITY.interaction, `event-${event.name}-${Date.now()}`);
+    if (showLocalizedMessage(response.key, response.values, response.animation, response.priority ?? MESSAGE_PRIORITY.interaction, `event-${event.name}-${Date.now()}`)) lastEventReactionRef.current[event.name] = Date.now();
   }), [zenMode, showLocalizedMessage, showContextualMessage, router.asPath]);
 
-  // Offer each feature-discovery tip once per preference history, then rotate factual notes.
+  // Most proactive dialogue stays with the current page. Discovery is occasional.
   useEffect(() => {
     if (zenMode || !preferences.enabled || preferences.muted || !preferences.proactiveTips) return;
 
@@ -562,16 +574,15 @@ export default function PortfolioCompanion() {
       factTimerRef.current = setTimeout(() => {
         if (!messageRef.current && !isWorkspaceBusy()) {
           const discovered = preferencesRef.current.discoveredTips;
-          const availableTips = byteTipKeys.filter((tip) => !discovered.includes(tip) && !dialogueHistoryRef.current.slice(-8).includes(tip));
-          if (availableTips.length > 0) {
+          const kind = nextByteDialogueKind();
+          const availableTips = byteTipKeys.filter((tip) => isByteTipRelevant(tip) && !discovered.includes(tip) && !dialogueHistoryRef.current.slice(-8).includes(tip)
+            && (kind === 'help' ? ['byte.tip.terminal', 'byte.tip.keyboard'].includes(tip) : !['byte.tip.terminal', 'byte.tip.keyboard'].includes(tip)));
+          if (kind !== 'context' && availableTips.length > 0) {
             const tip = availableTips[chooseMessageIndex(availableTips.length)];
             if (showLocalizedMessage(tip, {}, 'curious', MESSAGE_PRIORITY.fact, tip)) markByteTipDiscovered(tip);
           } else {
-            const previousFactIndex = lastFactRef.current ? byteFactKeys.indexOf(lastFactRef.current) : -1;
-            const factIndex = chooseMessageIndex(byteFactKeys.length, previousFactIndex);
-            const fact = byteFactKeys[factIndex];
-            lastFactRef.current = fact;
-            showLocalizedMessage(fact, {}, 'curious', MESSAGE_PRIORITY.fact, fact);
+            const route = getByteRouteContext(router.asPath);
+            showContextualMessage(route, route.messageKey, { section: route.title, project: route.title }, 'route-opened', MESSAGE_PRIORITY.fact, false);
           }
         }
         
@@ -584,7 +595,7 @@ export default function PortfolioCompanion() {
     return () => {
       if (factTimerRef.current) clearTimeout(factTimerRef.current);
     };
-  }, [zenMode, liteMode, preferences.enabled, preferences.muted, preferences.proactiveTips, preferences.tipFrequency, showLocalizedMessage, nextFactDelay, chooseMessageIndex]);
+  }, [zenMode, liteMode, preferences.enabled, preferences.muted, preferences.proactiveTips, preferences.tipFrequency, showLocalizedMessage, showContextualMessage, nextFactDelay, chooseMessageIndex, router.asPath]);
 
   // Inactivity detection with mood progression
   useEffect(() => {
@@ -1013,10 +1024,9 @@ export default function PortfolioCompanion() {
     lastActivityRef.current = Date.now();
     boredMessageShownRef.current = false;
     
-    const messageIndex = chooseMessageIndex(byteClickKeys.length, lastClickIndexRef.current);
-    lastClickIndexRef.current = messageIndex;
-    showLocalizedMessage(byteClickKeys[messageIndex], {}, 'excited', MESSAGE_PRIORITY.click, `click-${Date.now()}`);
-  }, [zenMode, showLocalizedMessage, chooseMessageIndex]);
+    const route = getByteRouteContext(router.asPath);
+    showContextualMessage(route, route.messageKey, { section: route.title, project: route.title }, 'route-opened', MESSAGE_PRIORITY.click, false);
+  }, [zenMode, showContextualMessage, router.asPath]);
 
   // Cleanup on unmount
   useEffect(() => {

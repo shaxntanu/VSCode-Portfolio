@@ -1,3 +1,5 @@
+import { recordFeatureDiscovery } from '@/lib/byte/discovery';
+
 export type PortfolioEventName =
   | 'terminalOpened'
   | 'terminalCommandExecuted'
@@ -20,7 +22,8 @@ export type PortfolioEventName =
   | 'idlePeriodDetected'
   | 'byteExplainRequested'
   | 'byteTipsRequested'
-  | 'byteMuteChanged';
+  | 'byteMuteChanged'
+  | 'systemHealthChecked';
 
 export interface PortfolioEventDetail {
   name: PortfolioEventName;
@@ -31,7 +34,8 @@ const EVENT_NAME = 'portfolio:interaction';
 
 export const emitPortfolioEvent = (detail: PortfolioEventDetail) => {
   if (typeof window === 'undefined') return;
-  window.dispatchEvent(new CustomEvent<PortfolioEventDetail>(EVENT_NAME, { detail }));
+  const previouslyDiscovered = recordFeatureDiscovery(detail);
+  window.dispatchEvent(new CustomEvent<PortfolioEventDetail>(EVENT_NAME, { detail: { ...detail, previouslyDiscovered } }));
 };
 
 export const subscribePortfolioEvents = (handler: (detail: PortfolioEventDetail) => void) => {

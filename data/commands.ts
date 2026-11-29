@@ -7,6 +7,7 @@ import { emitPortfolioEvent } from '@/lib/portfolioEvents';
 import { requestCommandPaletteOpen, requestPortfolioLanguage, requestPortfolioNavigation, requestTerminalOpen } from '@/lib/navigation';
 import { defaultBytePreferences, readBytePreferences, saveBytePreferences } from '@/lib/byte/preferences';
 import { getAllSkillNames } from '@/utils/skillsMapper';
+import { runDiagnostics, type DiagnosticMode } from '@/lib/health/diagnostics';
 import type { Command, CommandCategory, CommandSource, CommandResult, TerminalExecutionContext } from '@/types/commands';
 
 let notificationCallback: ((message: string, type: string) => void) | null = null;
@@ -388,23 +389,23 @@ const utilityCommands: Command[] = [
   makeCommand({
     id: 'byte:explain', title: 'Byte: Explain current section', description: 'Ask Byte for a concise explanation of this section.', category: 'byte',
     keywords: ['byte', 'explain', 'current section', 'what is this page'], action: () => emitPortfolioEvent({ name: 'byteExplainRequested' }),
-    terminal: { syntax: 'byte [help|tips|explain|mute|unmute]', aliases: ['byte'], execute: (args, context) => {
+    terminal: { syntax: 'byte [help|status|doctor|tips|explain|mute|unmute]', aliases: ['byte'], execute: (args, context) => {
       const action = normalize(args[0] ?? 'help');
       if (action === 'mute') return updateByteMuted(true);
       if (action === 'unmute') return updateByteMuted(false);
       if (action === 'tips') { emitPortfolioEvent({ name: 'byteTipsRequested' }); return 'Showing Byte navigation and feature tips.'; }
       if (action === 'explain') { emitPortfolioEvent({ name: 'byteExplainRequested', path: context.path }); return 'Byte will explain the current section.'; }
       return ['byte explain   Explain the current section', 'byte tips      Show navigation and feature tips', 'byte mute      Pause automatic dialogue', 'byte unmute    Resume automatic dialogue'];
-    }, suggestions: (index) => index === 0 ? ['help', 'tips', 'explain', 'mute', 'unmute'] : [] },
+    }, suggestions: (index) => index === 0 ? ['help', 'status', 'doctor', 'tips', 'explain', 'mute', 'unmute'] : [] },
   }),
   makeCommand({
     id: 'help:shortcuts', title: 'Help: Show keyboard shortcuts', description: 'Open the shortcut reference and command help.', category: 'help',
     keywords: ['help', 'shortcuts', 'keyboard shortcuts', 'how to use'], action: () => requestTerminalOpen('shortcuts'),
-    terminal: { syntax: 'help [topic]', aliases: ['help', '?'], execute: (args) => {
+    terminal: { syntax: 'help [topic]', aliases: ['help', '?'], execute: (args, context) => {
       const query = normalize(args.join(' '));
       const available = allCommands.filter((command) => command.terminal && (!query || normalize(command.category).includes(query) || normalize(command.title).includes(query) || command.terminal.syntax.split(/[\s<\[|]/, 1)[0] === query));
       if (query && available.length === 0) return 'No help topic found for "' + args.join(' ') + '". Try help, help projects, help evidence, or help byte.';
-      return available.map((command) => command.terminal!.syntax.padEnd(38) + ' ' + (command.description ?? command.title));
+      return available.map((command) => command.terminal!.syntax.padEnd(38) + ' ' + getCommandDescription(command, context.t, context.locale));
     }, suggestions: (index) => index === 0 ? Array.from(new Set(allCommands.filter((command) => command.terminal).map((command) => command.category))) : [] },
   }),
   makeCommand({
@@ -499,6 +500,25 @@ const terminalCommands: Command[] = [
   }),
 ];
 
+const healthCommandDefinitions: { syntax: string; mode: DiagnosticMode; titleKey: string; aliases?: string[] }[] = [
+  { syntax: 'status [--simple]', mode: 'status', titleKey: 'system', aliases: ['status', 'health'] },
+  { syntax: 'byte status', mode: 'byte', titleKey: 'byte', aliases: ['byte status'] },
+  { syntax: 'byte doctor', mode: 'byte-doctor', titleKey: 'byteDoctor', aliases: ['byte doctor'] },
+  { syntax: 'system doctor', mode: 'system-doctor', titleKey: 'doctor', aliases: ['system doctor'] },
+  { syntax: 'vercel usage', mode: 'usage', titleKey: 'usage', aliases: ['vercel usage'] },
+];
+const healthCommands: Command[] = healthCommandDefinitions.map(({ syntax, mode, titleKey, aliases }) => ({
+  id: `health:${mode}`, title: syntax, titleKey: `health.${titleKey}`, description: 'Inspect observed health without running inference.', descriptionKey: 'health.commandDescription',
+  category: mode.startsWith('byte') ? 'byte' : 'terminal', keywords: ['health', 'diagnostics', 'status', 'system', 'vercel', 'usage'],
+  action: () => requestTerminalOpen(syntax === 'status [--simple]' ? 'status' : syntax),
+  terminal: { syntax, aliases, execute: (args, context) => {
+    if (mode === 'status' && (args.length > 1 || (args.length === 1 && args[0] !== '--simple'))) return 'Usage: status [--simple]';
+    if (mode !== 'status' && args.length) return `Usage: ${syntax}`;
+    return runDiagnostics(mode === 'status' && args[0] === '--simple' ? 'simple' : mode, context,
+      new Set(allCommands.map((command) => command.id)).size === allCommands.length);
+  }, suggestions: (index) => mode === 'status' && index === 0 ? ['--simple'] : [] },
+}));
+
 export const allCommands: Command[] = [
   ...routeCommands,
   ...themeCommands,
@@ -507,6 +527,7 @@ export const allCommands: Command[] = [
   ...evidenceCommands,
   ...utilityCommands,
   ...terminalCommands,
+  ...healthCommands,
 ];
 
 const distance = (left: string, right: string) => {
@@ -615,7 +636,7 @@ const terminalAliases = (command: Command) => command.terminal ? [
   ...new Set([command.terminal.syntax.split(/[\s<\[|]/, 1)[0], ...(command.terminal.aliases ?? [])]),
 ] : [];
 
-export const executeCommand = (input: string, context: TerminalExecutionContext): CommandResult => {
+export const executeCommand = async (input: string, context: TerminalExecutionContext): Promise<CommandResult> => {
   const tokens = tokenize(input.trim());
   if (!tokens.length) return '';
   const normalizedTokens = tokens.map(normalize);
@@ -630,7 +651,7 @@ export const executeCommand = (input: string, context: TerminalExecutionContext)
   }
   const args = tokens.slice(match.parts.length);
   try {
-    const result = match.command.terminal.execute(args, context);
+    const result = await match.command.terminal.execute(args, context);
     recordCommandUsage(match.command.id);
     emitPortfolioEvent({ name: 'terminalCommandExecuted', commandId: match.command.id, source: context.source, input });
     emitPortfolioEvent({ name: 'commandExecuted', commandId: match.command.id, source: context.source });
@@ -647,7 +668,10 @@ export const getTerminalSuggestions = (input: string, context: TerminalExecution
   if (!trimmed.trim()) return Array.from(new Set(allCommands.flatMap((command) => terminalAliases(command).slice(0, 1)).filter(Boolean))).slice(0, 8);
   if (tokens.length === 1 && !hasTrailingSpace) {
     const prefix = normalize(tokens[0]);
-    return Array.from(new Set(allCommands.flatMap((command) => terminalAliases(command).map((alias) => alias.split(' ')[0]))))
+    const expanded = allCommands.flatMap((command) => terminalAliases(command).filter((alias) => normalize(alias).startsWith(prefix)));
+    const exact = allCommands.find((command) => terminalAliases(command).some((alias) => normalize(alias) === prefix));
+    if (exact?.terminal?.suggestions) expanded.push(...exact.terminal.suggestions(0, [], context).map((argument) => `${tokens[0]} ${argument}`));
+    return Array.from(new Set(expanded))
       .filter((candidate) => normalize(candidate).startsWith(prefix)).slice(0, 8);
   }
   const normalized = tokens.map(normalize);
@@ -754,7 +778,7 @@ export const getCommandDescription = (
   command: Command,
   translate: TerminalExecutionContext['t'],
   locale: Locale,
-) => locale === 'en'
+) => command.descriptionKey ? translate(command.descriptionKey, {}, command.description) : locale === 'en'
   ? command.description ?? ''
   : translate('commands.description.generic', {
       category: getCommandCategoryLabel(command.category, translate),

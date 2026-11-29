@@ -76,7 +76,7 @@ const Terminal = ({ commandRequest }: TerminalProps) => {
 
   const clearScreen = () => setEntries([]);
 
-  const handleCommand = (commandText: string) => {
+  const handleCommand = async (commandText: string) => {
     const trimmed = commandText.trim();
     if (!trimmed) return;
     setSuggestionsDismissed(true);
@@ -84,7 +84,7 @@ const Terminal = ({ commandRequest }: TerminalProps) => {
     setHistory(nextHistory);
     setHistoryIndex(-1);
     setEntries((current) => [...current, { type: 'input', content: trimmed, timestamp: new Date() }]);
-    const result = executeCommand(trimmed, { ...context, history: nextHistory });
+    const result = await executeCommand(trimmed, { ...context, history: nextHistory });
 
     if (result === '___CLEAR___') {
       clearScreen();

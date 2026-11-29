@@ -1,6 +1,7 @@
 use std::collections::{HashMap, VecDeque};
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Mutex, OnceLock};
-use std::time::{Duration, Instant};
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use http::{Method, StatusCode, header};
 use http_body_util::BodyExt;
@@ -21,6 +22,37 @@ static ENGINE: OnceLock<Result<Mutex<ByteEngine>, String>> = OnceLock::new();
 static RATE_LIMITS: OnceLock<Mutex<HashMap<String, VecDeque<Instant>>>> = OnceLock::new();
 static PROCESS_RESPONSES: OnceLock<Mutex<HashMap<String, VecDeque<CachedResponse>>>> =
     OnceLock::new();
+static INFERENCE_ATTEMPTS: AtomicU64 = AtomicU64::new(0);
+static INFERENCE_FAILURES: AtomicU64 = AtomicU64::new(0);
+static LAST_SUCCESS_MS: AtomicU64 = AtomicU64::new(0);
+static LAST_FAILURE_MS: AtomicU64 = AtomicU64::new(0);
+static LAST_GENERATION_MS: AtomicU64 = AtomicU64::new(0);
+
+fn unix_ms() -> u64 {
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .unwrap_or_default()
+        .as_millis() as u64
+}
+
+fn public_diagnostics() -> serde_json::Value {
+    // Inspect only. A health probe must never initialize the model.
+    let runtime = match ENGINE.get() {
+        None => "uninitialized",
+        Some(Ok(_)) => "loaded",
+        Some(Err(_)) => "unavailable",
+    };
+    let success = LAST_SUCCESS_MS.load(Ordering::Relaxed);
+    let failure = LAST_FAILURE_MS.load(Ordering::Relaxed);
+    json!({
+        "scope": "warm-process", "checkedAtUnixMs": unix_ms(), "runtime": runtime,
+        "state": if failure > 0 && failure >= success { "fallback" } else if success > 0 { "ready" } else { "unobserved" },
+        "attempts": INFERENCE_ATTEMPTS.load(Ordering::Relaxed),
+        "failures": INFERENCE_FAILURES.load(Ordering::Relaxed),
+        "lastSuccessfulInferenceUnixMs": if success > 0 { Some(success) } else { None },
+        "lastGenerationMs": if success > 0 || failure > 0 { Some(LAST_GENERATION_MS.load(Ordering::Relaxed)) } else { None },
+    })
+}
 
 struct CachedResponse {
     text: String,
@@ -33,6 +65,9 @@ async fn main() -> Result<(), Error> {
 }
 
 async fn handler(mut request: Request) -> Result<Response<ResponseBody>, Error> {
+    if request.method() == Method::GET && request.uri().query() == Some("health=1") {
+        return Ok(json_response(StatusCode::OK, public_diagnostics()));
+    }
     if request.method() != Method::POST {
         return Ok(json_response(
             StatusCode::METHOD_NOT_ALLOWED,
@@ -116,6 +151,8 @@ async fn handler(mut request: Request) -> Result<Response<ResponseBody>, Error> 
     let mut responses = take_cached_responses(&key, request.count);
     // A partial warm batch is useful too; do not spend compute topping it up.
     if responses.is_empty() {
+        INFERENCE_ATTEMPTS.fetch_add(1, Ordering::Relaxed);
+        let generation_started = Instant::now();
         let mut generation_request = request.clone();
         generation_request.count -= responses.len();
         let generated = tokio::task::spawn_blocking(move || {
@@ -124,6 +161,17 @@ async fn handler(mut request: Request) -> Result<Response<ResponseBody>, Error> 
             Ok::<_, &'static str>(generate_batch(&mut engine, &generation_request))
         })
         .await;
+
+        LAST_GENERATION_MS.store(
+            generation_started.elapsed().as_millis() as u64,
+            Ordering::Relaxed,
+        );
+        if matches!(&generated, Ok(Ok(values)) if !values.is_empty()) {
+            LAST_SUCCESS_MS.store(unix_ms(), Ordering::Relaxed);
+        } else {
+            LAST_FAILURE_MS.store(unix_ms(), Ordering::Relaxed);
+            INFERENCE_FAILURES.fetch_add(1, Ordering::Relaxed);
+        }
 
         match generated {
             Ok(Ok(generated)) => {
@@ -306,6 +354,20 @@ mod tests {
     use super::{
         cache_responses, is_same_origin_request, take_cached_responses, within_rate_limit,
     };
+
+    #[test]
+    fn diagnostics_do_not_initialize_or_invoke_model() {
+        let before = super::INFERENCE_ATTEMPTS.load(super::Ordering::Relaxed);
+        let report = super::public_diagnostics();
+        assert_eq!(report["runtime"], "uninitialized");
+        assert_eq!(report["state"], "unobserved");
+        assert!(super::ENGINE.get().is_none());
+        assert_eq!(
+            super::INFERENCE_ATTEMPTS.load(super::Ordering::Relaxed),
+            before
+        );
+        assert!(report.get("environment").is_none());
+    }
 
     #[test]
     fn warm_cache_reuses_responses_across_requests() {

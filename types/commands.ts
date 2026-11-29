@@ -37,7 +37,7 @@ export interface TerminalExecutionContext {
 export interface TerminalCommandSpec {
   syntax: string;
   aliases?: string[];
-  execute: (args: string[], context: TerminalExecutionContext) => CommandResult;
+  execute: (args: string[], context: TerminalExecutionContext) => CommandResult | Promise<CommandResult>;
   suggestions?: (argumentIndex: number, args: string[], context: TerminalExecutionContext) => string[];
 }
 

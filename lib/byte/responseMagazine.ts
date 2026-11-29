@@ -1,4 +1,5 @@
 import { normalizeLocale } from '@/lib/i18n/locales';
+import { recordByteRefill } from '@/lib/byte/observations';
 
 export const BYTE_MAGAZINE_CONFIG = Object.freeze({
   bundledFallbackCount: 3,
@@ -250,6 +251,8 @@ export const refillByteResponseMagazine = async (request: ByteModelRequest) => {
   pendingRefills.add(key);
   const abortController = new AbortController();
   const timeout = setTimeout(() => abortController.abort(), 12000);
+  const startedAt = Date.now();
+  let outcome: 'success' | 'unavailable' | 'invalid-output' = 'unavailable';
 
   try {
     const response = await fetch('/api/byte', {
@@ -259,6 +262,7 @@ export const refillByteResponseMagazine = async (request: ByteModelRequest) => {
       signal: abortController.signal,
     });
     if (!response.ok) return;
+    outcome = 'invalid-output';
 
     const payload: unknown = await response.json();
     if (!payload || typeof payload !== 'object' || !('responses' in payload) || !Array.isArray(payload.responses)) return;
@@ -272,12 +276,14 @@ export const refillByteResponseMagazine = async (request: ByteModelRequest) => {
       && !existing.some((entry) => normalizeResponse(entry) === normalizeResponse(text)),
     );
     if (additions.length === 0) return;
+    outcome = 'success';
     magazine[key] = [...existing, ...additions].slice(0, BYTE_MAGAZINE_CONFIG.targetGeneratedBuffer);
     saveMagazine(magazine);
     sessionStorage.setItem(REFILL_BUDGET_KEY, JSON.stringify({ count: refillCount, nextAt: Date.now() + REFILL_INTERVAL_MS }));
   } catch {
     // The bundled response already appeared; inference is only a progressive enhancement.
   } finally {
+    recordByteRefill(startedAt, outcome);
     clearTimeout(timeout);
     pendingRefills.delete(key);
   }

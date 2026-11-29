@@ -6,6 +6,8 @@ import { getStatusBarMetrics } from '@/data/telemetry';
 import { useUIState } from '@/contexts/UIStateContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import LanguageSelector from '@/components/LanguageSelector';
+import { getByteObservation } from '@/lib/byte/observations';
+import { requestTerminalOpen } from '@/lib/navigation';
 import { MdZoomOutMap } from 'react-icons/md';
 import styles from '@/styles/Bottombar.module.css';
 
@@ -16,11 +18,27 @@ const Bottombar = () => {
   const [liteMode, setLiteMode] = useState(true);
   const [isLightMode, setIsLightMode] = useState(false);
   const [showBuildInfo, setShowBuildInfo] = useState(false);
+  const [byteState, setByteState] = useState<'unobserved' | 'ready' | 'fallback'>('unobserved');
   const { zenMode, setZenMode } = useUIState();
   
   // Telemetry rotation state
   const [telemetryMetrics] = useState(() => getStatusBarMetrics());
   const [currentMetricIndex, setCurrentMetricIndex] = useState(0);
+
+  useEffect(() => {
+    const update = () => {
+      const { result } = getByteObservation();
+      setByteState(result === 'success' ? 'ready' : result === 'unobserved' ? 'unobserved' : 'fallback');
+    };
+    update();
+    window.addEventListener('byte:health-changed', update);
+    return () => window.removeEventListener('byte:health-changed', update);
+  }, []);
+
+  const healthIndicator = <button type="button" className={`${styles.section} ${styles.modeButton}`} onClick={() => requestTerminalOpen('status')} title={t('health.open')} aria-label={t('health.open')}>
+    <span aria-hidden="true">{byteState === 'ready' ? '●' : '○'}&nbsp;</span>
+    <span>{byteState === 'fallback' ? t('health.indicatorFallback') : 'Byte'}</span>
+  </button>;
 
   useEffect(() => {
     const updateThemeAndMode = () => {
@@ -158,6 +176,7 @@ const Bottombar = () => {
       <footer className={styles.bottomBar}>
         <div className={styles.container}>
           {leftItems.map(renderItem)}
+          {healthIndicator}
         </div>
         <div className={styles.container}>
           <button
@@ -180,6 +199,7 @@ const Bottombar = () => {
       <footer className={styles.bottomBar}>
         <div className={styles.container}>
           {leftItems.map(renderItem)}
+          {healthIndicator}
           {/* Telemetry metrics with smooth rotation */}
           <div 
             className={`${styles.section} ${styles.telemetry}`}
