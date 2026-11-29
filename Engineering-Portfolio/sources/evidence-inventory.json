@@ -1,8 +1,8 @@
 {
-  "revision": "ca60f4eab18390da460fbb2f2a573a8b2fb23d6e",
+  "revision": "b61fdedd0ef4c5d84092633f633665c3e8f816a5",
   "inventoryScope": "Professional portfolio only. Personal articles, reading lists, contact details, and non-professional creative projects are excluded.",
   "limitations": [
-    "Open-source statuses reflect the linked upstream pull requests as checked on 28 November 2026.",
+    "Open-source statuses are recorded per contribution using the linked upstream pull request.",
     "The Pico W entry distinguishes the author’s closed initial PR from the later merged follow-up by another contributor.",
     "Project measurements are labeled as project-reported unless independently verified.",
     "The Stress Management certificate is omitted because its portfolio link duplicates the Interpersonal Skills certificate link."
@@ -12,7 +12,7 @@
       "category": "experience",
       "id": "eleven-october",
       "title": "Founder at Eleven October",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/pages/experience.tsx",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/pages/experience.tsx",
       "links": [
         "https://github.com/ElevenOctober"
       ],
@@ -35,7 +35,7 @@
       "category": "experience",
       "id": "ragastra",
       "title": "Project Engineer, then Project Manager at Ragastra",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/pages/experience.tsx",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/pages/experience.tsx",
       "links": [
         "https://github.com/Ragastra"
       ],
@@ -60,7 +60,7 @@
       "category": "experience",
       "id": "grosity",
       "title": "Frontend Developer, Product Developer, then Product Development Team Lead at Grosity",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/pages/experience.tsx",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/pages/experience.tsx",
       "links": [],
       "content": {
         "id": "grosity",
@@ -80,7 +80,7 @@
       "category": "experience",
       "id": "in-amigos-foundation",
       "title": "Prompt Engineer, selected through Internshala at InAmigos Foundation",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/pages/experience.tsx",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/pages/experience.tsx",
       "links": [],
       "content": {
         "id": "in-amigos-foundation",
@@ -100,7 +100,7 @@
       "category": "experience",
       "id": "girlscript-summer-of-code",
       "title": "Contributor and Mentee at GirlScript Summer of Code",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/pages/experience.tsx",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/pages/experience.tsx",
       "links": [],
       "content": {
         "id": "girlscript-summer-of-code",
@@ -119,7 +119,7 @@
       "category": "experience",
       "id": "iete-students-forum",
       "title": "Mentor at IETE Students' Forum, Thapar Institute",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/pages/experience.tsx",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/pages/experience.tsx",
       "links": [],
       "content": {
         "id": "iete-students-forum",
@@ -138,7 +138,7 @@
       "category": "experience",
       "id": "electrofusion",
       "title": "Core Member at ElectroFusion Research Society, Thapar Institute",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/pages/experience.tsx",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/pages/experience.tsx",
       "links": [],
       "content": {
         "id": "electrofusion",
@@ -157,7 +157,7 @@
       "category": "experience",
       "id": "team-oorja",
       "title": "Member, Electronics and Data Acquisition at Team Oorja",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/pages/experience.tsx",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/pages/experience.tsx",
       "links": [],
       "content": {
         "id": "team-oorja",
@@ -175,7 +175,7 @@
       "category": "experience",
       "id": "thapar-counselling-cell",
       "title": "Mental Health Student Ambassador at Thapar Institute Counselling Cell",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/pages/experience.tsx",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/pages/experience.tsx",
       "links": [],
       "content": {
         "id": "thapar-counselling-cell",
@@ -193,7 +193,7 @@
       "category": "university",
       "id": "thapar-semester-i",
       "title": "Semester I · First Year",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/education.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/education.ts",
       "links": [
         "https://eced.thapar.edu/programmes"
       ],
@@ -228,7 +228,7 @@
       "category": "university",
       "id": "thapar-semester-ii",
       "title": "Semester II · First Year",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/education.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/education.ts",
       "links": [
         "https://eced.thapar.edu/programmes"
       ],
@@ -278,7 +278,7 @@
       "category": "university",
       "id": "thapar-cs-minor",
       "title": "Second Year · Computer Science Minor",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/education.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/education.ts",
       "links": [
         "https://eced.thapar.edu/programmes"
       ],
@@ -306,7 +306,7 @@
       "category": "university",
       "id": "thapar-semester-iii",
       "title": "Semester III · Second Year",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/education.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/education.ts",
       "links": [
         "https://eced.thapar.edu/programmes"
       ],
@@ -359,7 +359,7 @@
       "category": "embedded-project",
       "id": "blind-stick",
       "title": "Blind Stick",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/projects.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/projects.ts",
       "links": [
         "https://crocus-zenobia-863.notion.site/Smart-Blind-Stick-Report-2a01ebfe2064802580bcd52932677de4"
       ],
@@ -386,7 +386,7 @@
       "category": "software-project",
       "id": "marcus-omega",
       "title": "Marcus Omega",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/projects.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/projects.ts",
       "links": [
         "https://github.com/shaxntanu/Marcus",
         "https://glyphthoughts.github.io/Marcus-Landing-Page"
@@ -413,7 +413,7 @@
       "category": "software-project",
       "id": "vs-code-portfolio",
       "title": "VS Code Portfolio",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/projects.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/projects.ts",
       "links": [
         "https://vs-code-portfolio-one.vercel.app"
       ],
@@ -434,7 +434,7 @@
       "category": "flagship-project",
       "id": "zephyr-station",
       "title": "Zephyr Station",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/projects.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/projects.ts",
       "links": [
         "https://github.com/shaxntanu/Zephyr-Station",
         "https://crocus-zenobia-863.notion.site/Zephyr-Station-Technical-Report-de41e9c0afd3444195afbac904fe2edc"
@@ -564,7 +564,7 @@
       "category": "flagship-project",
       "id": "vigil-fuse",
       "title": "FUSE — Firmware & Unified Security Engine",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/projects.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/projects.ts",
       "links": [
         "https://github.com/VIGIL-IoT/VIGIL-FUSE",
         "https://vigil-fuse.vercel.app"
@@ -592,7 +592,7 @@
       "category": "flagship-project",
       "id": "vigil-spectra-32",
       "title": "SPECTRA-32",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/projects.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/projects.ts",
       "links": [
         "https://github.com/VIGIL-IoT/VIGIL-Spectra-32",
         "https://vigil-spectra-32.streamlit.app"
@@ -624,7 +624,7 @@
       "category": "flagship-project",
       "id": "vigil-aether",
       "title": "Aether",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/projects.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/projects.ts",
       "links": [
         "https://github.com/VIGIL-IoT/Aether",
         "https://aether-nrf-sim.vercel.app"
@@ -652,7 +652,7 @@
       "category": "flagship-project",
       "id": "jolt-locator",
       "title": "Jolt Locator",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/projects.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/projects.ts",
       "links": [
         "https://github.com/ElevenOctober/Jolt-Locator",
         "https://crocus-zenobia-863.notion.site/Jolt-Locator-Technical-Report-2d61ebfe20648069a6e1c0589107c909?pvs=73"
@@ -782,7 +782,7 @@
       "category": "embedded-project",
       "id": "the-ruin-machine",
       "title": "The Ruin Machine",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/projects.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/projects.ts",
       "links": [
         "https://github.com/ElevenOctober/The-Ruin-Machine",
         "https://crocus-zenobia-863.notion.site/The-Ruin-Machine-Technical-Report-2dc1ebfe2064806a9625f49a9871aaf3?pvs=73"
@@ -867,7 +867,7 @@
       "category": "embedded-project",
       "id": "electromagnet-controller",
       "title": "Electromagnet Controller",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/projects.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/projects.ts",
       "links": [
         "https://github.com/ElevenOctober/Arduino-Electromagnet-Turns-Controller"
       ],
@@ -942,7 +942,7 @@
       "category": "embedded-project",
       "id": "inductance-meter",
       "title": "Inductance Meter",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/projects.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/projects.ts",
       "links": [
         "https://github.com/ElevenOctober/esp8266-inductance-meter"
       ],
@@ -1033,7 +1033,7 @@
       "category": "embedded-project",
       "id": "servo-light-switch",
       "title": "Servo Light Switch",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/projects.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/projects.ts",
       "links": [
         "https://github.com/ElevenOctober/Servo-Light-Switch-Control-ESP8266-and-HC06"
       ],
@@ -1106,7 +1106,7 @@
       "category": "embedded-project",
       "id": "rfid-attendance-system",
       "title": "RFID Attendance System",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/projects.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/projects.ts",
       "links": [
         "https://github.com/ElevenOctober/RFID-Attendance-System"
       ],
@@ -1254,7 +1254,7 @@
       "category": "software-project",
       "id": "shape-detection-system",
       "title": "Shape Detection System",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/projects.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/projects.ts",
       "links": [
         "https://github.com/shaxntanu/Geometrical-Shape-Detection-and-Recognition-using-Python-in-Image-Processing-ELC-TIET-2029-ECE"
       ],
@@ -1281,7 +1281,7 @@
       "category": "software-project",
       "id": "android-studio-apps",
       "title": "Android Studio Apps Collection",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/projects.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/projects.ts",
       "links": [
         "https://github.com/shaxntanu/Android-Studio-Apps_Shantanu"
       ],
@@ -1304,7 +1304,7 @@
       "category": "software-project",
       "id": "energy-consumption-analysis",
       "title": "Energy Consumption Pattern Analysis",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/projects.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/projects.ts",
       "links": [
         "https://github.com/shaxntanu/Energy-Consumption-Pattern-Analysis-using-PCA-and-K-Means",
         "https://energy-pattern-analysis.streamlit.app/"
@@ -1335,7 +1335,7 @@
       "category": "software-project",
       "id": "roleforge",
       "title": "RoleForge",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/projects.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/projects.ts",
       "links": [
         "https://github.com/shaxntanu/roleforge"
       ],
@@ -1360,7 +1360,7 @@
       "category": "software-project",
       "id": "unicode-clean",
       "title": "Unicode Clean",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/projects.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/projects.ts",
       "links": [
         "https://github.com/shaxntanu/unicodeClean",
         "https://unicodeclean.vercel.app"
@@ -1386,7 +1386,7 @@
       "category": "software-project",
       "id": "vanta-morph",
       "title": "Vanta-Morph",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/projects.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/projects.ts",
       "links": [
         "https://github.com/shaxntanu/vantaMorph",
         "https://vanta-morph-beta.vercel.app"
@@ -1412,7 +1412,7 @@
       "category": "embedded-project",
       "id": "arduino-nano-mini-projects",
       "title": "Arduino Nano Mini Projects",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/projects.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/projects.ts",
       "links": [
         "https://github.com/shaxntanu/Arduino-NANO-Mini-Projects"
       ],
@@ -1434,7 +1434,7 @@
       "category": "flagship-project",
       "id": "quark-esp32-c3-monitor",
       "title": "QUARK",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/projects.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/projects.ts",
       "links": [
         "https://github.com/ElevenOctober/quark"
       ],
@@ -1458,7 +1458,7 @@
       "category": "coursework",
       "id": "malus-maglev-simulation",
       "title": "Malus and Maglev Simulation",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/coursework.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/coursework.ts",
       "links": [
         "https://github.com/shaxntanu/Malus-and-Maglev-Simulation-in-Python"
       ],
@@ -1484,7 +1484,7 @@
       "category": "coursework",
       "id": "c-mini-projects",
       "title": "C Mini Projects",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/coursework.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/coursework.ts",
       "links": [
         "https://github.com/shaxntanu/C-Mini-Projects"
       ],
@@ -1509,7 +1509,7 @@
       "category": "coursework",
       "id": "optimization-techniques",
       "title": "Optimization Techniques Lab",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/coursework.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/coursework.ts",
       "links": [
         "https://github.com/shaxntanu/UMA035-Optimization-Techniques-MATLAB"
       ],
@@ -1535,7 +1535,7 @@
       "category": "coursework",
       "id": "ai-for-engineers",
       "title": "AI for Engineers Lab",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/coursework.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/coursework.ts",
       "links": [
         "https://github.com/shaxntanu/UCS321-AI-For-Engineers"
       ],
@@ -1562,7 +1562,7 @@
       "category": "coursework",
       "id": "digital-system-design",
       "title": "Digital System Design Lab",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/coursework.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/coursework.ts",
       "links": [
         "https://github.com/shaxntanu/UEC612-Digital-System-Design"
       ],
@@ -1590,7 +1590,7 @@
       "category": "coursework",
       "id": "mangonel-edp",
       "title": "Mangonel Engineering Design Project",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/coursework.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/coursework.ts",
       "links": [
         "https://github.com/shaxntanu/Mangonel-EDP"
       ],
@@ -1615,7 +1615,7 @@
       "category": "coursework",
       "id": "os-shell-commands-ucm002",
       "title": "Operating System Shell Commands",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/coursework.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/coursework.ts",
       "links": [
         "https://github.com/shaxntanu/Operating-System-Shell-Commands-UCM002"
       ],
@@ -1643,7 +1643,7 @@
       "category": "coursework",
       "id": "data-structures-ucm004",
       "title": "Data Structures Implementation",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/coursework.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/coursework.ts",
       "links": [
         "https://github.com/shaxntanu/Data-Structures-UCM004"
       ],
@@ -1671,7 +1671,7 @@
       "category": "circuit-lab",
       "id": "led-sequence-control",
       "title": "LED Sequence Control Circuit",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/circuits.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/circuits.ts",
       "links": [
         "https://www.tinkercad.com/things/h4P9qGZ2TYe",
         "https://drive.google.com/file/d/1DDgGYsS4s82P186a02RldWV0dseHsoDq/view?usp=sharing"
@@ -1779,7 +1779,7 @@
       "category": "circuit-lab",
       "id": "logic-gates-simulator",
       "title": "Logic Gates Simulator Circuit",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/circuits.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/circuits.ts",
       "links": [
         "https://www.tinkercad.com/things/aiENaNPlch4",
         "https://drive.google.com/file/d/1PmNgFs6DdlL-yjWx3rv1YZ4U2Zmwp-Mc/view?usp=sharing"
@@ -1869,7 +1869,7 @@
       "category": "circuit-lab",
       "id": "74hc08-ic-verification",
       "title": "74HC08 IC Verification Circuit",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/circuits.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/circuits.ts",
       "links": [
         "https://www.tinkercad.com/things/3Gh4dBVkqEK-verification-of-74hc08",
         "https://drive.google.com/file/d/1-p4nFwHIFFKPi7f1j3umwKyTT47ETS2r/view?usp=sharing"
@@ -1967,7 +1967,7 @@
       "category": "circuit-lab",
       "id": "74hc73-ic-verification",
       "title": "74HC73 IC Verification Circuit",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/circuits.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/circuits.ts",
       "links": [
         "https://www.tinkercad.com/things/3k6pl1OnIPL-verification-of-74hc73",
         "https://drive.google.com/file/d/1KaWyD5SmmB60J_5D2lWYv1zuTrwjtZbO/view?usp=sharing"
@@ -2075,7 +2075,7 @@
       "category": "circuit-lab",
       "id": "cd4511-7segment-decoder",
       "title": "CD4511 BCD to 7-Segment Decoder Circuit",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/circuits.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/circuits.ts",
       "links": [
         "https://www.tinkercad.com/things/eygh0dbLKMC-cd4511-and-7-sd-ardunio-uno",
         "https://drive.google.com/file/d/1syTCvV42XwFwDtunTlat8ZFnKUMCTjcX/view?usp=sharing"
@@ -2156,7 +2156,7 @@
       "category": "circuit-lab",
       "id": "distance-measurement-ultrasonic",
       "title": "Distance Measurement Using Ultrasonic Sensor",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/circuits.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/circuits.ts",
       "links": [
         "https://www.tinkercad.com/embed/krpqMRencWc",
         "https://drive.google.com/file/d/1q5TnV-tQk6ouVmCX_CbtMMjDwf3n_awo/view?usp=sharing"
@@ -2219,7 +2219,7 @@
       "category": "circuit-lab",
       "id": "ir-sensor-operation",
       "title": "IR Sensor Operation Using Arduino",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/circuits.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/circuits.ts",
       "links": [
         "https://www.tinkercad.com/embed/a0syYJ6pHPV",
         "https://drive.google.com/file/d/1q5TnV-tQk6ouVmCX_CbtMMjDwf3n_awo/view?usp=sharing"
@@ -2300,10 +2300,10 @@
       "category": "open-source-contribution",
       "id": "circup-pr-294",
       "title": "Circup: Pass manual CircuitPython version and board ID together",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/professionalPortfolio.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/professionalPortfolio.ts",
       "links": [
         "https://github.com/adafruit/circup/pull/294",
-        "https://shaxntanu.medium.com/pairing-a-circuitpython-version-with-its-board-id-in-circup-74b173c8eb2d"
+        "https://shaxntanu.hashnode.dev/pairing-a-circuitpython-version-with-its-board-id-in-circup"
       ],
       "content": {
         "id": "circup-pr-294",
@@ -2313,7 +2313,7 @@
         "plainLanguage": "When users supplied both a CircuitPython version and a board ID manually, Circup needed to keep those two values paired while checking which library build matched the device. This change fixes that update check.",
         "detail": "Circup is a command-line program that installs and updates CircuitPython libraries on microcontroller boards.",
         "upstreamUrl": "https://github.com/adafruit/circup/pull/294",
-        "articleUrl": "https://shaxntanu.medium.com/pairing-a-circuitpython-version-with-its-board-id-in-circup-74b173c8eb2d",
+        "articleUrl": "https://shaxntanu.hashnode.dev/pairing-a-circuitpython-version-with-its-board-id-in-circup",
         "articleTitle": "Pairing a CircuitPython Version with Its Board ID in Circup"
       }
     },
@@ -2321,10 +2321,10 @@
       "category": "open-source-contribution",
       "id": "circup-pr-293",
       "title": "Circup: Improve terminal color contrast",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/professionalPortfolio.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/professionalPortfolio.ts",
       "links": [
         "https://github.com/adafruit/circup/pull/293",
-        "https://shaxntanu.medium.com/making-circups-terminal-colors-clearer-on-dark-backgrounds-0de0044336ec"
+        "https://shaxntanu.hashnode.dev/making-circup-s-terminal-colors-clearer-on-dark-backgrounds"
       ],
       "content": {
         "id": "circup-pr-293",
@@ -2334,7 +2334,7 @@
         "plainLanguage": "Changed Circup status colors to brighter terminal variants so the output is easier to read on dark terminal backgrounds. The article also explains the trade-off: the same colors may be less clear on a white background.",
         "detail": "ANSI colors are the standard color codes many terminal programs use to style text.",
         "upstreamUrl": "https://github.com/adafruit/circup/pull/293",
-        "articleUrl": "https://shaxntanu.medium.com/making-circups-terminal-colors-clearer-on-dark-backgrounds-0de0044336ec",
+        "articleUrl": "https://shaxntanu.hashnode.dev/making-circup-s-terminal-colors-clearer-on-dark-backgrounds",
         "articleTitle": "Making Circup’s Terminal Colors Clearer on Dark Backgrounds"
       }
     },
@@ -2342,10 +2342,10 @@
       "category": "open-source-contribution",
       "id": "circup-pr-292",
       "title": "Circup: Add a confirmed local cache cleanup command",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/professionalPortfolio.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/professionalPortfolio.ts",
       "links": [
         "https://github.com/adafruit/circup/pull/292",
-        "https://shaxntanu.medium.com/a-safe-confirmed-way-to-clear-circups-local-cache-d321b465d15d"
+        "https://shaxntanu.hashnode.dev/a-safe-confirmed-way-to-clear-circup-s-local-cache"
       ],
       "content": {
         "id": "circup-pr-292",
@@ -2355,7 +2355,7 @@
         "plainLanguage": "Added `circup clear-cache` so users can remove Circup’s downloaded bundle data and local bundle settings without searching for the folder themselves. Circup asks before deleting it, and the command does not uninstall libraries already copied to a device.",
         "detail": "The change also refreshed the README help example and added checks that keep that example aligned with the command-line help.",
         "upstreamUrl": "https://github.com/adafruit/circup/pull/292",
-        "articleUrl": "https://shaxntanu.medium.com/a-safe-confirmed-way-to-clear-circups-local-cache-d321b465d15d",
+        "articleUrl": "https://shaxntanu.hashnode.dev/a-safe-confirmed-way-to-clear-circup-s-local-cache",
         "articleTitle": "A Safe, Confirmed Way to Clear Circup’s Local Cache"
       }
     },
@@ -2363,10 +2363,10 @@
       "category": "open-source-contribution",
       "id": "circup-pr-291",
       "title": "Circup: Show progress during multi-library updates",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/professionalPortfolio.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/professionalPortfolio.ts",
       "links": [
         "https://github.com/adafruit/circup/pull/291",
-        "https://shaxntanu.medium.com/tracking-progress-in-long-circuitpython-library-updates-26578a50161e"
+        "https://shaxntanu.hashnode.dev/tracking-progress-in-long-circuitpython-library-updates"
       ],
       "content": {
         "id": "circup-pr-291",
@@ -2375,7 +2375,7 @@
         "status": "Merged",
         "plainLanguage": "Added a position such as `5/389` to long update runs, so users can tell how many libraries have been processed and how many remain. The change reuses the existing update list and does not alter which libraries are installed.",
         "upstreamUrl": "https://github.com/adafruit/circup/pull/291",
-        "articleUrl": "https://shaxntanu.medium.com/tracking-progress-in-long-circuitpython-library-updates-26578a50161e",
+        "articleUrl": "https://shaxntanu.hashnode.dev/tracking-progress-in-long-circuitpython-library-updates",
         "articleTitle": "Tracking Progress in Long CircuitPython Library Updates"
       }
     },
@@ -2383,7 +2383,7 @@
       "category": "open-source-contribution",
       "id": "tm1814-pr-6",
       "title": "Adafruit CircuitPython TM1814: Add library metadata for Circup update checks",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/professionalPortfolio.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/professionalPortfolio.ts",
       "links": [
         "https://github.com/adafruit/Adafruit_CircuitPython_TM1814/pull/6",
         "https://github.com/adafruit/Adafruit_CircuitPython_TM1814/commit/14e6f5e"
@@ -2403,11 +2403,11 @@
       "category": "open-source-contribution",
       "id": "circuitpython-pico-w-ap-info",
       "title": "Adafruit CircuitPython: Initial implementation proposal for Pico W network details",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/professionalPortfolio.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/professionalPortfolio.ts",
       "links": [
         "https://github.com/adafruit/circuitpython/pull/11625",
         "https://github.com/adafruit/circuitpython/pull/11646",
-        "https://shaxntanu.medium.com/what-is-my-pico-w-connected-to-28b5c1d31ada"
+        "https://shaxntanu.hashnode.dev/what-is-my-pico-w-connected-to"
       ],
       "content": {
         "id": "circuitpython-pico-w-ap-info",
@@ -2418,7 +2418,7 @@
         "validation": "The hardware results in the merged follow-up were reported by its author, not run by me. They should not be read as my own hardware test results.",
         "upstreamUrl": "https://github.com/adafruit/circuitpython/pull/11625",
         "followUpUrl": "https://github.com/adafruit/circuitpython/pull/11646",
-        "articleUrl": "https://shaxntanu.medium.com/what-is-my-pico-w-connected-to-28b5c1d31ada",
+        "articleUrl": "https://shaxntanu.hashnode.dev/what-is-my-pico-w-connected-to",
         "articleTitle": "What Is My Pico W Connected To?"
       }
     },
@@ -2426,45 +2426,50 @@
       "category": "open-source-contribution",
       "id": "circup-pr-290",
       "title": "Circup: Handle updates when a library changes into a package",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/professionalPortfolio.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/professionalPortfolio.ts",
       "links": [
-        "https://github.com/adafruit/circup/pull/290"
+        "https://github.com/adafruit/circup/pull/290",
+        "https://shaxntanu.hashnode.dev/when-a-circuitpython-module-becomes-a-package-fixing-circup-updates"
       ],
       "content": {
         "id": "circup-pr-290",
         "project": "Circup",
         "title": "Handle updates when a library changes into a package",
-        "status": "Open when checked on 28 November 2026",
+        "status": "Open and unmerged when checked on 29 November 2026",
         "plainLanguage": "A CircuitPython library can change from one file into a folder of related files. This proposed change teaches Circup’s disk and Web update paths to find and install that folder correctly instead of treating it like the old single file.",
-        "validation": "The PR reports four focused regression cases passing on Windows. Linux CI was still pending when checked, so this is recorded as an open proposal, not an accepted contribution.",
-        "upstreamUrl": "https://github.com/adafruit/circup/pull/290"
+        "validation": "A reviewer requested changes. This remains a proposed contribution and is not recorded as accepted or merged.",
+        "upstreamUrl": "https://github.com/adafruit/circup/pull/290",
+        "articleUrl": "https://shaxntanu.hashnode.dev/when-a-circuitpython-module-becomes-a-package-fixing-circup-updates",
+        "articleTitle": "When a CircuitPython Module Becomes a Package: Fixing Circup Updates"
       }
     },
     {
       "category": "technical-article",
       "id": "BLG-003",
       "title": "What Is My Pico W Connected To?",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/journal.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/journal.ts",
       "links": [
-        "https://shaxntanu.medium.com/what-is-my-pico-w-connected-to-28b5c1d31ada"
+        "https://shaxntanu.hashnode.dev/what-is-my-pico-w-connected-to"
       ],
       "content": {
         "id": "BLG-003",
         "title": "What Is My Pico W Connected To?",
         "type": "Technical Blog · Open Source Contribution",
-        "category": "TECHNICAL_BLOG",
+        "category": "OPEN_SOURCE_CONTRIBUTION",
         "date": "2026-10-26",
         "status": "PUBLISHED",
-        "url": "https://shaxntanu.medium.com/what-is-my-pico-w-connected-to-28b5c1d31ada"
+        "url": "https://shaxntanu.hashnode.dev/what-is-my-pico-w-connected-to",
+        "platform": "hashnode",
+        "relatedPullRequest": "https://github.com/adafruit/circuitpython/pull/11646"
       }
     },
     {
       "category": "technical-article",
       "id": "BLG-004",
       "title": "Pairing a CircuitPython Version with Its Board ID in Circup",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/journal.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/journal.ts",
       "links": [
-        "https://shaxntanu.medium.com/pairing-a-circuitpython-version-with-its-board-id-in-circup-74b173c8eb2d"
+        "https://shaxntanu.hashnode.dev/pairing-a-circuitpython-version-with-its-board-id-in-circup"
       ],
       "content": {
         "id": "BLG-004",
@@ -2473,16 +2478,18 @@
         "category": "OPEN_SOURCE_CONTRIBUTION",
         "date": "2026-11-23",
         "status": "PUBLISHED",
-        "url": "https://shaxntanu.medium.com/pairing-a-circuitpython-version-with-its-board-id-in-circup-74b173c8eb2d"
+        "url": "https://shaxntanu.hashnode.dev/pairing-a-circuitpython-version-with-its-board-id-in-circup",
+        "platform": "hashnode",
+        "relatedPullRequest": "https://github.com/adafruit/circup/pull/294"
       }
     },
     {
       "category": "technical-article",
       "id": "BLG-005",
       "title": "Making Circup’s Terminal Colors Clearer on Dark Backgrounds",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/journal.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/journal.ts",
       "links": [
-        "https://shaxntanu.medium.com/making-circups-terminal-colors-clearer-on-dark-backgrounds-0de0044336ec"
+        "https://shaxntanu.hashnode.dev/making-circup-s-terminal-colors-clearer-on-dark-backgrounds"
       ],
       "content": {
         "id": "BLG-005",
@@ -2491,16 +2498,18 @@
         "category": "OPEN_SOURCE_CONTRIBUTION",
         "date": "2026-11-23",
         "status": "PUBLISHED",
-        "url": "https://shaxntanu.medium.com/making-circups-terminal-colors-clearer-on-dark-backgrounds-0de0044336ec"
+        "url": "https://shaxntanu.hashnode.dev/making-circup-s-terminal-colors-clearer-on-dark-backgrounds",
+        "platform": "hashnode",
+        "relatedPullRequest": "https://github.com/adafruit/circup/pull/293"
       }
     },
     {
       "category": "technical-article",
       "id": "BLG-006",
       "title": "A Safe, Confirmed Way to Clear Circup’s Local Cache",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/journal.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/journal.ts",
       "links": [
-        "https://shaxntanu.medium.com/a-safe-confirmed-way-to-clear-circups-local-cache-d321b465d15d"
+        "https://shaxntanu.hashnode.dev/a-safe-confirmed-way-to-clear-circup-s-local-cache"
       ],
       "content": {
         "id": "BLG-006",
@@ -2509,16 +2518,18 @@
         "category": "OPEN_SOURCE_CONTRIBUTION",
         "date": "2026-11-23",
         "status": "PUBLISHED",
-        "url": "https://shaxntanu.medium.com/a-safe-confirmed-way-to-clear-circups-local-cache-d321b465d15d"
+        "url": "https://shaxntanu.hashnode.dev/a-safe-confirmed-way-to-clear-circup-s-local-cache",
+        "platform": "hashnode",
+        "relatedPullRequest": "https://github.com/adafruit/circup/pull/292"
       }
     },
     {
       "category": "technical-article",
       "id": "BLG-007",
       "title": "Tracking Progress in Long CircuitPython Library Updates",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/journal.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/journal.ts",
       "links": [
-        "https://shaxntanu.medium.com/tracking-progress-in-long-circuitpython-library-updates-26578a50161e"
+        "https://shaxntanu.hashnode.dev/tracking-progress-in-long-circuitpython-library-updates"
       ],
       "content": {
         "id": "BLG-007",
@@ -2527,14 +2538,36 @@
         "category": "OPEN_SOURCE_CONTRIBUTION",
         "date": "2026-11-23",
         "status": "PUBLISHED",
-        "url": "https://shaxntanu.medium.com/tracking-progress-in-long-circuitpython-library-updates-26578a50161e"
+        "url": "https://shaxntanu.hashnode.dev/tracking-progress-in-long-circuitpython-library-updates",
+        "platform": "hashnode",
+        "relatedPullRequest": "https://github.com/adafruit/circup/pull/291"
+      }
+    },
+    {
+      "category": "technical-article",
+      "id": "BLG-008",
+      "title": "When a CircuitPython Module Becomes a Package: Fixing Circup Updates",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/journal.ts",
+      "links": [
+        "https://shaxntanu.hashnode.dev/when-a-circuitpython-module-becomes-a-package-fixing-circup-updates"
+      ],
+      "content": {
+        "id": "BLG-008",
+        "title": "When a CircuitPython Module Becomes a Package: Fixing Circup Updates",
+        "type": "Circup Contribution",
+        "category": "OPEN_SOURCE_CONTRIBUTION",
+        "status": "PUBLISHED",
+        "url": "https://shaxntanu.hashnode.dev/when-a-circuitpython-module-becomes-a-package-fixing-circup-updates",
+        "platform": "hashnode",
+        "relatedPullRequest": "https://github.com/adafruit/circup/pull/290",
+        "underReview": true
       }
     },
     {
       "category": "technical-report",
       "id": "DOC-SBS-001",
       "title": "Smart Blind Stick: Ultrasonic Navigation System",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/publications.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/publications.ts",
       "links": [
         "https://crocus-zenobia-863.notion.site/Smart-Blind-Stick-Report-2a01ebfe2064802580bcd52932677de4"
       ],
@@ -2552,7 +2585,7 @@
       "category": "technical-report",
       "id": "DOC-ZPH-002",
       "title": "Zephyr Station: IoT Environmental Monitor",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/publications.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/publications.ts",
       "links": [
         "https://crocus-zenobia-863.notion.site/Zephyr-Station-Technical-Report-de41e9c0afd3444195afbac904fe2edc"
       ],
@@ -2570,7 +2603,7 @@
       "category": "technical-report",
       "id": "DOC-JLT-003",
       "title": "Jolt Locator: Technical Report",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/publications.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/publications.ts",
       "links": [
         "https://crocus-zenobia-863.notion.site/Jolt-Locator-Technical-Report-2d61ebfe20648069a6e1c0589107c909?pvs=73"
       ],
@@ -2588,7 +2621,7 @@
       "category": "technical-report",
       "id": "DOC-TRM-004",
       "title": "The Ruin Machine: Technical Report",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/publications.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/publications.ts",
       "links": [
         "https://crocus-zenobia-863.notion.site/The-Ruin-Machine-Technical-Report-2dc1ebfe2064806a9625f49a9871aaf3?pvs=73"
       ],
@@ -2606,7 +2639,7 @@
       "category": "technical-report",
       "id": "DOC-WHP-005",
       "title": "Geometrical Shape Detection and Recognition using Python in Image Processing",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/publications.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/publications.ts",
       "links": [
         "https://docs.google.com/document/d/1vcZLsgmhocHVnUEXxcNuC6xXWtHzbMsU/edit?usp=sharing&ouid=112518546095961555835&rtpof=true&sd=true"
       ],
@@ -2624,7 +2657,7 @@
       "category": "credential",
       "id": "elc-thapar-geometrical-shape-detection-using-python",
       "title": "Geometrical Shape Detection Using Python",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/certificates.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/certificates.ts",
       "links": [
         "https://drive.google.com/file/d/1REfRVbNwPe1F2IFPOBTny1fCYRTbOdnq/view?usp=sharing"
       ],
@@ -2642,7 +2675,7 @@
       "category": "credential",
       "id": "elc-thapar-dc-power-supply-design",
       "title": "DC Power Supply Design",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/certificates.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/certificates.ts",
       "links": [
         "https://drive.google.com/file/d/1FSywrxY8VtJcr7fklcgQwK2qmxjC2p16/view?usp=sharing"
       ],
@@ -2660,7 +2693,7 @@
       "category": "credential",
       "id": "mit-x-santander-introduction-to-generative-ai",
       "title": "Introduction to Generative AI",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/certificates.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/certificates.ts",
       "links": [
         "https://drive.google.com/file/d/1ZVLtjz0xh-Yxdh__egPgba0zjxqEiLeF/view?usp=sharing"
       ],
@@ -2678,7 +2711,7 @@
       "category": "credential",
       "id": "mit-x-santander-iot",
       "title": "IoT",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/certificates.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/certificates.ts",
       "links": [
         "https://drive.google.com/file/d/1yQglfFhR8SS8y3ibK8zGnDyMitvzIPrU/view?usp=sharing"
       ],
@@ -2696,7 +2729,7 @@
       "category": "credential",
       "id": "google-x-santander-introduction-to-ai",
       "title": "Introduction to AI",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/certificates.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/certificates.ts",
       "links": [
         "https://drive.google.com/file/d/16lO-SM8k2TGsSAl6qkyhInfl8d3UZnD5/view?usp=sharing"
       ],
@@ -2714,7 +2747,7 @@
       "category": "credential",
       "id": "santander-introduction-to-python",
       "title": "Introduction to Python",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/certificates.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/certificates.ts",
       "links": [
         "https://drive.google.com/file/d/1zmsYr8FqLh2Liwx0VFE2YnlydhGDm2E4/view?usp=sharing"
       ],
@@ -2732,7 +2765,7 @@
       "category": "credential",
       "id": "dishaai-generative-ai-fundamentals",
       "title": "Generative AI Fundamentals",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/certificates.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/certificates.ts",
       "links": [
         "https://drive.google.com/file/d/16eQ8iMVPF9vurbloSS-g0Fwt-r4MFML1/view?usp=sharing"
       ],
@@ -2750,7 +2783,7 @@
       "category": "credential",
       "id": "humble-coders-android-app-development",
       "title": "Android App Development",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/certificates.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/certificates.ts",
       "links": [
         "https://drive.google.com/file/d/17XK9oVthSAgXq4OPoHJxRYKTchSmWv0x/view?usp=drive_link"
       ],
@@ -2768,7 +2801,7 @@
       "category": "credential",
       "id": "e-cell-iit-roorkee-ideastorm-2026-ragastra-maglev-pitch",
       "title": "Ideastorm 2026 - Ragastra Maglev Pitch",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/certificates.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/certificates.ts",
       "links": [
         "https://drive.google.com/file/d/1vn5fvfZB6D2pnZbpqawYoXkIzwwhABUb/view?usp=sharing"
       ],
@@ -2786,7 +2819,7 @@
       "category": "credential",
       "id": "formula-1-x-santander-high-performance-leadership",
       "title": "High-Performance Leadership",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/certificates.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/certificates.ts",
       "links": [
         "https://drive.google.com/file/d/1xO1YFj5lDT6cGhEAfhUgioW6dyHj9OpC/view?usp=drive_link"
       ],
@@ -2804,7 +2837,7 @@
       "category": "credential",
       "id": "thapar-institute-counselling-cell-understanding-personality-traits",
       "title": "Understanding Personality Traits",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/certificates.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/certificates.ts",
       "links": [
         "https://drive.google.com/file/d/1kq0KTQisGhxVRJL-GTaoDm3t_e8yfGjk/view?usp=drive_link"
       ],
@@ -2822,7 +2855,7 @@
       "category": "credential",
       "id": "thapar-institute-counselling-cell-executive-skills",
       "title": "Executive Skills",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/certificates.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/certificates.ts",
       "links": [
         "https://drive.google.com/file/d/1iFBvntUKCkd_N5zJ_roYin3OWLhAn9vv/view?usp=drive_link"
       ],
@@ -2840,7 +2873,7 @@
       "category": "credential",
       "id": "thapar-institute-counselling-cell-interpersonal-skills",
       "title": "Interpersonal Skills",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/certificates.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/certificates.ts",
       "links": [
         "https://drive.google.com/file/d/1q1TTpTJ41ckRn_qqkyE-U8yYXceFFcNW/view?usp=drive_link"
       ],
@@ -2858,7 +2891,7 @@
       "category": "credential",
       "id": "internshala-certificate-of-selection-cos-",
       "title": "Certificate of Selection (CoS)",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/certificates.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/certificates.ts",
       "links": [],
       "content": {
         "provider": "Internshala",
@@ -2873,7 +2906,7 @@
       "category": "credential",
       "id": "inamigos-foundation-certificate-of-appreciation",
       "title": "Certificate of Appreciation",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/certificates.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/certificates.ts",
       "links": [
         "https://drive.google.com/file/d/14QzNApAns4CzCBBUIAs_WUOQKnwR7Ctb/view?usp=sharing"
       ],
@@ -2890,7 +2923,7 @@
       "category": "credential",
       "id": "inamigos-foundation-certificate-of-completion",
       "title": "Certificate of Completion",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/certificates.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/certificates.ts",
       "links": [
         "https://drive.google.com/file/d/1PU0_HF7DRZ_8d2wIXCMgp3iMG6ky7xBb/view?usp=sharing"
       ],
@@ -2907,7 +2940,7 @@
       "category": "credential",
       "id": "inamigos-foundation-letter-of-recommendation",
       "title": "Letter of Recommendation",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/certificates.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/certificates.ts",
       "links": [
         "https://drive.google.com/file/d/1knqLnMWHbWbX7cnEcszX18qwDJfkjxoE/view?usp=sharing"
       ],
@@ -2924,7 +2957,7 @@
       "category": "credential",
       "id": "penn-elp-x-santander-english-fundamentals",
       "title": "English Fundamentals",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/data/certificates.ts",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/data/certificates.ts",
       "links": [
         "https://drive.google.com/file/d/1AE5whHmGpSl8Z7njfOE6gBEVDHYXP8bh/view?usp=sharing"
       ],
@@ -2942,7 +2975,7 @@
       "category": "workstation",
       "id": "workstation-profile",
       "title": "Development workstation",
-      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/ca60f4eab18390da460fbb2f2a573a8b2fb23d6e/pages/workstation.wcfg.tsx",
+      "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/b61fdedd0ef4c5d84092633f633665c3e8f816a5/pages/workstation.wcfg.tsx",
       "links": [
         "https://github.com/shaxntanu/garuda-shaxntanu"
       ],

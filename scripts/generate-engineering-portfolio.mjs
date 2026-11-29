@@ -142,7 +142,12 @@ for (const entry of contributions) {
   output += paragraphs(content.plainLanguage);
   if (content.detail) output += `\\textbf{Technical detail:} ${escape(content.detail)}\\par\n`;
   if (content.validation) output += `\\textbf{Validation or status:} ${escape(content.validation)}\\par\n`;
-  output += linksFor(entry, ['Pull request', 'Merged follow-up pull request', 'Merged commit', 'Plain-language article']) + portfolioSource(entry);
+  output += [
+    ['upstreamUrl', 'Pull request'],
+    ['followUpUrl', 'Merged follow-up pull request'],
+    ['mergedCommitUrl', 'Merged commit'],
+    ['articleUrl', 'Article on Hashnode'],
+  ].map(([key, label]) => externalLink(content[key], label)).join('') + portfolioSource(entry);
 }
 
 output += '\\chapter{Technical Writing and Reports}\n';
@@ -150,7 +155,8 @@ output += '\\section*{Technical articles}\n';
 for (const entry of articles) {
   const content = entry.content;
   output += `\\subsection*{${escape(content.title)}}\n`;
-  output += `\\textit{${escape(content.type)} | ${escape(content.date)}}\\par\n`;
+  const articleMetadata = [content.type, content.date].filter(Boolean).map(escape).join(' | ');
+  if (articleMetadata) output += `\\textit{${articleMetadata}}\\par\n`;
   output += `This article explains the related technical change or engineering topic in more detail.\\par\n`;
   output += linksFor(entry, ['Read the article']) + portfolioSource(entry);
 }
