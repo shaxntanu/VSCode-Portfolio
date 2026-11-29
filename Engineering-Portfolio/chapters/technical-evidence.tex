@@ -1,0 +1,117 @@
+\chapter{Technical Evidence and Implementation Samples}
+
+This chapter adds selected design files, project figures, and short code excerpts to the project descriptions. The GitHub repositories linked here were checked for public visibility on 29 November 2026. Private repository and project details are excluded.
+
+\section{Hardware layouts and system diagrams}
+
+The QUARK and Jolt Locator images are KiCad layout or 3D renders from their public hardware repositories. They show board designs, not photographs of fabricated or assembled boards.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]{assets/quark-board-top.png}
+
+\small Top-side layout
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]{assets/quark-board-bottom.png}
+
+\small Bottom-side layout
+\end{minipage}
+\caption{QUARK ESP32-C3 SuperMini carrier board layout renders.}
+\PortfolioLink{QUARK design files and layout renders}{https://github.com/ElevenOctober/quark/tree/main/hardware/QUARK_SuperMini_Carrier}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\textwidth]{assets/jolt-locator-pcb-3d.png}
+\caption{Jolt Locator PCB 3D render from the project's KiCad assets.}
+\PortfolioLink{Jolt Locator PCB render source}{https://github.com/ElevenOctober/Jolt-Locator/blob/main/KiCad_Assets/Circuit3D.png}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{assets/aether-block-diagram.png}
+\caption{Aether system block diagram showing the ESP32 and radio modules in the design.}
+\PortfolioLink{Aether block diagram source}{https://github.com/VIGIL-IoT/Aether/tree/main/assets/legacy}
+\end{figure}
+
+\section{Matplotlib charts}
+
+The following status chart counts portfolio contribution records, not pull requests accepted by maintainers. Five records have merged contributions, one recorded pull request is open and unmerged, and one initial Pico W proposal was closed without a merge. The later Pico W follow-up was merged by another contributor and is not counted as my merged contribution.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{assets/contribution-status.png}
+\caption{Contribution statuses calculated from the portfolio evidence inventory.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{assets/pca-explained-variance.png}
+\caption{Explained-variance figure from the public energy-consumption PCA project.}
+\PortfolioLink{PCA figure and project source}{https://github.com/shaxntanu/Energy-Consumption-Pattern-Analysis-using-PCA-and-K-Means/blob/main/web/public/results/pca_variance.png}
+\end{figure}
+
+\section{Selected code}
+
+These excerpts are taken from the linked public pull request or project source. Imports and surrounding application code are omitted where they are not needed to understand the example.
+
+\subsection{Confirmed Circup cache cleanup}
+
+This Circup change checks for an empty cache, asks before deleting local data, and reports the result.
+
+\begin{lstlisting}[language=Python,caption={Circup cache cleanup command}]
+@main.command("clear-cache")
+def clear_cache():
+    """Remove downloaded bundles and locally saved Circup data."""
+    if not os.path.exists(DATA_DIR):
+        click.echo("Circup cache is already empty.")
+        return
+
+    click.confirm(
+        "This removes downloaded bundles and local bundle settings. Continue?",
+        abort=True,
+    )
+    shutil.rmtree(DATA_DIR)
+    click.echo("Circup cache cleared.")
+\end{lstlisting}
+\PortfolioLink{Circup pull request source}{https://github.com/adafruit/circup/pull/292}
+
+\needspace{18\baselineskip}
+\subsection{QUARK connection-state check}
+
+This firmware checks the active mode's connection and error state. A separate grace-period check delays failure reporting just after a mode switch.
+
+\begin{lstlisting}[language=C++,caption={QUARK active-mode connection check}]
+bool modeConnectionHealthy() {
+  return aiMode
+    ? (aiConnected() && !ai.error)
+    : (systemConnected() && !sys.error);
+}
+\end{lstlisting}
+\PortfolioLink{QUARK firmware source}{https://github.com/ElevenOctober/quark/blob/main/QUARK.ino}
+
+\subsection{PCA component selection}
+
+The analysis fits a full PCA model, applies a validated cumulative-variance target, then fits the retained projection.
+
+\begin{lstlisting}[language=Python,caption={PCA fit and retained-component selection}]
+def perform_pca(X: np.ndarray,
+                variance_threshold: float = 0.95) -> Tuple[PCA, np.ndarray, int, Dict[str, int]]:
+    if not 0.0 < variance_threshold <= 1.0:
+        raise ValueError(f"variance_threshold must be in (0, 1], got {variance_threshold}")
+
+    full = PCA().fit(X)
+    criteria = component_count_criteria(
+        full.explained_variance_, full.explained_variance_ratio_, variance_threshold
+    )
+    n_components = criteria['variance_threshold']
+
+    pca = PCA(n_components=n_components)
+    X_pca = pca.fit_transform(X)
+    return pca, X_pca, n_components, criteria
+\end{lstlisting}
+\PortfolioLink{PCA implementation source}{https://github.com/shaxntanu/Energy-Consumption-Pattern-Analysis-using-PCA-and-K-Means/blob/main/src/pca_analysis.py}

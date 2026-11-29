@@ -172,7 +172,7 @@ writeFileSync(join(destination, 'coverage-matrix.md'),
   '# Professional engineering portfolio coverage\n\n' +
   `Inventory source revision: \`${revision}\`. Personal writing and reading records are excluded.\n\n` +
   '| Section | Item | Source record | Evidence links |\n| --- | --- | --- | --- |\n' +
-  inventory.map((entry) => `| ${entry.category} | ${entry.title.replaceAll('|', '/')} | [portfolio source](${entry.source}) | ${entry.links.map((link, index) => `[${index + 1}](${link})`).join(', ') || 'Portfolio record'} |`).join('\n') + '\n\n' +
+  inventory.map((entry) => `| ${entry.category} | ${entry.title.replaceAll('\u2014', '-').replaceAll('\u2013', '-').replaceAll('|', '/')} | [portfolio source](${entry.source}) | ${entry.links.map((link, index) => `[${index + 1}](${link})`).join(', ') || 'Portfolio record'} |`).join('\n') + '\n\n' +
   'The generated LaTeX catalogue uses the section names above. Open and unmerged proposals are labeled explicitly; they are not described as accepted contributions.\n');
 console.log(`Inventoried ${inventory.length} professional records at revision ${revision}.`);
 console.log(`Projects ${projectRecords.length}; coursework ${courseRecords.length}; circuits ${circuitRecords.length}; open-source records ${contributionRecords.length}; articles ${articleRecords.length}; reports ${reportRecords.length}; credentials ${credentialRecords.length}.`);
