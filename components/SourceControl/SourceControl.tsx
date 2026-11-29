@@ -222,9 +222,12 @@ const SourceControl = ({ onClose }: SourceControlProps) => {
       <section className={styles.toolbar} aria-label="History filters">
         <label className={styles.control}>
           <span>Project repository</span>
-          <select value={selectedProject?.id ?? ''} onChange={(event) => setProjectId(event.target.value)}>
-            {projectOptions.map((project) => <option key={project.id} value={project.id}>{project.title}</option>)}
-          </select>
+          <span className={styles.selectWrap}>
+            <select value={selectedProject?.id ?? ''} onChange={(event) => setProjectId(event.target.value)}>
+              {projectOptions.map((project) => <option key={project.id} value={project.id}>{project.title}</option>)}
+            </select>
+            <VscChevronDown aria-hidden="true" />
+          </span>
         </label>
         <label className={styles.search}>
           <VscSearch aria-hidden="true" />
@@ -233,14 +236,17 @@ const SourceControl = ({ onClose }: SourceControlProps) => {
         </label>
         <label className={styles.control}>
           <span>Commit type</span>
-          <select value={categoryFilter} onChange={(event) => setCategoryFilter(event.target.value as CategoryFilter)}>
-            <option value="all">All types</option>
-            {(Object.keys(categoryLabel) as CommitCategory[]).map((category) => (
-              <option key={category} value={category} disabled={!categoryCounts.has(category)}>
-                {categoryLabel[category]} ({categoryCounts.get(category) ?? 0})
-              </option>
-            ))}
-          </select>
+          <span className={styles.selectWrap}>
+            <select value={categoryFilter} onChange={(event) => setCategoryFilter(event.target.value as CategoryFilter)}>
+              <option value="all">All types</option>
+              {(Object.keys(categoryLabel) as CommitCategory[]).map((category) => (
+                <option key={category} value={category} disabled={!categoryCounts.has(category)}>
+                  {categoryLabel[category]} ({categoryCounts.get(category) ?? 0})
+                </option>
+              ))}
+            </select>
+            <VscChevronDown aria-hidden="true" />
+          </span>
         </label>
       </section>
 

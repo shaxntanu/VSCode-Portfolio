@@ -88,7 +88,6 @@
   letter-spacing: 0.04em;
 }
 
-.control select,
 .search input {
   min-width: 0;
   width: 100%;
@@ -99,10 +98,43 @@
   font: 0.82rem/1.4 'Fira Code', 'Consolas', monospace;
 }
 
-.control select option {
-  background: var(--article-bg, #1b1b1b);
-  color: var(--text-color, #eee);
+.selectWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  width: 100%;
 }
+
+.selectWrap > svg {
+  position: absolute;
+  right: 8px;
+  color: var(--history-accent);
+  pointer-events: none;
+}
+
+.control select {
+  width: 100%;
+  min-height: 34px;
+  min-width: 0;
+  padding: 0 28px 0 0.65rem;
+  appearance: none;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.14));
+  border-radius: 4px;
+  background: var(--article-bg, var(--main-bg));
+  color: var(--text-color, #e8edf3);
+  font: 0.76rem/1.4 'Fira Code', 'Consolas', monospace;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.control select option {
+  background: var(--article-bg, var(--main-bg));
+  color: var(--text-color, #e8edf3);
+}
+
+.control select:hover { border-color: var(--history-accent); }
+.control select:focus-visible { outline: 2px solid var(--history-accent); outline-offset: 2px; }
 
 .control:focus-within,
 .search:focus-within {
