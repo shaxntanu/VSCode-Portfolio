@@ -40,7 +40,7 @@ const UIStateContext = createContext<UIStateContextType | undefined>(undefined);
 export const UIStateProvider = ({ children }: { children: ReactNode }) => {
   const [zenMode, setZenMode] = useState(false);
   const [terminalOpen, setTerminalOpen] = useState(false);
-  const [terminalHeight, setTerminalHeight] = useState(250);
+  const [terminalHeight, setTerminalHeight] = useState(300);
   const [problemsOpen, setProblemsOpen] = useState(false);
   const [sourceControlOpen, setSourceControlOpen] = useState(false);
   const [extensionsOpen, setExtensionsOpen] = useState(false);

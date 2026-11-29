@@ -9,8 +9,8 @@ import { readHealthSnapshot, readUsageSnapshot } from './client';
 export type DiagnosticMode = 'status' | 'simple' | 'byte' | 'byte-doctor' | 'system-doctor' | 'usage';
 export const runDiagnostics = async (mode: DiagnosticMode, context: TerminalExecutionContext, registryValid = true): Promise<string[]> => {
   const tr = (key: string, values?: Record<string, string | number>) => context.t(`health.${key}`, values);
-  const line = (key: string, value: string | number) => `${tr(key).padEnd(30)} ${value}`;
-  const heading = (key: string) => [tr(key), '────────────────────────────────────────'];
+  const line = (key: string, value: string | number) => `${tr(key).padEnd(22)} ${value}`;
+  const heading = (key: string) => [tr(key), '────────────────────────────────'];
   if (mode === 'usage') {
     const usage = await readUsageSnapshot();
     if (!usage || usage.state === 'unavailable') return [...heading('usage'), tr('usageUnavailable'), tr('localAvailable')];
@@ -34,10 +34,14 @@ export const runDiagnostics = async (mode: DiagnosticMode, context: TerminalExec
 
   let output: string[];
   if (mode === 'status') {
+    const deployment = snapshot.system?.deployment ?? tr('unavailable');
+    const commit = snapshot.system?.commit ?? tr('unavailable');
+    const latency = snapshot.roundTripMs === null ? tr('unavailable') : `${snapshot.roundTripMs} ms`;
+    const checked = new Date(snapshot.checkedAt).toLocaleString(context.locale);
     output = [...heading('system'), line('portfolio', tr(snapshot.system ? 'healthy' : 'unavailable')), line('engine', tr(state)), line('mode', tr('hybrid')),
-      line('fallbackBank', fallbackLabel), line('buffer', buffered), line('deployment', snapshot.system?.deployment ?? tr('unavailable')),
-      line('commit', snapshot.system?.commit ?? tr('unavailable')), line('latency', snapshot.roundTripMs === null ? tr('unavailable') : `${snapshot.roundTripMs} ms`),
-      line('checked', new Date(snapshot.checkedAt).toLocaleString(context.locale)), '', tr('headroomUnavailable'), tr('usageHint')];
+      line('fallbackBank', `${fallbackLabel} · ${tr('buffer')}: ${buffered}`),
+      line('deployment', `${deployment} · ${tr('commit')}: ${commit}`),
+      line('latency', `${latency} · ${tr('checked')}: ${checked}`), tr('headroomUnavailable'), tr('usageHint')];
   } else if (mode === 'system-doctor') {
     const checks: [string, boolean][] = [
       ['navigation', getMissingByteRouteContexts().length === 0], ['registry', registryValid], ['terminal', context.source === 'terminal'],

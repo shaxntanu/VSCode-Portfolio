@@ -30,9 +30,7 @@ const Terminal = ({ commandRequest }: TerminalProps) => {
   const { terminalOpen, setTerminalOpen, terminalHeight, setTerminalHeight } = useUIState();
   const router = useRouter();
   const { locale, t } = useLanguage();
-  const [entries, setEntries] = useState<TerminalEntry[]>([
-    { type: 'output', content: ['Portfolio terminal', 'Type "help" for registered commands. Press Tab to complete a command or argument.'], timestamp: new Date() },
-  ]);
+  const [entries, setEntries] = useState<TerminalEntry[]>([]);
   const [history, setHistory] = useState<string[]>([]);
   const [historyIndex, setHistoryIndex] = useState(-1);
   const [input, setInput] = useState('');
