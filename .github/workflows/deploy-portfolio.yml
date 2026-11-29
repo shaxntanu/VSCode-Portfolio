@@ -36,7 +36,17 @@ jobs:
           sudo add-apt-repository -y multiverse
           sudo apt-get update
           echo 'ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true' | sudo debconf-set-selections
-          sudo apt-get install -y texlive-xetex texlive-latex-extra latexmk ttf-mscorefonts-installer poppler-utils python3-matplotlib
+          sudo apt-get install -y texlive-xetex texlive-latex-extra latexmk poppler-utils python3-matplotlib
+          for attempt in 1 2 3; do
+            if sudo apt-get install -y ttf-mscorefonts-installer; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "Could not download the licensed Times New Roman package after three attempts." >&2
+              exit 1
+            fi
+            sleep "$((attempt * 15))"
+          done
           fc-cache -f
           fc-match 'Times New Roman' | grep -i 'Times New Roman'
       - name: Refresh inventory and generate chapters
