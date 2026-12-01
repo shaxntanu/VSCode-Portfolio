@@ -4,11 +4,12 @@ import { useUIState } from '@/contexts/UIStateContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import Avatar from '@/components/Avatar/bible-strong/Avatar.jsx';
 import { byteAvatarDefinition } from '@/components/Avatar/freddy.bibleStrong';
-import { getByteRouteContext } from '@/lib/byte/contexts';
+import { getByteRouteContext, getByteRouteEntryMessages, normalizePortfolioPath } from '@/lib/byte/contexts';
 import { isByteTipRelevant, nextByteDialogueKind, recordFeatureDiscovery } from '@/lib/byte/discovery';
 import {
   clearIncompatibleByteResponses,
   consumeGeneratedByteResponse,
+  getByteModelContextId,
   getByteModelRequest,
   getBundledByteResponses,
   refillByteResponseMagazine,
@@ -18,6 +19,16 @@ import {
 import { defaultBytePreferences, markByteTipDiscovered, readBytePreferences, type BytePreferences } from '@/lib/byte/preferences';
 import { executeRegisteredCommand } from '@/data/commands';
 import { emitPortfolioEvent, subscribePortfolioEvents, type PortfolioEventName } from '@/lib/portfolioEvents';
+import {
+  hasByteIntroBeenShown,
+  isByteIntroPending,
+  isByteMessageCurrent,
+  isByteModelResponseCurrent,
+  markByteIntroShown,
+  shouldDeferByteMessageUntilIntro,
+  type ByteModelResponseContext,
+  type ByteMessageKind,
+} from '@/lib/byte/messageLifecycle';
 import styles from '@/styles/PortfolioCompanion.module.css';
 
 type ByteMood = 'idle' | 'happy' | 'excited' | 'curious' | 'bored' | 'suspicious' | 'angry';
@@ -27,6 +38,10 @@ interface Message {
   animation: string;
   priority: number;
   id: string;
+  kind: ByteMessageKind;
+  contextId: string;
+  routeVersion: number;
+  locale: string;
   showActions?: boolean;
 }
 
@@ -40,15 +55,15 @@ interface FreddyBehaviorWasm {
 
 const MESSAGE_PRIORITY = {
   interaction: 120,
-  route: 100,
-  intro: 110,
+  route: 105,
+  intro: 150,
   click: 130,
   fact: 50,
   inactivity: 10
 };
 
 const DIALOGUE_HISTORY_KEY = 'byte-dialogue-history';
-const INTRO_DELAY_MS = 2000;
+const INTRO_DELAY_MS = 1500;
 const MESSAGE_DISPLAY_MS = 5000;
 const INACTIVITY_BORED_MS = 50000; // 50 seconds
 const INACTIVITY_ANGRY_MS = 150000; // 2.5 minutes
@@ -67,6 +82,14 @@ const isWorkspaceBusy = () => {
   return activeElement instanceof HTMLElement && Boolean(
     activeElement.matches('input, textarea, select, [contenteditable="true"]'),
   );
+};
+
+const getBrowserSessionStorage = (): Storage | null => {
+  try {
+    return typeof window === 'undefined' ? null : window.sessionStorage;
+  } catch {
+    return null;
+  }
 };
 
 // Enhanced gaze configuration from Sunee's interaction system
@@ -106,7 +129,6 @@ export default function PortfolioCompanion() {
   const gazeFrameRef = useRef<number | null>(null);
   const lastActivityRef = useRef(Date.now());
   const lastEventReactionRef = useRef<Record<string, number>>({});
-  const lastRouteRef = useRef<string>('');
   const lastLocaleRef = useRef<string | null>(null);
   const contextualDialogueActiveRef = useRef(false);
   const messageRef = useRef<Message | null>(null);
@@ -115,6 +137,22 @@ export default function PortfolioCompanion() {
   const boredMessageShownRef = useRef(false);
   const freddyBehaviorRef = useRef<FreddyBehaviorWasm | null>(null);
   const preferencesRef = useRef(preferences);
+  const activeRoute = getByteRouteContext(router.asPath);
+  const activeRouteRef = useRef(activeRoute);
+  const localeRef = useRef(locale);
+  const translateRef = useRef((key: string, values: Record<string, string | number> = {}) => t(key, values));
+  const liteModeRef = useRef(liteMode);
+  const showMessageRef = useRef<((candidate: Message, durationMs?: number, force?: boolean) => boolean) | null>(null);
+  const routeVersionRef = useRef(0);
+  const routeIdentityRef = useRef('');
+  const modelRequestAbortRef = useRef<AbortController | null>(null);
+  const modelRequestVersionRef = useRef(0);
+  const modelRequestScopeRef = useRef<ByteModelResponseContext | null>(null);
+
+  activeRouteRef.current = activeRoute;
+  localeRef.current = locale;
+  translateRef.current = (key, values = {}) => t(key, values);
+  liteModeRef.current = liteMode;
   
   // Mouse tracking state (wrapper movement - REQUIRED layer)
   const mouseStateRef = useRef({
@@ -184,8 +222,25 @@ export default function PortfolioCompanion() {
     if (introTimerRef.current) clearTimeout(introTimerRef.current);
     if (factTimerRef.current) clearTimeout(factTimerRef.current);
     if (inactivityCheckRef.current) clearTimeout(inactivityCheckRef.current);
+    messageTimerRef.current = null;
+    introTimerRef.current = null;
+    factTimerRef.current = null;
+    inactivityCheckRef.current = null;
     if (mouseAnimFrameRef.current) cancelAnimationFrame(mouseAnimFrameRef.current);
     if (gazeFrameRef.current) cancelAnimationFrame(gazeFrameRef.current);
+    modelRequestAbortRef.current?.abort();
+    modelRequestAbortRef.current = null;
+    modelRequestScopeRef.current = null;
+    modelRequestVersionRef.current += 1;
+  }, []);
+
+  const cancelPendingContextWork = useCallback(() => {
+    modelRequestAbortRef.current?.abort();
+    modelRequestAbortRef.current = null;
+    modelRequestScopeRef.current = null;
+    modelRequestVersionRef.current += 1;
+    if (factTimerRef.current) clearTimeout(factTimerRef.current);
+    factTimerRef.current = null;
   }, []);
 
   // Check lite mode
@@ -278,26 +333,33 @@ export default function PortfolioCompanion() {
     setMood(moodFromIdle(idleMs));
   }, [moodFromIdle]);
 
-  const showMessage = useCallback((candidate: Message, durationMs: number = MESSAGE_DISPLAY_MS) => {
+  const showMessage = useCallback((candidate: Message, durationMs: number = MESSAGE_DISPLAY_MS, force = false) => {
+    if (!isByteMessageCurrent(candidate, {
+      contextId: activeRouteRef.current.path,
+      routeVersion: routeVersionRef.current,
+      locale: localeRef.current,
+    })) return false;
+    const automaticIntroEnabled = !zenMode && preferences.enabled && !preferences.muted && preferences.contextualMessages;
+    if (shouldDeferByteMessageUntilIntro(candidate.kind, introShownRef.current, getBrowserSessionStorage(), automaticIntroEnabled)) return false;
     if (typeof document !== 'undefined' && document.hidden) return false;
     const wasRecentlyShown = dialogueHistoryRef.current.slice(-8).includes(candidate.id);
-    if (wasRecentlyShown && candidate.priority <= MESSAGE_PRIORITY.route) return false;
+    if (!force && wasRecentlyShown && candidate.priority <= MESSAGE_PRIORITY.route) return false;
 
     const current = messageRef.current;
 
     const currentPriority = current?.priority ?? -1;
     const sameMessage = current?.id === candidate.id;
-    const wasmDecision = freddyBehaviorRef.current?.should_show_message(
+    const wasmDecision = force ? 1 : freddyBehaviorRef.current?.should_show_message(
       currentPriority,
       candidate.priority,
       sameMessage ? 1 : 0,
     );
-    const shouldShow = typeof wasmDecision === 'number'
+    const shouldShow = force || (typeof wasmDecision === 'number'
       ? wasmDecision !== 0
       : !current || (
         candidate.priority >= current.priority &&
         !(candidate.priority === current.priority && sameMessage)
-      );
+      ));
 
     if (!shouldShow) {
       return false;
@@ -320,6 +382,7 @@ export default function PortfolioCompanion() {
       gaze.armed = false;
     }
 
+    messageRef.current = candidate;
     setMessage(candidate);
     currentMessageIdRef.current = candidate.id;
     dialogueHistoryRef.current = [...dialogueHistoryRef.current, candidate.id].slice(-20);
@@ -336,7 +399,9 @@ export default function PortfolioCompanion() {
 
     messageTimerRef.current = setTimeout(hideMessage, durationMs);
     return true;
-  }, [hideMessage, preferences.reducedAnimation]);
+  }, [hideMessage, preferences.enabled, preferences.muted, preferences.contextualMessages, preferences.reducedAnimation, zenMode]);
+
+  showMessageRef.current = showMessage;
 
   const showLocalizedMessage = useCallback((
     key: string,
@@ -345,7 +410,22 @@ export default function PortfolioCompanion() {
     priority = MESSAGE_PRIORITY.interaction,
     id = key,
     durationMs = MESSAGE_DISPLAY_MS,
-  ) => showMessage({ text: t(key, values), animation, priority, id, showActions: key === 'byte.tip.options' }, durationMs), [showMessage, t]);
+    kind: ByteMessageKind = 'context-event',
+    force = false,
+  ) => {
+    const route = activeRouteRef.current;
+    return showMessage({
+      text: t(key, values),
+      animation,
+      priority,
+      id,
+      kind,
+      contextId: route.path,
+      routeVersion: routeVersionRef.current,
+      locale: localeRef.current,
+      showActions: key === 'byte.tip.options',
+    }, durationMs, force);
+  }, [showMessage, t]);
 
   const showContextualMessage = useCallback((
     route: ReturnType<typeof getByteRouteContext>,
@@ -354,29 +434,70 @@ export default function PortfolioCompanion() {
     eventId: 'route-opened' | 'explain-requested' = 'route-opened',
     priority = MESSAGE_PRIORITY.route,
     replenish = true,
+    forceRouteEntry = false,
+    messageKind?: ByteMessageKind,
   ) => {
-    const request = getByteModelRequest({ path: route.path, projectId: route.projectId }, locale, eventId);
-    const generated = consumeGeneratedByteResponse(request.locale, request.contextId);
-    const bundled = getBundledByteResponses(request.contextId, request.locale, key, values, t);
-    const response = generated ?? selectBundledByteResponse(
-      bundled,
-      dialogueHistoryRef.current.slice(-8),
-      request.locale,
-      chooseMessageIndex,
-    );
+    const request = getByteModelRequest({ path: route.path, projectId: route.projectId }, locale, eventId, routeVersionRef.current);
+    const routeEntry = eventId === 'route-opened';
+    const routeVariants = routeEntry
+      ? getByteRouteEntryMessages(route, values, (messageKey, messageValues) => t(messageKey, messageValues))
+      : [];
+    const variantIndex = routeEntry ? chooseMessageIndex(routeVariants.length) : -1;
+    const generated = routeEntry ? null : consumeGeneratedByteResponse(request.locale, request.contextId, request.eventId, request.projectId, request.routeVersion);
+    const bundled = routeEntry ? [] : getBundledByteResponses(request.contextId, request.locale, key, values, t);
+    const response = routeEntry
+      ? { id: `route:${route.path}:${locale}:${variantIndex}`, text: routeVariants[variantIndex] ?? routeVariants[0] ?? t(key, values) }
+      : generated ?? selectBundledByteResponse(
+        bundled,
+        dialogueHistoryRef.current.slice(-8),
+        request.locale,
+        chooseMessageIndex,
+      );
 
     const didShow = showMessage({
       text: response.text,
       animation: route.animation,
       priority,
       id: response.id,
-    });
+      kind: messageKind ?? (routeEntry ? 'route-entry' : 'context-event'),
+      contextId: route.path,
+      routeVersion: routeVersionRef.current,
+      locale: localeRef.current,
+    }, MESSAGE_DISPLAY_MS, forceRouteEntry);
     if (didShow) rememberByteResponse(response.text, request.locale);
 
     // The curated response above is synchronous. Inference only replenishes the
     // session buffer after the visitor already has a message on screen.
-    if (replenish && preferencesRef.current.enabled && !preferencesRef.current.muted && preferencesRef.current.contextualMessages) {
-      void refillByteResponseMagazine(request);
+    if (didShow && replenish && preferencesRef.current.enabled && !preferencesRef.current.muted && preferencesRef.current.contextualMessages) {
+      modelRequestAbortRef.current?.abort();
+      const controller = new AbortController();
+      const requestScope: ByteModelResponseContext = {
+        routePath: route.path,
+        contextId: request.contextId,
+        eventId: request.eventId,
+        projectId: request.projectId,
+        routeVersion: request.routeVersion,
+        locale: request.locale,
+        requestVersion: ++modelRequestVersionRef.current,
+      };
+      modelRequestScopeRef.current = requestScope;
+      const isCurrentRequest = () => {
+        const active = activeRouteRef.current;
+        return modelRequestScopeRef.current === requestScope && isByteModelResponseCurrent(requestScope, {
+          routePath: active.path,
+          contextId: getByteModelContextId(active.path),
+          eventId: requestScope.eventId,
+          projectId: active.projectId,
+          routeVersion: routeVersionRef.current,
+          locale: localeRef.current,
+          requestVersion: modelRequestVersionRef.current,
+        });
+      };
+      modelRequestAbortRef.current = controller;
+      void refillByteResponseMagazine(request, controller.signal, isCurrentRequest).finally(() => {
+        if (modelRequestAbortRef.current === controller) modelRequestAbortRef.current = null;
+        if (modelRequestScopeRef.current === requestScope) modelRequestScopeRef.current = null;
+      });
     }
     return didShow;
   }, [chooseMessageIndex, locale, showMessage, t]);
@@ -396,57 +517,108 @@ export default function PortfolioCompanion() {
     if (zenMode || !preferences.enabled || preferences.muted || !preferences.contextualMessages) hideMessage();
   }, [preferences.enabled, preferences.muted, preferences.contextualMessages, zenMode, hideMessage]);
 
-  // Entrance sequence
+  // The first introduction is local, session-scoped, and includes the active
+  // page purpose so it can orient even a direct load such as /education.
   useEffect(() => {
     if (zenMode || !preferences.enabled || preferences.muted || !preferences.contextualMessages) return;
 
-    const visibilityDelay = 1000;
-    const visibilityTimer = setTimeout(() => {
-      setIsVisible(true);
-      setIsEntering(true);
-      
-      // Remove entering class after animation
-      setTimeout(() => {
-        setIsEntering(false);
-        setMood('idle');
-      }, liteMode ? 0 : 600);
-    }, visibilityDelay);
+    let visibilityTimer: NodeJS.Timeout | null = null;
+    let entranceAnimationTimer: NodeJS.Timeout | null = null;
+    let waitingForVisibility = false;
+    const showIntro = () => {
+      introTimerRef.current = null;
+      if (document.hidden) {
+        waitingForVisibility = true;
+        document.addEventListener('visibilitychange', handleVisibility);
+        return;
+      }
+      const route = activeRouteRef.current;
+      const values: Record<string, string | number> = route.projectId ? { project: route.title } : { section: route.title };
+      const pageMessages = getByteRouteEntryMessages(route, values, (key, messageValues) => translateRef.current(key, messageValues));
+      const introKey = Math.random() < 0.5 ? 'byte.intro' : 'byte.intro.alt';
+      const pageMessage = pageMessages[Math.floor(Math.random() * pageMessages.length)] ?? '';
+      const didShow = showMessageRef.current?.({
+        text: [translateRef.current(introKey), pageMessage].filter(Boolean).join(' '),
+        animation: 'happy',
+        priority: MESSAGE_PRIORITY.intro,
+        id: `intro:${localeRef.current}`,
+        kind: 'intro',
+        contextId: route.path,
+        routeVersion: routeVersionRef.current,
+        locale: localeRef.current,
+      }, 8000, true);
 
-    if (!introShownRef.current) {
-      introTimerRef.current = setTimeout(() => {
+      if (didShow) {
         introShownRef.current = true;
-        const introText = liteMode 
-          ? t('byte.introLite')
-          : t('byte.intro');
-        showMessage({
-          text: introText,
-          animation: 'happy',
-          priority: MESSAGE_PRIORITY.intro,
-          id: 'intro'
-        }, liteMode ? 10000 : 8000);
-      }, INTRO_DELAY_MS + visibilityDelay);
+        markByteIntroShown(getBrowserSessionStorage());
+      }
+    };
+    const handleVisibility = () => {
+      if (document.hidden || !waitingForVisibility) return;
+      waitingForVisibility = false;
+      document.removeEventListener('visibilitychange', handleVisibility);
+      introTimerRef.current = setTimeout(showIntro, INTRO_DELAY_MS);
+    };
+
+    if (hasByteIntroBeenShown(getBrowserSessionStorage())) {
+      introShownRef.current = true;
+    } else {
+      waitingForVisibility = document.hidden;
+      if (waitingForVisibility) document.addEventListener('visibilitychange', handleVisibility);
+      else introTimerRef.current = setTimeout(showIntro, INTRO_DELAY_MS);
     }
 
-    return () => {
-      clearTimeout(visibilityTimer);
-      if (introTimerRef.current) clearTimeout(introTimerRef.current);
-    };
-  }, [zenMode, liteMode, preferences.enabled, preferences.muted, preferences.contextualMessages, showMessage, t]);
+    visibilityTimer = setTimeout(() => {
+      setIsVisible(true);
+      setIsEntering(true);
+      entranceAnimationTimer = setTimeout(() => {
+        setIsEntering(false);
+        setMood('idle');
+      }, liteModeRef.current ? 0 : 600);
+    }, 450);
 
-  // Route changes include direct loads, locale changes, dynamic project URLs,
-  // Explorer navigation, and browser back/forward updates.
+    return () => {
+      if (visibilityTimer) clearTimeout(visibilityTimer);
+      if (entranceAnimationTimer) clearTimeout(entranceAnimationTimer);
+      if (introTimerRef.current) clearTimeout(introTimerRef.current);
+      document.removeEventListener('visibilitychange', handleVisibility);
+    };
+  }, [zenMode, preferences.enabled, preferences.muted, preferences.contextualMessages]);
+
   useEffect(() => {
-    const route = getByteRouteContext(router.asPath);
+    const handleRouteChangeStart = (url: string) => {
+      cancelPendingContextWork();
+      if (normalizePortfolioPath(url) !== activeRouteRef.current.path) {
+        routeVersionRef.current += 1;
+      }
+    };
+    router.events.on('routeChangeStart', handleRouteChangeStart);
+    return () => router.events.off('routeChangeStart', handleRouteChangeStart);
+  }, [router, cancelPendingContextWork]);
+
+  // The committed router state covers direct loads, localized URLs, project
+  // details, Explorer/Terminal navigation, and Back/Forward navigation.
+  useEffect(() => {
+    if (!router.isReady) return;
+
+    const route = activeRouteRef.current;
     if (route.path === '/settings') recordFeatureDiscovery({ name: 'settingsOpened' });
     if (route.path === '/engineering') recordFeatureDiscovery({ name: 'engineeringHistoryOpened' });
     if (route.path.startsWith('/evidence/')) recordFeatureDiscovery({ name: 'evidenceInspectorOpened' });
+
+    const identity = `${router.pathname}\u0000${route.path}\u0000${locale}`;
+    const identityChanged = routeIdentityRef.current !== identity;
     const localeChanged = lastLocaleRef.current !== null && lastLocaleRef.current !== locale;
-    const pathChanged = lastRouteRef.current !== route.path;
     const contextAllowed = !zenMode && preferences.enabled && !preferences.muted && preferences.contextualMessages;
     const contextActivated = contextAllowed && !contextualDialogueActiveRef.current;
     contextualDialogueActiveRef.current = contextAllowed;
     lastLocaleRef.current = locale;
-    lastRouteRef.current = route.path;
+    routeIdentityRef.current = identity;
+
+    if (identityChanged) {
+      routeVersionRef.current += 1;
+      cancelPendingContextWork();
+    }
 
     if (!contextAllowed) return;
     lastActivityRef.current = Date.now();
@@ -457,38 +629,15 @@ export default function PortfolioCompanion() {
       clearIncompatibleByteResponses(locale);
     }
 
-    if (!pathChanged && !contextActivated && !localeChanged) return;
-    setMood('happy');
+    if (isByteIntroPending(introShownRef.current, getBrowserSessionStorage(), contextAllowed)) return;
+    if (!identityChanged && !contextActivated) return;
 
-    const labelKeys: Record<string, string> = {
-      '/about': 'nav.label.about',
-      '/contact': 'nav.label.contact',
-      '/projects': 'nav.label.projects',
-      '/github': 'meta.title.github',
-      '/engineering': 'nav.label.engineering',
-      '/experience': 'nav.label.experience',
-      '/certificates': 'nav.label.certificates',
-      '/resume': 'nav.label.resume',
-      '/techstack': 'nav.label.techstack',
-      '/skillmatrix': 'nav.label.skillmatrix',
-      '/leetcode': 'nav.label.leetcode',
-      '/keysprint': 'nav.label.keysprint',
-      '/education': 'nav.label.education',
-      '/publications': 'nav.label.publications',
-      '/settings': 'nav.label.settings',
-    };
-    const section = t(labelKeys[route.path] ?? '', {}, route.title);
-    const messageKey = route.path === '/resume'
-      ? 'byte.event.resumeOpened'
-      : route.path === '/settings'
-        ? 'byte.event.settingsOpened'
-        : route.messageKey;
+    setMood('happy');
     const values: Record<string, string | number> = route.projectId
       ? { project: route.title }
-      : { section };
-
-    showContextualMessage(route, messageKey, values);
-  }, [router.asPath, locale, zenMode, preferences.enabled, preferences.muted, preferences.contextualMessages, showContextualMessage, hideMessage, t]);
+      : { section: route.title };
+    showContextualMessage(route, route.messageKey, values, 'route-opened', MESSAGE_PRIORITY.route, false, true);
+  }, [router.isReady, router.asPath, router.pathname, locale, zenMode, preferences.enabled, preferences.muted, preferences.contextualMessages, showContextualMessage, hideMessage, cancelPendingContextWork]);
 
   useEffect(() => subscribePortfolioEvents((event) => {
     const currentPreferences = preferencesRef.current;
@@ -547,7 +696,7 @@ export default function PortfolioCompanion() {
       );
       const key = availableTips[0] ?? 'byte.tip.keyboard';
       lastActivityRef.current = Date.now();
-      if (showLocalizedMessage(key, {}, 'curious', MESSAGE_PRIORITY.interaction, 'byte-tip-request-' + route.path)) {
+      if (showLocalizedMessage(key, {}, 'curious', MESSAGE_PRIORITY.interaction, 'byte-tip-request-' + route.path, MESSAGE_DISPLAY_MS, 'feature-tip')) {
         markByteTipDiscovered(key);
       }
       return;
@@ -557,7 +706,7 @@ export default function PortfolioCompanion() {
     if (!response) return;
     if (Date.now() - (lastEventReactionRef.current[event.name] ?? 0) < 60_000) return;
     lastActivityRef.current = Date.now();
-    if (showLocalizedMessage(response.key, response.values, response.animation, response.priority ?? MESSAGE_PRIORITY.interaction, `event-${event.name}-${Date.now()}`)) lastEventReactionRef.current[event.name] = Date.now();
+    if (showLocalizedMessage(response.key, response.values, response.animation, response.priority ?? MESSAGE_PRIORITY.interaction, `event-${event.name}-${Date.now()}`, MESSAGE_DISPLAY_MS, event.name === 'idlePeriodDetected' ? 'idle' : 'context-event')) lastEventReactionRef.current[event.name] = Date.now();
   }), [zenMode, showLocalizedMessage, showContextualMessage, router.asPath]);
 
   // Most proactive dialogue stays with the current page. Discovery is occasional.
@@ -576,10 +725,10 @@ export default function PortfolioCompanion() {
             && (kind === 'help' ? ['byte.tip.terminal', 'byte.tip.keyboard'].includes(tip) : !['byte.tip.terminal', 'byte.tip.keyboard'].includes(tip)));
           if (kind !== 'context' && availableTips.length > 0) {
             const tip = availableTips[chooseMessageIndex(availableTips.length)];
-            if (showLocalizedMessage(tip, {}, 'curious', MESSAGE_PRIORITY.fact, tip)) markByteTipDiscovered(tip);
+            if (showLocalizedMessage(tip, {}, 'curious', MESSAGE_PRIORITY.fact, tip, MESSAGE_DISPLAY_MS, 'feature-tip')) markByteTipDiscovered(tip);
           } else {
             const route = getByteRouteContext(router.asPath);
-            showContextualMessage(route, route.messageKey, { section: route.title, project: route.title }, 'route-opened', MESSAGE_PRIORITY.fact, false);
+            showContextualMessage(route, route.messageKey, { section: route.title, project: route.title }, 'route-opened', MESSAGE_PRIORITY.fact, false, false, 'idle');
           }
         }
         

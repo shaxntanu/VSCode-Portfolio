@@ -1,7 +1,9 @@
 {
-  "byte.intro": "Hola, soy Byte. Puedo ayudarte a explorar los proyectos, las pruebas y las herramientas de este espacio.",
+  "byte.intro": "Soy Byte, el pequeño compañero de este espacio de trabajo. Te señalo cosas útiles mientras exploras.",
+  "byte.intro.alt": "Hola, soy Byte, tu diminuto guía por este portafolio. Te ayudaré a descubrir lo más interesante mientras navegas.",
   "byte.introLite": "Hola, soy Byte. El modo Lite está activado. Puedes cambiarlo en Configuración.",
   "byte.route": "Estás viendo {{section}}. Los enlaces muestran el trabajo y los materiales registrados para esta sección.",
+  "byte.route.prefix": "Para orientarte:",
   "byte.route.home": "Estas pestañas reúnen hardware, software y las historias de ingeniería detrás de ambos.",
   "byte.route.education": "Esta cronología académica conecta los primeros fundamentos con el trabajo de ingeniería posterior.",
   "byte.route.engineering": "Una compilación terminada muestra el resultado. Los commits revelan las decisiones del camino.",

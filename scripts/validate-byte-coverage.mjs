@@ -12,6 +12,7 @@ const missingRoutes = [...new Set(navigationPaths)].filter((route) => !contextPa
 const messageBlock = contextSource.match(/export const byteRouteMessageKeys:[^{]+\{([\s\S]*?)\n\};/);
 const messagePaths = new Set(Array.from(messageBlock?.[1]?.matchAll(/'([^']+)'\s*:/g) ?? [], (match) => match[1]));
 const missingMessages = [...new Set(navigationPaths)].filter((route) => !messagePaths.has(route));
+const fallbackOnlyRoutes = [...new Set(navigationPaths)].filter((route) => !contextPaths.has(route) || !messagePaths.has(route));
 const dynamicBlock = contextSource.match(/export const byteDynamicRoutePatterns\s*=\s*([\s\S]*?)\s+as const;/);
 const dynamicRoutes = Array.from(dynamicBlock?.[1]?.matchAll(/'([^']+)'/g) ?? [], (match) => match[1]);
 
@@ -25,9 +26,14 @@ const requiredTips = [
   'byte.tip.settings', 'byte.tip.engineering', 'byte.tip.evidence', 'byte.tip.skills', 'byte.tip.keyboard',
 ];
 const missingFallbacks = ['byte.magazine.detail', 'byte.magazine.source'].filter((key) => !english[key]);
+const requiredIntroKeys = ['byte.intro', 'byte.intro.alt', 'byte.route.prefix'];
 const routeMessageKeys = Array.from(messageBlock?.[1]?.matchAll(/'[^']+'\s*:\s*'([^']+)'/g) ?? [], (match) => match[1]);
-for (const key of [...requiredTips, ...routeMessageKeys]) {
+for (const key of [...requiredTips, ...requiredIntroKeys, ...routeMessageKeys, 'byte.route.project', 'byte.route.evidence']) {
   if (typeof english[key] !== 'string' || english[key].trim() === '') missingFallbacks.push(key);
+}
+
+for (const key of ['byte.intro', 'byte.intro.alt']) {
+  if (typeof english[key] === 'string' && !/\bByte\b/i.test(english[key])) missingFallbacks.push(`${key} must identify Byte`);
 }
 
 for (const locale of localeNames) {
@@ -36,6 +42,9 @@ for (const locale of localeNames) {
     if (typeof messages[key] !== 'string' || messages[key].trim() === '' || bytePlaceholders(messages[key]) !== bytePlaceholders(english[key])) {
       missingTranslations.push(`${locale}: ${key}`);
     }
+  }
+  for (const key of ['byte.intro', 'byte.intro.alt']) {
+    if (typeof messages[key] === 'string' && !/\bByte\b/i.test(messages[key])) missingTranslations.push(`${locale}: ${key} does not identify Byte`);
   }
 }
 
@@ -48,5 +57,5 @@ if (missingRoutes.length || missingMessages.length || !dynamicRoutes.includes('/
   if (missingFallbacks.length) console.error(`Missing bundled dialogue or feature tips: ${[...new Set(missingFallbacks)].join(', ')}`);
   process.exitCode = 1;
 } else {
-  console.log(`BYTE COVERAGE REPORT\nStatic navigable routes: ${new Set(navigationPaths).size}\nDynamic route patterns: ${dynamicRoutes.join(', ')}\nLocales checked: ${localeNames.length + 1}\nTranslation keys per locale: ${expectedKeys.length}\nBundled fallback responses per route: 3\nMissing route contexts: 0\nMissing translation keys or placeholders: 0`);
+  console.log(`BYTE COVERAGE REPORT\nStatic navigable routes: ${new Set(navigationPaths).size}\nDynamic route patterns: ${dynamicRoutes.join(', ')}\nLocales checked: ${localeNames.length + 1}\nTranslation keys per locale: ${expectedKeys.length}\nIntro variants per locale: 2\nMissing route contexts: 0\nFallback-only navigable routes: ${fallbackOnlyRoutes.length}\nMissing translation keys or placeholders: 0`);
 }

@@ -1,7 +1,9 @@
 {
-  "byte.intro": "你好，我是 Byte。我可以帮你浏览这个工作区里的项目、证据和工具。",
+  "byte.intro": "我是 Byte，这个工作区里的小伙伴。你探索时，我会指出一些有用的内容。",
+  "byte.intro.alt": "嗨，我是 Byte，你的作品集小向导。浏览时我会带你发现其中有意思的部分。",
   "byte.introLite": "你好，我是 Byte。当前已启用 Lite 模式，可以在设置中调整。",
   "byte.route": "你正在查看 {{section}}。通过这里的链接可以检查本节记录的工作和资料。",
+  "byte.route.prefix": "简单了解一下：",
   "byte.route.home": "这些标签页中既有硬件和软件，也有它们背后的工程故事。",
   "byte.route.education": "这条学业时间线将早期基础学习与后来的工程实践串联起来。",
   "byte.route.engineering": "最终构建展示结果，提交历史揭示过程中的决策。",

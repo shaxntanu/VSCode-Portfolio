@@ -36,6 +36,7 @@ export interface ByteModelRequest {
   locale: string;
   projectId?: string;
   count: number;
+  routeVersion: number;
 }
 
 export interface BundledByteResponse {
@@ -69,7 +70,8 @@ const saveMagazine = (magazine: Record<string, string[]>) => {
   }
 };
 
-const magazineKey = (locale: string, contextId: string) => `${normalizeLocale(locale)}:${contextId}`;
+const magazineKey = (locale: string, contextId: string, eventId: ByteModelEventId, projectId: string | undefined, routeVersion: number) =>
+  `${normalizeLocale(locale)}:${contextId}:${eventId}${projectId ? `:${projectId}` : ''}:${routeVersion}`;
 
 export const getByteModelContextId = (path: string): string => {
   if (path.startsWith('/projects/')) return 'project';
@@ -109,12 +111,13 @@ export const getByteModelRequest = (
   route: { path: string; projectId?: string },
   locale: string,
   eventId: ByteModelEventId = 'route-opened',
+  routeVersion = 0,
 ): ByteModelRequest => {
   const contextId = getByteModelContextId(route.path);
   const projectId = contextId === 'project' || contextId === 'evidence' ? route.projectId : undefined;
   const count = Math.min(
     BYTE_MAGAZINE_CONFIG.maximumGeneratedBatch,
-    Math.max(0, BYTE_MAGAZINE_CONFIG.targetGeneratedBuffer - getGeneratedResponseCount(locale, contextId)),
+    Math.max(0, BYTE_MAGAZINE_CONFIG.targetGeneratedBuffer - getGeneratedResponseCount(locale, contextId, eventId, projectId, routeVersion)),
   );
 
   return {
@@ -123,6 +126,7 @@ export const getByteModelRequest = (
     locale: normalizeLocale(locale),
     ...(projectId ? { projectId } : {}),
     count,
+    routeVersion,
   };
 };
 
@@ -197,12 +201,30 @@ export const isValidGeneratedResponse = (text: string) => {
     && !/verified facts:|you are byte|system prompt/i.test(clean);
 };
 
-export const getGeneratedResponseCount = (locale: string, contextId: string) =>
-  readMagazine()[magazineKey(locale, contextId)]?.length ?? 0;
-
-export const consumeGeneratedByteResponse = (locale: string, contextId: string): BundledByteResponse | null => {
+export const getGeneratedResponseCount = (
+  locale: string,
+  contextId: string,
+  eventId?: ByteModelEventId,
+  projectId?: string,
+  routeVersion?: number,
+) => {
   const magazine = readMagazine();
-  const key = magazineKey(locale, contextId);
+  if (!eventId) {
+    const prefix = `${normalizeLocale(locale)}:${contextId}:`;
+    return Object.entries(magazine).reduce((count, [key, responses]) => count + (key.startsWith(prefix) ? responses.length : 0), 0);
+  }
+  return magazine[magazineKey(locale, contextId, eventId, projectId, routeVersion ?? 0)]?.length ?? 0;
+};
+
+export const consumeGeneratedByteResponse = (
+  locale: string,
+  contextId: string,
+  eventId: ByteModelEventId = 'route-opened',
+  projectId?: string,
+  routeVersion = 0,
+): BundledByteResponse | null => {
+  const magazine = readMagazine();
+  const key = magazineKey(locale, contextId, eventId, projectId, routeVersion);
   const queue = magazine[key] ?? [];
 
   while (queue.length > 0) {
@@ -228,15 +250,21 @@ export const clearIncompatibleByteResponses = (locale: string) => {
 
 const pendingRefills = new Set<string>();
 
-export const refillByteResponseMagazine = async (request: ByteModelRequest) => {
+export const refillByteResponseMagazine = async (
+  request: ByteModelRequest,
+  contextSignal?: AbortSignal,
+  isCurrentContext: () => boolean = () => true,
+) => {
   if (typeof window === 'undefined' || request.locale !== 'en' || request.count <= 0) return;
+  if (contextSignal?.aborted || !isCurrentContext()) return;
   if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
   if (typeof document !== 'undefined' && document.hidden) return;
   const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
   if (connection?.saveData) return;
 
-  const key = magazineKey(request.locale, request.contextId);
-  if (pendingRefills.has(key) || getGeneratedResponseCount(request.locale, request.contextId) > BYTE_MAGAZINE_CONFIG.refillThreshold) return;
+  const routeVersion = request.routeVersion ?? 0;
+  const key = magazineKey(request.locale, request.contextId, request.eventId, request.projectId, routeVersion);
+  if (pendingRefills.has(key) || getGeneratedResponseCount(request.locale, request.contextId, request.eventId, request.projectId, routeVersion) > BYTE_MAGAZINE_CONFIG.refillThreshold) return;
   let refillCount: number;
   try {
     const budget = JSON.parse(sessionStorage.getItem(REFILL_BUDGET_KEY) ?? '{"count":0,"nextAt":0}');
@@ -250,6 +278,8 @@ export const refillByteResponseMagazine = async (request: ByteModelRequest) => {
   }
   pendingRefills.add(key);
   const abortController = new AbortController();
+  const abortForContextChange = () => abortController.abort();
+  contextSignal?.addEventListener('abort', abortForContextChange, { once: true });
   const timeout = setTimeout(() => abortController.abort(), 12000);
   const startedAt = Date.now();
   let outcome: 'success' | 'unavailable' | 'invalid-output' = 'unavailable';
@@ -258,13 +288,20 @@ export const refillByteResponseMagazine = async (request: ByteModelRequest) => {
     const response = await fetch('/api/byte', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...request, count: Math.min(request.count, BYTE_MAGAZINE_CONFIG.maximumGeneratedBatch) }),
+      body: JSON.stringify({
+        contextId: request.contextId,
+        eventId: request.eventId,
+        locale: request.locale,
+        ...(request.projectId ? { projectId: request.projectId } : {}),
+        count: Math.min(request.count, BYTE_MAGAZINE_CONFIG.maximumGeneratedBatch),
+      }),
       signal: abortController.signal,
     });
-    if (!response.ok) return;
+    if (!response.ok || contextSignal?.aborted || abortController.signal.aborted || !isCurrentContext()) return;
     outcome = 'invalid-output';
 
     const payload: unknown = await response.json();
+    if (contextSignal?.aborted || abortController.signal.aborted || !isCurrentContext()) return;
     if (!payload || typeof payload !== 'object' || !('responses' in payload) || !Array.isArray(payload.responses)) return;
 
     const magazine = readMagazine();
@@ -285,6 +322,7 @@ export const refillByteResponseMagazine = async (request: ByteModelRequest) => {
   } finally {
     recordByteRefill(startedAt, outcome);
     clearTimeout(timeout);
+    contextSignal?.removeEventListener('abort', abortForContextChange);
     pendingRefills.delete(key);
   }
 };

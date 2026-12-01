@@ -1,6 +1,7 @@
 import { navFolders, portfolioFiles, rootFile } from '@/data/navigation';
 import { getEngineeringProject } from '@/data/engineeringWorkbench';
 import { supportedLanguages } from '@/lib/i18n/locales';
+import { createByteRouteEntryVariants } from '@/lib/byte/messageLifecycle';
 
 export interface ByteRouteContext {
   path: string;
@@ -138,3 +139,12 @@ export const getByteRouteContext = (input: string): ByteRouteContext => {
     animation: 'curious',
   };
 };
+
+export const getByteRouteEntryMessages = (
+  route: ByteRouteContext,
+  values: Record<string, string | number>,
+  translate: (key: string, values: Record<string, string | number>) => string,
+) => createByteRouteEntryVariants(
+  translate(route.messageKey, values),
+  translate('byte.route.prefix', { section: route.title }),
+);

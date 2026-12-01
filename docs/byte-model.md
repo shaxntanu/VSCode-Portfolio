@@ -2,7 +2,7 @@
 
 ## Purpose and boundary
 
-Byte keeps its existing deterministic UI and curated dialogue. On a route change, it selects a translated response from the local response magazine and renders it synchronously. Only after that message is shown does the browser request replenishment from `/api/byte`. A failed request, malformed output, offline browser, unsupported locale, or unavailable model leaves the curated dialogue working.
+Byte keeps its existing deterministic UI and curated dialogue. A fresh tab receives a local introduction after the interface appears; the introduction identifies Byte and includes the active page's purpose. The session marker prevents repeating the full introduction after navigation or refresh in that tab. Every committed route or locale change selects one of two localized, page-specific local messages synchronously. Route entry does not wait for or request model inference. A failed request, malformed output, offline browser, unsupported locale, or unavailable model leaves dialogue working.
 
 The model is a server-side infrastructure baseline, not a custom-trained Byte model. Visitors cannot submit prompts. The client sends only a fixed context ID, event ID, locale, optional allowlisted project ID, and response count. Rust constructs the prompt from reviewed portfolio facts.
 
@@ -31,12 +31,14 @@ The eight model inputs total **97,391,831 bytes**. Each file is an ordinary Git 
 
 ## Inference path
 
-1. The client immediately chooses a generated session response if one is buffered; otherwise it chooses one of three local, localized responses for the current route.
+1. Page-entry messages use the reviewed route text and a localized orientation variant. An explicit Byte explanation can use a generated session response if one is buffered; otherwise it uses the local response magazine.
 2. A background request uses a 4 KiB body limit and a strict JSON schema. The endpoint accepts only known route contexts and events, English model generation, project IDs found in the portfolio allowlist, and batches of at most three.
 3. Rust builds a small prompt from fixed context metadata. Arbitrary visitor text is never sent to the model.
 4. `ort` runs the INT8 encoder and merged decoder on CPU. Greedy decoding is capped at 48 tokens. Model and tokenizer initialize once per warm process behind `OnceLock`; a mutex serializes access to the ONNX sessions.
 5. Server output validation checks length, one-sentence shape, URLs, markup, prompt leakage, repeated words, and lexical overlap with the selected route's verified facts. Low-quality candidates are discarded. A process-local response cache and a per-tab `sessionStorage` buffer avoid immediate repeated output.
-6. The client accepts only valid, non-recent responses, stores no more than five generated responses per route and locale, and continues to use the local fallback when inference is unavailable.
+6. The client accepts only valid, non-recent responses, stores no more than five generated responses per route, project, event, locale, and route generation, and continues to use the local fallback when inference is unavailable.
+
+Pending model refills are aborted when navigation starts and checked again against route path, model context, event, locale, route generation, and request generation before the response is cached. A late response cannot replace the visible message or enter a newer route's response buffer.
 
 Refills are limited to three requests per browser tab session, at least five minutes apart. Failed or malformed requests reserve a fifteen-minute backoff. If session storage is unavailable, Byte uses bundled responses without requesting inference. Warm processes retain and rotate accepted responses across requests instead of consuming the cache on the first request. A partial cached batch is returned without running more inference. These are usage reductions, not an account-wide quota or billing control.
 
@@ -46,11 +48,11 @@ Terminal parsing, command execution, command-palette matching, navigation, and s
 
 ## Response coverage and Byte tips
 
-Every static route in the navigation registry has a route message and receives three immediate response candidates: its route-specific response and two localized templates. Project and evidence routes use allowlisted project metadata. Locale-prefixed URLs are normalized before route lookup. `education.git` is registered at `/education`; route messages no longer wait behind the old 250 ms delay and repeated one-second focus/modal checks.
+Every static route in the navigation registry has a page-purpose message and two deterministic local entry variants. Project and evidence routes use allowlisted project metadata and separate response buffers per project. Locale-prefixed URLs are normalized before route lookup. `education.git` is registered at `/education`. Direct loads, client navigation, and browser Back/Forward use the committed Next.js router state; query and hash changes do not create false page-entry messages.
 
 Feature tips are curated and localized. They cover Terminal `help` and Tab completion, the command palette, language and theme changes, Settings, Engineering History, Engineering Evidence, evidence-linked skills, and keyboard navigation.
 
-Run `npm run validate:byte` to compare navigation metadata, route messages, dynamic route patterns, tip keys, shared fallback templates, and translation placeholders across all eight locales.
+Run `npm run validate:byte` to compare navigation metadata, route messages, dynamic route patterns, tip keys, and translations across all eight locales. Run `npm run test:byte-routing` for session intro, locale and route message scopes, dynamic project separation, and late-response invalidation checks.
 
 ## Build and bundle size
 

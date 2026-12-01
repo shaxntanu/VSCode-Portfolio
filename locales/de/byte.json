@@ -1,7 +1,9 @@
 {
-  "byte.intro": "Hallo, ich bin Byte. Ich helfe dir, Projekte, Belege und Werkzeuge in diesem Workspace zu erkunden.",
+  "byte.intro": "Ich bin Byte, der kleine Begleiter in diesem Arbeitsbereich. Beim Erkunden weise ich dich auf Interessantes hin.",
+  "byte.intro.alt": "Hey, ich bin Byte, dein winziger Guide durch dieses Portfolio. Ich zeige dir beim Stöbern die spannenden Stellen.",
   "byte.introLite": "Hallo, ich bin Byte. Lite-Modus ist aktiv. Du kannst ihn in den Einstellungen ändern.",
   "byte.route": "Du siehst {{section}}. Über die Links findest du die für diesen Bereich dokumentierten Arbeiten und Materialien.",
+  "byte.route.prefix": "Zur Orientierung:",
   "byte.route.home": "In diesen Tabs stecken Hardware, Software und die Entwicklungsgeschichten dahinter.",
   "byte.route.education": "Diese Zeitleiste verbindet die frühen Grundlagen mit der späteren Ingenieurarbeit.",
   "byte.route.engineering": "Der fertige Build zeigt das Ergebnis. Der Commit-Verlauf zeigt die Entscheidungen auf dem Weg dorthin.",

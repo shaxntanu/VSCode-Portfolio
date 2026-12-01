@@ -60,6 +60,8 @@ Session-only discovery memory tracks allowlisted feature names: Terminal opening
 
 Education, project, evidence, engineering-history, home, and publication observations have updated localized copy. Byte dictionaries now use the shared double-brace interpolation syntax, so project/section values resolve. Language changes continue through `LanguageContext`; generated replies remain English-only, with reviewed localized replies for the other locales.
 
+On a fresh tab, Byte introduces himself once using localized text and includes the first page's purpose. Later committed route or locale changes replace the visible bubble with a localized page-specific explanation. The route transition invalidates old contextual work; inference results are checked against route, project context, event, locale, and request generation before entering the session buffer. Automatic page-entry messages stay local and do not call inference.
+
 ## Verification
 
 ```powershell
