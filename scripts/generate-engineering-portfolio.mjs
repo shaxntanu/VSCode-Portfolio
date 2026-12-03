@@ -126,6 +126,17 @@ const contributionDetails = {
     codeCaption: 'Prefer a package directory when a library has migrated from a single file',
     code: `package_path = os.path.join(search_path, self.name)\nif os.path.isdir(package_path):\n    self.bundle_path = package_path\nelse:\n    self.bundle_path = os.path.join(search_path, self.file)`,
   },
+  'circuitpython-sd-card-close-before-bus-reset': {
+    problem: 'During a CircuitPython soft reset, buffered writes to an SD card could be lost. The board reset its SPI bus before the file finalizer had closed the VFS handle and flushed pending data.',
+    implementation: 'I traced the failure to shutdown ordering and proposed closing VFS file wrappers and FAT directory iterators before resetting hardware buses. The PR explored a shutdown-specific first finalizer pass and then marked storage-related object types with MP_TYPE_FLAG_FINALISER_FIRST so their cleanup could run earlier.',
+    outcome: 'My PR #11647 was closed without merge after its head repository was deleted. A maintainer later said merged PR #12017 evolved from this work and credited several of my suggestions. The follow-up implementation and its hardware testing belong to another contributor. PR #11647 recorded 689 passing Build CI jobs while the documentation job was skipped, plus Unix, Zephyr, pre-commit and documentation checks. I did not report a physical SD-card test.',
+    figure: 'assets/contribution-circuitpython-sd-card-reset-order.png',
+    figureCaption: 'The initial proposal closes storage handles while the SPI bus is available, then allows bus reset to proceed.',
+    status: 'Initial PR closed without merge; its ideas were credited in merged PR #12017',
+    codeLanguage: 'C++',
+    codeCaption: 'Excerpt from the initial proposal marking storage finalizers to run first',
+    code: `MP_DEFINE_CONST_OBJ_TYPE(\n    mp_type_vfs_fat_fileio,\n    MP_QSTR_FileIO,\n    MP_TYPE_FLAG_ITER_IS_STREAM | MP_TYPE_FLAG_FINALISER_FIRST,\n    ...)`,
+  },
 };
 
 const writingDetails = {
@@ -160,6 +171,13 @@ const writingDetails = {
     mechanism: 'A Python package is a directory of modules, typically with an __init__.py entry point. A device may still contain an older .py or .mpy file when the next library bundle ships that directory structure. I proposed checking the bundle for a directory matching the library name before falling back to the legacy file path. The disk backend copies the package tree, while the Web Workflow backend uploads package contents through its file operations. Both must remove the old installed shape and resolve the new source shape consistently.',
     validation: 'The proposal uses a public EMC2101 package fixture and checks both disk and Web backends, including install --update. Its PR records four focused Windows regression cases passing and five failures in unchanged tests in the full local suite. Upstream CI is successful, but the reviewer requested changes to test methodology. As checked on 30 November 2026, the PR is open and unmerged. Passing CI does not mean maintainer acceptance.',
     lesson: 'The article develops the problem from a file-copy failure into a compatibility issue between old installed state and new release structure. It demonstrates reasoning across a model object, two storage backends and regression fixtures. The review status remains visible as part of the collaboration record, including the work still subject to maintainer review.',
+  },
+  'circuitpython-sd-card-close-before-bus-reset': {
+    code: `MP_TYPE_FLAG_ITER_IS_STREAM | MP_TYPE_FLAG_FINALISER_FIRST,`,
+    codeCaption: 'Flag proposed to prioritize the file object finalizer during shutdown',
+    mechanism: 'CircuitPython soft reset tears down runtime objects and board hardware. An SD-card file can still hold buffered data when reset begins. If the SPI bus is reset before the file wrapper is finalized, its close operation can no longer use the storage device and the last writes may be lost. I traced the failure to this lifecycle ordering and proposed that VFS file wrappers and FAT directory iterators close in an earlier shutdown pass. The PR also explored a type flag that marks these finalizers for earlier execution. The desired sequence is to close storage handles while the bus is alive, then reset the bus.',
+    validation: 'The issue and pull request document the lost-write failure and its reproduction context. PR #11647 records passing Unix and Zephyr checks, pre-commit and Read the Docs checks, and 689 passing Build CI jobs while the documentation job was skipped. I did not report a physical SD-card hardware run. The PR was closed without merge after the head repository was deleted. A maintainer later stated that PR #12017 evolved from this proposal and credited several suggestions. That follow-up was implemented and hardware-tested by another contributor, so those results are not attributed to me.',
+    lesson: 'This contribution shows how shutdown order can affect data integrity even when the normal write path is correct. It connects object finalization, filesystem cleanup and hardware-bus lifetime, and records the upstream outcome precisely: the original PR was not merged, while ideas from it informed another contributor’s merged follow-up.',
   },
 };
 
@@ -271,7 +289,7 @@ for (const entry of circuitLabs) {
 }
 
 output += '\\chapter{Open-Source Contributions}\n';
-output += 'These contributions change how developers install CircuitPython libraries, diagnose terminal output, and inspect a Pico W network connection. Each entry explains the problem, the code change, and its verified outcome. The diagrams and code excerpts are printed here so the work can be understood without visiting an external page. Circup is Adafruit\'s command-line tool for installing and updating CircuitPython libraries on a connected microcontroller.\\par\n\n';
+output += 'These contributions improve CircuitPython storage shutdown, Circup library updates, terminal readability, and Pico W network inspection. Each entry explains the problem, the code change, and its verified outcome. The diagrams and code excerpts are printed here so the work can be understood without visiting an external page. Circup is Adafruit\'s command-line tool for installing and updating CircuitPython libraries on a connected microcontroller.\\par\n\n';
 for (const [index, entry] of contributions.entries()) {
   const content = entry.content;
   const detail = contributionDetails[entry.id];
@@ -295,7 +313,7 @@ output += '\\chapter{Technical Writing and Reports}\n';
 output += 'My technical writing records the engineering decisions behind my work. The project reports below cover sensor integration, data logging, navigation, embedded simulation and computer vision from November 2025 to March 2026. The later contribution articles explain work in the CircuitPython ecosystem: driver integration, command-line interfaces, compatibility bugs, maintenance commands and upstream review. The descriptions include the implementation and available evidence so a printed copy can stand on its own.\\par\n';
 output += '\\textbf{2025: documenting embedded systems.} The Smart Blind Stick record explains a sensor-to-alert simulation. Zephyr Station brings multiple sensors, persistent logging and a local display into one device, while Jolt Locator combines positioning and heading with a first PCB design. These records show the system components and explain what their outputs mean.\\par\n';
 output += '\\textbf{Early 2026: explaining computation through working projects.} The Ruin Machine connects an interactive embedded demonstration with probability and bankroll behavior. The image-processing coursework uses Python and OpenCV to make geometric structure visible in image data. These projects extend the same input-processing-output reasoning into simulation and computer vision.\\par\n';
-output += '\\textbf{Late 2026: contributing within an upstream ecosystem.} The CircuitPython and Circup articles trace problems through existing APIs, backends and release structures. They document focused fixes, validation, review and the difference between an initial proposal and accepted upstream work. The writing makes the reasoning behind small code changes available to another developer or recruiter.\\par\n';
+output += '\\textbf{Late 2026: contributing within an upstream ecosystem.} The CircuitPython and Circup articles trace problems through APIs, storage lifecycles, backends and release structures. They document focused fixes, validation, review and the difference between an initial proposal and accepted upstream work. The writing makes the reasoning behind small code changes available to another developer or recruiter.\\par\n';
 output += '\\section{Technical articles: implementation and engineering decisions}\n';
 output += 'CircuitPython runs Python on microcontroller boards. Circup manages the libraries installed on those boards from a computer. The articles connect a developer-facing problem to the underlying code, then explain what was validated and where the contribution stands.\\par\n';
 for (const entry of articles) {

@@ -188,6 +188,20 @@ export const openSourceContributions = [
     articleUrl: 'https://shaxntanu.hashnode.dev/when-a-circuitpython-module-becomes-a-package-fixing-circup-updates',
     articleTitle: 'When a CircuitPython Module Becomes a Package: Fixing Circup Updates',
   },
+  {
+    id: 'circuitpython-sd-card-close-before-bus-reset',
+    project: 'Adafruit CircuitPython',
+    title: 'Close SD-card files before resetting buses',
+    status: 'Initial PR closed without merge; proposal credited in a merged follow-up',
+    plainLanguage: 'I investigated why buffered writes to an SD card could be lost during a CircuitPython soft reset. The reset could shut down the SPI bus before the file object had closed and flushed its data. My PR proposed ordering storage-related cleanup ahead of bus reset. It was closed without merge, and a maintainer later said the merged follow-up evolved from this work and credited several of my suggestions.',
+    detail: 'CircuitPython runs on microcontrollers. A VFS file wrapper manages access to storage such as an SD card, while SPI is the bus used by many SD-card modules. Closing a file can flush buffered data, so shutdown must close the file while its bus is still available.',
+    validation: 'PR #11647 recorded passing Unix and Zephyr checks, pre-commit and documentation checks, and 689 passing Build CI jobs while the documentation job was skipped. No physical SD-card hardware test was reported for my PR. PR #12017 was implemented and hardware-tested by another contributor; it is linked as a follow-up, not presented as my authored or hardware-validated change.',
+    upstreamUrl: 'https://github.com/adafruit/circuitpython/pull/11647',
+    followUpUrl: 'https://github.com/adafruit/circuitpython/pull/12017',
+    issueUrl: 'https://github.com/adafruit/circuitpython/issues/11562',
+    articleUrl: 'https://shaxntanu.hashnode.dev/closing-sd-card-files-before-circuitpython-resets-the-bus',
+    articleTitle: 'Closing SD Card Files Before CircuitPython Resets the Bus',
+  },
 ];
 
 export const projectExplanations: Record<string, { purpose: string; work: string; evidence?: string; boundary?: string }> = {

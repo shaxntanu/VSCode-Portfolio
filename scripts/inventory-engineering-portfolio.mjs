@@ -91,7 +91,7 @@ const experienceRecords = professional.professionalRoles.map((role) => record(
 const contributionRecords = professional.openSourceContributions.map((contribution) => record(
   'open-source-contribution', contribution.id, `${contribution.project}: ${contribution.title}`,
   'data/professionalPortfolio.ts', contribution,
-  [contribution.upstreamUrl, contribution.followUpUrl, contribution.mergedCommitUrl, contribution.articleUrl],
+  [contribution.upstreamUrl, contribution.followUpUrl, contribution.issueUrl, contribution.mergedCommitUrl, contribution.articleUrl],
 ));
 
 const credentialRecords = certificateData.flatMap((category) => category.certificates.flatMap((certificate) =>

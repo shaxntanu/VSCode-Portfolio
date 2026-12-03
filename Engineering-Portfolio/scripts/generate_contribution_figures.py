@@ -250,7 +250,18 @@ def main() -> None:
         ],
         "PR #11625 was closed without merge. A later contributor's PR #11646 used the same core approach and was merged.",
     )
-    print("Generated seven contribution figures in Engineering-Portfolio/assets.")
+    draw_flow(
+        "contribution-circuitpython-sd-card-reset-order.png",
+        "Close storage handles before resetting the bus",
+        "Initial CircuitPython proposal for SD-card writes lost during soft reset.",
+        [
+            ("Soft reset", "Shutdown begins", "Storage objects still need cleanup"),
+            ("Close first", "VFS files and iterators", "Flush buffered data while SPI is available"),
+            ("Reset bus", "Hardware teardown", "Proceed after storage finalizers"),
+        ],
+        "PR #11647 was closed without merge. The diagram explains its proposed ordering; merged follow-up PR #12017 was authored and hardware-tested by another contributor.",
+    )
+    print("Generated eight contribution figures in Engineering-Portfolio/assets.")
 
 
 if __name__ == "__main__":

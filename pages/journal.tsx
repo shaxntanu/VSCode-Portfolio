@@ -69,8 +69,20 @@ const JournalPage = () => {
                             className={styles.relatedPullRequest}
                           >
                             PR #{article.relatedPullRequest.split('/').pop()}
+                            {article.relatedPullRequestStatus && ` (${article.relatedPullRequestStatus})`}
                             <VscLinkExternal aria-hidden="true" />
                           </a>
+                          {article.followUpPullRequest && (
+                            <a
+                              href={article.followUpPullRequest}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className={styles.relatedPullRequest}
+                            >
+                              Merged follow-up PR #{article.followUpPullRequest.split('/').pop()}
+                              <VscLinkExternal aria-hidden="true" />
+                            </a>
+                          )}
                           {article.underReview && (
                             <span className={styles.reviewBadge}>{t('journal.underReview')}</span>
                           )}

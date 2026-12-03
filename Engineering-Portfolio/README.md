@@ -18,7 +18,7 @@ From the repository root, run:
 
 GitHub Actions installs the Ubuntu Microsoft core-font package, accepts its EULA for installation, verifies Times New Roman, and checks that the font is embedded in both PDFs. Font files are not committed. See [Microsoft's font FAQ](https://learn.microsoft.com/en-us/typography/fonts/font-faq) and [Ubuntu's installer package](https://packages.ubuntu.com/noble/ttf-mscorefonts-installer).
 
-The contribution status chart and seven contribution-specific diagrams are generated with Matplotlib. The diagrams are embedded beside the corresponding explanations and source excerpts in the Open-Source Contributions chapter. The workflow installs the free Ubuntu python3-matplotlib package before generating them.
+The contribution status chart and eight contribution-specific diagrams are generated with Matplotlib. The diagrams are embedded beside the corresponding explanations and source excerpts in the Open-Source Contributions chapter. The workflow installs the free Ubuntu python3-matplotlib package before generating them.
 
 For a local build, install Matplotlib for Python 3 with py -3 -m pip install matplotlib.
 

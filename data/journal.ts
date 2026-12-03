@@ -12,6 +12,8 @@ export interface JournalArticle {
   url: string;
   platform: 'medium' | 'hashnode';
   relatedPullRequest?: string;
+  relatedPullRequestStatus?: string;
+  followUpPullRequest?: string;
   underReview?: boolean;
 }
 
@@ -141,6 +143,18 @@ export const articles: JournalArticle[] = [
     platform: 'hashnode',
     relatedPullRequest: 'https://github.com/adafruit/circup/pull/290',
     underReview: true,
+  },
+  {
+    id: 'BLG-009',
+    title: 'Closing SD Card Files Before CircuitPython Resets the Bus',
+    type: 'CircuitPython Contribution',
+    category: 'OPEN_SOURCE_CONTRIBUTION',
+    status: 'PUBLISHED',
+    url: 'https://shaxntanu.hashnode.dev/closing-sd-card-files-before-circuitpython-resets-the-bus',
+    platform: 'hashnode',
+    relatedPullRequest: 'https://github.com/adafruit/circuitpython/pull/11647',
+    relatedPullRequestStatus: 'closed unmerged',
+    followUpPullRequest: 'https://github.com/adafruit/circuitpython/pull/12017',
   },
 ];
 
