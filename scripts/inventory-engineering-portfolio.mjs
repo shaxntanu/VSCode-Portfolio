@@ -40,15 +40,23 @@ const flagshipSlugs = new Set([
 ]);
 const softwareSlugs = new Set([
   'vs-code-portfolio', 'marcus-omega', 'energy-consumption-analysis', 'roleforge', 'unicode-clean',
-  'vanta-morph', 'shape-detection-system', 'android-studio-apps',
+  'vanta-morph', 'shape-detection-system', 'android-studio-apps', 'computer-always-awake',
 ]);
-const excludedProjects = new Set([
-  'computer-always-awake', 'pixelated-mask-touchdesigner', 'operating-systems-ai-video',
+const creativeSlugs = new Set(['pixelated-mask-touchdesigner', 'operating-systems-ai-video']);
+const duplicateProjectCards = new Set([
   'electromagnet-turns-controller-mini', 'servo-light-switch-mini', 'inductance-meter-mini',
 ]);
-const selectedProjects = projects.filter((project) => !excludedProjects.has(project.slug) && project.category !== 'CREATIVE_LAB');
+const selectedProjects = projects.filter((project) => !duplicateProjectCards.has(project.slug));
+const missingProjectContent = selectedProjects.filter((project) =>
+  !professional.projectExplanations[project.slug] || !professional.projectEngineeringAnalysis[project.slug],
+);
+if (missingProjectContent.length) {
+  throw new Error(`Missing deep project analysis: ${missingProjectContent.map((project) => project.slug).join(', ')}`);
+}
 const projectRecords = selectedProjects.map((project) => {
-  const category = flagshipSlugs.has(project.slug)
+  const category = creativeSlugs.has(project.slug)
+    ? 'creative-computing'
+    : flagshipSlugs.has(project.slug)
     ? 'flagship-project'
     : softwareSlugs.has(project.slug)
       ? 'software-project'
@@ -57,22 +65,58 @@ const projectRecords = selectedProjects.map((project) => {
   const enriched = {
     ...content,
     hasSourceCode: Boolean(code || codeVariants),
-    explanation: professional.projectExplanations[project.slug] ?? null,
+    explanation: professional.projectExplanations[project.slug],
+    analysis: professional.projectEngineeringAnalysis[project.slug],
   };
   return record(category, project.slug, project.title, 'data/projects.ts', enriched, [project.repositoryUrl, project.link, project.reportLink, project.streamlitLink]);
 });
 
 const duplicatedCourseProjects = new Set(['android-studio-apps-coursework', 'shape-detection-coursework', 'energy-consumption-analysis-coursework']);
+const selectedCourses = courseworkData.filter((course) => !course.projectReference && !duplicatedCourseProjects.has(course.slug));
+const missingCourseAnalysis = selectedCourses.filter((course) => !professional.courseworkEngineeringAnalysis[course.slug]);
+if (missingCourseAnalysis.length) {
+  throw new Error(`Missing academic project analysis: ${missingCourseAnalysis.map((course) => course.slug).join(', ')}`);
+}
 const courseRecords = courseworkData
-  .filter((course) => !course.projectReference && !duplicatedCourseProjects.has(course.slug))
-  .map((course) => record('coursework', course.slug, course.title, 'data/coursework.ts', course, [course.repositoryUrl]));
+  .filter((course) => selectedCourses.includes(course))
+  .map((course) => record('coursework', course.slug, course.title, 'data/coursework.ts', {
+    ...course,
+    analysis: professional.courseworkEngineeringAnalysis[course.slug],
+  }, [course.repositoryUrl]));
+
+const boothProject = courseworkData.find((course) => course.slug === 'digital-system-design');
+const boothProjectRecords = [record(
+  'academic-project',
+  'radix2-booth-multiplier',
+  '4x4 Signed Radix-2 Booth Multiplier',
+  'data/coursework.ts',
+  {
+    title: '4x4 Signed Radix-2 Booth Multiplier',
+    slug: 'radix2-booth-multiplier',
+    dateRange: 'Year 2 | UEC612 Digital System Design course project',
+    description: 'Sequential Verilog multiplier implemented and demonstrated on a Real Digital Boolean Spartan-7 board.',
+    technologies: ['Verilog', 'Vivado XSim', 'FPGA', 'Signed arithmetic'],
+    explanation: professional.projectExplanations['radix2-booth-multiplier'],
+    analysis: professional.projectEngineeringAnalysis['radix2-booth-multiplier'],
+    courseTitle: boothProject?.title ?? 'Digital System Design Lab',
+  },
+  [
+    'https://github.com/shaxntanu/UEC612-Digital-System-Design/tree/main/Project-4x4_Booth_Multiplier',
+    'https://github.com/shaxntanu/UEC612-Digital-System-Design/blob/main/Project-4x4_Booth_Multiplier/Project_Report.tex',
+  ],
+)];
 
 const duplicateCircuits = new Set(['blind-stick-circuit', 'digital-system-design']);
-const circuitRecords = circuits
-  .filter((circuit) => !duplicateCircuits.has(circuit.slug))
+const selectedCircuits = circuits.filter((circuit) => !duplicateCircuits.has(circuit.slug));
+const missingCircuitAnalysis = selectedCircuits.filter((circuit) => !professional.circuitEngineeringAnalysis[circuit.slug]);
+if (missingCircuitAnalysis.length) {
+  throw new Error(`Missing circuit analysis: ${missingCircuitAnalysis.map((circuit) => circuit.slug).join(', ')}`);
+}
+const circuitRecords = selectedCircuits
   .map(({ code, codeVariants, ...circuit }) => record('circuit-lab', circuit.slug, circuit.title, 'data/circuits.ts', {
     ...circuit,
     hasSourceCode: Boolean(code || codeVariants),
+    analysis: professional.circuitEngineeringAnalysis[circuit.slug],
   }, [circuit.link, circuit.schematicLink]));
 
 const articleRecords = articles
@@ -112,6 +156,7 @@ const inventory = [
   ...experienceRecords,
   ...universityRecords,
   ...projectRecords,
+  ...boothProjectRecords,
   ...courseRecords,
   ...circuitRecords,
   ...contributionRecords,
@@ -147,6 +192,8 @@ const chapterByCategory = {
   'flagship-project': 'Flagship Engineering Projects',
   'software-project': 'Software and Data Projects',
   'embedded-project': 'Embedded Systems and Hardware Projects',
+  'creative-computing': 'Interactive and Creative Computing',
+  'academic-project': 'Academic Engineering Projects',
   coursework: 'Academic Engineering Work',
   'circuit-lab': 'Circuit and Simulation Labs',
   'open-source-contribution': 'Open-Source Contributions',
@@ -159,7 +206,7 @@ const destination = join(root, 'Engineering-Portfolio', 'sources');
 mkdirSync(destination, { recursive: true });
 writeFileSync(join(destination, 'evidence-inventory.json'), JSON.stringify({
   revision,
-  inventoryScope: 'Professional portfolio only. Personal articles, reading lists, contact details, and non-professional creative projects are excluded.',
+  inventoryScope: 'Public portfolio work only. Personal articles, reading lists, contact details, and private project material are excluded. Public creative-computing projects listed in the portfolio are included.',
   limitations: [
     'Open-source statuses are recorded per contribution using the linked upstream pull request.',
     'The Pico W entry distinguishes the author’s closed initial PR from the later merged follow-up by another contributor.',
@@ -175,4 +222,4 @@ writeFileSync(join(destination, 'coverage-matrix.md'),
   inventory.map((entry) => `| ${entry.category} | ${entry.title.replaceAll('\u2014', '-').replaceAll('\u2013', '-').replaceAll('|', '/')} | [portfolio source](${entry.source}) | ${entry.links.map((link, index) => `[${index + 1}](${link})`).join(', ') || 'Portfolio record'} |`).join('\n') + '\n\n' +
   'The generated LaTeX catalogue uses the section names above. Open and unmerged proposals are labeled explicitly; they are not described as accepted contributions.\n');
 console.log(`Inventoried ${inventory.length} professional records at revision ${revision}.`);
-console.log(`Projects ${projectRecords.length}; coursework ${courseRecords.length}; circuits ${circuitRecords.length}; open-source records ${contributionRecords.length}; articles ${articleRecords.length}; reports ${reportRecords.length}; credentials ${credentialRecords.length}.`);
+console.log(`Projects ${projectRecords.length}; academic project case studies ${boothProjectRecords.length}; coursework ${courseRecords.length}; circuits ${circuitRecords.length}; open-source records ${contributionRecords.length}; articles ${articleRecords.length}; reports ${reportRecords.length}; credentials ${credentialRecords.length}.`);

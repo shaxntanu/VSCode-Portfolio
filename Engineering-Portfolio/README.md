@@ -1,6 +1,6 @@
 # Engineering Portfolio
 
-The LaTeX edition presents professional engineering work in plain language, with links to the underlying repositories, reports, certificates, articles, and upstream pull requests. It distinguishes merged contributions from open proposals and from an initial proposal that was not merged. It excludes personal writing, reading lists, private contact details, and private project material.
+The LaTeX edition presents professional engineering work in plain language, with links to the underlying repositories, reports, certificates, articles, and upstream pull requests. It includes deep analysis for every distinct public project listed in the portfolio, academic repositories, and the selected circuit labs. Repeated mini-build cards point back to their full project write-ups rather than duplicating them. It distinguishes merged contributions from open proposals and from an initial proposal that was not merged. Personal writing, reading lists, contact details, and private project material are excluded.
 
 ## Build locally
 
@@ -18,13 +18,13 @@ From the repository root, run:
 
 GitHub Actions installs the Ubuntu Microsoft core-font package, accepts its EULA for installation, verifies Times New Roman, and checks that the font is embedded in both PDFs. Font files are not committed. See [Microsoft's font FAQ](https://learn.microsoft.com/en-us/typography/fonts/font-faq) and [Ubuntu's installer package](https://packages.ubuntu.com/noble/ttf-mscorefonts-installer).
 
-The contribution status chart and eight contribution-specific diagrams are generated with Matplotlib. The diagrams are embedded beside the corresponding explanations and source excerpts in the Open-Source Contributions chapter. The workflow installs the free Ubuntu python3-matplotlib package before generating them.
+The contribution status chart and eight contribution-specific diagrams are generated with Matplotlib. The diagrams are embedded beside the corresponding explanations and source excerpts in the Open-Source Contributions chapter. The Booth multiplier case study uses the original datapath and controller diagrams and four photographs of the physical Boolean Spartan-7 demonstration, copied from the public UEC612 repository. The workflow installs the free Ubuntu python3-matplotlib package before generating the contribution figures.
 
 For a local build, install Matplotlib for Python 3 with py -3 -m pip install matplotlib.
 
 The workflow publishes the landing page and both PDFs to GitHub Pages, and uploads the PDFs as a workflow artifact. Stable PDF filenames preserve existing shared links. The evidence inventory and source files are not included in the Pages artifact.
 
-The technical evidence chapter uses publicly available project source, including KiCad layout and 3D board renders. Those renders are labeled as design views and are not presented as photographs of assembled hardware.
+The technical evidence chapter uses publicly available project source. QUARK and Jolt Locator board illustrations are KiCad layout or 3D design renders, not photographs of fabricated boards. The Booth multiplier photographs are actual laboratory images of the FPGA board and are labeled separately.
 
 ## Editions
 

@@ -1,6 +1,147 @@
 \chapter{Technical Evidence and Implementation Samples}
 
-This chapter adds selected design files, project figures, and short code excerpts to the project descriptions. The GitHub repositories linked here were checked for public visibility on 29 November 2026. Private repository and project details are excluded.
+This chapter adds selected design files, project figures, and short code excerpts to the project descriptions. The linked GitHub repositories were checked for public visibility on 4 December 2026. Private repository and project details are excluded. Project-reported test results are identified as such, and simulation evidence is kept separate from physical hardware observations.
+
+\section{UEC612: 4x4 signed Radix-2 Booth multiplier}
+\label{sec:booth-multiplier}
+
+This sequential Verilog project multiplies two signed four-bit operands. Each input ranges from $-8$ to $+7$, and the signed eight-bit result covers $-56$ through $+64$. The implementation uses radix-2 Booth recoding: at each iteration it examines the current least-significant multiplier bit and the previous bit, conditionally adds or subtracts the multiplicand, then shifts the combined registers arithmetically. Four iterations process the complete four-bit multiplier.
+
+\textbf{Datapath and register widths}\par
+The accumulator $A$ and sign-extended multiplicand $M$ are five bits wide. The multiplier $Q$ is four bits, and $Q_{-1}$ stores the prior multiplier bit. They are concatenated as the signed ten-bit value $\{A,Q,Q_{-1}\}$. After the fourth shift, the product is assembled from $A[3:0]$ and $Q$. The extra accumulator sign bit supports intermediate addition and subtraction, including the $-8$ input endpoint.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=3.9in,keepaspectratio]{assets/booth/booth-datapath.png}
+\caption{Datapath from the public UEC612 project report. Solid paths carry register values; dashed paths represent controller or decode signals.}
+\end{figure}
+
+\textbf{Radix-2 recoding rule}\par
+The bit-pair order is $\{Q_0,Q_{-1}\}$. Pairs 00 and 11 hold $A$, 01 adds $M$, and 10 subtracts $M$. One add/subtract datapath handles all four multiplier bits.
+
+\begin{center}
+\small
+\begin{tabular}{cl}
+\toprule
+Bit pair $\{Q_0,Q_{-1}\}$ & Accumulator operation \\
+\midrule
+00 or 11 & Hold $A$ \\
+01 & $A \leftarrow A + M$ \\
+10 & $A \leftarrow A - M$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Controller and handshake}\par
+The finite-state machine moves through IDLE, EXECUTE, SHIFT, and DONE. A start request is accepted only in IDLE, where operands are loaded and the accumulator and step counter are cleared. EXECUTE applies the recoded operation; SHIFT performs the arithmetic right shift and increments the count. After the fourth shift, the product is captured. The done signal pulses for one clock cycle, and busy is cleared as the controller returns to IDLE.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth,height=2.6in,keepaspectratio]{assets/booth/booth-controller-fsm.png}
+\caption{Four-state controller and four-iteration loop from the project report.}
+\end{figure}
+
+\textbf{Worked trace: $3 \times (-2)$}\par
+The 4-bit multiplier for $-2$ is 1110. Starting with $A=00000$, $Q=1110$, and $Q_{-1}=0$, the four recode and shift steps produce the final eight-bit two's-complement product 11111010, or $-6$.
+
+\begin{center}
+\small
+\begin{tabular}{cclll}
+\toprule
+Step & Pair & Operation & $A$ before shift & $A,Q,Q_{-1}$ after shift \\
+\midrule
+1 & 00 & Hold & 00000 & 00000, 0111, 0 \\
+2 & 10 & $A \leftarrow A-M$ & 11101 & 11110, 1011, 1 \\
+3 & 11 & Hold & 11110 & 11111, 0101, 1 \\
+4 & 11 & Hold & 11111 & 11111, 1010, 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Core RTL excerpt}\par
+The implementation tests the pair in the stated order and uses a signed arithmetic shift so the accumulator sign is retained.
+
+\needspace{13\baselineskip}
+\begin{lstlisting}[language=Verilog,caption={Booth pair decode and signed register shift from BoothMultiplier.v}]
+case ({Q[0], Q_minus_1})
+    2'b01: A <= A + M;
+    2'b10: A <= A - M;
+    default: A <= A;
+endcase
+
+assign booth_register = {A, Q, Q_minus_1};
+assign shifted_register = booth_register >>> 1;
+\end{lstlisting}
+
+\textbf{Verification evidence}\par
+The repository's self-checking XSim testbench applies 14 directed arithmetic checks and sweeps all 256 signed input pairs. It compares the Booth result with both a signed testbench expression and a separate combinational array multiplier, and also checks reset, the busy/done handshake, and the four-shift count. The report records 270 passing arithmetic assertions, zero failures, and a passing reset check. The 14 directed assertions are additional checks around the exhaustive sweep, not 14 new unique operand pairs. These are results reported by the project; they were not rerun independently for this portfolio edition.
+
+\textbf{Boolean Spartan-7 demonstration}\par
+The project report documents a laboratory demonstration using a Real Digital Boolean board with a Xilinx Spartan-7 XC7S50. Switches SW3..SW0 supply the multiplicand and SW7..SW4 supply the multiplier. LEDs LD7..LD0 show the product, LD8 shows busy, LD9 shows the one-cycle done pulse, and LD12..LD10 show the completed shift count. BTN0 is reset and BTN1 is start. The four photographs below are selected from 15 photographed cases; the table reproduces all 15 recorded operand and LED results.
+
+\clearpage
+\begin{figure}[!t]
+\centering
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=2.3in,keepaspectratio]{assets/booth/fpga-case-03.jpg}
+
+\small H03: $(-3)\times(-2)=6$, product LEDs 00000110.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=2.3in,keepaspectratio]{assets/booth/fpga-case-09.jpg}
+
+\small H09: $7\times7=49$, product LEDs 00110001.
+\end{minipage}
+
+\medskip
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=2.3in,keepaspectratio]{assets/booth/fpga-case-10.jpg}
+
+\small H10: $(-8)\times7=-56$, product LEDs 11001000.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=2.3in,keepaspectratio]{assets/booth/fpga-case-11.jpg}
+
+\small H11: $(-8)\times(-8)=64$, product LEDs 01000000.
+\end{minipage}
+\caption{Photographs of the Boolean Spartan-7 board during four documented test cases. They are actual project photographs, not rendered board artwork.}
+\end{figure}
+
+\begin{center}
+\small
+\begin{tabular}{crrrrc}
+\toprule
+Case & $A$ & $B$ & Product & LD7..LD0 & Shifts \\
+\midrule
+H01 & 0 & 7 & 0 & 00000000 & 4 \\
+H02 & 1 & 1 & 1 & 00000001 & 4 \\
+H03 & -3 & -2 & 6 & 00000110 & 4 \\
+H04 & 2 & 3 & 6 & 00000110 & 4 \\
+H05 & 3 & 3 & 9 & 00001001 & 4 \\
+H06 & 3 & -2 & -6 & 11111010 & 4 \\
+H07 & -3 & 2 & -6 & 11111010 & 4 \\
+H08 & 3 & 2 & 6 & 00000110 & 4 \\
+H09 & 7 & 7 & 49 & 00110001 & 4 \\
+H10 & -8 & 7 & -56 & 11001000 & 4 \\
+H11 & -8 & -8 & 64 & 01000000 & 4 \\
+H12 & -1 & -1 & 1 & 00000001 & 4 \\
+H13 & 4 & -4 & -16 & 11110000 & 4 \\
+H14 & -8 & -1 & 8 & 00001000 & 4 \\
+H15 & 1 & -1 & -1 & 11111111 & 4 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\needspace{8\baselineskip}
+\textbf{Engineering limits}\par
+The 256-pair sweep establishes exhaustive behavior for the four-bit input domain in the reported simulation, while only the 15 listed cases are evidenced on the physical board. The archived Vivado utilization report targets an XCVC1502 device, not the Boolean board's XC7S50; those resource counts cannot be presented as Spartan-7 results. No Spartan-7 timing-closure report is supplied. The report also notes that a mechanical start button needs synchronization and debouncing, and that the one-cycle done pulse needs a latch or pulse stretcher if it must remain visible to a person.
+
+\PortfolioLink{Public UEC612 source, diagrams, RTL, testbench, report, and board photographs}{https://github.com/shaxntanu/UEC612-Digital-System-Design/tree/main/Project-4x4_Booth_Multiplier}
+\PortfolioLink{Project report source}{https://github.com/shaxntanu/UEC612-Digital-System-Design/blob/main/Project-4x4_Booth_Multiplier/Project_Report.tex}
 
 \section{Hardware layouts and system diagrams}
 
@@ -40,7 +181,7 @@ The QUARK and Jolt Locator images are KiCad layout or 3D renders from their publ
 
 \section{Matplotlib charts}
 
-The following status chart counts portfolio contribution records, not pull requests accepted by maintainers. Five records have merged contributions, one recorded pull request is open and unmerged, and one initial Pico W proposal was closed without a merge. The later Pico W follow-up was merged by another contributor and is not counted as my merged contribution.
+The following status chart counts portfolio contribution records, not pull requests accepted by maintainers. Five records have merged contributions, one pull request is open and unmerged, and two initial proposals were closed without a merge. For the Pico W and SD-card items, later follow-up pull requests were merged by other contributors; those outcomes are not counted as my merged contributions.
 
 \begin{figure}[htbp]
 \centering

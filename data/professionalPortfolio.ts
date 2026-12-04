@@ -283,6 +283,289 @@ export const projectExplanations: Record<string, { purpose: string; work: string
     purpose: 'Operate physical wall switches from a Bluetooth-connected controller.',
     work: 'Sent commands over an HC-06 Bluetooth link to an ESP8266, which moved two servos to toggle switches and return to a resting position.',
   },
+  'vs-code-portfolio': {
+    purpose: 'Present engineering work through an interactive portfolio that feels familiar to users of Visual Studio Code.',
+    work: 'Built a Next.js and React site with an editor-style shell, navigable project sections, theme and language controls, responsive layouts, and data-backed pages for projects, coursework, publications, skills, and GitHub activity.',
+    boundary: 'The editor appearance is a portfolio interface, not an embedded copy of VS Code. Live service panels depend on the availability and limits of their upstream APIs.',
+  },
+  'shape-detection-system': {
+    purpose: 'Explore how classical image-processing steps can reveal shapes and visual features in different images.',
+    work: 'Organized six Python exercises around OpenCV, NumPy, Matplotlib, and Pillow. The tasks use thresholding, color segmentation, contours, geometric classification, and circle detection across shape, cookie, cone, tree, and smartwatch examples.',
+    boundary: 'The repository is an educational collection of separate image-analysis exercises. It does not report a benchmark dataset, detection accuracy, or robustness across arbitrary camera conditions.',
+  },
+  'android-studio-apps': {
+    purpose: 'Build two small Android applications as a first-year college event project.',
+    work: 'The repository groups an EncoderDecoderApp and a Twitter-style social application, providing practice with Android screens, user input, and application-level data handling.',
+    boundary: 'The available portfolio record describes a student project collection. It does not document a deployed service, production backend, or current compatibility test matrix.',
+  },
+  'arduino-nano-mini-projects': {
+    purpose: 'Practice two basic Arduino Nano output paths before combining components in larger builds.',
+    work: 'The repository contains an SSD1306 OLED text example using I2C and an RGB LED color-cycling sketch using PWM. Each is a small standalone exercise with a direct input-to-output path.',
+    boundary: 'These are starter examples. The repository does not claim a larger integrated product or quantified hardware test results.',
+  },
+  'computer-always-awake': {
+    purpose: 'Keep a Windows computer from entering an idle state during a user-requested task.',
+    work: 'Created a small PowerShell utility that moves the mouse pointer 50 pixels to the right and back, then waits ten seconds before repeating. It runs visibly in a terminal and stops when the script is interrupted or its window is closed.',
+    boundary: 'This is a local utility, not a Windows power-management service or a guarantee that every policy will be overridden. Pointer movement can interrupt work if the script is left running unattended.',
+  },
+  'pixelated-mask-touchdesigner': {
+    purpose: 'Explore real-time visual interaction by attaching a pixelated visual effect to hand movement.',
+    work: 'Built a TouchDesigner and MediaPipe experiment that tracks hand landmarks from a webcam and positions a pixelated mask between the thumb and index finger, using reusable tracking components.',
+    boundary: 'This is an experimental creative-computing project. The portfolio does not claim measured tracking accuracy, latency, or performance across different cameras and lighting.',
+  },
+  'operating-systems-ai-video': {
+    purpose: 'Explain introductory operating-system concepts through a short visual narrative.',
+    work: 'The public portfolio record describes an AI-generated educational video about fundamental operating-system ideas.',
+    boundary: 'No source repository, production notes, or linked video artifact is recorded with this portfolio entry, so this document does not infer its tools, script, or evaluation.',
+  },
+  'radix2-booth-multiplier': {
+    purpose: 'Implement signed 4-bit multiplication in sequential Verilog and demonstrate the resulting RTL on a Boolean Spartan-7 FPGA board.',
+    work: 'Designed a radix-2 Booth datapath that examines the pair {Q0, Q-1}, conditionally adds or subtracts a sign-extended multiplicand, then arithmetic-shifts a combined accumulator and multiplier register for four iterations. A four-state controller exposes start, busy, done, and shift-count signals.',
+    evidence: 'The public UEC612 repository includes the synthesizable Booth module, an independent combinational array multiplier, a self-checking testbench, the project report, FPGA constraints, algorithm diagrams, and 15 photographed board cases. The report records 270 passing arithmetic checks and a reset check.',
+    boundary: 'The 270 checks are the 14 directed assertions plus the 256-pair exhaustive sweep, not 270 unique operands. Only 15 board cases are photographed. The archived synthesis reports target XCVC1502, not the Boolean board XC7S50, and do not establish Spartan-7 timing closure.',
+  },
+};
+
+// Engineering analysis for every distinct project shown in the portfolio.
+// The three MINI_BUILDS aliases for projects described above are intentionally
+// omitted by the inventory generator so the PDF does not repeat case studies.
+export const projectEngineeringAnalysis: Record<string, {
+  architecture: string;
+  designReasoning: string;
+  evidence: string;
+  limits: string;
+}> = {
+  'blind-stick': {
+    architecture: 'The documented proof of concept places an Arduino between the distance sensor and the alert output. The circuit source also samples a TMP36 temperature input, so the sample behavior combines obstacle distance and a temperature threshold rather than representing only one sensor path.',
+    designReasoning: 'A timed trigger and echo measurement turns travel time into an approximate distance. Separating sensing from the threshold check makes the decision rule visible and easy to change in a teaching circuit.',
+    evidence: 'The linked technical report and Tinkercad simulation are the evidence available for this entry. The circuit code uses a configured distance threshold and buzzer output.',
+    limits: 'This is simulated proof of concept, not a built or safety-certified mobility aid. The portfolio record mentions voice alerts, but the linked circuit code demonstrates a buzzer rather than speech synthesis.',
+  },
+  'marcus-omega': {
+    architecture: 'The application sends a bounded conversation context to Gemini and presents replies through a browser interface organized around 23 philosophical modes. The repository describes session-scoped conversations and user-controlled export.',
+    designReasoning: 'A 10-turn context limit gives each conversation a finite working history. Session-only chat state avoids presenting the project as a durable personal-data store, while export makes persistence an explicit user action.',
+    evidence: 'The public repository and linked project site describe the modes, context limit, and session/export behavior.',
+    limits: 'Model output can be inaccurate or overly persuasive and should be checked independently. This is a conversational application, not a source of professional, medical, or legal advice.',
+  },
+  'vs-code-portfolio': {
+    architecture: 'The site uses a Next.js and React application shell to present data-driven pages inside an editor metaphor. Project, coursework, article, publication, workstation, and skills content is stored in typed data modules and rendered by reusable page components.',
+    designReasoning: 'Tabs, a file tree, command palette, terminal, and themes make the navigation model recognizable while the underlying content remains ordinary web pages. Keeping content outside presentation components makes project updates easier to review.',
+    evidence: 'The public source includes the Next.js application, its data modules, theme and localization state, and dedicated portfolio pages. This PDF itself is built from a reproducible evidence inventory generated from those records.',
+    limits: 'Live GitHub, Monkeytype, LeetCode, and other service panels depend on external services and rate limits. The editor styling does not claim feature parity with a code editor.',
+  },
+  'zephyr-station': {
+    architecture: 'The ESP32 coordinates environmental sensors, a local OLED, a real-time clock, SD-card storage, and threshold alerts. Sensor readings flow to both immediate local feedback and timestamped records that can later be examined in a dashboard.',
+    designReasoning: 'Local display and storage keep the core measurement loop useful without requiring a remote service. An RTC supplies timestamps so a sequence can be interpreted over time rather than as disconnected values.',
+    evidence: 'The project repository reports a 16-day run sampled every 10 seconds, equivalent to 34,560 samples per sensor. The linked dashboard and technical report provide its implementation and observation record.',
+    limits: 'The duration and sample count are project-reported, not an independent sensor calibration or reliability certification. Gas-sensor output is an indicator and should not be treated as a certified air-quality measurement.',
+  },
+  'vigil-fuse': {
+    architecture: 'FUSE is a local Python command-line scanner. It gathers bounded evidence from selected source, configuration, build, firmware, dependency, and hardware-policy files, then emits human-readable findings or machine-readable JSON and SARIF.',
+    designReasoning: 'Attaching file evidence and inspection coverage to a finding helps a reviewer see why a rule fired and what the scanner did not inspect. Optional analyzers keep specialized checks separable from the core scan.',
+    evidence: 'The public repository documents the CLI, output formats, analyzer boundaries, CI workflow, package, and release artifacts.',
+    limits: 'A static signal is a review lead, not proof of exploitability, reachability, or a security defect. Unsupported file types and disabled optional analyzers reduce coverage; a clean scan does not prove a repository is secure.',
+  },
+  'vigil-spectra-32': {
+    architecture: 'SPECTRA-32 separates an interactive scenario console from a Python virtual node and an ESP-IDF reference port. Its experiment workflow records the scenario, modeled events, and outcomes so vulnerable and hardened configurations can be compared.',
+    designReasoning: 'The staged simulator provides a repeatable place to study behavior before depending on physical boards. Deterministic scenarios and explicit experiment notes make the comparison easier to reproduce and review.',
+    evidence: 'The public repository documents the console, deterministic failure and recovery scenarios, virtual node, experiment protocol, safety rules, and planned hardware boundary.',
+    limits: 'The recorded scenarios are software models. The ESP-IDF reference port is not evidence of completed hardware validation, and experiments are restricted to owned or explicitly authorized systems.',
+  },
+  'vigil-aether': {
+    architecture: 'The browser model represents two nRF24 channel selectors over the RF_CH range 0 to 125 and maps a channel to a modeled center frequency. The repository separately contains a proposed ESP32 carrier-board design for two radio breakouts.',
+    designReasoning: 'Sequential, fixed-offset, and seeded-random selection modes make channel choices reproducible and allow modeled visits and elapsed simulation time to be compared without requiring radio transmissions.',
+    evidence: 'The repository records web checks and KiCad ERC/DRC results for the board files. The simulator is implemented; the carrier is not built or fit-checked, and the RF experiments remain proposals.',
+    limits: 'The browser simulator emits no RF and is not a measured propagation model. Legacy firmware includes transmission routines, but the available evidence does not validate them against the carrier or on hardware.',
+  },
+  'jolt-locator': {
+    architecture: 'An ESP32 receives coordinates from a NEO-6M GPS module over UART and heading from a QMC5883L compass over I2C, then presents the location and direction toward a configured destination on an OLED. The project also includes a KiCad PCB design.',
+    designReasoning: 'Separating geographic position from orientation makes the navigation display depend on both where the device is and which way it faces. The design avoids requiring a live map for its basic directional view.',
+    evidence: 'The public project repository, technical report, schematic, and PCB files document the sensor links and prototype design.',
+    limits: 'No route planning, calibrated heading accuracy, GPS accuracy test, or manufactured-PCB validation is claimed. A compass requires calibration and can be disturbed by nearby magnetic material.',
+  },
+  'the-ruin-machine': {
+    architecture: 'The ESP32 runs an interactive betting simulation and presents bankroll and outcome information through an OLED, buttons, and buzzer. It compares a fixed stake with a Martingale progression after losses.',
+    designReasoning: 'Showing the state after each trial makes the growth of a recovery stake visible. The comparison separates a change in stake sizing from any change in the underlying probability of winning.',
+    evidence: 'The public repository and technical report describe the simulator and its interaction model.',
+    limits: 'A finite run is an educational illustration, not a statistical proof for every strategy or a prediction of future gambling outcomes. It is not a financial product.',
+  },
+  'electromagnet-controller': {
+    architecture: 'An Arduino Uno issues coordinated step pulses through a CNC Shield V3 to two stepper motors that rotate the winding mechanism. Pulse timing controls the winding rate.',
+    designReasoning: 'Driving both motors from one timing loop keeps their motion coordinated. Exposing the interval as the speed control makes the relationship between firmware timing and mechanical motion direct.',
+    evidence: 'The public repository contains firmware and the project description identifies the Uno, CNC Shield V3, and paired motor arrangement.',
+    limits: 'The source record does not provide measured winding tension, turn-count accuracy, coil temperature, or motor-current validation. Those quantities must be measured on the actual mechanism before relying on a winding result.',
+  },
+  'inductance-meter': {
+    architecture: 'The ESP8266 samples the voltage response of an RL circuit after a step, estimates its time constant and total resistance, calculates inductance, and shows the result on an SSD1306 OLED.',
+    designReasoning: 'The method uses the transient response rather than a calibrated commercial LCR front end. The calculation depends on identifying the time constant from sampled data and using the resistance in the same circuit model.',
+    evidence: 'The public repository describes the RL time-constant method and contains the ESP8266 and OLED implementation.',
+    limits: 'Accuracy depends on sample timing, ADC behavior, resistor value, wiring, and the selected transient window. The available project record does not claim traceable calibration against a reference inductance meter.',
+  },
+  'servo-light-switch': {
+    architecture: 'An HC-06 Bluetooth serial link carries a command to an ESP8266. The controller maps the command to one of two servo outputs, moves an arm to toggle a wall switch, then returns the arm to its resting position.',
+    designReasoning: 'Separating command reception from the servo action keeps the interface simple and allows each switch actuator to be addressed independently.',
+    evidence: 'The public repository documents the ESP8266, HC-06, two servos, and switch-control behavior.',
+    limits: 'The project does not establish electrical isolation, safe mains wiring, switch compatibility, or a certified home-automation installation. The physical actuator should be evaluated without exposing the controller or user to mains voltage.',
+  },
+  'rfid-attendance-system': {
+    architecture: 'The Arduino Nano reads MFRC522 cards and DS3231 time; the ESP32 owns attendance rules, duplicate checks, OLED and status feedback, and CSV persistence on an SD card. Buttons support local registration, with a documented attendance reset interval.',
+    designReasoning: 'Splitting reader and timekeeping from user-facing storage makes each controller responsibility visible. Local files keep the attendance record available without a cloud dependency.',
+    evidence: 'The public repository lists the two controllers, peripherals, duplicate prevention, user registration, status outputs, and CSV storage.',
+    limits: 'The record does not show a security assessment of card cloning, a privacy review for attendance data, power-loss recovery testing, or validation of clock drift. CSV persistence is not equivalent to a tamper-resistant attendance system.',
+  },
+  'shape-detection-system': {
+    architecture: 'The repository is a collection of six image-analysis exercises, each pairing an input image with explicit preprocessing and a task-specific OpenCV operation. Contours support geometric classification; color masks, thresholds, and circle detection address other image examples.',
+    designReasoning: 'Using separate exercises keeps the processing pipeline interpretable: a reader can inspect how a threshold or color range changes the candidate pixels before examining the detected shape.',
+    evidence: 'The public repository contains six organized examples using Python, OpenCV, NumPy, Matplotlib, and Pillow, including geometric objects, cookies, cones, trees, and smartwatch displays.',
+    limits: 'These examples do not report benchmark accuracy or generalization across varied lighting, backgrounds, cameras, or object poses. Threshold choices may need retuning for a new image.',
+  },
+  'android-studio-apps': {
+    architecture: 'The year-one repository groups two separate Android applications: an encoder/decoder utility and a Twitter-style social interface. This gives the work two different interaction patterns, a focused tool flow and a multi-screen social-app flow.',
+    designReasoning: 'Building both apps in an Android Studio collection provides practice with screens, user input, navigation, and application data without presenting them as one production backend.',
+    evidence: 'The public repository is the source for the two app names and their student-project scope.',
+    limits: 'The portfolio record does not establish a deployed service, user study, production authentication, or a current Android-device compatibility matrix.',
+  },
+  'energy-consumption-analysis': {
+    architecture: 'The Python pipeline derives 51 scale-normalized behavioral features from daily load curves, applies PCA, and groups projected profiles with K-means. Validation and explanation views help inspect cluster structure; a separate web interface exposes the analysis.',
+    designReasoning: 'Normalizing scale is intended to make timing and shape comparable apart from total energy magnitude. PCA compresses correlated features, while the cluster validation and explanation views make the result inspectable rather than treating a label as ground truth.',
+    evidence: 'The public repository contains reproducible synthetic profiles with known archetypes, feature extraction, PCA and clustering code, plus separate scripts for measured datasets without behavioral ground-truth labels.',
+    limits: 'The primary study is exploratory and synthetic. Results on measured subsets lack behavioral labels, and the work is not a validated utility forecasting or customer-classification service.',
+  },
+  'roleforge': {
+    architecture: 'RoleForge follows a compiler-like flow: inspect repository files, extract source-linked candidate evidence, parse job requirements, match evidence to requirements, then draft application material for human review.',
+    designReasoning: 'Treating source evidence as the input to an application draft makes each claim traceable. The tool separates evidence collection from job matching so unsupported requirements can remain gaps instead of being filled by invention.',
+    evidence: 'The public repository documents a TypeScript CLI and portable skill, with repository analysis, evidence mapping, resume/CV generation, and opportunity discovery workflows.',
+    limits: 'Repository inspection can miss work or misinterpret context. A human must verify every generated claim and decide whether to submit an application; the tool must not invent evidence.',
+  },
+  'unicode-clean': {
+    architecture: 'A dependency-free Python sanitizer applies conservative Unicode and whitespace rules, while the repository packages the same workflow as a cross-agent skill and an optional browser interface.',
+    designReasoning: 'Preserving code and URL spans reduces the chance that cleanup changes executable examples or links. Showing the proposed edits and flagging meaning-sensitive transformations keeps the user in control.',
+    evidence: 'The public repository contains the Agent Skills instructions, Python helper, and browser app. It supports installation across Codex and Claude Code using the portable skill format.',
+    limits: 'Unicode cleanup is context-sensitive. A string that looks invisible can be meaningful in a language, identifier, or domain, so review is required for flagged or unrecognized text.',
+  },
+  'vanta-morph': {
+    architecture: 'The browser editor estimates image depth with the bundled FastDepth model and falls back to luminance if the model is unavailable. WebGL renders a pointer-reactive particle field, and the output can be exported as a custom element or standalone HTML.',
+    designReasoning: 'Local image processing avoids sending the selected image to a remote rendering service. A luminance fallback preserves a usable output path when depth inference cannot load, while motion controls expose the visual transformation to the user.',
+    evidence: 'The public repository and site describe the upload, depth and motion controls, WebGL rendering, and two export formats.',
+    limits: 'The depth map is an estimate and can misread ambiguous scenes. Output quality and frame rate vary with image content, browser, graphics hardware, and model availability; no universal performance claim is made.',
+  },
+  'computer-always-awake': {
+    architecture: 'The repository is a short PowerShell utility with a foreground run loop and Ctrl+C exit path. It periodically generates input activity so a local Windows session is less likely to be considered idle.',
+    designReasoning: 'A small script avoids a background service or permanent system setting. Keeping it attached to a terminal makes its running state visible and gives the user a direct stop action.',
+    evidence: 'The public README describes simulated keypresses, while the reviewed jiggler.ps1 source moves the cursor 50 pixels to the right and back every ten seconds. The source file is the implementation evidence used here.',
+    limits: 'Windows policies, remote sessions, and application-specific idle detection can behave differently. This script does not replace power configuration or guarantee that every device remains awake.',
+  },
+  'arduino-nano-mini-projects': {
+    architecture: 'The repository separates an I2C SSD1306 text display example from an RGB LED example that changes color through PWM outputs.',
+    designReasoning: 'The display sketch exercises a serial peripheral bus, while the LED sketch turns timer-driven pulse width into a visible brightness/color change. Keeping them independent makes each peripheral easier to debug.',
+    evidence: 'The public repository contains the two Arduino Nano starter sketches and their component-oriented setup.',
+    limits: 'The examples do not document an integrated enclosure, calibrated color output, or extended hardware reliability testing.',
+  },
+  'quark-esp32-c3-monitor': {
+    architecture: 'A Windows companion reads selected local telemetry and Codex App Server usage, then sends a compact update over USB serial to an ESP32-C3 and its 128 by 64 OLED. A physical switch selects system or Codex pages; a button advances or refreshes a page.',
+    designReasoning: 'A wired local serial link keeps the display path on the computer rather than introducing a cloud relay. The device and companion divide host-specific collection from embedded rendering.',
+    evidence: 'The public repository includes the firmware, Windows companion, CI workflow, system diagram, and KiCad carrier-board files.',
+    limits: 'The readings depend on locally available operating-system and App Server data. They are a convenience display, not an official billing or quota API, and the source does not claim billing headroom access.',
+  },
+  'pixelated-mask-touchdesigner': {
+    architecture: 'A webcam image feeds MediaPipe hand-landmark tracking inside a TouchDesigner network. The thumb and index-finger landmarks provide the position used to place a pixelated visual mask in the live scene.',
+    designReasoning: 'Landmark-driven placement makes the visual effect respond to a hand gesture instead of a fixed screen coordinate. Reusable tracking components make the experiment easier to reconnect to other TouchDesigner scenes.',
+    evidence: 'The public TouchDesigner repository lists the Pixelated Mask experiment and identifies MediaPipe hand tracking and reusable components.',
+    limits: 'The project is an experimental visual effect, not a biometric identification system. Tracking quality and latency depend on camera view, lighting, hand pose, and the runtime environment.',
+  },
+  'operating-systems-ai-video': {
+    architecture: 'The portfolio records a short AI-generated explanatory video, but it does not link the video artifact, source prompt, editing project, or an evaluation procedure.',
+    designReasoning: 'The stated goal is to translate operating-system fundamentals into a visual story. Without the artifact and production record, this document cannot analyze the individual concepts or explain how generated scenes were checked.',
+    evidence: 'The only evidence available in the project record is its public title and one-sentence description.',
+    limits: 'No technical implementation, source repository, audience study, or factual review is documented. This entry is included for portfolio completeness and is labeled accordingly.',
+  },
+  'radix2-booth-multiplier': {
+    architecture: 'The design stores a five-bit signed accumulator A, a sign-extended five-bit multiplicand M, a four-bit multiplier Q, and one prior multiplier bit Q-1. A ten-bit concatenation {A,Q,Q-1} is arithmetically shifted after each Booth decision; after the fourth shift, {A[3:0],Q} is captured as the signed eight-bit product.',
+    designReasoning: 'Radix-2 recoding converts each adjacent multiplier-bit pair into no operation, addition, or subtraction, reusing one add/subtract datapath rather than building a combinational array of partial products. The five-bit accumulator preserves the signed -8 endpoint during intermediate arithmetic.',
+    evidence: 'The repository includes synthesizable RTL, an independent magnitude-based array reference, a testbench comparing both implementations and a signed expression, and the project report. The report records 14 directed checks plus all 256 signed operand pairs, reset and handshake checks, and 15 photographed Boolean-board cases.',
+    limits: 'The exhaustive result is project-reported XSim evidence, not independently rerun here. The 15 board photos cover selected cases, not the complete input space. The archived utilization report is for XCVC1502 rather than the Boolean Spartan-7 target; no Spartan-7 timing report is supplied. A mechanical start button needs synchronization/debounce, and the one-cycle done pulse needs latching or stretching for a human-visible indicator.',
+  },
+};
+
+export const courseworkEngineeringAnalysis: Record<string, {
+  method: string;
+  evidence: string;
+  limits: string;
+}> = {
+  'malus-maglev-simulation': {
+    method: 'The repository pairs two interactive models: Malus\'s law relates transmitted intensity to the square of the cosine of the angle between polarizers, while the magnetic-levitation demonstration animates the balance between magnetic force and a modeled mass. User-adjustable parameters make the relationship visible.',
+    evidence: 'The public repository contains the Python simulations and their controls. These are computational demonstrations rather than physical optics or magnetic-bearing measurements.',
+    limits: 'The levitation model is an educational abstraction and does not model every nonlinear, thermal, geometric, or feedback-control effect in a real apparatus.',
+  },
+  'c-mini-projects': {
+    method: 'The repository collects standalone C console exercises around input/output, conditionals, loops, arithmetic, and simple state. Examples include calculators, number guessing, password-attempt logic, prime and parity checks, BMI and age tools, quadratic roots, and ASCII conversion.',
+    evidence: 'The public source repository lists the individual beginner programs, making the collection useful for tracing how small control-flow ideas map to executable code.',
+    limits: 'These exercises are introductory programs rather than a single maintained application. The portfolio does not claim production input validation or a formal automated test suite for the entire collection.',
+  },
+  'optimization-techniques': {
+    method: 'The MATLAB lab explores linear-programming feasible regions, candidate basic feasible solutions, constraint plots, corner points, and objective-value comparison.',
+    evidence: 'The public course repository contains the MATLAB lab scripts. The analysis in this document describes the repository scope and does not assert a solver benchmark.',
+    limits: 'A plotted feasible region and corner-point search illustrate small teaching examples; they are not evidence of large-scale optimization performance or numerical robustness.',
+  },
+  'ai-for-engineers': {
+    method: 'The course repository progresses from Python fundamentals and tabular preprocessing to a house-price regression exercise and McCulloch-Pitts threshold models for logic gates.',
+    evidence: 'The public lab repository separates exercises by topic, allowing the progression from data handling to basic supervised learning and hand-constructed neuron behavior to be inspected.',
+    limits: 'Course exercises demonstrate concepts and do not establish predictive accuracy beyond their examples or a production machine-learning workflow.',
+  },
+  'digital-system-design': {
+    method: 'The UEC612 labs move from combinational Boolean logic and behavioral/structural multiplexers to a ripple-carry adder and ALU, then to clocked SIPO shift registers and FPGA-oriented constraints. The course repository also contains a separate 4 by 4 signed radix-2 Booth multiplier, analyzed in the next section.',
+    evidence: 'The public repository contains six experiment folders, Verilog source and testbenches, simulation artifacts, and FPGA files. The multiplier case study below distinguishes reported simulation results from photographed board demonstrations.',
+    limits: 'Simulation verifies modeled RTL behavior under its testbench; it does not by itself prove timing closure or reliable behavior on physical hardware. The archived synthesis target and the later Boolean board target are different devices.',
+  },
+  'mangonel-edp': {
+    method: 'The public repository currently serves as an Engineering Design Project resource collection and includes the Lab 0 Mangonel spreadsheet workbook. The workbook is the available artifact for examining the project parameters and calculations.',
+    evidence: 'The repository description identifies the resource repository and the workbook; no additional tested launcher, manufactured mechanism, or detailed performance report is claimed here.',
+    limits: 'The linked evidence is limited to a spreadsheet resource. This portfolio does not infer launch range, structural safety, material properties, or a completed physical design from the repository name.',
+  },
+  'os-shell-commands-ucm002': {
+    method: 'The lab repository is arranged by operating-system topics, from navigation, paths, file operations, and redirection to process system calls and pthread-based concurrency. Runnable shell and C examples connect command syntax to operating-system behavior.',
+    evidence: 'The public repository contains lab-wise notes and examples, including process and thread material.',
+    limits: 'These examples are course exercises. They do not claim a secure multi-user shell, production process supervisor, or exhaustive portability across Linux distributions.',
+  },
+  'data-structures-ucm004': {
+    method: 'The public course repository includes an array-backed C++ queue exercise and an assignment focused on arrays, giving practice with indexing, queue state, and basic data-structure operations.',
+    evidence: 'The repository contains the queue source and the array assignment document.',
+    limits: 'The available work is introductory and does not document a broad complexity benchmark, full standard-library conformance, or a complete collection of data structures.',
+  },
+};
+
+export const circuitEngineeringAnalysis: Record<string, {
+  interpretation: string;
+  verification: string;
+}> = {
+  'led-sequence-control': {
+    interpretation: 'The sketch drives five digital outputs in sequence and then clears them in sequence. A series resistor on each LED limits current, so the visual chase also illustrates the electrical role of output protection.',
+    verification: 'The Tinkercad simulation and schematic show the D2-D6 output pattern. The code uses fixed 500 ms delays, so timing is determined by the loop rather than a non-blocking scheduler.',
+  },
+  'logic-gates-simulator': {
+    interpretation: 'Two button inputs are read as Boolean values, and three code variants compute OR, NOR, and XNOR for one LED output. The same physical input path makes it possible to compare truth tables by changing the expression.',
+    verification: 'The circuit is a software-defined logic demonstration in Tinkercad, not a gate-level implementation with discrete logic ICs. The button wiring and input bias determine whether the input reads are stable.',
+  },
+  '74hc08-ic-verification': {
+    interpretation: 'The circuit tests one 74HC08 two-input AND gate by applying the four possible input pairs and observing its output. Only the 11 input pair should make the output high.',
+    verification: 'The simulation is structured around the complete two-input truth table. It demonstrates the IC and pin-level logic, but does not test propagation delay, noise margin, or electrical behavior over a voltage and temperature range.',
+  },
+  '74hc73-ic-verification': {
+    interpretation: 'A 74HC73 J-K flip-flop stores one bit and updates it on the documented clock edge. The J/K combinations hold, clear, set, or toggle the stored output; the LED makes that state visible.',
+    verification: 'The Arduino-generated clock and switch inputs allow the four J/K behaviors to be observed in simulation. This checks logical state transitions, not setup/hold margins or a measured hardware clock limit.',
+  },
+  'cd4511-7segment-decoder': {
+    interpretation: 'The Arduino supplies a four-bit BCD value to the CD4511, which decodes it into segment-drive outputs for a common-cathode seven-segment display. Per-segment resistors limit LED current.',
+    verification: 'The counter and single-digit modes illustrate the encoding path from a decimal value to BCD pins and then to visible segments. The circuit is a simulation and does not establish display brightness or IC timing under hardware load.',
+  },
+  'distance-measurement-ultrasonic': {
+    interpretation: 'A trigger pulse starts an HC-SR04 measurement, and the Arduino converts echo pulse duration into round-trip distance using the speed of sound divided by two.',
+    verification: 'The Tinkercad circuit displays the calculated distance in the serial monitor. The example uses pulseIn and a fixed delay, so timeout handling and environmental compensation are outside its demonstrated scope.',
+  },
+  'ir-sensor-operation': {
+    interpretation: 'The IR module converts reflected infrared light into a digital presence signal. The Arduino maps the sensor state to an LED and a serial message.',
+    verification: 'The Tinkercad simulation demonstrates the digital state path. Detection depends on surface reflectivity, distance, ambient light, and module threshold adjustment, none of which is calibrated here.',
+  },
 };
 
 export const workstationProfile = {

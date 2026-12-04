@@ -44,6 +44,8 @@ const education = byCategory('university');
 const flagshipProjects = byCategory('flagship-project');
 const softwareProjects = byCategory('software-project');
 const embeddedProjects = byCategory('embedded-project');
+const creativeProjects = byCategory('creative-computing');
+const academicProjects = byCategory('academic-project');
 const coursework = byCategory('coursework');
 const circuitLabs = byCategory('circuit-lab');
 const contributions = byCategory('open-source-contribution');
@@ -230,15 +232,15 @@ output += externalLink('https://eced.thapar.edu/programmes', 'Official degree pr
 const renderProject = (entry) => {
   const content = entry.content;
   const explanation = content.explanation;
+  const analysis = content.analysis;
+  if (!explanation || !analysis) throw new Error(`Missing complete project analysis for ${entry.id}`);
   let section = sectionStart(entry, content.title, content.dateRange);
-  if (explanation) {
-    section += `\\textbf{Goal:} ${escape(explanation.purpose)}\\par\n`;
-    section += `\\textbf{What I built:} ${escape(explanation.work)}\\par\n\n`;
-    if (explanation.evidence) section += `\\textbf{Evidence:} ${escape(explanation.evidence)}\\par\n`;
-    if (explanation.boundary) section += `\\textbf{Limit:} ${escape(explanation.boundary)}\\par\n`;
-  } else {
-    section += `\\textbf{What it does:} ${escape(content.description)}\\par\n\n`;
-  }
+  section += `\\textbf{Goal:} ${escape(explanation.purpose)}\\par\n`;
+  section += `\\textbf{What I built:} ${escape(explanation.work)}\\par\n\n`;
+  section += `\\textbf{System architecture:} ${escape(analysis.architecture)}\\par\n`;
+  section += `\\textbf{Design reasoning:} ${escape(analysis.designReasoning)}\\par\n`;
+  section += `\\textbf{Evidence and validation:} ${escape([explanation.evidence, analysis.evidence].filter(Boolean).join(' '))}\\par\n`;
+  section += `\\textbf{Scope and limits:} ${escape([explanation.boundary, analysis.limits].filter(Boolean).join(' '))}\\par\n`;
   if (content.caseStudy?.designSections?.length) {
     section += '\\textbf{How the system is put together}\\par\n';
     section += bullets(content.caseStudy.designSections.map((part) => `${part.title}: ${part.description}`));
@@ -262,24 +264,40 @@ for (const entry of softwareProjects) output += renderProject(entry);
 output += '\\chapter{Embedded Systems and Hardware Projects}\n';
 for (const entry of embeddedProjects) output += renderProject(entry);
 
+output += '\\chapter{Interactive and Creative Computing}\n';
+output += 'These portfolio-listed experiments use interactive graphics or generated media. The descriptions distinguish a public source repository from entries for which the portfolio does not link a production artifact.\\par\n\n';
+for (const entry of creativeProjects) output += renderProject(entry);
+
 output += '\\chapter{Academic Engineering Work}\n';
 for (const entry of coursework) {
   const content = entry.content;
+  const analysis = content.analysis;
+  if (!analysis) throw new Error(`Missing academic analysis for ${entry.id}`);
   output += sectionStart(entry, content.title, content.year ? `Year ${content.year} | ${content.type}` : content.type);
   if (content.subject) output += `\\textbf{Course:} ${escape(content.subject)}\\par\n`;
   if (content.area) output += `\\textbf{Area:} ${escape(content.area)}\\par\n`;
   output += paragraphs(content.description);
+  output += `\\textbf{Method and structure:} ${escape(analysis.method)}\\par\n`;
+  output += `\\textbf{Evidence:} ${escape(analysis.evidence)}\\par\n`;
+  output += `\\textbf{Scope and limits:} ${escape(analysis.limits)}\\par\n`;
   output += technologies(content.technologies);
   output += linksFor(entry, ['Course repository']) + portfolioSource(entry);
 }
+output += '\\section{Distinct course project: 4x4 signed Radix-2 Booth multiplier}\n';
+output += 'This project is part of the UEC612 Digital System Design repository and has its own technical case study below. It is listed separately from the course-lab collection because it has a dedicated sequential datapath, controller, exhaustive simulation, FPGA constraints, and photographed board demonstration.\\par\n';
+for (const entry of academicProjects) output += renderProject(entry);
 
 output += '\\chapter{Circuit and Simulation Labs}\n';
 output += 'The following entries are circuit simulations or coursework records. A simulation demonstrates the modeled behavior; it does not certify a physical device.\\par\n\n';
 for (const entry of circuitLabs) {
   const content = entry.content;
+  const analysis = content.analysis;
+  if (!analysis) throw new Error(`Missing circuit analysis for ${entry.id}`);
   output += sectionStart(entry, content.title, content.dateRange);
   output += paragraphs(content.description);
   if (content.workingPrinciple) output += `\\textbf{How it works:} ${escape(content.workingPrinciple)}\\par\n`;
+  output += `\\textbf{Engineering interpretation:} ${escape(analysis.interpretation)}\\par\n`;
+  output += `\\textbf{What the simulation establishes:} ${escape(analysis.verification)}\\par\n`;
   if (content.platform || content.software) output += `\\textbf{Platform:} ${escape([content.platform, content.software].filter(Boolean).join(', '))}\\par\n`;
   if (content.components?.length) {
     output += '\\textbf{Main parts}\\par\n';
