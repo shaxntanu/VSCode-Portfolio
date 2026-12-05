@@ -36,7 +36,7 @@ const record = (category, id, title, path, content, links = []) => ({
 });
 
 const flagshipSlugs = new Set([
-  'zephyr-station', 'vigil-fuse', 'vigil-spectra-32', 'vigil-aether', 'jolt-locator', 'quark-esp32-c3-monitor',
+  'zephyr-station', 'vigil-fuse', 'vigil-spectra-32', 'vigil-aether', 'skyforge', 'jolt-locator', 'quark-esp32-c3-monitor',
 ]);
 const softwareSlugs = new Set([
   'vs-code-portfolio', 'marcus-omega', 'energy-consumption-analysis', 'roleforge', 'unicode-clean',

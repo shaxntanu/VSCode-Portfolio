@@ -4,6 +4,8 @@ export interface ProjectCaseStudy {
     src: string;
     alt: string;
     caption: string;
+    width?: number;
+    height?: number;
   }[];
   designSections: {
     title: string;
@@ -47,6 +49,47 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
         title: 'Peripheral integration',
         description:
           'The documented design assigns the OLED, BME280, and RTC to separate I²C buses, with SPI for the SD card, 1-Wire for the DS18B20, analog input for the MQ-135, and a digital output for the buzzer.',
+      },
+    ],
+  },
+  skyforge: {
+    overview:
+      'SkyForge connects an ESP32 controller to a browser-based 3D flight challenge. The supplied breadboard photograph documents an earlier prototype labeled HELIX (ADXL345) with PID readouts; Iteration 2 documents an MPU-6050-based complementary filter and USB serial telemetry. These revisions are described separately.',
+    visualEvidence: [
+      {
+        src: '/images/projects/skyforge/earlier-breadboard-prototype.jpeg',
+        alt: 'Earlier SkyForge breadboard prototype with an ESP32 and OLED showing pitch, PID roll and pitch values, and active status.',
+        caption:
+          'Earlier breadboard prototype. Its OLED identifies ADXL345 and displays pitch, PID roll and pitch values, and ACTIVE status. Iteration 2 uses the MPU-6050 telemetry path documented in the repository.',
+        width: 1084,
+        height: 607,
+      },
+    ],
+    designSections: [
+      {
+        title: 'Controller revisions',
+        description:
+          'The photograph shows the earlier ESP32 and ADXL345 breadboard prototype with an OLED status display. The later Iteration 2 firmware is a separate revision that reads an optional MPU-6050 and sends normalized controller data to the simulator.',
+      },
+      {
+        title: 'Firmware and serial telemetry',
+        description:
+          'The ESP32 calibrates joystick center and, when present, the MPU-6050 bias. It applies a stick dead zone and smoothing, then emits newline-delimited JSON at 115200 baud every 20 milliseconds with axes, throttle, roll, pitch, button state, and IMU availability.',
+      },
+      {
+        title: 'Browser flight challenge',
+        description:
+          'A Vite and Three.js app reads Web Serial input, clamps parsed controller values, and drives a locally generated pixel city. A run lasts 90 seconds and includes 40 pickups, combo scoring, and a personal best stored on the device. Keyboard and mouse controls remain available when USB serial is unavailable.',
+      },
+      {
+        title: 'PCB design and validation boundary',
+        description:
+          'The repository contains a KiCad four-layer controller board and Gerber outputs. Its Iteration 2 notes report zero ERC electrical errors and zero PCB DRC errors or unconnected items after copper zones were refilled. These are repository-reported design checks; the PCB is not presented as fabricated or fit-checked.',
+      },
+      {
+        title: 'Upstream attribution',
+        description:
+          'The simulator adapts the city flight experience from Git City. The repository retains the upstream AGPL-3.0 license and credits the original author; SkyForge maintains its controller interface, firmware, and flight scene.',
       },
     ],
   },

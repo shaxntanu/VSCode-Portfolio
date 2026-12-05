@@ -258,7 +258,7 @@ const renderProject = (entry) => {
     section += bullets(content.caseStudy.designSections.map((part) => `${part.title}: ${part.description}`));
   }
   if (content.milestones?.length) section += `\\textbf{Recorded work}\\par\n${bullets(content.milestones)}`;
-  section += technologies(content.technologies);
+  section += technologies(content.technologies ?? content.skills);
   const externalLabels = content.repositoryUrl
     ? ['Source repository', 'Project site or report', 'Additional project link']
     : ['Source repository or project', 'Project report', 'Additional project link'];
@@ -286,6 +286,14 @@ for (const entry of flagshipProjects) {
 \\includegraphics[width=\\linewidth,height=1.55in,keepaspectratio]{../public/images/projects/zephyr-station/oled-environment-readings.jpeg}\\par
 {\\small\\itshape OLED environment screen with pressure, light, and humidity values.}
 \\end{minipage}
+\\end{center}
+`;
+  } else if (entry.id === 'skyforge') {
+    output += `\\needspace{34\\baselineskip}
+\\begin{center}
+\\textbf{Earlier SkyForge breadboard prototype}\\par\\smallskip
+\\includegraphics[width=0.82\\textwidth,height=3.25in,keepaspectratio]{../public/images/projects/skyforge/earlier-breadboard-prototype.jpeg}\\par
+{\\small\\itshape Earlier ESP32 prototype labeled HELIX (ADXL345), with the OLED showing pitch, PID roll/pitch values, and active status. Iteration 2 is documented separately in the project description.}
 \\end{center}
 `;
   }

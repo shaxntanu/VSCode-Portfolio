@@ -240,6 +240,18 @@ export const projects: Project[] = [
     year: 2026,
   },
   {
+    title: 'SkyForge',
+    description: 'ESP32 joystick and throttle controller for a browser-based Three.js flight challenge. The project includes USB serial firmware, keyboard and mouse fallback controls, and a KiCad four-layer PCB design.',
+    logo: '/logos/espressif_icon.svg',
+    link: 'https://skyforge-amber.vercel.app',
+    repositoryUrl: 'https://github.com/shaxntanu/skyForge',
+    slug: 'skyforge',
+    category: 'HARDWARE_MODULES',
+    dateRange: 'Sep 2026 - Oct 2026',
+    year: 2026,
+    skills: ['ESP32', 'Arduino C++', 'KiCad 9', 'Three.js', 'TypeScript', 'Vite', 'Web Serial API'],
+  },
+  {
     title: 'Jolt Locator',
     description: 'ESP32 GPS-and-compass prototype that displays coordinates and heading on an OLED and guides users toward a configured Jolt store location; the project also includes its first KiCad PCB design.',
     logo: '/logos/espressif_icon.svg',

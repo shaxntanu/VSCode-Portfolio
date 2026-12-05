@@ -231,6 +231,10 @@ export const projectExplanations: Record<string, { purpose: string; work: string
     work: 'Built a deterministic browser simulator for channel selection and documented a KiCad carrier-board design with recorded ERC and DRC checks.',
     boundary: 'The browser simulation emits no RF. KiCad ERC and DRC checks are design checks, not proof that a manufactured board has been tested.',
   },
+  skyforge: {
+    purpose: 'Connect physical ESP32 controls to an interactive browser flight challenge.',
+    work: 'Built an earlier breadboard controller prototype, then developed an Iteration 2 ESP32 DevKit V1 interface for a joystick, throttle potentiometer, buttons, and optional MPU-6050. The later firmware calibrates the inputs and streams control and tilt telemetry over USB serial. The repository also contains a standalone Vite and Three.js simulator and a KiCad four-layer PCB design.',
+  },
   'quark-esp32-c3-monitor': {
     purpose: 'Show a compact view of computer and Codex App Server usage on a desk display.',
     work: 'Built an ESP32-C3 device with a 128 by 64 OLED and a Windows Python companion. The companion reads selected system and usage data, then sends it to the display over USB serial; the repository also contains a KiCad carrier-board design.',
@@ -377,6 +381,12 @@ export const projectEngineeringAnalysis: Record<string, {
     designReasoning: 'Sequential, fixed-offset, and seeded-random selection modes make channel choices reproducible and allow modeled visits and elapsed simulation time to be compared without requiring radio transmissions.',
     evidence: 'The repository records web checks and KiCad ERC/DRC results for the board files. The simulator is implemented; the carrier is not built or fit-checked, and the RF experiments remain proposals.',
     limits: 'The browser simulator emits no RF and is not a measured propagation model. Legacy firmware includes transmission routines, but the available evidence does not validate them against the carrier or on hardware.',
+  },
+  skyforge: {
+    architecture: 'The earlier breadboard prototype shown in the supplied photo is labeled HELIX (ADXL345) and displays pitch and PID roll/pitch values. The later Iteration 2 firmware uses an optional MPU-6050: it averages 160 startup samples for gyro bias and level reference, fuses gyro and accelerometer angles with a complementary filter, and falls back to stick-only control if the IMU is unavailable. The joystick center is averaged over 48 samples. Each 20-millisecond packet carries normalized joystick axes, throttle, roll and pitch, a button mask, and IMU status over 115200-baud USB serial.',
+    designReasoning: 'A local serial link connects the physical controls directly to the browser game without a cloud service or account. Dead-zone and smoothing steps stabilize the stick input, while keyboard and mouse controls keep the simulator usable without a compatible serial browser or connected hardware.',
+    evidence: 'The public source contains the Arduino firmware, a browser parser that bounds incoming values, the Three.js simulator, KiCad board files, and Gerber outputs. The hardware notes report KiCad ERC and DRC results for Iteration 2; these results are reported by the repository and were not independently rerun for this portfolio update.',
+    limits: 'The software simulates a flight challenge and does not control or validate a real aircraft. The KiCad design is not presented as fabricated, fit-checked, or flight-tested. Web Serial is limited to supported Chromium browsers over HTTPS; the optional IMU does not provide absolute yaw.',
   },
   'jolt-locator': {
     architecture: 'An ESP32 receives coordinates from a NEO-6M GPS module over UART and heading from a QMC5883L compass over I2C, then presents the location and direction toward a configured destination on an OLED. The project also includes a KiCad PCB design.',

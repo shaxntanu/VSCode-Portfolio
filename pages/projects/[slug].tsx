@@ -17,7 +17,10 @@ interface ProjectCaseStudyPageProps {
 }
 
 const ProjectCaseStudyPage = ({ project, caseStudy }: ProjectCaseStudyPageProps) => {
-  const appliedSkills = getEngineeringProject(project.slug)?.skills ?? [];
+  const mappedSkills = getEngineeringProject(project.slug)?.skills ?? [];
+  const appliedSkills = mappedSkills.length > 0 ? mappedSkills : project.skills ?? [];
+  const repositoryUrl = project.repositoryUrl ?? (project.link.includes('github.com') ? project.link : undefined);
+  const projectSiteUrl = project.link && project.link !== '#' && project.link !== repositoryUrl ? project.link : undefined;
   const architectureSteps = project.architecture
     ?.split('→')
     .map((step) => step.trim())
@@ -42,10 +45,18 @@ const ProjectCaseStudyPage = ({ project, caseStudy }: ProjectCaseStudyPageProps)
           </div>
         </div>
         <nav className={styles.resourceLinks} aria-label={`${project.title} links`}>
-          <a href={project.link} target="_blank" rel="noopener noreferrer">
-            <VscLinkExternal aria-hidden="true" />
-            GitHub repository
-          </a>
+          {repositoryUrl && (
+            <a href={repositoryUrl} target="_blank" rel="noopener noreferrer">
+              <VscLinkExternal aria-hidden="true" />
+              GitHub repository
+            </a>
+          )}
+          {projectSiteUrl && (
+            <a href={projectSiteUrl} target="_blank" rel="noopener noreferrer">
+              <VscLinkExternal aria-hidden="true" />
+              Live project
+            </a>
+          )}
           {project.reportLink && (
             <a href={project.reportLink} target="_blank" rel="noopener noreferrer">
               <VscLinkExternal aria-hidden="true" />
@@ -172,11 +183,12 @@ const ProjectCaseStudyPage = ({ project, caseStudy }: ProjectCaseStudyPageProps)
                 <Image
                   src={photo.src}
                   alt={photo.alt}
-                  width={1280}
-                  height={963}
+                  width={photo.width ?? 1280}
+                  height={photo.height ?? 963}
                   loading="lazy"
                   unoptimized
                   className={styles.visualImage}
+                  style={{ aspectRatio: `${photo.width ?? 1280} / ${photo.height ?? 963}` }}
                 />
                 <figcaption>{photo.caption}</figcaption>
               </figure>
@@ -188,9 +200,16 @@ const ProjectCaseStudyPage = ({ project, caseStudy }: ProjectCaseStudyPageProps)
       <footer className={styles.footer}>
         <p>Explore the code and project documentation.</p>
         <div className={styles.resourceLinks}>
-          <a href={project.link} target="_blank" rel="noopener noreferrer">
-            GitHub repository <VscLinkExternal aria-hidden="true" />
-          </a>
+          {repositoryUrl && (
+            <a href={repositoryUrl} target="_blank" rel="noopener noreferrer">
+              GitHub repository <VscLinkExternal aria-hidden="true" />
+            </a>
+          )}
+          {projectSiteUrl && (
+            <a href={projectSiteUrl} target="_blank" rel="noopener noreferrer">
+              Live project <VscLinkExternal aria-hidden="true" />
+            </a>
+          )}
           {project.reportLink && (
             <a href={project.reportLink} target="_blank" rel="noopener noreferrer">
               Technical report <VscLinkExternal aria-hidden="true" />
