@@ -24,7 +24,7 @@ For a local build, install Matplotlib for Python 3 with py -3 -m pip install mat
 
 The workflow publishes the landing page and both PDFs to GitHub Pages, and uploads the PDFs as a workflow artifact. Stable PDF filenames preserve existing shared links. The evidence inventory and source files are not included in the Pages artifact.
 
-The technical evidence chapter uses publicly available project source. QUARK and Jolt Locator board illustrations are KiCad layout or 3D design renders, not photographs of fabricated boards. The Booth multiplier photographs are actual laboratory images of the FPGA board and are labeled separately.
+The technical evidence chapter uses publicly available project source. QUARK and Jolt Locator board illustrations are KiCad layout or 3D design renders, not photographs of fabricated boards. The Booth multiplier photographs are actual laboratory images of the FPGA board and are labeled separately. The Team Oorja go-kart photo is supplied as context for the DAQ experience and is not presented as a photograph of the DAQ instrumentation.
 
 ## Editions
 

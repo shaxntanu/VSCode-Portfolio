@@ -94,10 +94,10 @@ export const professionalRoles = [
   {
     id: 'team-oorja',
     organization: 'Team Oorja',
-    role: 'Member, Electronics and Data Acquisition',
+    role: 'Member, Electronics and Data Acquisition (DAQ)',
     period: 'April to October 2026',
-    summary: 'Learned and contributed to electronics and data-acquisition work in a student engineering team.',
-    work: ['Worked around electronics, sensor integration, and data-acquisition systems.'],
+    summary: 'Contributed to electronics, sensor integration, and DAQ work for Team Oorja\'s student go-kart project.',
+    work: ['Worked with the electronics and data-acquisition systems associated with the go-kart project.'],
     source: 'pages/experience.tsx',
   },
   {

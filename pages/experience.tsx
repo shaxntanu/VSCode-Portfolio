@@ -1,5 +1,6 @@
 import styles from '@/styles/ExperiencePage.module.css';
 import RotatingText from '@/components/RotatingText';
+import Image from 'next/image';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
@@ -194,9 +195,13 @@ Core member of TIET's technical society focused on electronics and innovation. S
 **Timeline:** April 2026 - October 2026
 **Location:** Patiala, Punjab
 
-Learning and contributing in **Electronics and Data Acquisition (DAQ)** systems as part of a student-driven technical team.
+Contributed to electronics, sensor integration, and **Data Acquisition (DAQ)** work for Team Oorja's student go-kart project.
 
 **Tech Stack:** Electronics, Data Acquisition Systems, Sensor Integration
+
+![Team Oorja go-kart chassis in the workshop](/images/experience/team-oorja-go-kart.jpeg)
+
+*Workshop photo of the Team Oorja go-kart, included as context for my electronics and DAQ experience.*
 
 ---
 
@@ -314,6 +319,17 @@ Dedicated to promoting a culture of mental well-being and psychological safety a
                 {children}
               </a>
             ),
+            img: ({ src, alt }) => typeof src === 'string' ? (
+              <Image
+                src={src}
+                alt={alt ?? ''}
+                width={963}
+                height={1280}
+                loading="lazy"
+                unoptimized
+                className={styles.photo}
+              />
+            ) : null,
           }}
         >
           {markdownContent}

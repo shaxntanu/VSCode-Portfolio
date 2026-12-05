@@ -4,6 +4,7 @@ The portfolio PDF uses the following project assets and selected source excerpts
 
 | Item | Source |
 | --- | --- |
+| Team Oorja go-kart workshop photo, used as experience context | User-provided photograph; it does not show DAQ instrumentation |
 | QUARK top-side KiCad layout | [QUARK hardware design](https://github.com/ElevenOctober/quark/tree/main/hardware/QUARK_SuperMini_Carrier) |
 | QUARK bottom-side KiCad layout | [QUARK hardware design](https://github.com/ElevenOctober/quark/tree/main/hardware/QUARK_SuperMini_Carrier) |
 | Jolt Locator PCB 3D render | [Circuit3D.png](https://github.com/ElevenOctober/Jolt-Locator/blob/main/KiCad_Assets/Circuit3D.png) |

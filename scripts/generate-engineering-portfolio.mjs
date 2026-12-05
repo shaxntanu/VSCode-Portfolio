@@ -212,6 +212,18 @@ for (const entry of experience) {
   output += bullets(content.work);
   output += content.outcome ? `\\textbf{Recorded outcome:} ${escape(content.outcome)}\\par\n` : '';
   output += linksFor(entry, ['Organization or project']) + portfolioSource(entry);
+  if (entry.id === 'team-oorja') {
+    output += `\\needspace{26\\baselineskip}
+\\begin{center}
+\\begin{minipage}{0.44\\textwidth}
+\\centering
+\\includegraphics[width=\\linewidth,height=3.8in,keepaspectratio]{../public/images/experience/team-oorja-go-kart.jpeg}
+
+{\\small\\itshape Team Oorja go-kart chassis in the workshop. This photo provides project context for the electronics and DAQ experience.}
+\\end{minipage}
+\\end{center}
+`;
+  }
 }
 
 output += '\\chapter{Education}\n';
