@@ -55,28 +55,27 @@ jobs:
           node scripts/generate-engineering-portfolio.mjs
           python3 Engineering-Portfolio/scripts/generate_contribution_chart.py
           python3 Engineering-Portfolio/scripts/generate_contribution_figures.py
-      - name: Compile both editions
+      - name: Compile Main Edition
         working-directory: Engineering-Portfolio
         run: |
           mkdir -p output
-          latexmk -xelatex -interaction=nonstopmode -halt-on-error -outdir=output -jobname=Shantanu_Maratha_Engineering_Portfolio main.tex
-          latexmk -xelatex -interaction=nonstopmode -halt-on-error -outdir=output -jobname=Shantanu_Maratha_Engineering_Portfolio_Print -pretex='\def\PrintEdition{1}' -usepretex main.tex
-          pdffonts output/Shantanu_Maratha_Engineering_Portfolio.pdf | tee output/fonts-digital.txt
-          pdffonts output/Shantanu_Maratha_Engineering_Portfolio_Print.pdf | tee output/fonts-print.txt
-          grep -E 'TimesNewRoman.*yes' output/fonts-digital.txt
-          grep -E 'TimesNewRoman.*yes' output/fonts-print.txt
+          latexmk -xelatex -interaction=nonstopmode -halt-on-error -outdir=output -jobname=Shantanu_Engineering_Portfolio_Main main.tex
+          pdffonts output/Shantanu_Engineering_Portfolio_Main.pdf | tee output/fonts-main.txt
+          grep -E 'TimesNewRoman.*yes' output/fonts-main.txt
           if grep -E 'undefined references|Citation .* undefined' output/*.log; then exit 1; fi
       - name: Prepare Pages files
         run: |
           mkdir -p _site
           cp Engineering-Portfolio/site/index.html _site/index.html
-          cp Engineering-Portfolio/output/*.pdf _site/
+          cp Engineering-Portfolio/output/Shantanu_Engineering_Portfolio_Main.pdf _site/
+          cp Engineering-Portfolio/output/Shantanu_Engineering_Portfolio_Main.pdf _site/Shantanu_Maratha_Engineering_Portfolio.pdf
+          cp Engineering-Portfolio/output/Shantanu_Engineering_Portfolio_Main.pdf _site/Shantanu_Maratha_Engineering_Portfolio_Print.pdf
           date -u +%Y-%m-%d > _site/updated.txt
           touch _site/.nojekyll
       - uses: actions/upload-artifact@v4
         with:
           name: engineering-portfolio-pdfs
-          path: Engineering-Portfolio/output/*.pdf
+          path: Engineering-Portfolio/output/Shantanu_Engineering_Portfolio_Main.pdf
           if-no-files-found: error
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -211,7 +211,7 @@ for (const entry of experience) {
   output += '\\textbf{What I worked on}\\par\n';
   output += bullets(content.work);
   output += content.outcome ? `\\textbf{Recorded outcome:} ${escape(content.outcome)}\\par\n` : '';
-  output += linksFor(entry, ['Organization or project']) + portfolioSource(entry);
+  output += linksFor(entry, entry.id === 'team-oorja' ? ['Team Oorja LinkedIn profile'] : ['Organization or project']) + portfolioSource(entry);
   if (entry.id === 'team-oorja') {
     output += `\\needspace{26\\baselineskip}
 \\begin{center}
@@ -219,7 +219,7 @@ for (const entry of experience) {
 \\centering
 \\includegraphics[width=\\linewidth,height=3.8in,keepaspectratio]{../public/images/experience/team-oorja-go-kart.jpeg}
 
-{\\small\\itshape Team Oorja go-kart chassis in the workshop. This photo provides project context for the electronics and DAQ experience.}
+{\\small\\itshape Photo of the go-kart body in the workshop. It provides team-project context and does not show the DAQ instrumentation.}
 \\end{minipage}
 \\end{center}
 `;
@@ -268,7 +268,28 @@ const renderProject = (entry) => {
 
 output += '\\chapter{Flagship Engineering Projects}\n';
 output += 'These projects combine embedded software, electronics, research, and system documentation. Descriptions state what the project currently does and make test limits explicit.\\par\n\n';
-for (const entry of flagshipProjects) output += renderProject(entry);
+for (const entry of flagshipProjects) {
+  output += renderProject(entry);
+  if (entry.id === 'zephyr-station') {
+    output += `\\needspace{28\\baselineskip}
+\\begin{center}
+\\textbf{Selected Zephyr Station prototype photographs}\\par\\smallskip
+\\begin{minipage}[t]{0.62\\textwidth}
+\\vspace{0pt}\\centering
+\\includegraphics[width=\\linewidth,height=3in,keepaspectratio]{../public/images/projects/zephyr-station/bench-assembly.jpeg}\\par
+{\\small\\itshape Bench assembly showing the wired prototype and connected sensor modules.}
+\\end{minipage}\\hfill
+\\begin{minipage}[t]{0.34\\textwidth}
+\\vspace{0pt}\\centering
+\\includegraphics[width=\\linewidth,height=1.55in,keepaspectratio]{../public/images/projects/zephyr-station/oled-live-overview.jpeg}\\par
+{\\small\\itshape OLED overview with timestamp and environmental readings.}\\par\\vspace{0.18in}
+\\includegraphics[width=\\linewidth,height=1.55in,keepaspectratio]{../public/images/projects/zephyr-station/oled-environment-readings.jpeg}\\par
+{\\small\\itshape OLED environment screen with pressure, light, and humidity values.}
+\\end{minipage}
+\\end{center}
+`;
+  }
+}
 
 output += '\\chapter{Software and Data Projects}\n';
 for (const entry of softwareProjects) output += renderProject(entry);

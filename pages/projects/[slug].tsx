@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import type { GetStaticPaths, GetStaticProps } from 'next';
 import { VscArrowLeft, VscArrowRight, VscCircuitBoard, VscLinkExternal } from 'react-icons/vsc';
 import { projects, categoryConfig } from '@/data/projects';
@@ -151,6 +152,34 @@ const ProjectCaseStudyPage = ({ project, caseStudy }: ProjectCaseStudyPageProps)
                 </dl>
                 {component.notes && <small>{component.notes}</small>}
               </article>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {caseStudy.visualEvidence && caseStudy.visualEvidence.length > 0 && (
+        <section className={styles.section} aria-labelledby="visual-evidence-heading">
+          <div className={styles.sectionHeading}>
+            <span className={styles.sectionIndex}>04</span>
+            <div>
+              <p className={styles.sectionKicker}>Bench photographs</p>
+              <h2 id="visual-evidence-heading">Prototype in operation</h2>
+            </div>
+          </div>
+          <div className={styles.visualGrid}>
+            {caseStudy.visualEvidence.map((photo) => (
+              <figure className={styles.visualCard} key={photo.src}>
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  width={1280}
+                  height={963}
+                  loading="lazy"
+                  unoptimized
+                  className={styles.visualImage}
+                />
+                <figcaption>{photo.caption}</figcaption>
+              </figure>
             ))}
           </div>
         </section>

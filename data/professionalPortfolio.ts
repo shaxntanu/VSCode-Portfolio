@@ -96,8 +96,9 @@ export const professionalRoles = [
     organization: 'Team Oorja',
     role: 'Member, Electronics and Data Acquisition (DAQ)',
     period: 'April to October 2026',
-    summary: 'Contributed to electronics, sensor integration, and DAQ work for Team Oorja\'s student go-kart project.',
+    summary: 'Contributed to electronics, sensor integration, and DAQ work for Team Oorja\'s student electric go-kart project at Thapar Institute.',
     work: ['Worked with the electronics and data-acquisition systems associated with the go-kart project.'],
+    link: 'https://www.linkedin.com/company/team-oorja/posts/?feedView=all',
     source: 'pages/experience.tsx',
   },
   {

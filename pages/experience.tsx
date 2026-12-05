@@ -190,18 +190,18 @@ Core member of TIET's technical society focused on electronics and innovation. S
 
 ---
 
-### Team Oorja
-**Role:** Member  
+### [Team Oorja](https://www.linkedin.com/company/team-oorja/posts/?feedView=all)
+**Role:** Member, Electronics and Data Acquisition (DAQ)\
 **Timeline:** April 2026 - October 2026
 **Location:** Patiala, Punjab
 
-Contributed to electronics, sensor integration, and **Data Acquisition (DAQ)** work for Team Oorja's student go-kart project.
+Contributed to electronics, sensor integration, and **Data Acquisition (DAQ)** work for Team Oorja's student electric go-kart project at Thapar Institute.
 
 **Tech Stack:** Electronics, Data Acquisition Systems, Sensor Integration
 
-![Team Oorja go-kart chassis in the workshop](/images/experience/team-oorja-go-kart.jpeg)
+![Team Oorja go-kart body in the workshop](/images/experience/team-oorja-go-kart.jpeg)
 
-*Workshop photo of the Team Oorja go-kart, included as context for my electronics and DAQ experience.*
+*This photo shows the go-kart body in the workshop. It provides team-project context and does not show the DAQ instrumentation.*
 
 ---
 

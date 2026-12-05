@@ -1,5 +1,10 @@
 export interface ProjectCaseStudy {
   overview: string;
+  visualEvidence?: {
+    src: string;
+    alt: string;
+    caption: string;
+  }[];
   designSections: {
     title: string;
     description: string;
@@ -10,6 +15,23 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
   'zephyr-station': {
     overview:
       'Zephyr Station is an ESP32 indoor monitor combining environmental sensors, OLED feedback, RTC timestamping, SD-card CSV logging, and buzzer alerts. Its initialization logic keeps the monitor running when an individual sensor is unavailable.',
+    visualEvidence: [
+      {
+        src: '/images/projects/zephyr-station/bench-assembly.jpeg',
+        alt: 'Zephyr Station prototype wiring and sensor modules arranged on a breadboard at the workbench.',
+        caption: 'Bench assembly showing the wired prototype and connected sensor modules.',
+      },
+      {
+        src: '/images/projects/zephyr-station/oled-live-overview.jpeg',
+        alt: 'Zephyr Station OLED showing a timestamp, temperature, humidity, and air-quality reading.',
+        caption: 'On-device overview displaying the timestamp and live environmental readings.',
+      },
+      {
+        src: '/images/projects/zephyr-station/oled-environment-readings.jpeg',
+        alt: 'Zephyr Station OLED showing pressure, light, and humidity readings.',
+        caption: 'Environmental-data screen with pressure, light, and humidity values.',
+      },
+    ],
     designSections: [
       {
         title: 'Environmental sensing',

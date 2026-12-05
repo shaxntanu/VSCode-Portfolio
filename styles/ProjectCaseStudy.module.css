@@ -268,6 +268,36 @@
     gap: 0.8rem;
 }
 
+.visualGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.visualCard {
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+    border-radius: 12px;
+    background: var(--article-bg);
+}
+
+.visualImage {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1280 / 963;
+    object-fit: cover;
+}
+
+.visualCard figcaption {
+    padding: 0.85rem 0.95rem 1rem;
+    color: var(--text-secondary, #b4b4b4);
+    font-size: 0.8rem;
+    line-height: 1.55;
+}
+
 .componentTitle {
     display: flex;
     align-items: flex-start;
@@ -337,7 +367,8 @@
     }
 
     .designGrid,
-    .componentGrid {
+    .componentGrid,
+    .visualGrid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
@@ -375,7 +406,8 @@
     }
 
     .designGrid,
-    .componentGrid {
+    .componentGrid,
+    .visualGrid {
         grid-template-columns: 1fr;
     }
 
