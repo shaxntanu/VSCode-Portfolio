@@ -6,6 +6,7 @@ import { Analytics } from '@vercel/analytics/next';
 import Layout from '@/components/Layout';
 import Head from '@/components/Head';
 import ClickSpark from '@/components/ClickSpark';
+import { ProjectCardTextureFilters } from '@/components/ProjectCardTexture';
 import { LanguageProvider } from '@/contexts/LanguageContext';
 import { loadMessages } from '@/lib/i18n/loadMessages';
 import { normalizeLocale } from '@/lib/i18n/locales';
@@ -53,6 +54,7 @@ function MyApp({ Component, pageProps }: AppProps<AppPageProps>) {
   const content = (
     <LanguageProvider initialLocale={locale} initialMessages={messages}>
       <Layout>
+        <ProjectCardTextureFilters />
         <Head
           title={`Shantanu | ${pageProps.title ?? 'Home'}`}
           ogDescription={pageProps.ogDescription}

@@ -194,7 +194,9 @@ const uniqueProjects = projects.filter((project, index) =>
 export const engineeringProjects: EngineeringProject[] = uniqueProjects.map((project) => ({
   id: project.slug,
   title: project.title,
-  category: project.subsection === 'VIGIL_IOT' ? 'VIGIL IoT' : project.category.replaceAll('_', ' '),
+  category: project.affiliation === 'VIGIL' || project.subsection === 'VIGIL_IOT'
+    ? 'VIGIL'
+    : project.category.replaceAll('_', ' '),
   dateRange: project.dateRange,
   description: project.description,
   project,
@@ -232,7 +234,7 @@ export const filterEngineeringProjects = (filter: string) => {
     if (query.includes('embedded') || query.includes('iot') || query.includes('firmware')) {
       return project.category === 'HARDWARE_MODULES' || /esp32|esp8266|arduino|firmware|embedded|iot/.test(haystack);
     }
-    if (query.includes('vigil')) return project.subsection === 'VIGIL_IOT';
+    if (query.includes('vigil')) return project.affiliation === 'VIGIL' || project.subsection === 'VIGIL_IOT';
     if (query.includes('eleven')) return project.category === 'COMMUNITY_PROJECT';
     if (query.includes('mini')) return project.category === 'MINI_BUILDS';
     return haystack.includes(query);

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { VscChevronDown } from 'react-icons/vsc';
 import ThemeInfo from '@/components/ThemeInfo';
 import ThemeSwitch from '@/components/ThemeSwitch';
 
@@ -75,24 +76,31 @@ const SettingsPage = () => {
           ] as const).map(([key, labelKey]) => (
             <label className={styles.bytePreference} key={key}>
               <span>{t(labelKey)}</span>
-              <input
-                type="checkbox"
-                checked={bytePreferences[key]}
-                onChange={(event) => updateBytePreference(key, event.target.checked)}
-              />
+              <span className={styles.byteCheckbox}>
+                <input
+                  type="checkbox"
+                  checked={bytePreferences[key]}
+                  onChange={(event) => updateBytePreference(key, event.target.checked)}
+                  aria-label={t(labelKey)}
+                />
+                <span className={styles.byteCheckmark} aria-hidden="true" />
+              </span>
             </label>
           ))}
           <label className={styles.bytePreference}>
             <span>{t('byte.settings.frequency')}</span>
-            <select
-              value={bytePreferences.tipFrequency}
-              onChange={(event) => updateBytePreference('tipFrequency', event.target.value as BytePreferences['tipFrequency'])}
-              aria-label={t('byte.settings.frequency')}
-            >
-              <option value="low">{t('byte.settings.frequency.low')}</option>
-              <option value="normal">{t('byte.settings.frequency.normal')}</option>
-              <option value="high">{t('byte.settings.frequency.high')}</option>
-            </select>
+            <span className={styles.byteSelectWrap}>
+              <select
+                value={bytePreferences.tipFrequency}
+                onChange={(event) => updateBytePreference('tipFrequency', event.target.value as BytePreferences['tipFrequency'])}
+                aria-label={t('byte.settings.frequency')}
+              >
+                <option value="low">{t('byte.settings.frequency.low')}</option>
+                <option value="normal">{t('byte.settings.frequency.normal')}</option>
+                <option value="high">{t('byte.settings.frequency.high')}</option>
+              </select>
+              <VscChevronDown aria-hidden="true" />
+            </span>
           </label>
         </div>
         <button

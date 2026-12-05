@@ -12,6 +12,7 @@ import { Project, CategoryConfig } from '@/types';
 import { projectCaseStudies } from '@/data/projectCaseStudies';
 import { getEngineeringEvidence } from '@/data/engineeringWorkbench';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { ProjectCardTextureSurface } from '@/components/ProjectCardTexture';
 
 import styles from '@/styles/ProjectCard.module.css';
 
@@ -36,9 +37,10 @@ interface ProjectCardProps {
   project: Project;
   categoryConfig: CategoryConfig;
   accented?: boolean;
+  texturedBackground?: boolean;
 }
 
-const ProjectCard = ({ project, categoryConfig, accented = false }: ProjectCardProps) => {
+const ProjectCard = ({ project, categoryConfig, accented = false, texturedBackground = true }: ProjectCardProps) => {
   const router = useRouter();
   const { t } = useLanguage();
   const [bomOpen, setBomOpen] = useState(false);
@@ -46,6 +48,7 @@ const ProjectCard = ({ project, categoryConfig, accented = false }: ProjectCardP
   const [descriptionOverflows, setDescriptionOverflows] = useState(false);
   const descriptionRef = useRef<HTMLParagraphElement>(null);
   const logos = Array.isArray(project.logo) ? project.logo : [project.logo];
+  const accentColor = project.accentColor ?? categoryConfig.color;
 
   useEffect(() => {
     const descriptionElement = descriptionRef.current;
@@ -96,7 +99,7 @@ const ProjectCard = ({ project, categoryConfig, accented = false }: ProjectCardP
     return t('ui.projectSite');
   };
 
-  const categoryKey = project.subsection === 'VIGIL_IOT'
+  const categoryKey = project.affiliation === 'VIGIL' || project.subsection === 'VIGIL_IOT'
     ? 'projects.category.vigil'
     : ({
         HARDWARE_MODULES: 'projects.category.hardware',
@@ -147,10 +150,11 @@ const ProjectCard = ({ project, categoryConfig, accented = false }: ProjectCardP
     <div
       className={`${styles.card} ${accented ? styles.accentedCard : ''}`}
       style={{
-        '--card-accent-color': categoryConfig.color,
+        '--card-accent-color': accentColor,
       } as React.CSSProperties}
     >
       <div className={styles.cardGlow}></div>
+      {texturedBackground && <ProjectCardTextureSurface />}
       <div className={styles.content}>
         <div className={styles.logoWrapper}>
           {logos.map((logo, index) => (
@@ -166,11 +170,11 @@ const ProjectCard = ({ project, categoryConfig, accented = false }: ProjectCardP
         </div>
         <div 
           className={styles.categoryBadge}
-          style={{ backgroundColor: categoryConfig.color }}
+          style={{ backgroundColor: accentColor }}
         >
-          {t(categoryKey, {}, project.subsection ? project.subsection.replace('_', ' ') : project.category.replace('_', ' '))}
+          {project.affiliation ?? t(categoryKey, {}, project.subsection ? project.subsection.replace('_', ' ') : project.category.replace('_', ' '))}
         </div>
-        <h3 className={styles.title} style={{ color: categoryConfig.color }}>
+        <h3 className={styles.title} style={{ color: accentColor }}>
           {project.title}
         </h3>
         <p className={styles.dateRange}>{project.dateRange}</p>
@@ -229,7 +233,7 @@ const ProjectCard = ({ project, categoryConfig, accented = false }: ProjectCardP
               <Link
                 href={`/evidence/${project.slug}`}
                 className={styles.iconLink}
-                style={{ color: categoryConfig.color }}
+                style={{ color: accentColor }}
                 title={t('ui.inspectEvidence', {}, 'Inspect engineering evidence')}
               >
                 <VscSearch aria-hidden="true" />
@@ -240,7 +244,7 @@ const ProjectCard = ({ project, categoryConfig, accented = false }: ProjectCardP
               <Link
                 href={`/projects/${project.slug}`}
                 className={styles.iconLink}
-                style={{ color: categoryConfig.color }}
+                style={{ color: accentColor }}
               >
                 <VscCode aria-hidden="true" />
                 <span>{t('ui.caseStudy')}</span>
@@ -252,7 +256,7 @@ const ProjectCard = ({ project, categoryConfig, accented = false }: ProjectCardP
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.iconLink}
-                style={{ color: categoryConfig.color }}
+                style={{ color: accentColor }}
                 title={getLinkLabel()}
               >
                 <span aria-hidden="true">{linkIcon}</span>
@@ -265,7 +269,7 @@ const ProjectCard = ({ project, categoryConfig, accented = false }: ProjectCardP
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.iconLink}
-                style={{ color: categoryConfig.color }}
+                style={{ color: accentColor }}
                 title={t('ui.viewRepository')}
               >
                 <VscGithubInverted aria-hidden="true" />
@@ -278,7 +282,7 @@ const ProjectCard = ({ project, categoryConfig, accented = false }: ProjectCardP
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.iconLink}
-                style={{ color: categoryConfig.color }}
+                style={{ color: accentColor }}
                 title={t('ui.openStreamlit')}
               >
                 <span aria-hidden="true">{streamlitIcon}</span>
@@ -291,7 +295,7 @@ const ProjectCard = ({ project, categoryConfig, accented = false }: ProjectCardP
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.iconLink}
-                style={{ color: categoryConfig.color }}
+                style={{ color: accentColor }}
                 title={t('ui.openNotebook')}
               >
                 <span aria-hidden="true">{notebookIcon}</span>
@@ -304,7 +308,7 @@ const ProjectCard = ({ project, categoryConfig, accented = false }: ProjectCardP
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.iconLink}
-                style={{ color: categoryConfig.color }}
+                style={{ color: accentColor }}
                 title={t('ui.openDataset')}
               >
                 <span aria-hidden="true">{datasetIcon}</span>
@@ -317,7 +321,7 @@ const ProjectCard = ({ project, categoryConfig, accented = false }: ProjectCardP
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.iconLink}
-                style={{ color: categoryConfig.color }}
+                style={{ color: accentColor }}
                 title={t('ui.technicalReport')}
               >
                 <span aria-hidden="true">{reportIcon}</span>
@@ -330,7 +334,7 @@ const ProjectCard = ({ project, categoryConfig, accented = false }: ProjectCardP
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.iconLink}
-                style={{ color: categoryConfig.color }}
+                style={{ color: accentColor }}
                 title={t('ui.certificate')}
               >
                 <span aria-hidden="true">{certificateIcon}</span>
@@ -342,7 +346,7 @@ const ProjectCard = ({ project, categoryConfig, accented = false }: ProjectCardP
               <button
                 onClick={handleProjectReference}
                 className={styles.iconLink}
-                style={{ color: categoryConfig.color }}
+                style={{ color: accentColor }}
                 title={t('ui.relatedProject')}
               >
                 <VscCode aria-hidden="true" />
@@ -353,7 +357,7 @@ const ProjectCard = ({ project, categoryConfig, accented = false }: ProjectCardP
               <button
                 onClick={() => setBomOpen(!bomOpen)}
                 className={`${styles.iconLink} ${styles.bomButton}`}
-                style={{ color: categoryConfig.color }}
+                style={{ color: accentColor }}
                 title={t('ui.billOfMaterials')}
                 aria-expanded={bomOpen}
               >

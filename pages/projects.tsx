@@ -143,12 +143,13 @@ const ProjectsPage = () => {
                   <ProjectCard 
                     project={project} 
                     categoryConfig={config}
+                    texturedBackground
                   />
                 </div>
               ))}
             </div>
             {vigilProjects.length > 0 && (
-              <section className={styles.projectSubsection} aria-label="VIGIL IoT projects">
+              <section className={styles.projectSubsection} aria-label={`${projectSubsectionConfig.VIGIL_IOT.titleHighlight} projects`}>
                 <div className={styles.categoryHeader}>
                   <span className={styles.comment}>{projectSubsectionConfig.VIGIL_IOT.title}</span>
                   <a
@@ -170,6 +171,7 @@ const ProjectsPage = () => {
                       <ProjectCard
                         project={project}
                         categoryConfig={projectSubsectionConfig.VIGIL_IOT}
+                        texturedBackground
                       />
                     </div>
                   ))}

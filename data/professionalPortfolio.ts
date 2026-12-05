@@ -217,8 +217,8 @@ export const projectExplanations: Record<string, { purpose: string; work: string
     boundary: 'This is a prototype navigation aid. The portfolio does not claim route guidance or validated positional accuracy.',
   },
   'vigil-fuse': {
-    purpose: 'Inspect embedded and IoT repositories for security-relevant signals with evidence attached to each finding.',
-    work: 'Built a local command-line scanner that reads selected source, configuration, build, firmware, dependency, and hardware-policy files. It can report findings as text, JSON, or SARIF, and it keeps track of which parts of a repository were actually inspected.',
+    purpose: 'Build VIGIL’s local command-line tool for auditing embedded firmware and IoT repositories.',
+    work: 'As part of the VIGIL initiative, built a local command-line scanner that reads selected source, configuration, build, firmware, dependency, and hardware-policy files. It can report findings as text, JSON, or SARIF, and it keeps track of which parts of a repository were actually inspected.',
     boundary: 'It is an analysis tool, not a guarantee that a repository is secure. Optional analyzers and unsupported file types affect coverage.',
   },
   'vigil-spectra-32': {
@@ -365,7 +365,7 @@ export const projectEngineeringAnalysis: Record<string, {
     limits: 'The duration and sample count are project-reported, not an independent sensor calibration or reliability certification. Gas-sensor output is an indicator and should not be treated as a certified air-quality measurement.',
   },
   'vigil-fuse': {
-    architecture: 'FUSE is a local Python command-line scanner. It gathers bounded evidence from selected source, configuration, build, firmware, dependency, and hardware-policy files, then emits human-readable findings or machine-readable JSON and SARIF.',
+    architecture: 'VIGIL’s FUSE is a local Python command-line scanner. It gathers bounded evidence from selected source, configuration, build, firmware, dependency, and hardware-policy files, then emits human-readable findings or machine-readable JSON and SARIF.',
     designReasoning: 'Attaching file evidence and inspection coverage to a finding helps a reviewer see why a rule fired and what the scanner did not inspect. Optional analyzers keep specialized checks separable from the core scan.',
     evidence: 'The public repository documents the CLI, output formats, analyzer boundaries, CI workflow, package, and release artifacts.',
     limits: 'A static signal is a review lead, not proof of exploitability, reachability, or a security defect. Unsupported file types and disabled optional analyzers reduce coverage; a clean scan does not prove a repository is secure.',

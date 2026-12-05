@@ -62,6 +62,8 @@ export interface Project {
   slug: string;
   category: ProjectCategory;
   subsection?: ProjectSubsection;
+  affiliation?: string;
+  accentColor?: string;
   miniBuildType?: MiniBuildType;
   dateRange: string;
   year: number;

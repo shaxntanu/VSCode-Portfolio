@@ -1,3 +1,43 @@
+.textureFilterDefs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+.cardTexture {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.textureIsland,
+.textureIslandSecondary {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgb(52, 65, 73);
+    transform: scale(1);
+}
+
+.textureIsland {
+    opacity: 0.65;
+    filter: url(#project-card-octave-1) brightness(20) contrast(1);
+}
+
+.textureIslandSecondary {
+    opacity: 0.5;
+    filter: url(#project-card-octave-2) brightness(20) contrast(1);
+}
+
+:global(html[data-lite-mode='true']) .cardTexture {
+    display: none;
+}
+
 .card {
     background: var(--article-bg);
     display: flex;

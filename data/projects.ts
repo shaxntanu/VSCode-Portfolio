@@ -45,7 +45,7 @@ export const categoryConfig: Record<ProjectCategory, CategoryConfig> = {
 export const projectSubsectionConfig: Record<ProjectSubsection, CategoryConfig> = {
   VIGIL_IOT: {
     title: '// ',
-    titleHighlight: 'VIGIL IoT',
+    titleHighlight: 'Vulnerability Intelligence & Guarding for IoT Layers',
     color: '#c18a00',
     link: 'https://github.com/VIGIL-IoT',
     dateRange: 'Sep 2026 - Present',
@@ -204,13 +204,14 @@ export const projects: Project[] = [
   },
   {
     title: 'FUSE — Firmware & Unified Security Engine',
-    description: 'Python CLI for analyzing embedded and IoT repositories. Scans selected source, configuration, and build metadata for security signals, then reports evidence and coverage in text, JSON, and SARIF, with optional dependency and firmware analyzers.',
+    description: 'VIGIL project: a Python CLI for analyzing embedded and IoT repositories. FUSE scans selected source, configuration, and build metadata for security signals, then reports evidence and coverage in text, JSON, and SARIF, with optional dependency and firmware analyzers.',
     logo: '/logos/python_icon.svg',
     link: 'https://vigil-fuse.vercel.app',
     repositoryUrl: 'https://github.com/VIGIL-IoT/VIGIL-FUSE',
     slug: 'vigil-fuse',
     category: 'HARDWARE_MODULES',
-    subsection: 'VIGIL_IOT',
+    affiliation: 'VIGIL',
+    accentColor: '#c18a00',
     dateRange: 'Oct 2026 - Present',
     year: 2026,
   },
