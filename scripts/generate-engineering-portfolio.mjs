@@ -285,7 +285,44 @@ for (const entry of coursework) {
 }
 output += '\\section{Distinct course project: 4x4 signed Radix-2 Booth multiplier}\n';
 output += 'This project is part of the UEC612 Digital System Design repository and has its own technical case study below. It is listed separately from the course-lab collection because it has a dedicated sequential datapath, controller, exhaustive simulation, FPGA constraints, and photographed board demonstration.\\par\n';
-for (const entry of academicProjects) output += renderProject(entry);
+for (const entry of academicProjects) {
+  output += renderProject(entry);
+  if (entry.id === 'radix2-booth-multiplier') {
+    output += `\\clearpage
+\\begin{figure}[!t]
+\\centering
+\\begin{minipage}[t]{0.48\\textwidth}
+\\centering
+\\includegraphics[width=\\linewidth,height=2.3in,keepaspectratio]{assets/booth/fpga-case-03.jpg}
+
+\\small H03: $(-3)\\times(-2)=6$, product LEDs 00000110.
+\\end{minipage}\\hfill
+\\begin{minipage}[t]{0.48\\textwidth}
+\\centering
+\\includegraphics[width=\\linewidth,height=2.3in,keepaspectratio]{assets/booth/fpga-case-09.jpg}
+
+\\small H09: $7\\times7=49$, product LEDs 00110001.
+\\end{minipage}
+
+\\medskip
+\\begin{minipage}[t]{0.48\\textwidth}
+\\centering
+\\includegraphics[width=\\linewidth,height=2.3in,keepaspectratio]{assets/booth/fpga-case-10.jpg}
+
+\\small H10: $(-8)\\times7=-56$, product LEDs 11001000.
+\\end{minipage}\\hfill
+\\begin{minipage}[t]{0.48\\textwidth}
+\\centering
+\\includegraphics[width=\\linewidth,height=2.3in,keepaspectratio]{assets/booth/fpga-case-11.jpg}
+
+\\small H11: $(-8)\\times(-8)=64$, product LEDs 01000000.
+\\end{minipage}
+\\caption{Four original photographs of the Boolean Spartan-7 board during documented Booth multiplier tests.}
+\\label{fig:booth-fpga-board-cases}
+\\end{figure}
+`;
+  }
+}
 
 output += '\\chapter{Circuit and Simulation Labs}\n';
 output += 'The following entries are circuit simulations or coursework records. A simulation demonstrates the modeled behavior; it does not certify a physical device.\\par\n\n';

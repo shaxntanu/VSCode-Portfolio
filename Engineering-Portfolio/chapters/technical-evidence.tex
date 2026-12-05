@@ -77,39 +77,7 @@ assign shifted_register = booth_register >>> 1;
 The repository's self-checking XSim testbench applies 14 directed arithmetic checks and sweeps all 256 signed input pairs. It compares the Booth result with both a signed testbench expression and a separate combinational array multiplier, and also checks reset, the busy/done handshake, and the four-shift count. The report records 270 passing arithmetic assertions, zero failures, and a passing reset check. The 14 directed assertions are additional checks around the exhaustive sweep, not 14 new unique operand pairs. These are results reported by the project; they were not rerun independently for this portfolio edition.
 
 \textbf{Boolean Spartan-7 demonstration}\par
-The project report documents a laboratory demonstration using a Real Digital Boolean board with a Xilinx Spartan-7 XC7S50. Switches SW3..SW0 supply the multiplicand and SW7..SW4 supply the multiplier. LEDs LD7..LD0 show the product, LD8 shows busy, LD9 shows the one-cycle done pulse, and LD12..LD10 show the completed shift count. BTN0 is reset and BTN1 is start. The four photographs below are selected from 15 photographed cases; the table reproduces all 15 recorded operand and LED results.
-
-\clearpage
-\begin{figure}[!t]
-\centering
-\begin{minipage}[t]{0.48\textwidth}
-\centering
-\includegraphics[width=\linewidth,height=2.3in,keepaspectratio]{assets/booth/fpga-case-03.jpg}
-
-\small H03: $(-3)\times(-2)=6$, product LEDs 00000110.
-\end{minipage}\hfill
-\begin{minipage}[t]{0.48\textwidth}
-\centering
-\includegraphics[width=\linewidth,height=2.3in,keepaspectratio]{assets/booth/fpga-case-09.jpg}
-
-\small H09: $7\times7=49$, product LEDs 00110001.
-\end{minipage}
-
-\medskip
-\begin{minipage}[t]{0.48\textwidth}
-\centering
-\includegraphics[width=\linewidth,height=2.3in,keepaspectratio]{assets/booth/fpga-case-10.jpg}
-
-\small H10: $(-8)\times7=-56$, product LEDs 11001000.
-\end{minipage}\hfill
-\begin{minipage}[t]{0.48\textwidth}
-\centering
-\includegraphics[width=\linewidth,height=2.3in,keepaspectratio]{assets/booth/fpga-case-11.jpg}
-
-\small H11: $(-8)\times(-8)=64$, product LEDs 01000000.
-\end{minipage}
-\caption{Photographs of the Boolean Spartan-7 board during four documented test cases. They are actual project photographs, not rendered board artwork.}
-\end{figure}
+The project report documents a laboratory demonstration using a Real Digital Boolean board with a Xilinx Spartan-7 XC7S50. Switches SW3..SW0 supply the multiplicand and SW7..SW4 supply the multiplier. LEDs LD7..LD0 show the product, LD8 shows busy, LD9 shows the one-cycle done pulse, and LD12..LD10 show the completed shift count. BTN0 is reset and BTN1 is start. The academic case study above now shows four of the original FPGA photographs beside the project analysis; the table below reproduces all 15 photographed operand and LED results.
 
 \begin{center}
 \small
