@@ -3,6 +3,7 @@ import { join } from 'node:path';
 
 const root = join(process.cwd(), 'Engineering-Portfolio');
 const inventory = JSON.parse(readFileSync(join(root, 'sources/evidence-inventory.json'), 'utf8'));
+const visualManifest = JSON.parse(readFileSync(join(root, 'sources/project-visuals.json'), 'utf8'));
 const escape = (value = '') => String(value)
   .replaceAll('₹', 'INR ')
   .replaceAll('—', '-')
@@ -53,6 +54,31 @@ const articles = byCategory('technical-article');
 const reports = byCategory('technical-report');
 const credentials = byCategory('credential');
 const workstation = byCategory('workstation')[0];
+
+const projectCategories = new Set([
+  'flagship-project', 'software-project', 'embedded-project', 'creative-computing',
+  'academic-project', 'coursework', 'circuit-lab',
+]);
+const projectVisuals = {};
+let generatedVisualPage = 0;
+for (const entry of inventory.items.filter((item) => projectCategories.has(item.category))) {
+  const visual = visualManifest.projects[entry.id]?.figure;
+  if (!visual) throw new Error(`Missing project visual specification for ${entry.id}`);
+  projectVisuals[entry.id] = { ...visual };
+  if (visual.kind === 'generated') {
+    generatedVisualPage += 1;
+    projectVisuals[entry.id].path = 'output/generated/project-diagrams.pdf';
+    projectVisuals[entry.id].page = generatedVisualPage;
+  }
+}
+const extraVisualProjects = Object.keys(visualManifest.projects).filter((id) => !projectVisuals[id]);
+if (extraVisualProjects.length) throw new Error(`Visual manifest has unknown projects: ${extraVisualProjects.join(', ')}`);
+const projectFigure = (entry) => {
+  const visual = projectVisuals[entry.id];
+  if (!visual) throw new Error(`Missing project figure for ${entry.id}`);
+  const options = visual.page ? `page=${visual.page}` : '';
+  return `\\needspace{14\\baselineskip}\n\\PortfolioFigure{${options}}{${visual.path}}{${escape(visual.caption)}}\n`;
+};
 
 // Curated, self-contained explanations and short source excerpts for the print portfolio.
 // Keep these tied to the public upstream changes and do not imply ownership of follow-up work.
@@ -253,6 +279,7 @@ const renderProject = (entry) => {
   section += `\\textbf{Design reasoning:} ${escape(analysis.designReasoning)}\\par\n`;
   section += `\\textbf{Evidence and validation:} ${escape([explanation.evidence, analysis.evidence].filter(Boolean).join(' '))}\\par\n`;
   section += `\\textbf{Scope and limits:} ${escape([explanation.boundary, analysis.limits].filter(Boolean).join(' '))}\\par\n`;
+  section += projectFigure(entry);
   if (content.caseStudy?.designSections?.length) {
     section += '\\textbf{How the system is put together}\\par\n';
     section += bullets(content.caseStudy.designSections.map((part) => `${part.title}: ${part.description}`));
@@ -322,6 +349,7 @@ for (const entry of coursework) {
   output += `\\textbf{Evidence:} ${escape(analysis.evidence)}\\par\n`;
   output += `\\textbf{Scope and limits:} ${escape(analysis.limits)}\\par\n`;
   output += technologies(content.technologies);
+  output += projectFigure(entry);
   output += linksFor(entry, ['Course repository']) + portfolioSource(entry);
 }
 output += '\\section{Distinct course project: 4x4 signed Radix-2 Booth multiplier}\n';
@@ -381,6 +409,7 @@ for (const entry of circuitLabs) {
     output += '\\textbf{Main parts}\\par\n';
     output += bullets(content.components.slice(0, 8).map((part) => `${part.name}: ${part.role}`));
   }
+  output += projectFigure(entry);
   output += linksFor(entry, ['Simulation', 'Schematic']) + portfolioSource(entry);
 }
 
@@ -394,7 +423,7 @@ for (const [index, entry] of contributions.entries()) {
   output += '\\needspace{26\\baselineskip}\n';
   output += sectionStart(entry, `${content.project}: ${content.title}`, detail.status ?? content.status);
   output += `\\textbf{Problem addressed:} ${inlineText(detail.problem)}\\par\n`;
-  output += `\\textbf{Implementation:} ${inlineText(detail.implementation)}\\par\n`;
+  output += `\\textbf{Code change:} ${inlineText(detail.implementation)}\\par\n`;
   output += `\\textbf{Outcome and validation:} ${inlineText(detail.outcome)}\\par\n`;
   output += `\\begin{center}\n\\includegraphics[width=\\textwidth,height=2.25in,keepaspectratio]{${detail.figure}}\\par\n{\\small\\textit{Figure: ${escape(detail.figureCaption)}}}\n\\end{center}\n`;
   output += `\\begin{lstlisting}[language=${detail.codeLanguage},caption={${escape(detail.codeCaption)}}]\n${detail.code}\n\\end{lstlisting}\n`;

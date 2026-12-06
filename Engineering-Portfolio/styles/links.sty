@@ -1,0 +1,19 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesFile{styles/links.sty}[2026/12/06 Engineering Portfolio links and metadata]
+\RequirePackage{hyperref}
+\RequirePackage{bookmark}
+\RequirePackage{xurl}
+
+\hypersetup{
+  pdftitle={Shantanu - Engineering Portfolio},
+  pdfauthor={Shantanu},
+  pdfsubject={Engineering projects, research, and open-source contributions},
+  unicode=true,
+  hidelinks
+}
+\urlstyle{same}
+\newcommand{\PortfolioLink}[2]{%
+  \textbf{#1:} %
+  \url{#2}%
+  \par
+}

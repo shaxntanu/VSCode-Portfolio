@@ -1,0 +1,16 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesFile{styles/figures.sty}[2026/12/06 Engineering Portfolio figure components]
+\RequirePackage{graphicx}
+\RequirePackage{adjustbox}
+
+\newcommand{\PortfolioFigure}[3]{%
+  \begin{center}%
+  \if\relax\detokenize{#1}\relax
+    \includegraphics[width=\linewidth,height=1.85in,keepaspectratio]{#2}%
+  \else
+    \includegraphics[#1,width=\linewidth,height=1.85in,keepaspectratio]{#2}%
+  \fi\par
+  \vspace{2pt}%
+  {\small\itshape #3}\par
+  \end{center}%
+}

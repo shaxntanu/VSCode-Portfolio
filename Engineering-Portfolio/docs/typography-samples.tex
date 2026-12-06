@@ -1,0 +1,47 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=14mm]{geometry}
+\usepackage{fontspec}
+\usepackage{microtype}
+\setmainfont{Latin Modern Roman}
+\setmonofont{Latin Modern Mono}
+\newfontfamily\SampleTimes{Times New Roman}
+\newfontfamily\SampleArial{Arial}
+\newfontfamily\SampleLatinSans{Latin Modern Sans}
+\newfontfamily\SampleLatinMono{Latin Modern Mono}
+\newfontfamily\SamplePlexSans{IBMPlexSans}[
+  Path=assets/fonts/ibm-plex/,
+  Extension=.ttf,
+  UprightFont=IBMPlexSans-Regular,
+  ItalicFont=IBMPlexSans-Italic,
+  BoldFont=IBMPlexSans-Bold,
+  BoldItalicFont=IBMPlexSans-BoldItalic
+]
+\newfontfamily\SamplePlexMono{IBMPlexMono}[
+  Path=assets/fonts/ibm-plex/,
+  Extension=.ttf,
+  UprightFont=IBMPlexMono-Regular,
+  ItalicFont=IBMPlexMono-Italic,
+  BoldFont=IBMPlexMono-Bold,
+  BoldItalicFont=IBMPlexMono-BoldItalic
+]
+
+\newcommand{\specimen}[4]{%
+  \vspace{2mm}\hrule\vspace{2mm}%
+  {\sffamily\bfseries\small #1}\hfill{\small\sffamily #2}\par
+  {#3\fontsize{18}{21}\selectfont Engineering Portfolio}\par
+  {#3\fontsize{10.2}{13}\selectfont Sensor readings arrive on a fixed interval. The controller checks a threshold, records status, then updates a display. This report separates testbench results from measurements made on physical hardware.}\par
+  {#4\fontsize{9}{11}\selectfont\ttfamily serial.write(packet);}\par
+}
+
+\begin{document}
+{\sffamily\bfseries\Large Typography comparison}\par
+Identical title, paragraph, and code line. The chosen production pairing is IBM Plex Sans and IBM Plex Mono.
+
+\specimen{Times New Roman + Latin Modern Mono}{serif + mono}{\SampleTimes}{\SampleLatinMono}
+\specimen{Arial + IBM Plex Mono}{sans + mono}{\SampleArial}{\SamplePlexMono}
+\specimen{Latin Modern Sans + Latin Modern Mono}{sans + mono}{\SampleLatinSans}{\SampleLatinMono}
+\specimen{IBM Plex Sans + IBM Plex Mono}{selected production pairing}{\SamplePlexSans}{\SamplePlexMono}
+
+\vfill
+{\footnotesize\sffamily Times New Roman and Arial are referenced only for a local comparison and are not bundled with the project. The reproducible production fonts are the licensed OFL files in \texttt{assets/fonts/ibm-plex/}.}\par
+\end{document}

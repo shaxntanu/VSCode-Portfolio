@@ -1,0 +1,35 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesFile{styles/typography.sty}[2026/12/06 Engineering Portfolio typography]
+\RequirePackage{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+
+% IBM Plex is distributed under the SIL Open Font License; local font files are
+% pinned to an upstream source revision and licensed in assets/fonts/ibm-plex.
+\setmainfont{IBMPlexSans}[
+  Path=assets/fonts/ibm-plex/,
+  Extension=.ttf,
+  UprightFont=IBMPlexSans-Regular,
+  ItalicFont=IBMPlexSans-Italic,
+  BoldFont=IBMPlexSans-Bold,
+  BoldItalicFont=IBMPlexSans-BoldItalic
+]
+\setsansfont{IBMPlexSans}[
+  Path=assets/fonts/ibm-plex/,
+  Extension=.ttf,
+  UprightFont=IBMPlexSans-Regular,
+  ItalicFont=IBMPlexSans-Italic,
+  BoldFont=IBMPlexSans-Bold,
+  BoldItalicFont=IBMPlexSans-BoldItalic
+]
+\setmonofont{IBMPlexMono}[
+  Path=assets/fonts/ibm-plex/,
+  Extension=.ttf,
+  UprightFont=IBMPlexMono-Regular,
+  ItalicFont=IBMPlexMono-Italic,
+  BoldFont=IBMPlexMono-Bold,
+  BoldItalicFont=IBMPlexMono-BoldItalic
+]
+
+\RequirePackage{microtype}
+\microtypesetup{protrusion=true,expansion=true}
+\linespread{1.035}

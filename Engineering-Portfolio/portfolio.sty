@@ -1,59 +1,12 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{portfolio}
-\usepackage{fontspec}
-\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\PackageError{portfolio}{Genuine Times New Roman is required}{Install the licensed font; no substitution is permitted.}}
-\setmonofont{Latin Modern Mono}
-\usepackage{xcolor,graphicx,booktabs,longtable,tabularx,fancyhdr,titlesec,enumitem,needspace,geometry}
-\usepackage{listings}
-\geometry{inner=26mm,outer=20mm,top=22mm,bottom=24mm,headheight=15pt}
-\definecolor{PrimaryInk}{HTML}{172B3A}
-\definecolor{AccentTeal}{HTML}{287D80}
-\definecolor{CodePanel}{HTML}{F2F6F6}
-\definecolor{CodeRule}{HTML}{D2DEDF}
-\definecolor{CodeMuted}{HTML}{65727C}
-\definecolor{CodeGold}{HTML}{936A16}
-\lstdefinestyle{portfolioCode}{
-  basicstyle=\ttfamily\footnotesize,
-  keywordstyle=\color{AccentTeal},
-  commentstyle=\color{CodeMuted}\itshape,
-  stringstyle=\color{CodeGold},
-  backgroundcolor=\color{CodePanel},
-  frame=single,
-  rulecolor=\color{CodeRule},
-  numbers=left,
-  numberstyle=\tiny\color{CodeMuted},
-  breaklines=true,
-  breakatwhitespace=false,
-  keepspaces=true,
-  showstringspaces=false,
-  columns=fullflexible,
-  tabsize=4,
-  xleftmargin=2mm,
-  framexleftmargin=1mm,
-  framexrightmargin=1mm,
-  aboveskip=8pt,
-  belowskip=10pt,
-  captionpos=b
-}
-\lstset{style=portfolioCode}
-\usepackage{hyperref}
-\usepackage{bookmark}
-\usepackage{xurl}
-\hypersetup{pdftitle={Shantanu - Engineering Portfolio},pdfauthor={Shantanu},unicode=true,hidelinks}
-\newcommand{\PortfolioLink}[2]{%
-  \textbf{#1:} %
-  \url{#2}%
-  \par
-}
-\titleformat{\chapter}{\normalfont\huge\color{PrimaryInk}}{\thechapter}{1em}{}
-\titleformat{\section}{\normalfont\Large\color{AccentTeal}}{\thesection}{1em}{}
-\titlespacing*{\chapter}{0pt}{0pt}{20pt}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[LE,RO]{\small Shantanu}
-\fancyhead[LO,RE]{\small\nouppercase{\leftmark}}
-\fancyfoot[C]{\thepage}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{6pt}
-\setlist{nosep,leftmargin=*}
-\emergencystretch=3em
+\ProvidesPackage{portfolio}[2026/12/06 v2.0 Engineering Portfolio publishing system]
+
+% The top-level package only assembles the document's focused style modules.
+\input{styles/colors.sty}
+\input{styles/typography.sty}
+\input{styles/tables.sty}
+\input{styles/layout.sty}
+\input{styles/code.sty}
+\input{styles/figures.sty}
+\input{styles/components.sty}
+\input{styles/links.sty}

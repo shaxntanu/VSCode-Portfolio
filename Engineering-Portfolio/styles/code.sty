@@ -1,0 +1,28 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesFile{styles/code.sty}[2026/12/06 Engineering Portfolio code listings]
+\RequirePackage{listings}
+
+\lstdefinestyle{portfolioCode}{
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{AccentTeal},
+  commentstyle=\color{CodeMuted}\itshape,
+  stringstyle=\color{CodeGold},
+  backgroundcolor=\color{CodePanel},
+  frame=single,
+  rulecolor=\color{CodeRule},
+  numbers=left,
+  numberstyle=\tiny\color{CodeMuted},
+  breaklines=true,
+  breakatwhitespace=false,
+  keepspaces=true,
+  showstringspaces=false,
+  columns=fullflexible,
+  tabsize=4,
+  xleftmargin=2mm,
+  framexleftmargin=1mm,
+  framexrightmargin=1mm,
+  aboveskip=8pt,
+  belowskip=10pt,
+  captionpos=b
+}
+\lstset{style=portfolioCode}

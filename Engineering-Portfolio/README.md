@@ -4,28 +4,32 @@ The LaTeX edition presents professional engineering work in plain language, with
 
 ## Build locally
 
-Install XeLaTeX and Times New Roman from a licensed font installation. The document fails to compile if Times New Roman is missing. Do not commit font files.
+The Main Edition builds with LuaLaTeX and the static IBM Plex Sans and IBM Plex Mono fonts bundled under the SIL Open Font License. The pinned source revision and license are recorded in `assets/fonts/ibm-plex/SOURCE.md`; no proprietary font install or environment variable is required. The style system is split into small modules under `styles/`.
 
 From the repository root, run:
 
     node scripts/inventory-engineering-portfolio.mjs
+    py -3 Engineering-Portfolio/scripts/generate_project_visuals.py
     node scripts/generate-engineering-portfolio.mjs
     py -3 Engineering-Portfolio/scripts/generate_contribution_chart.py
     py -3 Engineering-Portfolio/scripts/generate_contribution_figures.py
     Set-Location Engineering-Portfolio
     New-Item -ItemType Directory -Path output -Force
-    xelatex -interaction=nonstopmode -halt-on-error -output-directory=output -jobname=Shantanu_Engineering_Portfolio_Main main.tex
-    xelatex -interaction=nonstopmode -halt-on-error -output-directory=output -jobname=Shantanu_Engineering_Portfolio_Main main.tex
+    New-Item -ItemType Directory -Path output/generated -Force
+    latexmk -lualatex -interaction=nonstopmode -halt-on-error -outdir=output/generated -jobname=project-diagrams output/generated/project-diagrams.tex
+    latexmk -lualatex -interaction=nonstopmode -halt-on-error -outdir=output -jobname=Shantanu_Engineering_Portfolio_Main main.tex
 
-GitHub Actions installs the Ubuntu Microsoft core-font package, accepts its EULA for installation, verifies Times New Roman, and checks that the font is embedded in the Main Edition PDF. Font files are not committed. See [Microsoft's font FAQ](https://learn.microsoft.com/en-us/typography/fonts/font-faq) and [Ubuntu's installer package](https://packages.ubuntu.com/noble/ttf-mscorefonts-installer).
+On Windows, `latexmk` requires Perl. If Perl is unavailable, run LuaLaTeX directly for the standalone figures and run it twice for `main.tex` so references settle. GitHub Actions uses Ubuntu's `latexmk` package and the same LuaLaTeX engine.
 
-The contribution status chart and eight contribution-specific diagrams are generated with Matplotlib. The diagrams are embedded beside the corresponding explanations and source excerpts in the Open-Source Contributions chapter. The Booth multiplier case study places four original photographs of the physical Boolean Spartan-7 demonstration directly after the project analysis, alongside the original datapath and controller diagrams. The workflow installs the free Ubuntu python3-matplotlib package before generating the contribution figures.
+The project-visual manifest records evidence and limits for all 41 project and lab entries. The figure script validates local assets, produces 39 conceptual vector diagrams with TikZ, and writes the visual coverage audit and figure provenance JSON. Existing source diagrams and 13 supporting assets, including photographs and PCB renders, are preserved. Conceptual figures are not exact schematics, measured outputs, fabricated hardware, or security assurances.
 
-For a local build, install Matplotlib for Python 3 with py -3 -m pip install matplotlib.
+The contribution status chart and eight contribution-specific diagrams are generated with Matplotlib. The diagrams sit with their explanations and code excerpts in the Open-Source Contributions chapter. The Booth multiplier case study includes four original photographs of the Boolean Spartan-7 demonstration, its repository datapath and controller diagrams, and a table of the 15 photographed operand and LED results. The build uses the free Ubuntu `python3-matplotlib` package in CI.
+
+For a local build, install Matplotlib for Python 3 with `py -3 -m pip install matplotlib`.
 
 The workflow publishes one print-ready Main Edition PDF to GitHub Pages and uploads it as a workflow artifact. The previous digital and print PDF URLs remain aliases to the same Main Edition file so existing links continue to work. The evidence inventory and source files are not included in the Pages artifact.
 
-The technical evidence chapter uses publicly available project source. QUARK and Jolt Locator board illustrations are KiCad layout or 3D design renders, not photographs of fabricated boards. The Booth multiplier photographs are actual laboratory images of the FPGA board and are labeled separately. The Team Oorja photo shows the go-kart body and provides project context; it is not presented as a photograph of the DAQ instrumentation. Zephyr Station includes photographs of its breadboard setup and OLED readouts, captioned to describe only what is visible.
+The technical evidence chapter uses public project source and user-provided project photographs. QUARK and Jolt Locator board illustrations are KiCad layout or 3D design renders, not photographs of fabricated boards. The Booth multiplier photographs are actual laboratory images of the FPGA board and are labeled separately. The SkyForge HELIX/ADXL345 photograph documents an earlier prototype and is distinguished from the later MPU-6050 design. The Team Oorja photo shows the go-kart body and provides project context; it is not presented as a photograph of the DAQ instrumentation. Zephyr Station photographs show its breadboard setup and OLED readouts, captioned to describe only what is visible.
 
 ## Main edition
 

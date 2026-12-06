@@ -1,0 +1,562 @@
+{
+  "schemaVersion": 1,
+  "description": "Evidence-based visual plans for every project and lab listed in the Engineering Portfolio. Generated diagrams are conceptual block views, not photographs, exact schematics, measured results, or fabricated hardware.",
+  "projects": {
+    "blind-stick": {
+      "figure": {
+        "kind": "generated",
+        "type": "block-level sensor and alert flow",
+        "classification": "conceptual-from-documented-architecture",
+        "caption": "Conceptual block view of the documented sensor-to-alert path. It is not an exact circuit schematic or a field-tested assistive device.",
+        "steps": [
+          { "label": "INPUTS", "title": "Ultrasonic sensor + TMP36", "detail": "Distance and temperature samples" },
+          { "label": "CONTROL", "title": "Arduino threshold checks", "detail": "Compare readings with configured limits" },
+          { "label": "FEEDBACK", "title": "Buzzer alert", "detail": "Signal when the documented condition is met" }
+        ]
+      }
+    },
+    "marcus-omega": {
+      "figure": {
+        "kind": "generated",
+        "type": "application request flow",
+        "classification": "conceptual-from-documented-architecture",
+        "caption": "Conceptual application flow derived from the public repository. Generated replies require independent review.",
+        "steps": [
+          { "label": "INTERFACE", "title": "Choose a conversation mode", "detail": "23 philosophy-focused modes" },
+          { "label": "CONTEXT", "title": "Session history", "detail": "Bounded to 10 conversation turns" },
+          { "label": "MODEL", "title": "Gemini API response", "detail": "Browser chat with user-controlled export" }
+        ]
+      }
+    },
+    "vs-code-portfolio": {
+      "figure": {
+        "kind": "generated",
+        "type": "content-to-interface flow",
+        "classification": "conceptual-from-documented-architecture",
+        "caption": "Conceptual content flow based on the portfolio's typed data modules and reusable Next.js pages.",
+        "steps": [
+          { "label": "CONTENT", "title": "Typed data modules", "detail": "Projects, coursework, articles, and skills" },
+          { "label": "RENDER", "title": "Reusable React pages", "detail": "Localized and theme-aware components" },
+          { "label": "PRESENT", "title": "Editor-style portfolio", "detail": "Navigation, tabs, and responsive pages" }
+        ]
+      }
+    },
+    "zephyr-station": {
+      "figure": {
+        "kind": "generated",
+        "type": "embedded sensing and logging flow",
+        "classification": "conceptual-from-documented-architecture",
+        "caption": "Conceptual sensor, display, and logging flow derived from the documented prototype. Existing bench and OLED photographs remain as photographic evidence.",
+        "steps": [
+          { "label": "SENSE", "title": "Environmental sensors", "detail": "Temperature, humidity, pressure, and air-quality indicators" },
+          { "label": "COORDINATE", "title": "ESP32 + RTC", "detail": "Readings, timestamps, and threshold checks" },
+          { "label": "RECORD", "title": "OLED + SD card", "detail": "Local readings and timestamped logs" }
+        ]
+      },
+      "existingVisuals": [
+        { "path": "../public/images/projects/zephyr-station/bench-assembly.jpeg", "type": "real photograph", "classification": "photographic-evidence", "caption": "Bench assembly showing the wired prototype and connected sensor modules.", "source": "User-provided project photograph." },
+        { "path": "../public/images/projects/zephyr-station/oled-live-overview.jpeg", "type": "real screenshot photograph", "classification": "photographic-evidence", "caption": "OLED overview with timestamp and environmental readings.", "source": "User-provided project photograph." },
+        { "path": "../public/images/projects/zephyr-station/oled-environment-readings.jpeg", "type": "real screenshot photograph", "classification": "photographic-evidence", "caption": "OLED environment screen with pressure, light, and humidity values.", "source": "User-provided project photograph." }
+      ]
+    },
+    "skyforge": {
+      "figure": {
+        "kind": "generated",
+        "type": "ESP32-to-browser control data flow",
+        "classification": "conceptual-from-documented-architecture",
+        "caption": "Conceptual control path for the later SkyForge iteration, based on the public firmware and simulator. The earlier HELIX prototype photo is labeled separately; neither view represents a flight-tested aircraft.",
+        "steps": [
+          { "label": "INPUT", "title": "Joystick, throttle + buttons", "detail": "Optional MPU-6050 supplies tilt telemetry" },
+          { "label": "PROCESS", "title": "ESP32 DevKit V1", "detail": "Calibrate, smooth, and frame control packets" },
+          { "label": "SIMULATE", "title": "USB serial + Three.js", "detail": "Browser parses input and updates the flight challenge" }
+        ]
+      },
+      "existingVisuals": [
+        { "path": "../public/images/projects/skyforge/earlier-breadboard-prototype.jpeg", "type": "earlier prototype photograph", "classification": "photographic-evidence", "caption": "Earlier HELIX prototype with an ESP32 and ADXL345. The OLED shows pitch and PID telemetry; this photo is separate from the later SkyForge Iteration 2 MPU-6050 design.", "source": "User-provided project photograph, 5 December 2026." }
+      ]
+    },
+    "vigil-fuse": {
+      "figure": {
+        "kind": "generated",
+        "type": "static-analysis pipeline",
+        "classification": "conceptual-from-documented-architecture",
+        "caption": "Conceptual analysis pipeline based on the public FUSE repository. Findings are review leads, not proof of exploitability or repository security.",
+        "steps": [
+          { "label": "SELECT", "title": "Repository files", "detail": "Bounded source, config, firmware, and dependency inputs" },
+          { "label": "ANALYZE", "title": "Detectors + evidence", "detail": "Rules inspect supported files and record coverage" },
+          { "label": "REPORT", "title": "Findings", "detail": "Text, JSON, or SARIF output for review" }
+        ]
+      }
+    },
+    "vigil-spectra-32": {
+      "figure": {
+        "kind": "generated",
+        "type": "security experiment workflow",
+        "classification": "conceptual-from-documented-architecture",
+        "caption": "Conceptual testbed flow derived from the public SPECTRA-32 repository. The virtual scenarios are not evidence of completed hardware validation.",
+        "steps": [
+          { "label": "CONFIGURE", "title": "Scenario console", "detail": "Select a documented experiment" },
+          { "label": "MODEL", "title": "Python virtual node", "detail": "Run deterministic events and recovery cases" },
+          { "label": "REVIEW", "title": "Experiment record", "detail": "Compare modeled configurations and outcomes" }
+        ]
+      }
+    },
+    "vigil-aether": {
+      "figure": {
+        "kind": "existing",
+        "path": "assets/aether-block-diagram.png",
+        "type": "repository-provided architecture diagram",
+        "classification": "repository-provided",
+        "caption": "Repository-provided Aether system block diagram. The browser channel simulator is software; the separate carrier-board design is not presented as manufactured or tested.",
+        "source": "https://github.com/VIGIL-IoT/Aether/blob/main/assets/legacy/Block%20Diagram%20Aether.png"
+      }
+    },
+    "jolt-locator": {
+      "figure": {
+        "kind": "generated",
+        "type": "navigation prototype data flow",
+        "classification": "conceptual-from-documented-architecture",
+        "caption": "Conceptual sensor-to-display flow derived from the public repository. It does not imply validated route guidance or sensor accuracy.",
+        "steps": [
+          { "label": "POSITION", "title": "NEO-6M GPS", "detail": "Coordinates arrive over UART" },
+          { "label": "ORIENTATION", "title": "QMC5883L compass", "detail": "Heading arrives over I2C" },
+          { "label": "DISPLAY", "title": "ESP32 + OLED", "detail": "Present direction to a configured destination" }
+        ]
+      },
+      "existingVisuals": [
+        { "path": "assets/jolt-locator-pcb-3d.png", "type": "PCB design render", "classification": "design-render", "caption": "KiCad 3D design render of the Jolt Locator PCB, not a photograph of a fabricated board.", "source": "https://github.com/shaxntanu/Jolt-Locator/blob/main/KiCad_Assets/Circuit3D.png" }
+      ]
+    },
+    "the-ruin-machine": {
+      "figure": {
+        "kind": "generated",
+        "type": "interactive probability demonstration flow",
+        "classification": "conceptual-from-documented-architecture",
+        "caption": "Conceptual interaction flow for the educational betting simulation. A displayed run is not a statistical proof about all outcomes.",
+        "steps": [
+          { "label": "CHOOSE", "title": "Betting strategy", "detail": "Fixed stake or Martingale progression" },
+          { "label": "SIMULATE", "title": "ESP32 model", "detail": "Update modeled bankroll and outcome state" },
+          { "label": "INTERACT", "title": "OLED, buttons, buzzer", "detail": "Control and observe a demonstration run" }
+        ]
+      }
+    },
+    "electromagnet-controller": {
+      "figure": {
+        "kind": "generated",
+        "type": "stepper motor control flow",
+        "classification": "conceptual-from-documented-architecture",
+        "caption": "Block-level controller flow based on the documented Arduino Uno and CNC Shield setup. No coil dimensions or winding performance are inferred.",
+        "steps": [
+          { "label": "COMMAND", "title": "Arduino Uno", "detail": "Generate coordinated step pulses" },
+          { "label": "DRIVE", "title": "CNC Shield V3", "detail": "Pulse timing sets rotation rate" },
+          { "label": "MECHANISM", "title": "Two stepper motors", "detail": "Rotate the winding assembly together" }
+        ]
+      }
+    },
+    "inductance-meter": {
+      "figure": {
+        "kind": "generated",
+        "type": "RL response measurement flow",
+        "classification": "conceptual-from-documented-architecture",
+        "caption": "Conceptual measurement path from the documented RL response method. The graphic does not add a measured accuracy claim.",
+        "steps": [
+          { "label": "EXCITE", "title": "RL circuit step response", "detail": "Observe voltage change over time" },
+          { "label": "ESTIMATE", "title": "ESP8266 sampling", "detail": "Estimate time constant and total resistance" },
+          { "label": "PRESENT", "title": "Inductance + OLED", "detail": "Calculate L from the documented RL model" }
+        ]
+      }
+    },
+    "servo-light-switch": {
+      "figure": {
+        "kind": "generated",
+        "type": "Bluetooth actuator flow",
+        "classification": "conceptual-from-documented-architecture",
+        "caption": "Conceptual command flow for the documented prototype. It describes the mechanism, not electrical safety certification or installation guidance.",
+        "steps": [
+          { "label": "COMMAND", "title": "HC-06 Bluetooth", "detail": "Send a selected switch command" },
+          { "label": "CONTROL", "title": "ESP8266", "detail": "Map the command to one servo output" },
+          { "label": "ACTUATE", "title": "Servo arms", "detail": "Toggle a wall switch and return to rest" }
+        ]
+      }
+    },
+    "rfid-attendance-system": {
+      "figure": {
+        "kind": "generated",
+        "type": "distributed attendance capture flow",
+        "classification": "conceptual-from-documented-architecture",
+        "caption": "Conceptual division of responsibilities derived from the project record. It does not imply remote storage or a deployed attendance service.",
+        "steps": [
+          { "label": "READ", "title": "Nano + RFID + RTC", "detail": "Read card identity and timestamp" },
+          { "label": "CHECK", "title": "ESP32 registration logic", "detail": "Apply duplicate and local registration rules" },
+          { "label": "STORE", "title": "OLED + SD card", "detail": "Show status and write CSV records" }
+        ]
+      }
+    },
+    "shape-detection-system": {
+      "figure": {
+        "kind": "generated",
+        "type": "classical image processing flow",
+        "classification": "conceptual-from-documented-architecture",
+        "caption": "Conceptual image-processing workflow derived from the public coursework repository. No general detection accuracy is claimed.",
+        "steps": [
+          { "label": "INPUT", "title": "Example images", "detail": "Shapes, cookies, cones, trees, and displays" },
+          { "label": "PROCESS", "title": "OpenCV operations", "detail": "Thresholds, color masks, contours, or circles" },
+          { "label": "OUTPUT", "title": "Task-specific result", "detail": "A detected shape or visual feature" }
+        ]
+      }
+    },
+    "android-studio-apps": {
+      "figure": {
+        "kind": "generated",
+        "type": "paired student application overview",
+        "classification": "conceptual-from-documented-architecture",
+        "caption": "Overview of two separate first-year student applications, not a single connected service or production backend.",
+        "layout": "branches",
+        "steps": [
+          { "label": "APP A", "title": "Encoder / decoder utility", "detail": "Focused text transformation screens" },
+          { "label": "APP B", "title": "Twitter-style social UI", "detail": "A separate multi-screen interaction exercise" },
+          { "label": "SCOPE", "title": "College event project", "detail": "Android UI and application-level input" }
+        ]
+      }
+    },
+    "energy-consumption-analysis": {
+      "figure": {
+        "kind": "generated",
+        "type": "data analysis pipeline",
+        "classification": "conceptual-from-documented-architecture",
+        "caption": "Conceptual analysis pipeline for the synthetic profile study. The separate measured-data subset has no behavioral ground-truth labels.",
+        "steps": [
+          { "label": "INPUT", "title": "Synthetic daily load curves", "detail": "Profiles have generated archetype labels" },
+          { "label": "FEATURES", "title": "51 normalized variables + PCA", "detail": "Represent shape apart from total scale" },
+          { "label": "GROUP", "title": "K-means + validation", "detail": "Inspect clusters and their explanations" }
+        ]
+      },
+      "existingVisuals": [
+        { "path": "assets/pca-explained-variance.png", "type": "chart generated from project data", "classification": "data-generated", "caption": "Explained-variance plot generated from the project's recorded PCA analysis data.", "source": "https://github.com/shaxntanu/Energy-Consumption-Pattern-Analysis-using-PCA-and-K-Means" }
+      ]
+    },
+    "roleforge": {
+      "figure": {
+        "kind": "generated",
+        "type": "evidence-to-application draft flow",
+        "classification": "conceptual-from-documented-architecture",
+        "caption": "Conceptual RoleForge workflow derived from its public repository. Generated application drafts remain subject to human review.",
+        "steps": [
+          { "label": "INSPECT", "title": "Repository files", "detail": "Find source-linked project evidence" },
+          { "label": "MATCH", "title": "Job requirements", "detail": "Relate requirements to verified evidence" },
+          { "label": "DRAFT", "title": "Resume or CV", "detail": "Prepare material for human review" }
+        ]
+      }
+    },
+    "unicode-clean": {
+      "figure": {
+        "kind": "generated",
+        "type": "conservative text cleanup flow",
+        "classification": "conceptual-from-documented-architecture",
+        "caption": "Conceptual cleanup flow based on the public sanitizer behavior. Meaning-sensitive edits are flagged for human review.",
+        "steps": [
+          { "label": "INPUT", "title": "Text content", "detail": "Code and common URL spans are protected" },
+          { "label": "CLEAN", "title": "Conservative rules", "detail": "Normalize selected Unicode and whitespace" },
+          { "label": "REVIEW", "title": "Change report", "detail": "Show edits and flag sensitive cases" }
+        ]
+      }
+    },
+    "vanta-morph": {
+      "figure": {
+        "kind": "generated",
+        "type": "browser image-to-particle flow",
+        "classification": "conceptual-from-documented-architecture",
+        "caption": "Conceptual browser rendering pipeline derived from the public repository. Image processing remains local to the browser.",
+        "steps": [
+          { "label": "IMAGE", "title": "Local source image", "detail": "Selected and processed in the browser" },
+          { "label": "DEPTH", "title": "FastDepth or fallback", "detail": "Use bundled model or luminance estimate" },
+          { "label": "RENDER", "title": "WebGL particle field", "detail": "Tune motion and export HTML or an element" }
+        ]
+      }
+    },
+    "computer-always-awake": {
+      "figure": {
+        "kind": "generated",
+        "type": "foreground utility control loop",
+        "classification": "conceptual-from-documented-architecture",
+        "caption": "Conceptual run loop based on the short PowerShell script. The utility runs visibly and stops when interrupted or its window closes.",
+        "steps": [
+          { "label": "START", "title": "Run in a terminal", "detail": "Keep the foreground process visible" },
+          { "label": "LOOP", "title": "Cursor movement", "detail": "Move out and back, then wait 10 seconds" },
+          { "label": "STOP", "title": "Ctrl+C or close", "detail": "Interrupt the script to end the loop" }
+        ]
+      }
+    },
+    "arduino-nano-mini-projects": {
+      "figure": {
+        "kind": "generated",
+        "type": "paired Arduino output examples",
+        "classification": "conceptual-from-documented-architecture",
+        "caption": "Two independent starter sketches are shown together: an I2C OLED example and a separate PWM RGB LED example.",
+        "layout": "branches",
+        "steps": [
+          { "label": "SKETCH A", "title": "Arduino Nano + I2C", "detail": "Send text to an SSD1306 OLED" },
+          { "label": "SKETCH B", "title": "Arduino Nano + PWM", "detail": "Cycle an RGB LED through colors" },
+          { "label": "SCOPE", "title": "Separate examples", "detail": "Two basic output paths, not one combined build" }
+        ]
+      }
+    },
+    "quark-esp32-c3-monitor": {
+      "figure": {
+        "kind": "generated",
+        "type": "host-to-device telemetry flow",
+        "classification": "conceptual-from-documented-architecture",
+        "caption": "Conceptual local telemetry path derived from the public QUARK repository. It is not an official quota or billing API.",
+        "steps": [
+          { "label": "HOST", "title": "Windows companion", "detail": "Collect selected PC and App Server data" },
+          { "label": "LINK", "title": "USB serial", "detail": "Send compact updates locally" },
+          { "label": "DEVICE", "title": "ESP32-C3 + OLED", "detail": "Render system or Codex display pages" }
+        ]
+      },
+      "existingVisuals": [
+        { "path": "assets/quark-board-top.png", "type": "KiCad PCB layout render", "classification": "design-render", "caption": "Top-side QUARK carrier-board layout from KiCad, not a photograph of a fabricated board.", "source": "https://github.com/ElevenOctober/quark/tree/main/hardware/QUARK_SuperMini_Carrier" },
+        { "path": "assets/quark-board-bottom.png", "type": "KiCad PCB layout render", "classification": "design-render", "caption": "Bottom-side QUARK carrier-board layout from KiCad, not a photograph of a fabricated board.", "source": "https://github.com/ElevenOctober/quark/tree/main/hardware/QUARK_SuperMini_Carrier" }
+      ]
+    },
+    "pixelated-mask-touchdesigner": {
+      "figure": {
+        "kind": "generated",
+        "type": "hand tracking interaction flow",
+        "classification": "conceptual-from-documented-architecture",
+        "caption": "Conceptual live-visual interaction flow based on the public portfolio record. No tracking-accuracy benchmark is claimed.",
+        "steps": [
+          { "label": "CAPTURE", "title": "Webcam image", "detail": "Live camera frames enter the scene" },
+          { "label": "TRACK", "title": "MediaPipe landmarks", "detail": "Locate thumb and index finger points" },
+          { "label": "RENDER", "title": "TouchDesigner mask", "detail": "Position a pixelated visual effect" }
+        ]
+      }
+    },
+    "operating-systems-ai-video": {
+      "figure": {
+        "kind": "generated",
+        "type": "educational media concept",
+        "classification": "conceptual-from-documented-architecture",
+        "caption": "Conceptual summary of the portfolio record only. The video artifact and production workflow are not linked in the public record.",
+        "steps": [
+          { "label": "SUBJECT", "title": "Operating-system concepts", "detail": "Introductory educational material" },
+          { "label": "FORMAT", "title": "AI-generated narrative", "detail": "Visual storytelling is stated in the portfolio record" },
+          { "label": "OUTPUT", "title": "Short educational video", "detail": "No source or evaluation artifact is linked" }
+        ]
+      }
+    },
+    "radix2-booth-multiplier": {
+      "figure": {
+        "kind": "existing",
+        "path": "assets/booth/booth-datapath.png",
+        "type": "repository-provided datapath diagram",
+        "classification": "repository-provided",
+        "caption": "Repository-provided datapath for the sequential 4x4 signed radix-2 Booth multiplier. Original FPGA photographs and the controller diagram remain in the technical evidence chapter.",
+        "source": "https://github.com/shaxntanu/UEC612-Digital-System-Design/tree/main/Project-4x4_Booth_Multiplier/Algorithm"
+      },
+      "existingVisuals": [
+        { "path": "assets/booth/booth-controller-fsm.png", "type": "repository-provided state diagram", "classification": "repository-provided", "caption": "Controller state diagram from the Booth multiplier project.", "source": "https://github.com/shaxntanu/UEC612-Digital-System-Design/tree/main/Project-4x4_Booth_Multiplier/Algorithm" },
+        { "path": "assets/booth/fpga-case-03.jpg", "type": "real FPGA demonstration photograph", "classification": "photographic-evidence", "caption": "Boolean Spartan-7 board during the documented H03 multiplier case.", "source": "https://github.com/shaxntanu/UEC612-Digital-System-Design/tree/main/Project-4x4_Booth_Multiplier/ReportAssets/FPGA" },
+        { "path": "assets/booth/fpga-case-09.jpg", "type": "real FPGA demonstration photograph", "classification": "photographic-evidence", "caption": "Boolean Spartan-7 board during the documented H09 multiplier case.", "source": "https://github.com/shaxntanu/UEC612-Digital-System-Design/tree/main/Project-4x4_Booth_Multiplier/ReportAssets/FPGA" },
+        { "path": "assets/booth/fpga-case-10.jpg", "type": "real FPGA demonstration photograph", "classification": "photographic-evidence", "caption": "Boolean Spartan-7 board during the documented H10 multiplier case.", "source": "https://github.com/shaxntanu/UEC612-Digital-System-Design/tree/main/Project-4x4_Booth_Multiplier/ReportAssets/FPGA" },
+        { "path": "assets/booth/fpga-case-11.jpg", "type": "real FPGA demonstration photograph", "classification": "photographic-evidence", "caption": "Boolean Spartan-7 board during the documented H11 multiplier case.", "source": "https://github.com/shaxntanu/UEC612-Digital-System-Design/tree/main/Project-4x4_Booth_Multiplier/ReportAssets/FPGA" }
+      ]
+    },
+    "malus-maglev-simulation": {
+      "figure": {
+        "kind": "generated",
+        "type": "paired physics simulation overview",
+        "classification": "conceptual-from-documented-architecture",
+        "caption": "Two separate interactive simulations are summarized: Malus's Law and a magnetic-levitation model. The illustration does not claim measured physical performance.",
+        "layout": "branches",
+        "steps": [
+          { "label": "SIMULATION A", "title": "Malus's Law", "detail": "Change polarizer angle and observe modeled intensity" },
+          { "label": "SIMULATION B", "title": "Magnetic levitation", "detail": "Adjust magnet strength and mass in a model" },
+          { "label": "OUTPUT", "title": "Interactive visualizations", "detail": "A slider view and a separate animated model" }
+        ]
+      }
+    },
+    "c-mini-projects": {
+      "figure": {
+        "kind": "generated",
+        "type": "console exercise flow",
+        "classification": "conceptual-from-documented-architecture",
+        "caption": "Conceptual grouping of the standalone C console exercises. It does not imply a single application or shared runtime.",
+        "steps": [
+          { "label": "INPUT", "title": "Console values", "detail": "Numbers, text, and simple choices" },
+          { "label": "LOGIC", "title": "C fundamentals", "detail": "Conditionals, loops, arithmetic, and state" },
+          { "label": "OUTPUT", "title": "Exercise result", "detail": "A printed calculation or game response" }
+        ]
+      }
+    },
+    "optimization-techniques": {
+      "figure": {
+        "kind": "generated",
+        "type": "linear programming workflow",
+        "classification": "conceptual-from-documented-architecture",
+        "caption": "Conceptual solution workflow based on the documented MATLAB lab exercises. No numerical optimum is introduced.",
+        "steps": [
+          { "label": "MODEL", "title": "Objective + constraints", "detail": "Define the linear programming problem" },
+          { "label": "SEARCH", "title": "Feasible corner points", "detail": "Find candidate basic feasible solutions" },
+          { "label": "COMPARE", "title": "Objective values", "detail": "Plot constraints and compare candidates" }
+        ]
+      }
+    },
+    "ai-for-engineers": {
+      "figure": {
+        "kind": "generated",
+        "type": "coursework topic map",
+        "classification": "conceptual-from-documented-architecture",
+        "caption": "Conceptual map of separate AI-for-engineers lab topics. It does not represent one combined model pipeline.",
+        "layout": "branches",
+        "steps": [
+          { "label": "FOUNDATION", "title": "Python + data preparation", "detail": "Programming and missing-data exercises" },
+          { "label": "MODEL", "title": "Regression + neuron models", "detail": "House-price example and logic-gate thresholds" },
+          { "label": "SCOPE", "title": "Separate lab exercises", "detail": "Coursework examples, not one deployed system" }
+        ]
+      }
+    },
+    "digital-system-design": {
+      "figure": {
+        "kind": "generated",
+        "type": "digital logic coursework progression",
+        "classification": "conceptual-from-documented-architecture",
+        "caption": "Conceptual progression through the public UEC612 lab collection. The dedicated Booth multiplier case study is documented separately.",
+        "steps": [
+          { "label": "COMBINATIONAL", "title": "Boolean logic + multiplexers", "detail": "Behavioral and structural designs" },
+          { "label": "ARITHMETIC", "title": "Adder + ALU", "detail": "Combinational datapath exercises" },
+          { "label": "SEQUENTIAL", "title": "SIPO registers + tests", "detail": "Clocked labs and FPGA files" }
+        ]
+      }
+    },
+    "mangonel-edp": {
+      "figure": {
+        "kind": "generated",
+        "type": "engineering design workbook flow",
+        "classification": "conceptual-from-documented-architecture",
+        "caption": "Conceptual view of the available Engineering Design Project spreadsheet artifact. The diagram does not infer undocumented mechanical dimensions or test results.",
+        "steps": [
+          { "label": "INPUT", "title": "Course workbook", "detail": "Lab 0 Mangonel spreadsheet" },
+          { "label": "WORK", "title": "Recorded parameters", "detail": "Inspect the provided workbook calculations" },
+          { "label": "SCOPE", "title": "EDP resource", "detail": "Only the repository artifact is summarized" }
+        ]
+      }
+    },
+    "os-shell-commands-ucm002": {
+      "figure": {
+        "kind": "generated",
+        "type": "operating systems lab map",
+        "classification": "conceptual-from-documented-architecture",
+        "caption": "Conceptual grouping of lab-wise command and C examples. It does not claim measured system performance.",
+        "steps": [
+          { "label": "COMMANDS", "title": "Linux shell topics", "detail": "Navigation, files, and redirection" },
+          { "label": "SYSTEM", "title": "C process examples", "detail": "System calls and pthread concurrency" },
+          { "label": "OBSERVE", "title": "Runnable lab exercises", "detail": "Connect syntax to operating-system behavior" }
+        ]
+      }
+    },
+    "data-structures-ucm004": {
+      "figure": {
+        "kind": "generated",
+        "type": "array-backed queue concept",
+        "classification": "conceptual-from-documented-architecture",
+        "caption": "Conceptual view of the documented array-backed queue exercise and array assignment. It is not a benchmark or a full data-structure library.",
+        "steps": [
+          { "label": "STORAGE", "title": "Array-backed state", "detail": "Track occupied positions and queue order" },
+          { "label": "OPERATE", "title": "Queue exercise", "detail": "Apply the operations documented in coursework" },
+          { "label": "REVIEW", "title": "Assignment output", "detail": "Practice indexing and basic structure behavior" }
+        ]
+      }
+    },
+    "led-sequence-control": {
+      "figure": {
+        "kind": "generated",
+        "type": "low-voltage digital output block diagram",
+        "classification": "conceptual-from-documented-architecture",
+        "caption": "Block-level view of the documented Arduino LED sequence circuit, not an exact wiring schematic.",
+        "steps": [
+          { "label": "CONTROL", "title": "Arduino digital outputs", "detail": "Set the sequence state" },
+          { "label": "LIMIT", "title": "Series resistors", "detail": "Current-limiting elements are documented" },
+          { "label": "DISPLAY", "title": "Five LEDs", "detail": "Show the output sequence" }
+        ]
+      }
+    },
+    "logic-gates-simulator": {
+      "figure": {
+        "kind": "generated",
+        "type": "software-defined logic block diagram",
+        "classification": "conceptual-from-documented-architecture",
+        "caption": "Block-level view of the documented Arduino logic-gate simulation, not a pin-level circuit schematic.",
+        "steps": [
+          { "label": "INPUT", "title": "Push buttons", "detail": "Provide Boolean input states" },
+          { "label": "LOGIC", "title": "OR, NOR, and XNOR", "detail": "Evaluate the documented gate functions" },
+          { "label": "OUTPUT", "title": "LED indicator", "detail": "Display the result state" }
+        ]
+      }
+    },
+    "74hc08-ic-verification": {
+      "figure": {
+        "kind": "generated",
+        "type": "integrated circuit verification block diagram",
+        "classification": "conceptual-from-documented-architecture",
+        "caption": "Block-level view of the 74HC08 verification exercise. The available evidence does not establish a complete pin-by-pin schematic.",
+        "steps": [
+          { "label": "INPUT", "title": "Manual switches", "detail": "Set two logic input states" },
+          { "label": "DEVICE", "title": "74HC08 AND gates", "detail": "Verify the quad two-input logic IC" },
+          { "label": "OUTPUT", "title": "LED indicators", "detail": "Observe the gate output states" }
+        ]
+      }
+    },
+    "74hc73-ic-verification": {
+      "figure": {
+        "kind": "generated",
+        "type": "sequential logic verification block diagram",
+        "classification": "conceptual-from-documented-architecture",
+        "caption": "Block-level view of the 74HC73 verification exercise, not a timing-accurate waveform or exact wiring schematic.",
+        "steps": [
+          { "label": "INPUT", "title": "J / K switches + clock", "detail": "Set the state inputs and clock" },
+          { "label": "DEVICE", "title": "74HC73 flip-flop", "detail": "Observe the documented JK behavior" },
+          { "label": "OUTPUT", "title": "LED indicators", "detail": "Show the output state" }
+        ]
+      }
+    },
+    "cd4511-7segment-decoder": {
+      "figure": {
+        "kind": "generated",
+        "type": "BCD display block diagram",
+        "classification": "conceptual-from-documented-architecture",
+        "caption": "Block-level view of the CD4511 display exercise. It does not claim a fabricated circuit or exact timing behavior.",
+        "steps": [
+          { "label": "INPUT", "title": "BCD counter or switches", "detail": "Select a single digit or count" },
+          { "label": "DECODE", "title": "CD4511", "detail": "Translate BCD into segment outputs" },
+          { "label": "DISPLAY", "title": "Seven-segment module", "detail": "Present the selected digit" }
+        ]
+      }
+    },
+    "distance-measurement-ultrasonic": {
+      "figure": {
+        "kind": "generated",
+        "type": "ultrasonic measurement block diagram",
+        "classification": "conceptual-from-documented-architecture",
+        "caption": "Conceptual block view of the HC-SR04 measurement exercise. No accuracy or range claim is added.",
+        "steps": [
+          { "label": "TRANSMIT", "title": "HC-SR04 trigger", "detail": "Send the documented measurement pulse" },
+          { "label": "CALCULATE", "title": "Arduino timing", "detail": "Estimate distance from the echo interval" },
+          { "label": "REPORT", "title": "Serial monitor", "detail": "Print the calculated reading" }
+        ]
+      }
+    },
+    "ir-sensor-operation": {
+      "figure": {
+        "kind": "generated",
+        "type": "infrared sensing block diagram",
+        "classification": "conceptual-from-documented-architecture",
+        "caption": "Block-level view of the documented IR object-detection exercise, not an exact wiring schematic.",
+        "steps": [
+          { "label": "SENSE", "title": "IR sensor", "detail": "Detect a nearby object" },
+          { "label": "CONTROL", "title": "Arduino logic", "detail": "Interpret the sensor output" },
+          { "label": "FEEDBACK", "title": "LED indicator", "detail": "Show the detection state" }
+        ]
+      }
+    }
+  }
+}

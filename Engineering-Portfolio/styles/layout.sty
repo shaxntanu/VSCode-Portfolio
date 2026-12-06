@@ -1,0 +1,25 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesFile{styles/layout.sty}[2026/12/06 Engineering Portfolio page layout]
+\RequirePackage{geometry}
+\RequirePackage{fancyhdr}
+\RequirePackage{titlesec}
+\RequirePackage{enumitem}
+\RequirePackage{needspace}
+\RequirePackage{ragged2e}
+
+\geometry{inner=26mm,outer=20mm,top=22mm,bottom=24mm,headheight=15pt}
+\titleformat{\chapter}{\normalfont\sffamily\bfseries\huge\color{PrimaryInk}}{\thechapter}{1em}{}
+\titleformat{\section}{\normalfont\sffamily\bfseries\Large\color{AccentTeal}}{\thesection}{1em}{}
+\titlespacing*{\chapter}{0pt}{0pt}{20pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small\sffamily Shantanu}
+\fancyhead[LO,RE]{\small\sffamily\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\sffamily\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist{nosep,leftmargin=*}
+\emergencystretch=3em
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000

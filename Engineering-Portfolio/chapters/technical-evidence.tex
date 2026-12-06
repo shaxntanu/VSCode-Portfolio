@@ -1,6 +1,6 @@
-\chapter{Technical Evidence and Implementation Samples}
+\chapter{Technical Evidence and Project Details}
 
-This chapter adds selected design files, project figures, and short code excerpts to the project descriptions. The linked GitHub repositories were checked for public visibility on 4 December 2026. Private repository and project details are excluded. Project-reported test results are identified as such, and simulation evidence is kept separate from physical hardware observations.
+This chapter adds selected design files, project figures, and short code excerpts to the project descriptions. It uses the public project records in the evidence inventory and excludes private repository and project details. Project-reported test results are identified as such, and simulation evidence is kept separate from physical hardware observations.
 
 \section{UEC612: 4x4 signed Radix-2 Booth multiplier}
 \label{sec:booth-multiplier}
@@ -9,12 +9,6 @@ This sequential Verilog project multiplies two signed four-bit operands. Each in
 
 \textbf{Datapath and register widths}\par
 The accumulator $A$ and sign-extended multiplicand $M$ are five bits wide. The multiplier $Q$ is four bits, and $Q_{-1}$ stores the prior multiplier bit. They are concatenated as the signed ten-bit value $\{A,Q,Q_{-1}\}$. After the fourth shift, the product is assembled from $A[3:0]$ and $Q$. The extra accumulator sign bit supports intermediate addition and subtraction, including the $-8$ input endpoint.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth,height=3.9in,keepaspectratio]{assets/booth/booth-datapath.png}
-\caption{Datapath from the public UEC612 project report. Solid paths carry register values; dashed paths represent controller or decode signals.}
-\end{figure}
 
 \textbf{Radix-2 recoding rule}\par
 The bit-pair order is $\{Q_0,Q_{-1}\}$. Pairs 00 and 11 hold $A$, 01 adds $M$, and 10 subtracts $M$. One add/subtract datapath handles all four multiplier bits.
@@ -111,6 +105,15 @@ The 256-pair sweep establishes exhaustive behavior for the four-bit input domain
 \PortfolioLink{Public UEC612 source, diagrams, RTL, testbench, report, and board photographs}{https://github.com/shaxntanu/UEC612-Digital-System-Design/tree/main/Project-4x4_Booth_Multiplier}
 \PortfolioLink{Project report source}{https://github.com/shaxntanu/UEC612-Digital-System-Design/blob/main/Project-4x4_Booth_Multiplier/Project_Report.tex}
 
+\section{SkyForge: ESP32 flight-control prototype}
+
+The project connects a physical controller to a browser-based Three.js flight challenge. The later Iteration 2 design uses an ESP32 DevKit V1 with a joystick, throttle potentiometer, buttons, and an optional MPU-6050. It calibrates and smooths the control inputs, then sends bounded control and tilt data over USB serial for the browser simulator. Keyboard and mouse controls remain available as a fallback.
+
+The earlier HELIX prototype photograph appears with the project entry above. Its OLED identifies an ADXL345 and displays pitch and PID telemetry. It is not the later Iteration 2 board or sensor configuration. The simulator is not a real aircraft, and the PCB design is not represented as fabricated or flight-tested.
+
+\PortfolioLink{SkyForge source and firmware}{https://github.com/shaxntanu/skyForge}
+\PortfolioLink{Browser flight challenge}{https://skyforge-amber.vercel.app}
+
 \section{Hardware layouts and system diagrams}
 
 The QUARK and Jolt Locator images are KiCad layout or 3D renders from their public hardware repositories. They show board designs, not photographs of fabricated or assembled boards.
@@ -138,13 +141,6 @@ The QUARK and Jolt Locator images are KiCad layout or 3D renders from their publ
 \includegraphics[width=0.78\textwidth]{assets/jolt-locator-pcb-3d.png}
 \caption{Jolt Locator PCB 3D render from the project's KiCad assets.}
 \PortfolioLink{Jolt Locator PCB render source}{https://github.com/ElevenOctober/Jolt-Locator/blob/main/KiCad_Assets/Circuit3D.png}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.9\textwidth]{assets/aether-block-diagram.png}
-\caption{Aether system block diagram showing the ESP32 and radio modules in the design.}
-\PortfolioLink{Aether block diagram source}{https://github.com/VIGIL-IoT/Aether/tree/main/assets/legacy}
 \end{figure}
 
 \section{Matplotlib charts}

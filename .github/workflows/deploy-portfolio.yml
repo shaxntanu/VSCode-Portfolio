@@ -31,38 +31,30 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci --ignore-scripts
-      - name: Install XeLaTeX and Microsoft core fonts
+      - name: Install LuaLaTeX build dependencies
         run: |
-          sudo add-apt-repository -y multiverse
           sudo apt-get update
-          echo 'ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true' | sudo debconf-set-selections
-          sudo apt-get install -y texlive-xetex texlive-latex-extra latexmk poppler-utils python3-matplotlib
-          for attempt in 1 2 3; do
-            if sudo apt-get install -y ttf-mscorefonts-installer; then
-              break
-            fi
-            if [ "$attempt" -eq 3 ]; then
-              echo "Could not download the licensed Times New Roman package after three attempts." >&2
-              exit 1
-            fi
-            sleep "$((attempt * 15))"
-          done
-          fc-cache -f
-          fc-match 'Times New Roman' | grep -i 'Times New Roman'
+          sudo apt-get install -y texlive-luatex texlive-latex-recommended texlive-latex-extra texlive-pictures latexmk poppler-utils python3-matplotlib
       - name: Refresh inventory and generate chapters
         run: |
           node scripts/inventory-engineering-portfolio.mjs
+          python3 Engineering-Portfolio/scripts/generate_project_visuals.py
           node scripts/generate-engineering-portfolio.mjs
           python3 Engineering-Portfolio/scripts/generate_contribution_chart.py
           python3 Engineering-Portfolio/scripts/generate_contribution_figures.py
+          python3 Engineering-Portfolio/scripts/validate_portfolio_visuals.py
+      - name: Compile standalone project diagrams
+        working-directory: Engineering-Portfolio
+        run: |
+          mkdir -p output/generated
+          latexmk -lualatex -interaction=nonstopmode -halt-on-error -outdir=output/generated -jobname=project-diagrams output/generated/project-diagrams.tex
+          python3 scripts/validate_portfolio_visuals.py --figures-pdf output/generated/project-diagrams.pdf
       - name: Compile Main Edition
         working-directory: Engineering-Portfolio
         run: |
           mkdir -p output
-          latexmk -xelatex -interaction=nonstopmode -halt-on-error -outdir=output -jobname=Shantanu_Engineering_Portfolio_Main main.tex
-          pdffonts output/Shantanu_Engineering_Portfolio_Main.pdf | tee output/fonts-main.txt
-          grep -E 'TimesNewRoman.*yes' output/fonts-main.txt
-          if grep -E 'undefined references|Citation .* undefined' output/*.log; then exit 1; fi
+          latexmk -lualatex -interaction=nonstopmode -halt-on-error -outdir=output -jobname=Shantanu_Engineering_Portfolio_Main main.tex
+          python3 scripts/validate_portfolio_visuals.py --pdf output/Shantanu_Engineering_Portfolio_Main.pdf --figures-pdf output/generated/project-diagrams.pdf
       - name: Prepare Pages files
         run: |
           mkdir -p _site
