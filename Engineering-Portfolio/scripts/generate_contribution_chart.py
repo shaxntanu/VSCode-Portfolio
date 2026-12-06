@@ -10,6 +10,7 @@ import matplotlib
 matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt
+from matplotlib import font_manager
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,8 +23,11 @@ LABELS = (
 )
 COLORS = ("#287D80", "#C28B20", "#87939B")
 
+plt.rcParams.update({"font.family": "Times New Roman", "pdf.fonttype": 42, "ps.fonttype": 42})
+
 
 def main() -> None:
+    font_manager.findfont(font_manager.FontProperties(family="Times New Roman"), fallback_to_default=False)
     inventory = json.loads(INVENTORY.read_text(encoding="utf-8"))
     records = [
         item

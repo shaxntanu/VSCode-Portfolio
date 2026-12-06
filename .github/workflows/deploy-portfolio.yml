@@ -34,7 +34,13 @@ jobs:
       - name: Install LuaLaTeX build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y texlive-luatex texlive-latex-recommended texlive-latex-extra texlive-pictures latexmk poppler-utils python3-matplotlib
+          echo "ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true" | sudo debconf-set-selections
+          sudo apt-get install -y texlive-luatex texlive-latex-recommended texlive-latex-extra texlive-pictures latexmk poppler-utils python3-matplotlib ttf-mscorefonts-installer
+          font_family="$(fc-match --format='%{family}' 'Times New Roman')"
+          case "$font_family" in
+            'Times New Roman'*) ;;
+            *) echo "Times New Roman is unavailable; refusing a silent font substitution (resolved: $font_family)." >&2; exit 1 ;;
+          esac
       - name: Refresh inventory and generate chapters
         run: |
           node scripts/inventory-engineering-portfolio.mjs
@@ -55,6 +61,7 @@ jobs:
           mkdir -p output
           latexmk -lualatex -interaction=nonstopmode -halt-on-error -outdir=output -jobname=Shantanu_Engineering_Portfolio_Main main.tex
           python3 scripts/validate_portfolio_visuals.py --pdf output/Shantanu_Engineering_Portfolio_Main.pdf --figures-pdf output/generated/project-diagrams.pdf
+          python3 scripts/analyze_pdf_density.py output/Shantanu_Engineering_Portfolio_Main.pdf
       - name: Prepare Pages files
         run: |
           mkdir -p _site

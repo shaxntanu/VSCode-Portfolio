@@ -21,3 +21,15 @@
   fonttitle=\sffamily\bfseries,
   title={#1}
 }
+
+\newcommand{\ProjectMetaStrip}[2]{%
+  \noindent\colorbox{PanelFill}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \footnotesize\sffamily
+      \begin{tabularx}{\linewidth}{@{}>{\bfseries\color{AccentTeal}}p{0.78in}X@{}}
+        PERIOD / TYPE & #1 \\
+        TOOLS & #2
+      \end{tabularx}%
+    }%
+  }\par\smallskip
+}

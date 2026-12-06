@@ -9,6 +9,7 @@ import matplotlib
 matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt
+from matplotlib import font_manager
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
 
 
@@ -21,6 +22,8 @@ MUTED = "#566873"
 PAPER = "#F4F7F7"
 PANEL = "#FFFFFF"
 RULE = "#D3DEDF"
+
+plt.rcParams.update({"font.family": "Times New Roman", "pdf.fonttype": 42, "ps.fonttype": 42})
 
 
 def wrap(text: str, width: int) -> str:
@@ -201,6 +204,7 @@ def draw_update_progress() -> None:
 
 
 def main() -> None:
+    font_manager.findfont(font_manager.FontProperties(family="Times New Roman"), fallback_to_default=False)
     ASSETS.mkdir(parents=True, exist_ok=True)
     draw_flow(
         "contribution-circup-board-override.png",

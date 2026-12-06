@@ -5,7 +5,18 @@ This chapter adds selected design files, project figures, and short code excerpt
 \section{UEC612: 4x4 signed Radix-2 Booth multiplier}
 \label{sec:booth-multiplier}
 
+\noindent
+\begin{minipage}[t]{0.54\textwidth}
+\vspace{0pt}
 This sequential Verilog project multiplies two signed four-bit operands. Each input ranges from $-8$ to $+7$, and the signed eight-bit result covers $-56$ through $+64$. The implementation uses radix-2 Booth recoding: at each iteration it examines the current least-significant multiplier bit and the previous bit, conditionally adds or subtracts the multiplicand, then shifts the combined registers arithmetically. Four iterations process the complete four-bit multiplier.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}
+\vspace{0pt}
+\centering
+\refstepcounter{figure}\label{fig:booth-controller}
+\includegraphics[width=\linewidth,height=2.25in,keepaspectratio]{assets/booth/booth-controller-fsm.png}\par
+{\footnotesize\itshape Figure \thefigure: Four-state controller and four-iteration loop from the project report.}
+\end{minipage}\par\smallskip
 
 \textbf{Datapath and register widths}\par
 The accumulator $A$ and sign-extended multiplicand $M$ are five bits wide. The multiplier $Q$ is four bits, and $Q_{-1}$ stores the prior multiplier bit. They are concatenated as the signed ten-bit value $\{A,Q,Q_{-1}\}$. After the fourth shift, the product is assembled from $A[3:0]$ and $Q$. The extra accumulator sign bit supports intermediate addition and subtraction, including the $-8$ input endpoint.
@@ -28,12 +39,6 @@ Bit pair $\{Q_0,Q_{-1}\}$ & Accumulator operation \\
 
 \textbf{Controller and handshake}\par
 The finite-state machine moves through IDLE, EXECUTE, SHIFT, and DONE. A start request is accepted only in IDLE, where operands are loaded and the accumulator and step counter are cleared. EXECUTE applies the recoded operation; SHIFT performs the arithmetic right shift and increments the count. After the fourth shift, the product is captured. The done signal pulses for one clock cycle, and busy is cleared as the controller returns to IDLE.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.96\textwidth,height=2.6in,keepaspectratio]{assets/booth/booth-controller-fsm.png}
-\caption{Four-state controller and four-iteration loop from the project report.}
-\end{figure}
 
 \textbf{Worked trace: $3 \times (-2)$}\par
 The 4-bit multiplier for $-2$ is 1110. Starting with $A=00000$, $Q=1110$, and $Q_{-1}=0$, the four recode and shift steps produce the final eight-bit two's-complement product 11111010, or $-6$.
@@ -114,27 +119,9 @@ The earlier HELIX prototype photograph appears with the project entry above. Its
 \PortfolioLink{SkyForge source and firmware}{https://github.com/shaxntanu/skyForge}
 \PortfolioLink{Browser flight challenge}{https://skyforge-amber.vercel.app}
 
-\section{Hardware layouts and system diagrams}
+\section{Jolt Locator PCB design render}
 
-The QUARK and Jolt Locator images are KiCad layout or 3D renders from their public hardware repositories. They show board designs, not photographs of fabricated or assembled boards.
-
-\begin{figure}[htbp]
-\centering
-\begin{minipage}[t]{0.48\textwidth}
-\centering
-\includegraphics[width=\linewidth]{assets/quark-board-top.png}
-
-\small Top-side layout
-\end{minipage}\hfill
-\begin{minipage}[t]{0.48\textwidth}
-\centering
-\includegraphics[width=\linewidth]{assets/quark-board-bottom.png}
-
-\small Bottom-side layout
-\end{minipage}
-\caption{QUARK ESP32-C3 SuperMini carrier board layout renders.}
-\PortfolioLink{QUARK design files and layout renders}{https://github.com/ElevenOctober/quark/tree/main/hardware/QUARK_SuperMini_Carrier}
-\end{figure}
+This KiCad 3D render shows the Jolt Locator board design, not a photograph of a fabricated or assembled board.
 
 \begin{figure}[htbp]
 \centering
@@ -180,7 +167,7 @@ bool modeConnectionHealthy() {
 
 \subsection{PCA component selection}
 
-The analysis fits a full PCA model, applies a validated cumulative-variance target, then fits the retained projection.
+The analysis fits a full PCA model, applies a validated cumulative-variance target, then fits the retained projection. The implementation is available in the \PortfolioInlineLink{PCA source}{https://github.com/shaxntanu/Energy-Consumption-Pattern-Analysis-using-PCA-and-K-Means/blob/main/src/pca_analysis.py}.
 
 \begin{lstlisting}[language=Python,caption={PCA fit and retained-component selection}]
 def perform_pca(X: np.ndarray,
@@ -198,4 +185,3 @@ def perform_pca(X: np.ndarray,
     X_pca = pca.fit_transform(X)
     return pca, X_pca, n_components, criteria
 \end{lstlisting}
-\PortfolioLink{PCA implementation source}{https://github.com/shaxntanu/Energy-Consumption-Pattern-Analysis-using-PCA-and-K-Means/blob/main/src/pca_analysis.py}

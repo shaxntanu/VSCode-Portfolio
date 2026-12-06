@@ -4,7 +4,7 @@ The LaTeX edition presents professional engineering work in plain language, with
 
 ## Build locally
 
-The Main Edition builds with LuaLaTeX and the static IBM Plex Sans and IBM Plex Mono fonts bundled under the SIL Open Font License. The pinned source revision and license are recorded in `assets/fonts/ibm-plex/SOURCE.md`; no proprietary font install or environment variable is required. The style system is split into small modules under `styles/`.
+The Main Edition uses Times New Roman for prose, headings, charts, and diagrams, with IBM Plex Mono for code. Times New Roman is installed through the operating system's Microsoft Core Fonts package; proprietary font files are not stored in this repository. The build checks that the requested family is available and stops rather than silently substituting another font. IBM Plex Mono remains bundled under the SIL Open Font License, with its source and license recorded in `assets/fonts/ibm-plex/SOURCE.md`.
 
 From the repository root, run:
 
@@ -18,6 +18,7 @@ From the repository root, run:
     New-Item -ItemType Directory -Path output/generated -Force
     latexmk -lualatex -interaction=nonstopmode -halt-on-error -outdir=output/generated -jobname=project-diagrams output/generated/project-diagrams.tex
     latexmk -lualatex -interaction=nonstopmode -halt-on-error -outdir=output -jobname=Shantanu_Engineering_Portfolio_Main main.tex
+    py -3 scripts/analyze_pdf_density.py output/Shantanu_Engineering_Portfolio_Main.pdf
 
 On Windows, MiKTeX `latexmk` requires Perl on `PATH`. If Git for Windows is installed at its default location, its bundled Perl can be exposed to the current PowerShell session with:
 
@@ -41,4 +42,4 @@ The technical evidence chapter uses public project source and user-provided proj
 - PDF: `Shantanu_Engineering_Portfolio_Main.pdf`
 - Pages landing page: <https://shaxntanu.github.io/VSCode-Portfolio/>
 
-The Main Edition uses mirrored A4 margins and prints full source URLs. It is a print-oriented PDF, not a certified PDF/X file.
+The Main Edition uses mirrored A4 margins and keeps source URLs clickable in a compact source index. It is a print-oriented PDF, not a certified PDF/X file.

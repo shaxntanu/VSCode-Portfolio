@@ -14,3 +14,62 @@
   {\small\itshape #3}\par
   \end{center}%
 }
+
+\newcommand{\PortfolioSideFigure}[3]{%
+  \begin{center}%
+  \begin{minipage}{0.58\textwidth}%
+  \centering%
+  \if\relax\detokenize{#1}\relax
+    \includegraphics[width=\linewidth,height=1.8in,keepaspectratio]{#2}%
+  \else
+    \includegraphics[#1,width=\linewidth,height=1.8in,keepaspectratio]{#2}%
+  \fi\par
+  {\footnotesize\itshape #3}%
+  \end{minipage}%
+  \end{center}%
+}
+
+\newcommand{\PortfolioProjectFigure}[3]{%
+  \centering
+  \if\relax\detokenize{#1}\relax
+    \includegraphics[width=\linewidth,height=2.55in,keepaspectratio]{#2}%
+  \else
+    \includegraphics[#1,width=\linewidth,height=2.55in,keepaspectratio]{#2}%
+  \fi\par
+  \vspace{2pt}%
+  {\footnotesize\itshape #3\par}%
+}
+
+\newcommand{\PortfolioProjectBoards}[2]{%
+  \centering
+  \includegraphics[width=\linewidth,height=1.05in,keepaspectratio]{#1}\par
+  {\scriptsize\itshape Top-side KiCad layout.}\par\smallskip
+  \includegraphics[width=\linewidth,height=1.05in,keepaspectratio]{#2}\par
+  {\scriptsize\itshape Bottom-side KiCad layout.}\par\smallskip
+  {\scriptsize\itshape Board-design renders; fabrication is not documented.\par}%
+}
+
+\newcommand{\PortfolioCompactFigure}[3]{%
+  \begin{center}%
+  \if\relax\detokenize{#1}\relax
+    \includegraphics[width=0.78\linewidth,height=1.85in,keepaspectratio]{#2}%
+  \else
+    \includegraphics[#1,width=0.78\linewidth,height=1.85in,keepaspectratio]{#2}%
+  \fi\par
+  \vspace{1pt}%
+  {\footnotesize\itshape #3}\par
+  \end{center}%
+}
+
+\newcommand{\PortfolioMiniFigure}[3]{%
+  \par\noindent\begin{minipage}{\linewidth}%
+  \centering%
+  \if\relax\detokenize{#1}\relax
+    \includegraphics[width=0.78\linewidth,height=0.92in,keepaspectratio]{#2}%
+  \else
+    \includegraphics[#1,width=0.78\linewidth,height=0.92in,keepaspectratio]{#2}%
+  \fi\par
+  \vspace{1pt}%
+  {\footnotesize\itshape #3}\par
+  \end{minipage}\par%
+}

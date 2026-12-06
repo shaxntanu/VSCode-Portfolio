@@ -52,4 +52,5 @@ yarn-error.log*
 # Generated engineering portfolio build files
 /Engineering-Portfolio/output/
 /Engineering-Portfolio/chapters/catalogue.tex
+/Engineering-Portfolio/chapters/source-index.tex
 /_site/

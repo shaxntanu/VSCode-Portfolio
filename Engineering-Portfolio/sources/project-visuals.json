@@ -336,11 +336,11 @@
         "kind": "generated",
         "type": "educational media concept",
         "classification": "conceptual-from-documented-architecture",
-        "caption": "Conceptual summary of the portfolio record only. The video artifact and production workflow are not linked in the public record.",
+        "caption": "Visual summary of Shantanu's educational video; the linked project does not include an audience study.",
         "steps": [
           { "label": "SUBJECT", "title": "Operating-system concepts", "detail": "Introductory educational material" },
-          { "label": "FORMAT", "title": "AI-generated narrative", "detail": "Visual storytelling is stated in the portfolio record" },
-          { "label": "OUTPUT", "title": "Short educational video", "detail": "No source or evaluation artifact is linked" }
+          { "label": "FORMAT", "title": "Narrative structure", "detail": "Visual storytelling is stated in the portfolio record" },
+          { "label": "OUTPUT", "title": "Short educational video", "detail": "Published video is linked; no audience study is recorded" }
         ]
       }
     },

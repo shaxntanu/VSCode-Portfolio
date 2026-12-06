@@ -62,16 +62,20 @@ def figure_body(project_id: str, figure: dict) -> str:
     if len(steps) != 3:
         raise ValueError(f"{project_id} must have exactly three diagram stages")
 
-    positions = (0, 4.65, 9.3)
-    lines = [
-        r"\begin{tikzpicture}[x=1cm,y=1cm]",
-        r"\node[anchor=west,font=\scriptsize\sffamily\bfseries\color{MutedInk}] at (-1.9,1.55) {EVIDENCE-DERIVED SYSTEM VIEW};",
-        r"\node[anchor=east,font=\scriptsize\sffamily\bfseries\color{AccentTeal}] at (11.2,1.55) {CONCEPTUAL};",
-        r"\draw[RuleColor,line width=.35pt] (-1.9,1.35) -- (11.2,1.35);",
-    ]
+    layout_overrides = {
+        "computer-always-awake": "feedback",
+        "marcus-omega": "vertical",
+        "vs-code-portfolio": "vertical",
+        "roleforge": "vertical",
+        "unicode-clean": "vertical",
+        "shape-detection-system": "vertical",
+        "digital-system-design": "vertical",
+        "data-structures-ucm004": "vertical",
+    }
+    layout = figure.get("layout") or layout_overrides.get(project_id, "horizontal")
 
-    for index, (stage, position) in enumerate(zip(steps, positions), start=1):
-        content = (
+    def stage_text(stage: dict) -> str:
+        return (
             r"{{\scriptsize\sffamily\bfseries\color{AccentTeal} "
             + escape_tex(stage["label"])
             + r"}\\[0.45mm]{\small\sffamily\bfseries\color{PrimaryInk} "
@@ -80,23 +84,41 @@ def figure_body(project_id: str, figure: dict) -> str:
             + escape_tex(stage["detail"])
             + "}}"
         )
-        lines.append(
-            rf"\node[stagebox] (stage{index}) at ({position},0) {content};"
-        )
 
-    if figure.get("layout") == "branches":
-        lines.append(
-            r"\node[font=\tiny\sffamily\color{MutedInk},anchor=north] at (4.65,-1.55) {Independent modules or examples; no sequence is implied};"
-        )
+    lines = [r"\begin{tikzpicture}[x=1cm,y=1cm]"]
+    if layout in {"branches", "horizontal"}:
+        positions = (0, 4.65, 9.3)
+        for index, (stage, position) in enumerate(zip(steps, positions), start=1):
+            lines.append(rf"\node[stagebox] (stage{index}) at ({position},0) {stage_text(stage)};")
+        if layout == "branches":
+            lines.append(r"\node[font=\tiny\sffamily\color{MutedInk},anchor=south] at (4.65,1.25) {Independent examples};")
+        else:
+            lines.extend([
+                r"\draw[-{Stealth[length=1.5mm]},AccentTeal,line width=.55pt] (stage1.east) -- (stage2.west);",
+                r"\draw[-{Stealth[length=1.5mm]},AccentTeal,line width=.55pt] (stage2.east) -- (stage3.west);",
+            ])
+        lines.append(r"\path[use as bounding box] (-1.9,-1.9) rectangle (11.2,1.75);")
+    elif layout == "vertical":
+        for index, (stage, height) in enumerate(zip(steps, (1.6, 0, -1.6)), start=1):
+            lines.append(rf"\node[stackbox] (stage{index}) at (0,{height}) {stage_text(stage)};")
+        lines.extend([
+            r"\draw[-{Stealth[length=1.5mm]},AccentTeal,line width=.55pt] (stage1.south) -- (stage2.north);",
+            r"\draw[-{Stealth[length=1.5mm]},AccentTeal,line width=.55pt] (stage2.south) -- (stage3.north);",
+            r"\path[use as bounding box] (-5.3,-2.45) rectangle (5.3,2.15);",
+        ])
+    elif layout == "feedback":
+        positions = ((-3.35,.65), (3.35,.65), (0,-1.55))
+        for index, (stage, position) in enumerate(zip(steps, positions), start=1):
+            lines.append(rf"\node[stagebox] (stage{index}) at {position} {stage_text(stage)};")
+        lines.extend([
+            r"\draw[-{Stealth[length=1.5mm]},AccentTeal,line width=.55pt] (stage1.east) -- (stage2.west);",
+            r"\draw[-{Stealth[length=1.5mm]},AccentTeal,line width=.55pt] (stage2.south west) to[bend left=12] (stage3.east);",
+            r"\draw[-{Stealth[length=1.5mm]},AccentTeal,line width=.55pt] (stage3.west) to[bend left=12] (stage1.south east);",
+            r"\path[use as bounding box] (-5.3,-2.65) rectangle (5.3,1.95);",
+        ])
     else:
-        lines.append(
-            r"\draw[-{Stealth[length=1.5mm]},AccentTeal,line width=.55pt] (stage1.east) -- (stage2.west);"
-        )
-        lines.append(
-            r"\draw[-{Stealth[length=1.5mm]},AccentTeal,line width=.55pt] (stage2.east) -- (stage3.west);"
-        )
+        raise ValueError(f"Unknown visual layout for {project_id}: {layout}")
 
-    lines.append(r"\path[use as bounding box] (-1.9,-1.9) rectangle (11.2,1.95);")
     lines.append(r"\end{tikzpicture}")
     return "\n".join(lines)
 
@@ -243,7 +265,7 @@ def main() -> None:
         r"\hyphenpenalty=10000",
         r"\emergencystretch=2em",
         r"\usetikzlibrary{arrows.meta}",
-        r"\tikzset{stagebox/.style={draw=RuleColor,fill=PanelFill,rounded corners=1mm,line width=.45pt,minimum width=3.8cm,minimum height=1.8cm,text width=3.32cm,align=center,inner sep=1.8mm}}",
+        r"\tikzset{stagebox/.style={draw=RuleColor,fill=PanelFill,rounded corners=1mm,line width=.45pt,minimum width=3.8cm,minimum height=1.8cm,text width=3.32cm,align=center,inner sep=1.8mm},stackbox/.style={draw=RuleColor,fill=PanelFill,rounded corners=1mm,line width=.45pt,minimum width=10.2cm,minimum height=1.3cm,text width=9.55cm,align=center,inner sep=1.6mm}}",
         r"\begin{document}",
         *tex_pages,
         r"\end{document}",

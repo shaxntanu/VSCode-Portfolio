@@ -1,5 +1,5 @@
 {
-  "inventoryRevision": "75772ffcd530fa51cbbbf89e4f735ac02ca54f5a",
+  "inventoryRevision": "25be3bbc54263b39ced4041f801d7984bf37893f",
   "generatedOn": "2026-12-06",
   "visualManifest": "sources/project-visuals.json",
   "generatedFigureDocument": "output/generated/project-diagrams.pdf",
@@ -460,11 +460,11 @@
       "type": "educational media concept",
       "generatedOrExisting": "generated",
       "classification": "conceptual-from-documented-architecture",
-      "sourceEvidence": "https://github.com/shaxntanu/VSCode-Portfolio/blob/75772ffcd530fa51cbbbf89e4f735ac02ca54f5a/data/projects.ts",
+      "sourceEvidence": "https://www.youtube.com/embed/4Lb3VFPhbcs",
       "tool": "TikZ / PGF, standalone class",
       "dateGenerated": "2026-12-06",
       "dateRecorded": "2026-12-06",
-      "limitations": "Conceptual summary of the portfolio record only. The video artifact and production workflow are not linked in the public record.",
+      "limitations": "Visual summary of Shantanu's educational video; the linked project does not include an audience study.",
       "sourceDefinition": "sources/project-visuals.json"
     },
     {

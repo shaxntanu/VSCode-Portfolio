@@ -3,24 +3,12 @@
 \RequirePackage{fontspec}
 \defaultfontfeatures{Ligatures=TeX}
 
-% IBM Plex is distributed under the SIL Open Font License; local font files are
-% pinned to an upstream source revision and licensed in assets/fonts/ibm-plex.
-\setmainfont{IBMPlexSans}[
-  Path=assets/fonts/ibm-plex/,
-  Extension=.ttf,
-  UprightFont=IBMPlexSans-Regular,
-  ItalicFont=IBMPlexSans-Italic,
-  BoldFont=IBMPlexSans-Bold,
-  BoldItalicFont=IBMPlexSans-BoldItalic
-]
-\setsansfont{IBMPlexSans}[
-  Path=assets/fonts/ibm-plex/,
-  Extension=.ttf,
-  UprightFont=IBMPlexSans-Regular,
-  ItalicFont=IBMPlexSans-Italic,
-  BoldFont=IBMPlexSans-Bold,
-  BoldItalicFont=IBMPlexSans-BoldItalic
-]
+% Times New Roman is installed from the host OS locally and from the licensed
+% Microsoft Core Fonts installer in CI. Do not bundle the proprietary files.
+\setmainfont{Times New Roman}
+\setsansfont{Times New Roman}
+
+% Code samples retain a clearly distinct monospace face under the SIL OFL.
 \setmonofont{IBMPlexMono}[
   Path=assets/fonts/ibm-plex/,
   Extension=.ttf,

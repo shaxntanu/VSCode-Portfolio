@@ -22,12 +22,31 @@ const inlineText = (value = '') => escape(value).replace(/`([^`]+)`/g, (_, code)
     .replaceAll('.', '.\\allowbreak{}');
   return `\\texttt{${breakable}}`;
 });
+const escapeHref = (url = '') => String(url)
+  .replaceAll('%', '\\%')
+  .replaceAll('&', '\\&')
+  .replaceAll('#', '\\#');
 const byCategory = (category) => inventory.items.filter((item) => item.category === category);
 const externalLink = (url, label) => url && /^https:\/\//.test(url)
-  ? `\\PortfolioLink{${escape(label)}}{${url}}\n`
+  ? `\\PortfolioLink{${escape(label)}}{${escapeHref(url)}}\n`
   : '';
-const portfolioSource = (entry) => externalLink(entry.source, 'Portfolio source record');
+const inlineExternalLink = (url, label) => url && /^https:\/\//.test(url)
+  ? `\\PortfolioInlineLink{${escape(label)}}{${escapeHref(url)}}`
+  : '';
+const portfolioSource = () => '';
 const linksFor = (entry, labels = []) => entry.links.map((url, index) => externalLink(url, labels[index] ?? `Source ${index + 1}`)).join('');
+const projectLinkLabel = (url, index) => {
+  if (url.includes('github.com')) return 'Repository';
+  if (url.includes('youtube.com') || url.includes('youtu.be')) return 'Watch video';
+  if (url.includes('vercel.app') || url.includes('streamlit.app')) return 'Live demo';
+  if (url.includes('notion.site')) return 'Project report';
+  if (url.includes('linkedin.com')) return 'Team profile';
+  return `Reference ${index + 1}`;
+};
+const projectLinks = (entry) => (entry.links ?? [])
+  .map((url, index) => inlineExternalLink(url, projectLinkLabel(url, index)))
+  .filter(Boolean)
+  .join(' · ');
 // The Blind Stick source profile has an unverified 2018 date, so omit it from the PDF until confirmed.
 const dateLine = (value) => value && !String(value).includes('2018') ? `\\textit{${escape(value)}}\\par\n` : '';
 const paragraphs = (value) => value ? `${escape(value)}\n\n` : '';
@@ -38,7 +57,7 @@ const technologies = (values = []) => values.length
   ? `\\textbf{Tools and technologies:} ${escape(values.join(', '))}\\par\n`
   : '';
 const sectionStart = (entry, title = entry.title, date = '') =>
-  `\\needspace{7\\baselineskip}\n\\section{${escape(title)}}\n\\label{item:${escape(entry.id)}}\n${dateLine(date)}`;
+  `\\needspace{5\\baselineskip}\n\\section{${escape(title)}}\n\\label{item:${escape(entry.id)}}\n${dateLine(date)}`;
 
 const experience = byCategory('experience');
 const education = byCategory('university');
@@ -73,11 +92,36 @@ for (const entry of inventory.items.filter((item) => projectCategories.has(item.
 }
 const extraVisualProjects = Object.keys(visualManifest.projects).filter((id) => !projectVisuals[id]);
 if (extraVisualProjects.length) throw new Error(`Visual manifest has unknown projects: ${extraVisualProjects.join(', ')}`);
-const projectFigure = (entry) => {
+const projectFigure = (entry, placement = 'compact') => {
   const visual = projectVisuals[entry.id];
   if (!visual) throw new Error(`Missing project figure for ${entry.id}`);
   const options = visual.page ? `page=${visual.page}` : '';
-  return `\\needspace{14\\baselineskip}\n\\PortfolioFigure{${options}}{${visual.path}}{${escape(visual.caption)}}\n`;
+  const caption = visual.kind === 'generated' ? visual.type : visual.caption;
+  const command = placement === 'project'
+    ? 'PortfolioProjectFigure'
+    : placement === 'mini'
+      ? 'PortfolioMiniFigure'
+    : placement === 'side'
+      ? 'PortfolioSideFigure'
+      : 'PortfolioCompactFigure';
+  return `\\${command}{${options}}{${visual.path}}{${escape(caption)}}\n`;
+};
+
+const featureProjectIds = new Set([
+  ...flagshipProjects.map((entry) => entry.id),
+  'marcus-omega', 'vs-code-portfolio', 'energy-consumption-analysis',
+  'roleforge', 'unicode-clean', 'vanta-morph', 'radix2-booth-multiplier',
+]);
+const compactFigureProjectIds = new Set(['computer-always-awake', 'arduino-nano-mini-projects']);
+const featureProjectPhotos = {
+  'zephyr-station': {
+    path: '../public/images/projects/zephyr-station/bench-assembly.jpeg',
+    caption: 'Bench prototype with wired sensors and display hardware.',
+  },
+  skyforge: {
+    path: '../public/images/projects/skyforge/earlier-breadboard-prototype.jpeg',
+    caption: 'Earlier HELIX prototype with an ADXL345 and OLED telemetry. SkyForge Iteration 2 uses a different documented sensor configuration.',
+  },
 };
 
 // Curated, self-contained explanations and short source excerpts for the print portfolio.
@@ -233,27 +277,18 @@ output += '\\chapter{Professional Experience and Leadership}\n';
 for (const entry of experience) {
   const content = entry.content;
   output += sectionStart(entry, `${content.role} | ${content.organization}`, content.period);
+  if (entry.id === 'team-oorja') {
+    output += `\\PortfolioSideFigure{}{../public/images/experience/team-oorja-go-kart.jpeg}{Photo of Team Oorja's go-kart body. It provides project context and does not show the DAQ instrumentation.}\n`;
+  }
   output += paragraphs(content.summary);
   output += '\\textbf{What I worked on}\\par\n';
   output += bullets(content.work);
   output += content.outcome ? `\\textbf{Recorded outcome:} ${escape(content.outcome)}\\par\n` : '';
   output += linksFor(entry, entry.id === 'team-oorja' ? ['Team Oorja LinkedIn profile'] : ['Organization or project']) + portfolioSource(entry);
-  if (entry.id === 'team-oorja') {
-    output += `\\needspace{26\\baselineskip}
-\\begin{center}
-\\begin{minipage}{0.44\\textwidth}
-\\centering
-\\includegraphics[width=\\linewidth,height=3.8in,keepaspectratio]{../public/images/experience/team-oorja-go-kart.jpeg}
-
-{\\small\\itshape Photo of the go-kart body in the workshop. It provides team-project context and does not show the DAQ instrumentation.}
-\\end{minipage}
-\\end{center}
-`;
-  }
 }
 
 output += '\\chapter{Education}\n';
-output += 'I am pursuing a Bachelor of Engineering in Electronics and Communication Engineering at Thapar Institute of Engineering and Technology, alongside a Minor in Computer Science that began in my second year. The degree title follows the institute\'s official programme name.\\par\n\n';
+output += 'I am pursuing a Bachelor of Engineering in Electronics and Communication Engineering at Thapar Institute of Engineering and Technology, alongside a Minor in Computer Science that began in my second year. The degree title follows the institute\'s official programme name. \\PortfolioInlineLink{Official degree programme}{https://eced.thapar.edu/programmes}\\par\n\n';
 output += '\\textbf{How my work developed at university}\\par\n';
 for (const entry of education) {
   const content = entry.content;
@@ -265,31 +300,52 @@ for (const entry of education) {
   }
   output += '\\smallskip\n';
 }
-output += externalLink('https://eced.thapar.edu/programmes', 'Official degree programme');
 
 const renderProject = (entry) => {
   const content = entry.content;
   const explanation = content.explanation;
   const analysis = content.analysis;
   if (!explanation || !analysis) throw new Error(`Missing complete project analysis for ${entry.id}`);
-  let section = sectionStart(entry, content.title, content.dateRange);
-  section += `\\textbf{Goal:} ${escape(explanation.purpose)}\\par\n`;
-  section += `\\textbf{What I built:} ${escape(explanation.work)}\\par\n\n`;
-  section += `\\textbf{System architecture:} ${escape(analysis.architecture)}\\par\n`;
-  section += `\\textbf{Design reasoning:} ${escape(analysis.designReasoning)}\\par\n`;
-  section += `\\textbf{Evidence and validation:} ${escape([explanation.evidence, analysis.evidence].filter(Boolean).join(' '))}\\par\n`;
-  section += `\\textbf{Scope and limits:} ${escape([explanation.boundary, analysis.limits].filter(Boolean).join(' '))}\\par\n`;
-  section += projectFigure(entry);
+  const feature = featureProjectIds.has(entry.id);
+  const periodOrType = content.dateRange ?? content.period ?? (content.year ? String(content.year) : '');
+  const tools = (content.technologies ?? content.skills ?? []).join(' · ');
+  let section = sectionStart(entry, content.title, feature ? '' : periodOrType);
+  if (feature && tools) section += `\\ProjectMetaStrip{${escape(periodOrType)}}{${escape(tools)}}\n`;
+  const sourceLinks = projectLinks(entry);
+  if (sourceLinks) section += `\\textbf{Links:} ${sourceLinks}\\par\\smallskip\n`;
+  const sidePhoto = featureProjectPhotos[entry.id];
+  if (feature) {
+    section += '\\noindent\\begin{minipage}[t]{0.57\\textwidth}\\vspace{0pt}\n';
+    section += `\\textbf{Purpose and build:} ${escape(`${explanation.purpose} ${explanation.work}`)}\\par\n`;
+    section += `\\textbf{Engineering choices:} ${escape(`${analysis.architecture} ${analysis.designReasoning}`)}\\par\n`;
+    section += '\\end{minipage}\\hfill\\begin{minipage}[t]{0.39\\textwidth}\\vspace{0pt}\n';
+    section += entry.id === 'quark-esp32-c3-monitor'
+      ? '\\PortfolioProjectBoards{assets/quark-board-top.png}{assets/quark-board-bottom.png}\n'
+      : sidePhoto
+        ? `\\PortfolioProjectFigure{}{${sidePhoto.path}}{${escape(sidePhoto.caption)}}\n`
+        : projectFigure(entry, 'project');
+    section += '\\end{minipage}\\par\\smallskip\n';
+  } else {
+    section += `\\textbf{Purpose and build:} ${escape(`${explanation.purpose} ${explanation.work}`)}\\par\n`;
+    section += `\\textbf{Engineering choices:} ${escape(`${analysis.architecture} ${analysis.designReasoning}`)}\\par\n`;
+  }
+  const evidence = analysis.evidence || explanation.evidence;
+  const limits = analysis.limits || explanation.boundary;
+  if (evidence || limits) {
+    section += `\\textbf{Validation:} ${escape([evidence, limits].filter(Boolean).join(' '))}\\par\n`;
+  }
+  if (!feature) {
+    const miniFigure = entry.category === 'creative-computing' || compactFigureProjectIds.has(entry.id);
+    section += projectFigure(entry, miniFigure ? 'mini' : 'compact');
+  }
+  if (entry.id === 'skyforge') section += projectFigure(entry, 'compact');
   if (content.caseStudy?.designSections?.length) {
     section += '\\textbf{How the system is put together}\\par\n';
     section += bullets(content.caseStudy.designSections.map((part) => `${part.title}: ${part.description}`));
   }
   if (content.milestones?.length) section += `\\textbf{Recorded work}\\par\n${bullets(content.milestones)}`;
-  section += technologies(content.technologies ?? content.skills);
-  const externalLabels = content.repositoryUrl
-    ? ['Source repository', 'Project site or report', 'Additional project link']
-    : ['Source repository or project', 'Project report', 'Additional project link'];
-  section += linksFor(entry, externalLabels) + portfolioSource(entry);
+  if (!feature) section += technologies(content.technologies ?? content.skills);
+  section += portfolioSource(entry);
   return section;
 };
 
@@ -298,31 +354,25 @@ output += 'These projects combine embedded software, electronics, research, and 
 for (const entry of flagshipProjects) {
   output += renderProject(entry);
   if (entry.id === 'zephyr-station') {
-    output += `\\needspace{28\\baselineskip}
-\\begin{center}
-\\textbf{Selected Zephyr Station prototype photographs}\\par\\smallskip
-\\begin{minipage}[t]{0.62\\textwidth}
-\\vspace{0pt}\\centering
-\\includegraphics[width=\\linewidth,height=3in,keepaspectratio]{../public/images/projects/zephyr-station/bench-assembly.jpeg}\\par
-{\\small\\itshape Bench assembly showing the wired prototype and connected sensor modules.}
-\\end{minipage}\\hfill
-\\begin{minipage}[t]{0.34\\textwidth}
-\\vspace{0pt}\\centering
-\\includegraphics[width=\\linewidth,height=1.55in,keepaspectratio]{../public/images/projects/zephyr-station/oled-live-overview.jpeg}\\par
-{\\small\\itshape OLED overview with timestamp and environmental readings.}\\par\\vspace{0.18in}
-\\includegraphics[width=\\linewidth,height=1.55in,keepaspectratio]{../public/images/projects/zephyr-station/oled-environment-readings.jpeg}\\par
-{\\small\\itshape OLED environment screen with pressure, light, and humidity values.}
-\\end{minipage}
-\\end{center}
-`;
-  } else if (entry.id === 'skyforge') {
-    output += `\\needspace{34\\baselineskip}
-\\begin{center}
-\\textbf{Earlier SkyForge breadboard prototype}\\par\\smallskip
-\\includegraphics[width=0.82\\textwidth,height=3.25in,keepaspectratio]{../public/images/projects/skyforge/earlier-breadboard-prototype.jpeg}\\par
-{\\small\\itshape Earlier ESP32 prototype labeled HELIX (ADXL345), with the OLED showing pitch, PID roll/pitch values, and active status. Iteration 2 is documented separately in the project description.}
-\\end{center}
-`;
+    const gallery = [
+      '\\needspace{18\\baselineskip}',
+      '\\begin{center}',
+      '\\textbf{Selected Zephyr Station prototype photographs}\\par\\smallskip',
+      '\\begin{minipage}[t]{0.62\\textwidth}',
+      '\\vspace{0pt}\\centering',
+      '\\includegraphics[width=\\linewidth,height=2.35in,keepaspectratio]{../public/images/projects/zephyr-station/bench-assembly.jpeg}\\par',
+      '{\\small\\itshape Bench assembly showing the wired prototype and connected sensor modules.}',
+      '\\end{minipage}\\hfill',
+      '\\begin{minipage}[t]{0.34\\textwidth}',
+      '\\vspace{0pt}\\centering',
+      '\\includegraphics[width=\\linewidth,height=1.2in,keepaspectratio]{../public/images/projects/zephyr-station/oled-live-overview.jpeg}\\par',
+      '{\\footnotesize\\itshape OLED overview with timestamp and environmental readings.}\\par\\vspace{0.12in}',
+      '\\includegraphics[width=\\linewidth,height=1.2in,keepaspectratio]{../public/images/projects/zephyr-station/oled-environment-readings.jpeg}\\par',
+      '{\\footnotesize\\itshape OLED environment screen with pressure, light, and humidity values.}',
+      '\\end{minipage}',
+      '\\end{center}',
+    ].join('\n');
+    output += gallery + '\n';
   }
 }
 
@@ -333,8 +383,34 @@ output += '\\chapter{Embedded Systems and Hardware Projects}\n';
 for (const entry of embeddedProjects) output += renderProject(entry);
 
 output += '\\chapter{Interactive and Creative Computing}\n';
-output += 'These portfolio-listed experiments use interactive graphics or generated media. The descriptions distinguish a public source repository from entries for which the portfolio does not link a production artifact.\\par\n\n';
-for (const entry of creativeProjects) output += renderProject(entry);
+output += 'I built a live hand-tracking effect in TouchDesigner and created a short educational video about operating-system concepts.\\par\n\n';
+const renderCreativeProject = (entry) => {
+  const content = entry.content;
+  const explanation = content.explanation;
+  const analysis = content.analysis;
+  if (!explanation || !analysis) throw new Error(`Missing creative project analysis for ${entry.id}`);
+  let section = `\\section{${escape(content.title)}}\n\\label{item:${escape(entry.id)}}\n`;
+  if (content.dateRange) section += `\\textit{${escape(content.dateRange)}}\\par\n`;
+  section += `\\textbf{Purpose and build:} ${escape(`${explanation.purpose} ${explanation.work}`)}\\par\n`;
+  section += `\\textbf{Engineering choices:} ${escape(`${analysis.architecture} ${analysis.designReasoning}`)}\\par\n`;
+  section += `\\textbf{Validation:} ${escape([analysis.evidence, analysis.limits || explanation.boundary].filter(Boolean).join(' '))}\\par\n`;
+  section += projectFigure(entry, 'mini');
+  section += technologies(content.technologies ?? content.skills);
+  const creativeLinkLabels = entry.id === 'operating-systems-ai-video'
+    ? ['Watch the video']
+    : ['Source repository'];
+  section += linksFor(entry, creativeLinkLabels) + portfolioSource(entry);
+  return section;
+};
+if (creativeProjects.length === 2) {
+  output += '\\noindent\\begin{minipage}[t]{0.48\\textwidth}\\vspace{0pt}\n';
+  output += renderCreativeProject(creativeProjects[0]);
+  output += '\\end{minipage}\\hfill\\begin{minipage}[t]{0.48\\textwidth}\\vspace{0pt}\n';
+  output += renderCreativeProject(creativeProjects[1]);
+  output += '\\end{minipage}\\par\\smallskip\n';
+} else {
+  for (const entry of creativeProjects) output += renderProject(entry);
+}
 
 output += '\\chapter{Academic Engineering Work}\n';
 for (const entry of coursework) {
@@ -357,18 +433,17 @@ output += 'This project is part of the UEC612 Digital System Design repository a
 for (const entry of academicProjects) {
   output += renderProject(entry);
   if (entry.id === 'radix2-booth-multiplier') {
-    output += `\\clearpage
-\\begin{figure}[!t]
+    output += `\\begin{figure}[htbp]
 \\centering
 \\begin{minipage}[t]{0.48\\textwidth}
 \\centering
-\\includegraphics[width=\\linewidth,height=2.3in,keepaspectratio]{assets/booth/fpga-case-03.jpg}
+\\includegraphics[width=\\linewidth,height=1.65in,keepaspectratio]{assets/booth/fpga-case-03.jpg}
 
 \\small H03: $(-3)\\times(-2)=6$, product LEDs 00000110.
 \\end{minipage}\\hfill
 \\begin{minipage}[t]{0.48\\textwidth}
 \\centering
-\\includegraphics[width=\\linewidth,height=2.3in,keepaspectratio]{assets/booth/fpga-case-09.jpg}
+\\includegraphics[width=\\linewidth,height=1.65in,keepaspectratio]{assets/booth/fpga-case-09.jpg}
 
 \\small H09: $7\\times7=49$, product LEDs 00110001.
 \\end{minipage}
@@ -376,13 +451,13 @@ for (const entry of academicProjects) {
 \\medskip
 \\begin{minipage}[t]{0.48\\textwidth}
 \\centering
-\\includegraphics[width=\\linewidth,height=2.3in,keepaspectratio]{assets/booth/fpga-case-10.jpg}
+\\includegraphics[width=\\linewidth,height=1.65in,keepaspectratio]{assets/booth/fpga-case-10.jpg}
 
 \\small H10: $(-8)\\times7=-56$, product LEDs 11001000.
 \\end{minipage}\\hfill
 \\begin{minipage}[t]{0.48\\textwidth}
 \\centering
-\\includegraphics[width=\\linewidth,height=2.3in,keepaspectratio]{assets/booth/fpga-case-11.jpg}
+\\includegraphics[width=\\linewidth,height=1.65in,keepaspectratio]{assets/booth/fpga-case-11.jpg}
 
 \\small H11: $(-8)\\times(-8)=64$, product LEDs 01000000.
 \\end{minipage}
@@ -418,15 +493,15 @@ output += 'These contributions improve CircuitPython storage shutdown, Circup li
 for (const [index, entry] of contributions.entries()) {
   const content = entry.content;
   const detail = contributionDetails[entry.id];
-  if (!detail) throw new Error(`Missing print detail for contribution ${entry.id}`);
-  if (index > 0) output += '\\clearpage\n';
-  output += '\\needspace{26\\baselineskip}\n';
-  output += sectionStart(entry, `${content.project}: ${content.title}`, detail.status ?? content.status);
-  output += `\\textbf{Problem addressed:} ${inlineText(detail.problem)}\\par\n`;
-  output += `\\textbf{Code change:} ${inlineText(detail.implementation)}\\par\n`;
-  output += `\\textbf{Outcome and validation:} ${inlineText(detail.outcome)}\\par\n`;
-  output += `\\begin{center}\n\\includegraphics[width=\\textwidth,height=2.25in,keepaspectratio]{${detail.figure}}\\par\n{\\small\\textit{Figure: ${escape(detail.figureCaption)}}}\n\\end{center}\n`;
-  output += `\\begin{lstlisting}[language=${detail.codeLanguage},caption={${escape(detail.codeCaption)}}]\n${detail.code}\n\\end{lstlisting}\n`;
+  if (!detail) throw new Error("Missing print detail for contribution " + entry.id);
+  if (index > 0) output += '\\smallskip\n';
+  output += '\\needspace{24\\baselineskip}\n';
+  output += sectionStart(entry, content.project + ': ' + content.title, detail.status ?? content.status);
+  output += '\\PortfolioSideFigure{}{'+ detail.figure +'}{'+ escape(detail.figureCaption) +'}\n';
+  output += '\\textbf{Problem addressed:} ' + inlineText(detail.problem) + '\\par\n';
+  output += '\\textbf{Code change:} ' + inlineText(detail.implementation) + '\\par\n';
+  output += '\\textbf{Outcome and validation:} ' + inlineText(detail.outcome) + '\\par\n';
+  output += '\\begin{lstlisting}[language=' + detail.codeLanguage + ',caption={' + escape(detail.codeCaption) + '}]\n' + detail.code + '\n\\end{lstlisting}\n';
   output += [
     ['upstreamUrl', 'Pull request'],
     ['followUpUrl', 'Merged follow-up pull request'],
@@ -445,22 +520,20 @@ for (const entry of articles) {
   const content = entry.content;
   const contribution = contributions.find((item) => item.content.articleUrl === content.url);
   const detail = contribution && contributionDetails[contribution.id];
-  const writing = contribution && writingDetails[contribution.id];
-  if (!detail || !writing) throw new Error(`Missing standalone article detail for ${entry.id}`);
-  output += '\\clearpage\n';
-  output += `\\needspace{14\\baselineskip}\n\\subsection{${escape(content.title)}}\n`;
+  if (contribution && !detail) throw new Error("Missing contribution detail for " + entry.id);
+  output += '\\needspace{5\\baselineskip}\n\\subsection{' + escape(content.title) + '}\n';
   const articleMetadata = [content.type, content.date].filter(Boolean).map(escape).join(' | ');
-  if (articleMetadata) output += `\\textit{${articleMetadata} | \\href{${content.url}}{Published on Hashnode}}\\par\n`;
-  output += `\\textbf{Problem and context:} ${inlineText(detail.problem)}\\par\n`;
-  output += `\\textbf{What I changed:} ${inlineText(detail.implementation)}\\par\n`;
-  output += `\\textbf{How it works:} ${inlineText(writing.mechanism)}\\par\n`;
-  output += `\\textbf{Validation and contribution status:} ${inlineText(writing.validation)}\\par\n`;
-  output += `\\textbf{What this work demonstrates:} ${inlineText(writing.lesson)}\\par\n`;
-  output += `\\begin{center}\\begin{minipage}{\\textwidth}\n\\includegraphics[width=\\textwidth,height=2.25in,keepaspectratio]{${detail.figure}}\\par\n{\\small\\textit{${escape(detail.figureCaption)}}}\n\\end{minipage}\\end{center}\n`;
-  output += `\\begin{lstlisting}[language=${detail.codeLanguage},caption={${escape(writing.codeCaption ?? detail.codeCaption)}}]\n${writing.code ?? detail.code}\n\\end{lstlisting}\n`;
-  output += `\\textbf{Related contribution in this document:} Section~\\ref{item:${contribution.id}}, page~\\pageref{item:${contribution.id}}.\\par\n`;
+  if (articleMetadata) output += '\\textit{' + articleMetadata + '}\\par\n';
+  output += externalLink(content.url, 'Read on Hashnode');
+  if (contribution && detail) {
+    output += '\\textbf{Topic:} ' + inlineText(detail.problem) + '\\par\n';
+    output += '\\textbf{Detailed contribution:} Section~\\ref{item:' + contribution.id + '}, page~\\pageref{item:' + contribution.id + '}.\\par\n';
+    output += externalLink(contribution.content.upstreamUrl, 'Related pull request');
+  } else {
+    output += '\\textbf{Topic:} ' + escape(content.title) + '\\par\n';
+  }
 }
-output += '\\clearpage\n\\section{Technical reports and academic documentation}\n';
+output += '\\smallskip\\section{Technical reports and academic documentation}\n';
 output += 'These entries explain the underlying projects using their documented portfolio records. The report dates describe the publication record, not necessarily when a prototype was built. They are project and course documentation, with the implementation and evidence summarized here for readers of the printed edition.\\par\n\n';
 for (const entry of reports) {
   const content = entry.content;
@@ -480,12 +553,23 @@ for (const entry of reports) {
 
 output += '\\chapter{Professional Learning and Recognition}\n';
 output += 'This section lists technical courses, professional-development certificates, and internship documents recorded in the portfolio. The InAmigos Certificate of Selection was issued through Internshala.\\par\n\n';
-for (const entry of credentials) {
+const renderCredential = (entry) => {
   const content = entry.content;
-  output += `\\subsection*{${escape(content.provider)}: ${escape(entry.title)}}\n`;
-  if (content.tags?.length) output += `\\textit{${escape(content.tags.map((tag) => tag.replace(/^#/, '')).join(', '))} }\\par\n`;
-  output += linksFor(entry, ['Credential or certificate']) + portfolioSource(entry);
+  let item = `\\noindent\\textbf{${escape(content.provider)}: ${escape(entry.title)}}\\par\n`;
+  if (content.tags?.length) item += `{\\footnotesize\\itshape ${escape(content.tags.map((tag) => tag.replace(/^#/, '')).join(' · '))}}\\par\n`;
+  item += linksFor(entry, ['Credential or certificate']) + portfolioSource(entry);
+  return item + '\\vspace{4pt}\\par\n';
+};
+const credentialColumns = [[], []];
+credentials.forEach((entry, index) => credentialColumns[index % 2].push(entry));
+for (const [index, column] of credentialColumns.entries()) {
+  if (index === 0) output += '\\noindent';
+  output += `\\begin{minipage}[t]{0.48\\textwidth}\\vspace{0pt}\\small\n`;
+  output += column.map(renderCredential).join('');
+  output += '\\end{minipage}';
+  if (index === 0) output += '\\hfill';
 }
+output += '\\par\\smallskip\n';
 
 output += '\\chapter{Development Environment}\n';
 if (workstation) {
@@ -500,6 +584,33 @@ if (workstation) {
   output += linksFor(workstation, ['Garuda setup repository']) + portfolioSource(workstation);
 }
 
+
+const sourceLabel = (url, index) => {
+  if (url.includes('/pull/')) return 'Pull request';
+  if (url.includes('hashnode.dev') || url.includes('medium.com')) return 'Article';
+  if (url.includes('github.com')) return 'Repository';
+  if (url.includes('vercel.app') || url.includes('streamlit.app') || url.includes('youtube.com')) return 'Project site or video';
+  return 'Reference ' + (index + 1);
+};
+let sourceIndex = '\\chapter{Source Index}\\label{chapter:source-index}\n';
+sourceIndex += 'Short links in this index point to the public records and project sources used to prepare this edition.\\par\\smallskip\n';
+sourceIndex += '\\textbf{Profile links:} ' + [
+  inlineExternalLink('https://shantanu-vsc-portfolio.vercel.app', 'Portfolio'),
+  inlineExternalLink('https://github.com/shaxntanu', 'GitHub'),
+  inlineExternalLink('https://www.linkedin.com/in/shantanu-maratha28', 'LinkedIn'),
+  inlineExternalLink('https://hashnode.com/@shaxntanu', 'Hashnode'),
+].join(' · ') + '\\par\\smallskip\n';
+sourceIndex += '\\begin{longtable}{@{}p{0.31\\textwidth}p{0.63\\textwidth}@{}}\\small\n';
+sourceIndex += '\\textbf{Portfolio record} & \\textbf{Linked evidence} ' + String.fromCharCode(92, 92) + '\n\\midrule\n';
+for (const entry of inventory.items) {
+  const sourceLink = inlineExternalLink(entry.source, 'Portfolio source record');
+  const externalLinks = (entry.links ?? []).map((url, index) => inlineExternalLink(url, sourceLabel(url, index))).filter(Boolean).join(' · ');
+  if (!sourceLink && !externalLinks) continue;
+  sourceIndex += escape(entry.title) + ' & ' + [sourceLink, externalLinks].filter(Boolean).join(' · ') + ' ' + String.fromCharCode(92, 92) + '\n';
+}
+sourceIndex += '\\bottomrule\n\\end{longtable}\n';
+
 mkdirSync(join(root, 'chapters'), { recursive: true });
 writeFileSync(join(root, 'chapters/catalogue.tex'), output);
+writeFileSync(join(root, 'chapters/source-index.tex'), sourceIndex);
 console.log(`Generated professional catalogue from ${inventory.items.length} records at ${inventory.revision}.`);

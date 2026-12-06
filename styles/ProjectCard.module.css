@@ -12,6 +12,7 @@
     overflow: hidden;
     border-radius: inherit;
     pointer-events: none;
+    mix-blend-mode: soft-light;
 }
 
 .textureIsland,
@@ -25,13 +26,17 @@
 }
 
 .textureIsland {
-    opacity: 0.65;
-    filter: url(#project-card-octave-1) brightness(20) contrast(1);
+    opacity: 0.22;
+    filter: url(#project-card-octave-1) brightness(2.4) contrast(1.15);
 }
 
 .textureIslandSecondary {
-    opacity: 0.5;
-    filter: url(#project-card-octave-2) brightness(20) contrast(1);
+    opacity: 0.15;
+    filter: url(#project-card-octave-2) brightness(2.1) contrast(1.15);
+}
+
+:global(html[data-theme='light']) .cardTexture {
+    mix-blend-mode: multiply;
 }
 
 :global(html[data-lite-mode='true']) .cardTexture {

@@ -68,7 +68,7 @@ const projectRecords = selectedProjects.map((project) => {
     explanation: professional.projectExplanations[project.slug],
     analysis: professional.projectEngineeringAnalysis[project.slug],
   };
-  return record(category, project.slug, project.title, 'data/projects.ts', enriched, [project.repositoryUrl, project.link, project.reportLink, project.streamlitLink]);
+  return record(category, project.slug, project.title, 'data/projects.ts', enriched, [project.repositoryUrl, project.link, project.reportLink, project.streamlitLink, project.videoEmbed]);
 });
 
 const duplicatedCourseProjects = new Set(['android-studio-apps-coursework', 'shape-detection-coursework', 'energy-consumption-analysis-coursework']);

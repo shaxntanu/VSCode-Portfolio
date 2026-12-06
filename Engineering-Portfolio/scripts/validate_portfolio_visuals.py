@@ -51,7 +51,14 @@ def resolve_input_path(value: str) -> Path:
 
 
 def command_output(command: list[str]) -> str:
-    completed = subprocess.run(command, check=True, capture_output=True, text=True)
+    completed = subprocess.run(
+        command,
+        check=True,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
     return completed.stdout
 
 
@@ -82,6 +89,9 @@ def validate_pdf(
         raise ValueError(f"Generated project diagrams must remain vector-only: {pdf_path}")
 
     if require_fonts:
+        extracted_text = command_output(["pdftotext", "-layout", str(pdf_path), "-"])
+        if re.search(r"AI[ -]+Generated\s+Content", extracted_text, flags=re.IGNORECASE):
+            raise ValueError("The Main Edition contains the prohibited production label.")
         if not re.search(r"^Page size:\s+[^\r\n]*\(A4\)$", info, flags=re.MULTILINE):
             raise ValueError(f"Main Edition is not an A4 PDF: {pdf_path}")
         if any(min(int(row[12]), int(row[13])) < 150 for row in image_rows):
@@ -101,7 +111,7 @@ def validate_pdf(
                 raise ValueError(f"A font is not embedded in {pdf_path}: {font_name}")
             if subset_flag == "yes":
                 embedded.add(font_name.split("+")[-1])
-        for family in ("IBMPlexSans", "IBMPlexMono"):
+        for family in ("TimesNewRoman", "IBMPlexMono"):
             if not any(name.startswith(family) for name in embedded):
                 raise ValueError(f"{family} is not embedded and subsetted in {pdf_path}")
 
@@ -114,7 +124,7 @@ def validate_pdf(
                 raise ValueError(f"Overfull boxes remain in {log_path}")
 
     descriptor = ", vector-only" if require_vector else ""
-    descriptor += ", A4 with embedded IBM Plex fonts" if require_fonts else ""
+    descriptor += ", A4 with embedded Times New Roman and IBM Plex Mono" if require_fonts else ""
     print(f"Validated PDF: {pdf_path.name}, {pages} pages{descriptor}")
 
 
