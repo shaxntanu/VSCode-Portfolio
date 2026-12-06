@@ -111,10 +111,12 @@ The requested candidate families were reviewed: Space Grotesk, IBM Plex Mono, IB
 ## Build performance
 
 - Project diagram manifest generation: 0.26 s.
-- Standalone TikZ diagram compilation: 9.20 s for 39 pages.
-- Clean Main Edition compilation: 16.85 s for two LuaLaTeX passes after references settled.
-- Measured local total for diagram generation, diagram compilation, and Main Edition compilation: 26.31 s. This excludes inventory refresh and Matplotlib figure regeneration.
-- Incremental build time was not measured. The local MiKTeX `latexmk` wrapper requires Perl, which is unavailable on this host. GitHub Actions uses Ubuntu `latexmk`; that job has not run for this unpushed change.
+- Standalone TikZ `latexmk` build: 13.13 s for 39 pages.
+- Main Edition `latexmk` build: 15.98 s.
+- No-change incremental Main Edition build: 1.05 s.
+- Diagram generation, standalone diagram build, and Main Edition build together: 29.37 s. This excludes inventory refresh and Matplotlib figure regeneration.
+- The Windows build used Perl 5.38.2 bundled with Git for Windows, exposed to the current PowerShell session only. The supplied Perl 5.44.0 archive is source code and does not contain a ready-to-run Windows `perl.exe`.
+- GitHub Actions has not run or deployed this local commit because the current task says not to push without an explicit request.
 
 ## Current output
 

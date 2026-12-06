@@ -19,7 +19,12 @@ From the repository root, run:
     latexmk -lualatex -interaction=nonstopmode -halt-on-error -outdir=output/generated -jobname=project-diagrams output/generated/project-diagrams.tex
     latexmk -lualatex -interaction=nonstopmode -halt-on-error -outdir=output -jobname=Shantanu_Engineering_Portfolio_Main main.tex
 
-On Windows, `latexmk` requires Perl. If Perl is unavailable, run LuaLaTeX directly for the standalone figures and run it twice for `main.tex` so references settle. GitHub Actions uses Ubuntu's `latexmk` package and the same LuaLaTeX engine.
+On Windows, MiKTeX `latexmk` requires Perl on `PATH`. If Git for Windows is installed at its default location, its bundled Perl can be exposed to the current PowerShell session with:
+
+    $gitPerlBin = Join-Path ${env:ProgramFiles} 'Git\usr\bin'
+    $env:Path = "$gitPerlBin;$env:Path"
+
+This only changes the current shell. If no Perl runtime is available, run LuaLaTeX directly for the standalone figures and run it twice for `main.tex` so references settle. GitHub Actions uses Ubuntu's `latexmk` package and the same LuaLaTeX engine.
 
 The project-visual manifest records evidence and limits for all 41 project and lab entries. The figure script validates local assets, produces 39 conceptual vector diagrams with TikZ, and writes the visual coverage audit and figure provenance JSON. Existing source diagrams and 13 supporting assets, including photographs and PCB renders, are preserved. Conceptual figures are not exact schematics, measured outputs, fabricated hardware, or security assurances.
 
