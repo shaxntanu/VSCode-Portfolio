@@ -12,9 +12,14 @@ export default function HomePage() {
   const [isLiteMode, setIsLiteMode] = useState(true);
 
   useEffect(() => {
-    const savedLiteMode = localStorage.getItem('liteMode');
-    const liteMode = savedLiteMode === null ? true : savedLiteMode === 'true';
-    setIsLiteMode(liteMode);
+    const updateLiteMode = () => {
+      const savedLiteMode = localStorage.getItem('liteMode');
+      setIsLiteMode(savedLiteMode === null ? true : savedLiteMode === 'true');
+    };
+
+    updateLiteMode();
+    window.addEventListener('liteModeChanged', updateLiteMode);
+    return () => window.removeEventListener('liteModeChanged', updateLiteMode);
   }, []);
 
   const codeLines = [

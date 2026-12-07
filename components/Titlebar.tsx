@@ -60,11 +60,13 @@ const Titlebar = () => {
     };
 
     window.addEventListener('themeChanged', handleCustomUpdate);
+    window.addEventListener('liteModeChanged', handleCustomUpdate);
 
     return () => {
       document.removeEventListener('fullscreenchange', handleFullscreenChange);
       window.removeEventListener('storage', handleStorageChange);
       window.removeEventListener('themeChanged', handleCustomUpdate);
+      window.removeEventListener('liteModeChanged', handleCustomUpdate);
     };
   }, []);
 

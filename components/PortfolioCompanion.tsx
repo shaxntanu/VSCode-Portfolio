@@ -245,9 +245,14 @@ export default function PortfolioCompanion() {
 
   // Check lite mode
   useEffect(() => {
-    const savedLiteMode = localStorage.getItem('liteMode');
-    const isLiteMode = savedLiteMode === null ? true : savedLiteMode === 'true';
-    setLiteMode(isLiteMode);
+    const updateLiteMode = () => {
+      const savedLiteMode = localStorage.getItem('liteMode');
+      setLiteMode(savedLiteMode === null ? true : savedLiteMode === 'true');
+    };
+
+    updateLiteMode();
+    window.addEventListener('liteModeChanged', updateLiteMode);
+    return () => window.removeEventListener('liteModeChanged', updateLiteMode);
   }, []);
 
   useEffect(() => {

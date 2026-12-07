@@ -40,8 +40,7 @@ const SettingsPage = () => {
       document.documentElement.removeAttribute('data-lite-mode');
     }
 
-    // Reload to apply changes
-    window.location.reload();
+    window.dispatchEvent(new Event('liteModeChanged'));
   };
 
   return (

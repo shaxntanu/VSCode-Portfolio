@@ -37,18 +37,22 @@ function MyApp({ Component, pageProps }: AppProps<AppPageProps>) {
       localStorage.setItem('theme', 'ayu-dark');
     }
 
-    // Check for lite mode preference - default to true (enabled)
-    const savedLiteMode = localStorage.getItem('liteMode');
-    const isLiteMode = savedLiteMode === null ? true : savedLiteMode === 'true';
-    
-    setLiteMode(isLiteMode);
-    
-    if (isLiteMode) {
-      document.documentElement.setAttribute('data-lite-mode', 'true');
-      if (savedLiteMode === null) {
-        localStorage.setItem('liteMode', 'true');
+    const updateLiteMode = () => {
+      const savedLiteMode = localStorage.getItem('liteMode');
+      const isLiteMode = savedLiteMode === null ? true : savedLiteMode === 'true';
+
+      setLiteMode(isLiteMode);
+      if (isLiteMode) {
+        document.documentElement.setAttribute('data-lite-mode', 'true');
+      } else {
+        document.documentElement.removeAttribute('data-lite-mode');
       }
-    }
+      if (savedLiteMode === null) localStorage.setItem('liteMode', 'true');
+    };
+
+    updateLiteMode();
+    window.addEventListener('liteModeChanged', updateLiteMode);
+    return () => window.removeEventListener('liteModeChanged', updateLiteMode);
   }, []);
 
   const content = (
@@ -64,19 +68,10 @@ function MyApp({ Component, pageProps }: AppProps<AppPageProps>) {
     </LanguageProvider>
   );
 
-  // Skip ClickSpark in lite mode
-  if (liteMode) {
-    return (
-      <>
-        {content}
-        <Analytics />
-      </>
-    );
-  }
-
   return (
     <>
       <ClickSpark
+        enabled={!liteMode}
         sparkColor='#fff'
         sparkSize={10}
         sparkRadius={15}

@@ -8,6 +8,7 @@ interface ClickSparkProps {
   duration?: number;
   easing?: 'linear' | 'ease-in' | 'ease-out' | 'ease-in-out';
   extraScale?: number;
+  enabled?: boolean;
   children?: ReactNode;
 }
 
@@ -26,6 +27,7 @@ const ClickSpark = ({
   duration = 400,
   easing = 'ease-out',
   extraScale = 1.0,
+  enabled = true,
   children
 }: ClickSparkProps) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -39,7 +41,7 @@ const ClickSpark = ({
   }, []);
 
   useEffect(() => {
-    if (isMobile) return;
+    if (isMobile || !enabled) return;
     
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -70,7 +72,7 @@ const ClickSpark = ({
       ro.disconnect();
       clearTimeout(resizeTimeout);
     };
-  }, [isMobile]);
+  }, [isMobile, enabled]);
 
   const easeFunc = useCallback(
     (t: number) => {
@@ -90,6 +92,10 @@ const ClickSpark = ({
 
   useEffect(() => {
     if (isMobile) return;
+    if (!enabled) {
+      sparksRef.current = [];
+      return;
+    }
     
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -140,10 +146,10 @@ const ClickSpark = ({
     return () => {
       cancelAnimationFrame(animationId);
     };
-  }, [isMobile, sparkColor, sparkSize, sparkRadius, sparkCount, duration, easeFunc, extraScale]);
+  }, [isMobile, enabled, sparkColor, sparkSize, sparkRadius, sparkCount, duration, easeFunc, extraScale]);
 
   const handleClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (isMobile) return;
+    if (isMobile || !enabled) return;
     
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -182,7 +188,7 @@ const ClickSpark = ({
         style={{
           width: '100%',
           height: '100%',
-          display: 'block',
+          display: enabled ? 'block' : 'none',
           userSelect: 'none',
           position: 'absolute',
           top: 0,

@@ -165,7 +165,7 @@ const EngineeringEvidencePage = ({ project, evidence }: EngineeringEvidencePageP
               <h2 id={`evidence-${category}`}>{categoryTitles[category]}</h2>
             </div>
 
-            <div className={styles.evidenceGrid}>
+            <div className={`${styles.evidenceGrid} ${category === 'hardware' ? styles.hardwareEvidenceGrid : ''}`}>
               {items.map((item) => (
                 <article className={styles.evidenceCard} key={item.id} id={item.id}>
                   <div className={styles.evidenceTopline}>

@@ -75,10 +75,12 @@ const Bottombar = () => {
 
     window.addEventListener('storage', handleStorageChange);
     window.addEventListener('themeChanged', updateThemeAndMode);
+    window.addEventListener('liteModeChanged', updateThemeAndMode);
 
     return () => {
       window.removeEventListener('storage', handleStorageChange);
       window.removeEventListener('themeChanged', updateThemeAndMode);
+      window.removeEventListener('liteModeChanged', updateThemeAndMode);
     };
   }, []);
 
