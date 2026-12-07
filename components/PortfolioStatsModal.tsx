@@ -3,6 +3,7 @@ import { useUIState } from '@/contexts/UIStateContext';
 import { generateTelemetry } from '@/data/telemetry';
 
 const categoryLabels = {
+  FLAGSHIP_PROJECTS: 'Flagship projects',
   HARDWARE_MODULES: 'Hardware projects',
   SOFTWARE_SYSTEMS: 'Software projects',
   MISC_LABS: 'Miscellaneous labs',

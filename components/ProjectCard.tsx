@@ -82,6 +82,21 @@ const ProjectCard = ({ project, categoryConfig, accented = false, texturedBackgr
       });
     }
   };
+
+  if (project.isComingSoon) {
+    return (
+      <article
+        className={`${styles.card} ${styles.comingSoonCard}`}
+        style={{ '--card-accent-color': accentColor } as React.CSSProperties}
+        aria-label="Coming Soon"
+      >
+        {texturedBackground && <ProjectCardTextureSurface />}
+        <div className={styles.comingSoonContent}>
+          <h3 className={styles.comingSoonTitle}>Coming Soon</h3>
+        </div>
+      </article>
+    );
+  }
   
   // Determine which icon to show based on the link
   const getLinkIcon = () => {
@@ -102,6 +117,7 @@ const ProjectCard = ({ project, categoryConfig, accented = false, texturedBackgr
   const categoryKey = project.affiliation === 'VIGIL' || project.subsection === 'VIGIL_IOT'
     ? 'projects.category.vigil'
     : ({
+        FLAGSHIP_PROJECTS: 'projects.category.flagship',
         HARDWARE_MODULES: 'projects.category.hardware',
         SOFTWARE_SYSTEMS: 'projects.category.software',
         MISC_LABS: 'projects.category.misc',

@@ -3,9 +3,14 @@ import { Project, ProjectCategory, ProjectSubsection, CategoryConfig } from '@/t
 export type { Project, ProjectCategory, ProjectSubsection, CategoryConfig };
 
 export const categoryConfig: Record<ProjectCategory, CategoryConfig> = {
+  FLAGSHIP_PROJECTS: {
+    title: '// ',
+    titleHighlight: 'Flagship Projects',
+    color: '#ef4444',
+  },
   HARDWARE_MODULES: {
     title: '// ',
-    titleHighlight: 'HARDWARE_MODULES (Flagship Projects)',
+    titleHighlight: 'Hardware Modules',
     color: '#ff8c50', // Red/Orange - Hardware
   },
   SOFTWARE_SYSTEMS: {
@@ -94,7 +99,8 @@ export const projects: Project[] = [
     logo: '/logos/espressif_icon.svg',
     link: 'https://github.com/shaxntanu/Zephyr-Station',
     slug: 'zephyr-station',
-    category: 'HARDWARE_MODULES',
+    category: 'FLAGSHIP_PROJECTS',
+    affiliation: 'FLAGSHIP',
     dateRange: 'Aug 2025 - Nov 2025',
     year: 2025,
     reportLink: 'https://crocus-zenobia-863.notion.site/Zephyr-Station-Technical-Report-de41e9c0afd3444195afbac904fe2edc',
@@ -209,11 +215,22 @@ export const projects: Project[] = [
     link: 'https://vigil-fuse.vercel.app',
     repositoryUrl: 'https://github.com/VIGIL-IoT/VIGIL-FUSE',
     slug: 'vigil-fuse',
-    category: 'HARDWARE_MODULES',
+    category: 'FLAGSHIP_PROJECTS',
     affiliation: 'VIGIL',
     accentColor: '#c18a00',
     dateRange: 'Oct 2026 - Present',
     year: 2026,
+  },
+  {
+    title: 'Coming Soon',
+    description: '',
+    logo: '',
+    link: '#',
+    slug: 'flagship-coming-soon',
+    category: 'FLAGSHIP_PROJECTS',
+    dateRange: '',
+    year: 2026,
+    isComingSoon: true,
   },
   {
     title: 'SPECTRA-32',
@@ -258,7 +275,8 @@ export const projects: Project[] = [
     logo: '/logos/espressif_icon.svg',
     link: 'https://github.com/ElevenOctober/Jolt-Locator',
     slug: 'jolt-locator',
-    category: 'COMMUNITY_PROJECT',
+    category: 'HARDWARE_MODULES',
+    accentColor: '#00dc8c',
     dateRange: 'Nov 2025 - Dec 2025',
     year: 2025,
     reportLink: 'https://crocus-zenobia-863.notion.site/Jolt-Locator-Technical-Report-2d61ebfe20648069a6e1c0589107c909?pvs=73',
@@ -865,7 +883,8 @@ export const projects: Project[] = [
     logo: '/logos/espressif_icon.svg',
     link: 'https://github.com/ElevenOctober/quark',
     slug: 'quark-esp32-c3-monitor',
-    category: 'COMMUNITY_PROJECT',
+    category: 'HARDWARE_MODULES',
+    accentColor: '#00dc8c',
     dateRange: 'ESP32-C3 Embedded Build',
     year: 2026,
   },

@@ -17,6 +17,7 @@ export interface PortfolioMetrics {
 
 export const generateTelemetry = (): PortfolioMetrics => {
   const byCategory: Record<ProjectCategory, number> = {
+    FLAGSHIP_PROJECTS: 0,
     HARDWARE_MODULES: 0,
     SOFTWARE_SYSTEMS: 0,
     MISC_LABS: 0,
@@ -26,13 +27,14 @@ export const generateTelemetry = (): PortfolioMetrics => {
     CREATIVE_LAB: 0,
   };
 
-  projects.forEach((project) => { byCategory[project.category] += 1; });
+  const listedProjects = projects.filter((project) => !project.isComingSoon);
+  listedProjects.forEach((project) => { byCategory[project.category] += 1; });
 
   return {
     projects: {
-      total: projects.length,
+      total: listedProjects.length,
       byCategory,
-      withReports: projects.filter((project) => Boolean(project.reportLink)).length,
+      withReports: listedProjects.filter((project) => Boolean(project.reportLink)).length,
     },
     publications: papers.length,
     certificates: certificateData.reduce((total, group) =>

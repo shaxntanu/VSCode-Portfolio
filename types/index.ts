@@ -9,7 +9,7 @@ export interface Article {
   comments_count: number;
 }
 
-export type ProjectCategory = 'HARDWARE_MODULES' | 'SOFTWARE_SYSTEMS' | 'MISC_LABS' | 'COMMUNITY_PROJECT' | 'RAGASTRA_PROJECT' | 'MINI_BUILDS' | 'CREATIVE_LAB';
+export type ProjectCategory = 'FLAGSHIP_PROJECTS' | 'HARDWARE_MODULES' | 'SOFTWARE_SYSTEMS' | 'MISC_LABS' | 'COMMUNITY_PROJECT' | 'RAGASTRA_PROJECT' | 'MINI_BUILDS' | 'CREATIVE_LAB';
 export type ProjectSubsection = 'VIGIL_IOT';
 export type MiniBuildType = 'ELECTRONICS' | 'SOFTWARE';
 
@@ -81,6 +81,7 @@ export interface Project {
   fundedPrototype?: boolean; // Whether this is a funded prototype
   badgeType?: 'funded' | 'college'; // Type of badge to display
   skills?: string[]; // Relevant skills/technologies for this project
+  isComingSoon?: boolean;
 }
 
 export interface CategoryConfig {

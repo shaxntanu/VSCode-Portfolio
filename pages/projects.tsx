@@ -4,11 +4,25 @@ import { VscInfo } from 'react-icons/vsc';
 import ProjectCard from '@/components/ProjectCard';
 import SoftwareInfoPopup from '@/components/SoftwareInfoPopup';
 import LightModeInfoPopup from '@/components/LightModeInfoPopup';
-import { projects, categoryConfig, projectSubsectionConfig, ProjectCategory } from '@/data/projects';
+import { projects, categoryConfig, projectSubsectionConfig, Project, ProjectCategory } from '@/data/projects';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { filterEngineeringProjects } from '@/data/engineeringWorkbench';
 
 import styles from '@/styles/ProjectsPage.module.css';
+
+const splitProjectRows = (items: Project[]): Project[][] => {
+  const rows: Project[][] = [];
+  let offset = 0;
+
+  while (offset < items.length) {
+    const remaining = items.length - offset;
+    const rowSize = remaining === 4 ? 2 : Math.min(3, remaining);
+    rows.push(items.slice(offset, offset + rowSize));
+    offset += rowSize;
+  }
+
+  return rows;
+};
 
 const ProjectsPage = () => {
   const router = useRouter();
@@ -56,12 +70,22 @@ const ProjectsPage = () => {
 
   // Sort projects within each category by year (oldest to newest)
   Object.keys(groupedProjects).forEach((category) => {
-    groupedProjects[category as ProjectCategory].sort((a, b) => a.year - b.year);
+    const categoryProjects = groupedProjects[category as ProjectCategory];
+    if (category === 'FLAGSHIP_PROJECTS') {
+      const order = new Map([
+        ['vigil-fuse', 0],
+        ['zephyr-station', 1],
+        ['flagship-coming-soon', 2],
+      ]);
+      categoryProjects.sort((a, b) => (order.get(a.slug) ?? 99) - (order.get(b.slug) ?? 99));
+      return;
+    }
+    categoryProjects.sort((a, b) => a.year - b.year);
   });
 
-  // Define category order: Hardware first, then Eleven October, then Ragastra, then Software (exclude CREATIVE_LAB)
-  const categoryOrder: ProjectCategory[] = ['HARDWARE_MODULES', 'COMMUNITY_PROJECT', 'RAGASTRA_PROJECT', 'SOFTWARE_SYSTEMS', 'MISC_LABS'];
+  const categoryOrder: ProjectCategory[] = ['FLAGSHIP_PROJECTS', 'HARDWARE_MODULES', 'COMMUNITY_PROJECT', 'RAGASTRA_PROJECT', 'SOFTWARE_SYSTEMS', 'MISC_LABS'];
   const categoryLabels: Record<ProjectCategory, string> = {
+    FLAGSHIP_PROJECTS: 'projects.category.flagship',
     HARDWARE_MODULES: 'projects.category.hardware',
     SOFTWARE_SYSTEMS: 'projects.category.software',
     MISC_LABS: 'projects.category.misc',
@@ -96,6 +120,8 @@ const ProjectsPage = () => {
         const primaryProjects = category === 'HARDWARE_MODULES'
           ? categoryProjects.filter((project) => project.subsection !== 'VIGIL_IOT')
           : categoryProjects;
+        const primaryRows = splitProjectRows(primaryProjects);
+        const vigilRows = splitProjectRows(vigilProjects);
         
         return (
           <div key={category} className={styles.categorySection}>
@@ -137,17 +163,23 @@ const ProjectsPage = () => {
                 </button>
               )}
             </div>
-            <div className={styles.container}>
-              {primaryProjects.map((project) => (
-                <div key={project.slug} id={project.slug}>
-                  <ProjectCard 
-                    project={project} 
-                    categoryConfig={config}
-                    texturedBackground
-                  />
-                </div>
-              ))}
-            </div>
+            {primaryRows.map((row, rowIndex) => (
+              <div
+                key={`${category}-primary-row-${rowIndex}`}
+                className={styles.container}
+                data-project-columns={row.length}
+              >
+                {row.map((project) => (
+                  <div key={project.slug} id={project.slug}>
+                    <ProjectCard
+                      project={project}
+                      categoryConfig={config}
+                      texturedBackground
+                    />
+                  </div>
+                ))}
+              </div>
+            ))}
             {vigilProjects.length > 0 && (
               <section className={styles.projectSubsection} aria-label={`${projectSubsectionConfig.VIGIL_IOT.titleHighlight} projects`}>
                 <div className={styles.categoryHeader}>
@@ -165,17 +197,23 @@ const ProjectsPage = () => {
                     <span className={styles.categoryDate}>{projectSubsectionConfig.VIGIL_IOT.dateRange}</span>
                   )}
                 </div>
-                <div className={`${styles.container} ${styles.vigilContainer}`}>
-                  {vigilProjects.map((project) => (
-                    <div key={project.slug} id={project.slug}>
-                      <ProjectCard
-                        project={project}
-                        categoryConfig={projectSubsectionConfig.VIGIL_IOT}
-                        texturedBackground
-                      />
-                    </div>
-                  ))}
-                </div>
+                {vigilRows.map((row, rowIndex) => (
+                  <div
+                    key={`vigil-row-${rowIndex}`}
+                    className={`${styles.container} ${styles.vigilContainer}`}
+                    data-project-columns={row.length}
+                  >
+                    {row.map((project) => (
+                      <div key={project.slug} id={project.slug}>
+                        <ProjectCard
+                          project={project}
+                          categoryConfig={projectSubsectionConfig.VIGIL_IOT}
+                          texturedBackground
+                        />
+                      </div>
+                    ))}
+                  </div>
+                ))}
               </section>
             )}
           </div>
