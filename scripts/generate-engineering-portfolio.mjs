@@ -35,6 +35,10 @@ const inlineExternalLink = (url, label) => url && /^https:\/\//.test(url)
   : '';
 const portfolioSource = () => '';
 const linksFor = (entry, labels = []) => entry.links.map((url, index) => externalLink(url, labels[index] ?? `Source ${index + 1}`)).join('');
+const inlineLinksFor = (entry, labels = []) => entry.links
+  .map((url, index) => inlineExternalLink(url, labels[index] ?? `Source ${index + 1}`))
+  .filter(Boolean)
+  .join(' · ');
 const projectLinkLabel = (url, index) => {
   if (url.includes('github.com')) return 'Repository';
   if (url.includes('youtube.com') || url.includes('youtu.be')) return 'Watch video';
@@ -117,6 +121,10 @@ const featureProjectPhotos = {
   'zephyr-station': {
     path: '../public/images/projects/zephyr-station/bench-assembly.jpeg',
     caption: 'Bench prototype with wired sensors and display hardware.',
+  },
+  'vigil-aether': {
+    path: 'assets/aether/prototype-perfboard.jpeg',
+    caption: 'User-supplied Aether prototype photograph: perfboard, controller, two antenna-bearing radio modules, OLED, and battery. Not a measured RF result.',
   },
   skyforge: {
     path: '../public/images/projects/skyforge/earlier-breadboard-prototype.jpeg',
@@ -276,7 +284,13 @@ let output = `% Generated from professional evidence inventory ${inventory.revis
 output += '\\chapter{Professional Experience and Leadership}\n';
 for (const entry of experience) {
   const content = entry.content;
-  output += sectionStart(entry, `${content.role} | ${content.organization}`, content.period);
+  const title = entry.id === 'in-amigos-foundation'
+    ? 'Prompt Engineer | InAmigos Foundation'
+    : `${content.role} | ${content.organization}`;
+  output += sectionStart(entry, title, content.period);
+  if (entry.id === 'in-amigos-foundation') {
+    output += '\\textbf{Selection:} Selected through Internshala.\\par\n';
+  }
   if (entry.id === 'team-oorja') {
     output += `\\PortfolioSideFigure{}{../public/images/experience/team-oorja-go-kart.jpeg}{Photo of Team Oorja's go-kart body. It provides project context and does not show the DAQ instrumentation.}\n`;
   }
@@ -294,8 +308,12 @@ for (const entry of education) {
   const content = entry.content;
   output += `\\subsection*{${escape(content.academicLevel)} (${escape(content.academicYear ?? '')})}\n`;
   output += paragraphs(content.description);
-  output += bullets(content.milestones);
-  if (content.projectLinks?.length) {
+  const milestones = entry.id === 'thapar-semester-iii'
+    ? ['Participated in my first hackathon, made my first open-source contribution, and began exploring research-oriented engineering.']
+    : content.milestones;
+  output += bullets(milestones);
+  // Semester III links repeat dedicated later chapters and leave an orphan print page.
+  if (content.projectLinks?.length && entry.id !== 'thapar-semester-iii') {
     output += '\\textbf{Related work:} ' + content.projectLinks.map((project) => `\\href{${project.href}}{${escape(project.title)}}`).join(', ') + '\\par\n';
   }
   output += '\\smallskip\n';
@@ -374,6 +392,28 @@ for (const entry of flagshipProjects) {
     ].join('\n');
     output += gallery + '\n';
   }
+  if (entry.id === 'vigil-aether') {
+    output += '\\PortfolioCompactFigure{}{assets/aether-block-diagram.png}{Repository-provided Aether system diagram for the browser simulator. The photographed perfboard prototype and proposed KiCad carrier are separate evidence.}\n';
+  }
+  if (entry.id === 'quark-esp32-c3-monitor') {
+    const gallery = [
+      '\\needspace{15\\baselineskip}',
+      '\\begin{center}',
+      '\\textbf{QUARK hardware prototype and display snapshots}\\par\\smallskip',
+      '\\begin{minipage}[t]{0.48\\textwidth}',
+      '\\vspace{0pt}\\centering',
+      '\\includegraphics[width=\\linewidth,height=1.85in,keepaspectratio]{assets/quark/codex-usage-display.jpeg}\\par',
+      '{\\footnotesize\\itshape OLED showing the Codex usage page at one captured moment; it is not official billing headroom.}',
+      '\\end{minipage}\\hfill',
+      '\\begin{minipage}[t]{0.48\\textwidth}',
+      '\\vspace{0pt}\\centering',
+      '\\includegraphics[width=\\linewidth,height=1.85in,keepaspectratio]{assets/quark/system-telemetry-display.jpeg}\\par',
+      '{\\footnotesize\\itshape OLED system page showing CPU load and frequency at one captured moment.}',
+      '\\end{minipage}',
+      '\\end{center}',
+    ].join('\n');
+    output += gallery + '\n';
+  }
 }
 
 output += '\\chapter{Software and Data Projects}\n';
@@ -439,13 +479,13 @@ for (const entry of academicProjects) {
 \\centering
 \\includegraphics[width=\\linewidth,height=1.65in,keepaspectratio]{assets/booth/fpga-case-03.jpg}
 
-\\small H03: $(-3)\\times(-2)=6$, product LEDs 00000110.
+\\small H03: (−3) × (−2) = 6, product LEDs 00000110.
 \\end{minipage}\\hfill
 \\begin{minipage}[t]{0.48\\textwidth}
 \\centering
 \\includegraphics[width=\\linewidth,height=1.65in,keepaspectratio]{assets/booth/fpga-case-09.jpg}
 
-\\small H09: $7\\times7=49$, product LEDs 00110001.
+\\small H09: 7 × 7 = 49, product LEDs 00110001.
 \\end{minipage}
 
 \\medskip
@@ -453,13 +493,13 @@ for (const entry of academicProjects) {
 \\centering
 \\includegraphics[width=\\linewidth,height=1.65in,keepaspectratio]{assets/booth/fpga-case-10.jpg}
 
-\\small H10: $(-8)\\times7=-56$, product LEDs 11001000.
+\\small H10: (−8) × 7 = −56, product LEDs 11001000.
 \\end{minipage}\\hfill
 \\begin{minipage}[t]{0.48\\textwidth}
 \\centering
 \\includegraphics[width=\\linewidth,height=1.65in,keepaspectratio]{assets/booth/fpga-case-11.jpg}
 
-\\small H11: $(-8)\\times(-8)=64$, product LEDs 01000000.
+\\small H11: (−8) × (−8) = 64, product LEDs 01000000.
 \\end{minipage}
 \\caption{Four original photographs of the Boolean Spartan-7 board during documented Booth multiplier tests.}
 \\label{fig:booth-fpga-board-cases}
@@ -485,7 +525,9 @@ for (const entry of circuitLabs) {
     output += bullets(content.components.slice(0, 8).map((part) => `${part.name}: ${part.role}`));
   }
   output += projectFigure(entry);
-  output += linksFor(entry, ['Simulation', 'Schematic']) + portfolioSource(entry);
+  const circuitLinks = inlineLinksFor(entry, ['Simulation', 'Schematic']);
+  if (circuitLinks) output += `${circuitLinks}\\par\n`;
+  output += portfolioSource(entry);
 }
 
 output += '\\chapter{Open-Source Contributions}\n';

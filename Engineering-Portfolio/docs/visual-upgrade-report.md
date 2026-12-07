@@ -4,11 +4,18 @@ Review date: 7 December 2026
 
 ## Portfolio
 
-- Main Edition after this pass: 66 pages, A4, approximately 5.23 MB.
-- Primary engine: LuaLaTeX (local MiKTeX LuaHBTeX 1.24.0).
+- Main Edition after this pass: 71 pages, A4, 7,507,990 bytes.
+- Primary engine: LuaLaTeX (local MiKTeX 25.12, LuaHBTeX 1.24.0).
 - CI command: `latexmk -lualatex -interaction=nonstopmode -halt-on-error -outdir=output -jobname=Shantanu_Engineering_Portfolio_Main main.tex`.
-- Local command: run LuaLaTeX twice on `main.tex` after generating and compiling `output/generated/project-diagrams.tex`.
+- Local build: compiled the standalone diagram PDF and ran LuaLaTeX twice on `main.tex` so the contents and references settled. The local `latexmk` wrapper cannot start because Perl is not available in this PowerShell session.
 - The GitHub Actions workflow is configured for the LuaLaTeX build. CI and Pages deployment have not been run for this local revision.
+
+## Cover update
+
+- Removed the cover's system-logic block diagram.
+- Added a 24 mm QR code with the package's four-module quiet zone and clickable link. The printed URL is directly below it, on one line, and uses the same reusable URL macros as the QR target.
+- Rendered the cover at 180 dpi and visually checked the safe-area placement, contrast, label, and URL.
+- Decoded the printed code to `https://shantanu-vsc-portfolio.vercel.app`; PDF link inspection found clickable annotations on both the QR and printed URL.
 
 ## Visual coverage
 
@@ -17,7 +24,7 @@ Review date: 7 December 2026
 - Generated conceptual vector diagrams: 39.
 - Existing repository diagrams kept as primary visuals: 2.
 - Supporting real project photographs, PCB renders, or data charts: 13.
-- Anatomy isometric system view added for Zephyr Station; the project-by-project spatial review is in `sources/anatomy-assessment.md`.
+- Paired Anatomy system and exploded views are included only for Zephyr Station, where a labeled module grouping helps explain the documented hardware. Ragastra uses its supplied CAD, photos, simulation captures, and EAGLE drawings instead.
 - Projects without a meaningful primary visual: 0.
 - Every generated diagram is labeled conceptual and links to its source evidence. The diagrams do not claim to be exact schematics, fabricated hardware, measured results, or security validation.
 - The full project-by-project audit is in `sources/visual-coverage.md`; source paths, classification, dates, tools, and limitations for all figures are in `sources/figure-provenance.json`.
@@ -74,6 +81,11 @@ Review date: 7 December 2026
 | Zephyr Station | real photograph | `../public/images/projects/zephyr-station/bench-assembly.jpeg` | `photographic-evidence` |
 | Zephyr Station | real screenshot photograph | `../public/images/projects/zephyr-station/oled-live-overview.jpeg` | `photographic-evidence` |
 | Zephyr Station | real screenshot photograph | `../public/images/projects/zephyr-station/oled-environment-readings.jpeg` | `photographic-evidence` |
+| Ragastra | team and award photographs | `assets/ragastra/ideastorm-team-zonal-win.jpg`, `ideastorm-zonal-award.jpg`, `iot-innovate-x-runner-up.jpg` | `photographic-evidence` |
+| Ragastra | two isometric pod assembly views | `assets/ragastra/pod-assembly-views.pdf` | `source CAD drawing, SolidWorks export` |
+| Ragastra | vehicle concept and suspension research | `assets/ragastra/pod-concept.jpg`, `suspension-research-sketch.jpg`, `vehicle-concept-ansys.jpg` | `design exploration` |
+| Ragastra | ANSYS contour and identified CFD target geometry | `assets/ragastra/chassis-cfd-fluent.jpg`, `cfd-target-geometry.jpg` | `simulation evidence and user-identified geometry` |
+| Ragastra | inverter overview and power-stage schematics | `assets/ragastra/eagle-inverter-block-schematic.jpg`, `eagle-inverter-power-stage-schematic.jpg` | `EAGLE design records` |
 | Aether | repository-provided architecture diagram | `assets/aether-block-diagram.png` | `repository-provided` |
 | SkyForge | earlier prototype photograph | `../public/images/projects/skyforge/earlier-breadboard-prototype.jpeg` | `photographic-evidence` |
 | Jolt Locator | PCB design render | `assets/jolt-locator-pcb-3d.png` | `design-render` |
@@ -95,25 +107,28 @@ The `book` class and modular `portfolio.sty` remain the document foundation; a c
 
 ## Typography
 
-The requested candidate families were reviewed: Space Grotesk, IBM Plex Mono, IBM Plex Sans, Inter, JetBrains Mono, Bebas Neue, Manrope, Source Code Pro, and Bodoni Moda. Four sample pairings were rendered in `docs/typography-samples.tex`. IBM Plex Sans and IBM Plex Mono were selected for a consistent technical voice, readable dense pages, and a reproducible build. The static font files are pinned to an upstream IBM revision and bundled under SIL Open Font License 1.1. Proprietary Times New Roman and Arial are not bundled or required.
+The Main Edition uses Times New Roman for portfolio-authored prose, headings, tables, code, charts, and generated figure labels. The local build uses the installed Windows family; GitHub Actions installs the Microsoft Core Fonts package under its license and checks the exact family before compiling. No proprietary font files are committed. The original SolidWorks/Creo assembly PDF retains its authored Century Gothic drawing labels so the supplied design evidence is not altered. The PDF validator permits that source font only; any other non-Times family fails validation.
+
+The comparison specimens in `docs/typography-samples.tex` are historical design research, not the selected production typography. IBM Plex files remain licensed comparison assets and are not loaded by the Main Edition.
 
 ## Print validation
 
-- Main Edition: 66 pages, A4, 5,233,225 bytes in the locally built artifact.
-- Embedded fonts: IBM Plex Sans and IBM Plex Mono are embedded and subsetted.
+- Main Edition: 71 pages, A4, 7,509,160 bytes in the locally built artifact.
+- Embedded fonts: Times New Roman faces are embedded and subsetted. The two Century Gothic subsets come only from the original CAD assembly PDF.
 - Raster content: the custom validator confirmed that included raster images meet the 150 dpi floor.
 - Vector content: the 39-page generated TikZ document contains no raster image records and is embedded as vector PDF pages.
-- Blank-page review: all 66 page renders were inspected in six contact sheets; no blank page was found. Density triage flagged no page for excess blank space.
-- References and layout: no unresolved references or overfull boxes remain. LuaLaTeX reports underfull line and ignored infinite-glue warnings in the source index; the affected pages were inspected at full size, with no clipped or overlapping content observed.
-- Focused page review: the cover, contents, Zephyr Station, Jolt Locator, QUARK, contribution evidence, technical evidence, workstation, and source-index pages were reviewed at full resolution.
-- PDF checks: the project-visual validator passed for all 41 project records, all 39 generated vector diagrams, supporting visuals, provenance, A4 page size, and embedded fonts. The density analysis passed with no pages flagged.
+- Blank-page review: the density scan flagged 15 sparse pages for review. All 15 were rendered and inspected; they contain chapter openings, concise project records, technical evidence, or the source index. The orphan circuit-link page was removed, and no blank page remains.
+- References and layout: no unresolved references or overfull vertical boxes remain. Twenty-seven overfull line warnings are each below 0.21 pt. MiKTeX also logs ignored infinite-glue messages while splitting the source index; reviewed pages show no clipped or overlapping content.
+- Focused page review: the cover, contents, sparse-page flags, contribution code and figures, Ragastra awards and engineering evidence, Zephyr Anatomy plates, and source index were inspected as rendered pages.
+- PDF checks: the project-visual validator passed for all 41 project entries, all 39 generated vector diagrams, 13 supporting project visuals, complete provenance, A4 page size, and the permitted embedded font families.
 - The document is print-oriented and is not certified as PDF/X or tagged PDF/UA.
 
 ## Build and deployment status
 
-- Local build: LuaLaTeX through MiKTeX `latexmk`; the full build completed successfully after resolving a section-title formatting error.
-- The GitHub Actions workflow and GitHub Pages deployment have not run for this local revision. No remote deployment is claimed.
+- Local build: direct LuaLaTeX compilation completed successfully in two passes. The local `latexmk` wrapper was attempted but could not launch without Perl.
+- GitHub Actions run 27 failed before LaTeX compilation because the inventory script treated the intentional `flagship-coming-soon` placeholder as a project requiring a deep analysis. The script now excludes `isComingSoon` placeholders; its local run passed. The local pipeline also regenerated the project figures and Zephyr paired Anatomy views.
+- The updated workflow and GitHub Pages deployment have not been run on GitHub for this revision. No remote deployment is claimed.
 
 ## Current output
 
-The verified local Main Edition is `output/Shantanu_Engineering_Portfolio_Main.pdf`. The workflow is configured to publish this stable filename after a push and successful GitHub Actions run.
+The verified local Main Edition is `output/pdf/Shantanu_Engineering_Portfolio_Main.pdf`. The workflow publishes its stable Main Edition filename after a push and successful GitHub Actions run.

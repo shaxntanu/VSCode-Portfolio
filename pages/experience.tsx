@@ -40,7 +40,7 @@ const ExperiencePage = () => {
 **Roles:** Project Engineer (Sep 2025 - Aug 2026) • Project Manager (May 2026 - Aug 2026)
 
 ### WHAT WE'RE BUILDING
-**Ragastra** is a modular maglev-inspired mobility system for controlled environments—campuses, industrial zones, and urban corridors. We're translating high-level transportation concepts into buildable subsystems with clear mechanical, electrical, and control boundaries.
+**Ragastra** is a student maglev transportation concept for controlled environments such as campuses and industrial corridors. The team divided the concept into mechanical, electrical, and control subsystems.
 
 ### TECHNICAL FOCUS
 *   **Electromagnetic Suspension (EMS)** - Levitation force modeling, safety wheel integration, and fault-tolerant mechanical load paths.
@@ -60,8 +60,9 @@ const ExperiencePage = () => {
 *   Ensured technical decisions were documented, reproducible, and aligned with project milestones.
 
 ### ACHIEVEMENTS
-*   **🏆 1st Prize – Ideastorm Prelims (Punjab Zonals)**, E-Summit '26, IIT Roorkee (hosted at TIET).
-*   Selected as **National Finalist** for Ideastorm IIT Roorkee based on technical feasibility and system design clarity.
+*   **🏆 First position – Ideastorm 2026, Punjab zonal round**, held during E-Summit 2026 organized by IIT Roorkee in February 2026.
+*   **🥈 Second place – IoT Innovate X**, hosted at Thapar Institute of Engineering and Technology.
+*   Selected as a **national finalist** for Ideastorm 2026 based on technical feasibility and system design clarity.
 
 **Tech Stack:** Embedded C, Electromagnetics, WPT Circuit Design, Git, Technical Documentation, System Modeling
 

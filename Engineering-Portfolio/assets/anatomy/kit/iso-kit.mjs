@@ -561,7 +561,7 @@ const PAGE_CSS = `
 *{box-sizing:border-box}
 html{color-scheme:dark}
 body[data-theme="light"]{color-scheme:light}
-body{margin:0;background:var(--anatomy-page);color:var(--anatomy-text);font:14px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--anatomy-page);color:var(--anatomy-text);font:14px/1.6 "Times New Roman",Times,serif;-webkit-font-smoothing:antialiased}
 .iso-page{width:min(__WIDTH__px,100% - 32px);margin:64px auto 96px}
 `;
 export const ISO_CSS = `
@@ -574,7 +574,7 @@ export const ISO_CSS = `
   --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
   --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
   --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
-  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-mono:"Times New Roman",Times,serif;
   --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
 }
 .iso[data-theme="light"]{

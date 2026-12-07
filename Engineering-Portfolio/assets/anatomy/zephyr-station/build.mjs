@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as k from "../kit/iso-kit.mjs";
@@ -155,8 +155,7 @@ if (parts.length < 40 || parts.length > 80) {
 }
 
 const customCss = `
-@font-face{font-family:PortfolioMono;src:url(data:font/ttf;base64,${readFileSync(join(ROOT, "assets", "fonts", "ibm-plex", "IBMPlexMono-Regular.ttf")).toString("base64")}) format('truetype');font-weight:400}
-.iso[data-theme="light"]{--anatomy-page:#f7f8f5;--anatomy-card:#ffffff;--anatomy-text:#33464d;--anatomy-strong:#172c38;--anatomy-muted:#657278;--anatomy-paper:#f6f8f6;--anatomy-face:#ffffff;--anatomy-top:#fbfcfb;--anatomy-shade-0:#bcc9c4;--anatomy-shade-1:#d0dad6;--anatomy-shade-2:#e0e7e3;--anatomy-shade-3:#edf1ef;--anatomy-lit-top:#d9ece9;--anatomy-lit-shade:#b7d5d1;--anatomy-hi:#4d5d63;--anatomy-mid:#68777b;--anatomy-lo:#46575d;--anatomy-faint:#d6dedb;--anatomy-lit:#0a7378;--anatomy-halo:#dce4e0;--anatomy-halo-opacity:.18;--anatomy-dot:#172c38;--anatomy-weight:.65px;--anatomy-mono:PortfolioMono,ui-monospace,monospace}
+.iso[data-theme="light"]{--anatomy-page:#f7f8f5;--anatomy-card:#ffffff;--anatomy-text:#33464d;--anatomy-strong:#172c38;--anatomy-muted:#657278;--anatomy-paper:#f6f8f6;--anatomy-face:#ffffff;--anatomy-top:#fbfcfb;--anatomy-shade-0:#bcc9c4;--anatomy-shade-1:#d0dad6;--anatomy-shade-2:#e0e7e3;--anatomy-shade-3:#edf1ef;--anatomy-lit-top:#d9ece9;--anatomy-lit-shade:#b7d5d1;--anatomy-hi:#4d5d63;--anatomy-mid:#68777b;--anatomy-lo:#46575d;--anatomy-faint:#d6dedb;--anatomy-lit:#0a7378;--anatomy-halo:#dce4e0;--anatomy-halo-opacity:.18;--anatomy-dot:#172c38;--anatomy-weight:.65px;--anatomy-mono:'Times New Roman',Times,serif}
 .z-breadboard>.iso-fill{fill:#f0f3f1}.z-breadboard>.iso-top{fill:#fbfcfb}
 .z-rail>.iso-fill,.z-trench>.iso-fill{fill:#e3e9e6}.z-rail>.iso-top{fill:#f8faf8}
 .z-pcb>.iso-fill{fill:#24404a}.z-pcb>.iso-top{fill:#31545a}.z-pcb>.iso-shade{fill:#1b333c}

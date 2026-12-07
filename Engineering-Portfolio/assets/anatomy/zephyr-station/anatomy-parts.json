@@ -1,0 +1,72 @@
+{
+  "project": "Zephyr Station",
+  "classification": "Conceptual exploded view of the documented breadboard prototype",
+  "evidence": "Public Zephyr Station repository and its module inventory, plus user-provided bench photographs. The existing detailed system anatomy remains the system-view source.",
+  "source": "https://github.com/shaxntanu/Zephyr-Station",
+  "exactness": "This exploded view groups the documented controller, sensor, display, storage, and alert modules. Placement and proportions are explanatory, not a wiring or fabrication drawing.",
+  "components": [
+    {
+      "label": "Breadboard prototype base",
+      "role": "base"
+    },
+    {
+      "label": "ESP32 Dev Module",
+      "explodedLayer": 4,
+      "type": "controller"
+    },
+    {
+      "label": "BME280 sensor breakout",
+      "explodedLayer": 2,
+      "type": "sensor"
+    },
+    {
+      "label": "DS3231 real-time clock",
+      "explodedLayer": 2,
+      "type": "sensor"
+    },
+    {
+      "label": "OLED display module",
+      "explodedLayer": 3,
+      "type": "display"
+    },
+    {
+      "label": "MQ-135 sensor module",
+      "explodedLayer": 3,
+      "type": "sensor"
+    },
+    {
+      "label": "MicroSD logging module",
+      "explodedLayer": 2,
+      "type": "memory"
+    },
+    {
+      "label": "DS18B20 backup sensor",
+      "explodedLayer": 2,
+      "type": "sensor"
+    },
+    {
+      "label": "Active buzzer module",
+      "explodedLayer": 1,
+      "type": "output"
+    },
+    {
+      "label": "4.7 kOhm pull-up resistor",
+      "explodedLayer": 1,
+      "type": "passive"
+    }
+  ],
+  "limitations": [
+    "The public project record names the ESP32, BME280, DS3231, OLED, MQ-135, MicroSD, DS18B20, buzzer, and 4.7 kOhm pull-up resistor.",
+    "Module positions and dimensions are illustrative and are not inferred from the breadboard photographs.",
+    "The system view is the detailed Anatomy plate; this paired exploded view is a compact functional grouping."
+  ],
+  "outputs": [
+    "system-view.svg",
+    "exploded-view.svg",
+    "system-view.pdf",
+    "exploded-view.pdf",
+    "system-view.png",
+    "exploded-view.png",
+    "index.html"
+  ]
+}

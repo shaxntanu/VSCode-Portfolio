@@ -110,7 +110,10 @@
         "classification": "repository-provided",
         "caption": "Repository-provided Aether system block diagram. The browser channel simulator is software; the separate carrier-board design is not presented as manufactured or tested.",
         "source": "https://github.com/VIGIL-IoT/Aether/blob/main/assets/legacy/Block%20Diagram%20Aether.png"
-      }
+      },
+      "existingVisuals": [
+        { "path": "assets/aether/prototype-perfboard.jpeg", "type": "user-supplied prototype photograph", "classification": "photographic-evidence", "caption": "Perfboard assembly with controller, two antenna-bearing radio modules, OLED, and battery. Documents the prototype assembly only; no measured RF performance is implied.", "source": "User-supplied Aether project photograph, 7 December 2026." }
+      ]
     },
     "jolt-locator": {
       "figure": {
@@ -317,7 +320,9 @@
       },
       "existingVisuals": [
         { "path": "assets/quark-board-top.png", "type": "KiCad PCB layout render", "classification": "design-render", "caption": "Top-side QUARK carrier-board layout from KiCad, not a photograph of a fabricated board.", "source": "https://github.com/ElevenOctober/quark/tree/main/hardware/QUARK_SuperMini_Carrier" },
-        { "path": "assets/quark-board-bottom.png", "type": "KiCad PCB layout render", "classification": "design-render", "caption": "Bottom-side QUARK carrier-board layout from KiCad, not a photograph of a fabricated board.", "source": "https://github.com/ElevenOctober/quark/tree/main/hardware/QUARK_SuperMini_Carrier" }
+        { "path": "assets/quark-board-bottom.png", "type": "KiCad PCB layout render", "classification": "design-render", "caption": "Bottom-side QUARK carrier-board layout from KiCad, not a photograph of a fabricated board.", "source": "https://github.com/ElevenOctober/quark/tree/main/hardware/QUARK_SuperMini_Carrier" },
+        { "path": "assets/quark/codex-usage-display.jpeg", "type": "user-supplied prototype photograph", "classification": "photographic-evidence", "caption": "OLED showing the Codex usage page at one captured moment; not official billing headroom.", "source": "User-supplied QUARK project photograph, 7 December 2026." },
+        { "path": "assets/quark/system-telemetry-display.jpeg", "type": "user-supplied prototype photograph", "classification": "photographic-evidence", "caption": "OLED system page showing CPU load and frequency at one captured moment.", "source": "User-supplied QUARK project photograph, 7 December 2026." }
       ]
     },
     "pixelated-mask-touchdesigner": {

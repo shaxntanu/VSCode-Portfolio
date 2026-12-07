@@ -15,8 +15,7 @@ from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
-SANS_FONT = ROOT / "assets" / "fonts" / "ibm-plex" / "IBMPlexSans-Regular.ttf"
-MONO_FONT = ROOT / "assets" / "fonts" / "ibm-plex" / "IBMPlexMono-Regular.ttf"
+PORTFOLIO_FONT = "Times New Roman"
 INK = "#172B3A"
 TEAL = "#287D80"
 GOLD = "#C28B20"
@@ -25,11 +24,9 @@ PAPER = "#F4F7F7"
 PANEL = "#FFFFFF"
 RULE = "#D3DEDF"
 
-font_manager.fontManager.addfont(str(SANS_FONT))
-font_manager.fontManager.addfont(str(MONO_FONT))
-SANS_FAMILY = font_manager.FontProperties(fname=str(SANS_FONT)).get_name()
-MONO_FAMILY = font_manager.FontProperties(fname=str(MONO_FONT)).get_name()
-plt.rcParams.update({"font.family": SANS_FAMILY, "pdf.fonttype": 42, "ps.fonttype": 42})
+SANS_FAMILY = PORTFOLIO_FONT
+MONO_FAMILY = PORTFOLIO_FONT
+plt.rcParams.update({"font.family": PORTFOLIO_FONT, "pdf.fonttype": 42, "ps.fonttype": 42})
 
 
 def wrap(text: str, width: int) -> str:
@@ -210,9 +207,9 @@ def draw_update_progress() -> None:
 
 
 def main() -> None:
-    missing_fonts = [path for path in (SANS_FONT, MONO_FONT) if not path.is_file()]
-    if missing_fonts:
-        raise FileNotFoundError(f"Bundled portfolio font is missing: {missing_fonts[0]}")
+    font_manager.findfont(
+        font_manager.FontProperties(family=PORTFOLIO_FONT), fallback_to_default=False
+    )
     ASSETS.mkdir(parents=True, exist_ok=True)
     draw_flow(
         "contribution-circup-board-override.png",

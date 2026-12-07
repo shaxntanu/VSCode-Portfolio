@@ -1,5 +1,5 @@
 {
-  "inventoryRevision": "b9cbd3564d0a023285889db12b95a14c6af9371d",
+  "inventoryRevision": "7a4963d8493879cb66b08e7900caa26c1104a0d3",
   "generatedOn": "2026-12-07",
   "visualManifest": "sources/project-visuals.json",
   "generatedFigureDocument": "output/generated/project-diagrams.pdf",
@@ -144,6 +144,20 @@
       "dateRecorded": "2026-12-07",
       "limitations": "Repository-provided Aether system block diagram. The browser channel simulator is software; the separate carrier-board design is not presented as manufactured or tested.",
       "sourceDefinition": "sources/project-visuals.json"
+    },
+    {
+      "project": "vigil-aether",
+      "figurePath": "assets/aether/prototype-perfboard.jpeg",
+      "page": null,
+      "type": "user-supplied prototype photograph",
+      "generatedOrExisting": "existing",
+      "classification": "photographic-evidence",
+      "sourceEvidence": "User-supplied Aether project photograph, 7 December 2026.",
+      "tool": "Original project asset",
+      "dateGenerated": null,
+      "dateRecorded": "2026-12-07",
+      "limitations": "Perfboard assembly with controller, two antenna-bearing radio modules, OLED, and battery. Documents the prototype assembly only; no measured RF performance is implied.",
+      "sourceDefinition": "Repository asset listed in sources/project-visuals.json"
     },
     {
       "project": "skyforge",
@@ -437,6 +451,34 @@
       "dateGenerated": null,
       "dateRecorded": "2026-12-07",
       "limitations": "Bottom-side QUARK carrier-board layout from KiCad, not a photograph of a fabricated board.",
+      "sourceDefinition": "Repository asset listed in sources/project-visuals.json"
+    },
+    {
+      "project": "quark-esp32-c3-monitor",
+      "figurePath": "assets/quark/codex-usage-display.jpeg",
+      "page": null,
+      "type": "user-supplied prototype photograph",
+      "generatedOrExisting": "existing",
+      "classification": "photographic-evidence",
+      "sourceEvidence": "User-supplied QUARK project photograph, 7 December 2026.",
+      "tool": "Original project asset",
+      "dateGenerated": null,
+      "dateRecorded": "2026-12-07",
+      "limitations": "OLED showing the Codex usage page at one captured moment; not official billing headroom.",
+      "sourceDefinition": "Repository asset listed in sources/project-visuals.json"
+    },
+    {
+      "project": "quark-esp32-c3-monitor",
+      "figurePath": "assets/quark/system-telemetry-display.jpeg",
+      "page": null,
+      "type": "user-supplied prototype photograph",
+      "generatedOrExisting": "existing",
+      "classification": "photographic-evidence",
+      "sourceEvidence": "User-supplied QUARK project photograph, 7 December 2026.",
+      "tool": "Original project asset",
+      "dateGenerated": null,
+      "dateRecorded": "2026-12-07",
+      "limitations": "OLED system page showing CPU load and frequency at one captured moment.",
       "sourceDefinition": "Repository asset listed in sources/project-visuals.json"
     },
     {

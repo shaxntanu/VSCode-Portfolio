@@ -1,37 +1,16 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesFile{styles/typography.sty}[2026/12/06 Engineering Portfolio typography]
+\ProvidesFile{styles/typography.sty}[2026/12/07 Engineering Portfolio typography]
 \RequirePackage{fontspec}
 \defaultfontfeatures{Ligatures=TeX}
 
-% IBM Plex is bundled under SIL Open Font License 1.1 so local and CI builds
-% use the same embeddable faces without proprietary font installation.
-\setmainfont{IBMPlexSans}[
-  Path=assets/fonts/ibm-plex/,
-  Extension=.ttf,
-  UprightFont=IBMPlexSans-Regular,
-  ItalicFont=IBMPlexSans-Italic,
-  BoldFont=IBMPlexSans-Bold,
-  BoldItalicFont=IBMPlexSans-BoldItalic
-]
-\setsansfont{IBMPlexSans}[
-  Path=assets/fonts/ibm-plex/,
-  Extension=.ttf,
-  UprightFont=IBMPlexSans-Regular,
-  ItalicFont=IBMPlexSans-Italic,
-  BoldFont=IBMPlexSans-Bold,
-  BoldItalicFont=IBMPlexSans-BoldItalic
-]
-
-% Code samples retain a clearly distinct monospace face under the SIL OFL.
-\setmonofont{IBMPlexMono}[
-  Path=assets/fonts/ibm-plex/,
-  Extension=.ttf,
-  UprightFont=IBMPlexMono-Regular,
-  ItalicFont=IBMPlexMono-Italic,
-  BoldFont=IBMPlexMono-Bold,
-  BoldItalicFont=IBMPlexMono-BoldItalic
-]
+% Use the installed Microsoft Times New Roman face for every document role,
+% including sans and code switches. The font is installed by the local system
+% or build workflow and is intentionally not bundled in this repository.
+\setmainfont{Times New Roman}
+\setsansfont{Times New Roman}
+\setmonofont{Times New Roman}
 
 \RequirePackage{microtype}
 \microtypesetup{protrusion=true,expansion=true}
 \linespread{1.035}
+\setlength{\emergencystretch}{1em}

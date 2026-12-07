@@ -46,7 +46,7 @@ const creativeSlugs = new Set(['pixelated-mask-touchdesigner', 'operating-system
 const duplicateProjectCards = new Set([
   'electromagnet-turns-controller-mini', 'servo-light-switch-mini', 'inductance-meter-mini',
 ]);
-const selectedProjects = projects.filter((project) => !duplicateProjectCards.has(project.slug));
+const selectedProjects = projects.filter((project) => !project.isComingSoon && !duplicateProjectCards.has(project.slug));
 const missingProjectContent = selectedProjects.filter((project) =>
   !professional.projectExplanations[project.slug] || !professional.projectEngineeringAnalysis[project.slug],
 );

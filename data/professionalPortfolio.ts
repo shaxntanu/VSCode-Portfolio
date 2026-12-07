@@ -25,7 +25,7 @@ export const professionalRoles = [
       'Maintained the team repository and its firmware, hardware files, and research documentation.',
       'Coordinated work across electronics, mechanical, and software tasks while serving as project manager from May to August 2026.',
     ],
-    outcome: 'The portfolio records first place in the Ideastorm preliminary round at E-Summit 2026 and selection as a national finalist.',
+    outcome: 'The team earned first position at the Ideastorm 2026 Punjab zonal round during IIT Roorkee E-Summit in February, and second place at IoT Innovate X at Thapar Institute. Ragastra was also selected as a national finalist for Ideastorm 2026.',
     source: 'pages/experience.tsx',
     link: 'https://github.com/Ragastra',
   },
@@ -379,8 +379,8 @@ export const projectEngineeringAnalysis: Record<string, {
   'vigil-aether': {
     architecture: 'The browser model represents two nRF24 channel selectors over the RF_CH range 0 to 125 and maps a channel to a modeled center frequency. The repository separately contains a proposed ESP32 carrier-board design for two radio breakouts.',
     designReasoning: 'Sequential, fixed-offset, and seeded-random selection modes make channel choices reproducible and allow modeled visits and elapsed simulation time to be compared without requiring radio transmissions.',
-    evidence: 'The repository records web checks and KiCad ERC/DRC results for the board files. The simulator is implemented; the carrier is not built or fit-checked, and the RF experiments remain proposals.',
-    limits: 'The browser simulator emits no RF and is not a measured propagation model. Legacy firmware includes transmission routines, but the available evidence does not validate them against the carrier or on hardware.',
+    evidence: 'The repository records web checks and KiCad ERC/DRC results. A user-supplied photograph shows the perfboard prototype; the separate carrier-board design is not shown fabricated or fit-checked.',
+    limits: 'The browser simulator emits no RF. Neither the photograph nor the legacy transmission routines establish measured range, propagation, or coexistence.',
   },
   skyforge: {
     architecture: 'The earlier breadboard prototype shown in the supplied photo is labeled HELIX (ADXL345) and displays pitch and PID roll/pitch values. The later Iteration 2 firmware uses an optional MPU-6050: it averages 160 startup samples for gyro bias and level reference, fuses gyro and accelerometer angles with a complementary filter, and falls back to stick-only control if the IMU is unavailable. The joystick center is averaged over 48 samples. Each 20-millisecond packet carries normalized joystick axes, throttle, roll and pitch, a button mask, and IMU status over 115200-baud USB serial.',
@@ -475,8 +475,8 @@ export const projectEngineeringAnalysis: Record<string, {
   'quark-esp32-c3-monitor': {
     architecture: 'A Windows companion reads selected local telemetry and Codex App Server usage, then sends a compact update over USB serial to an ESP32-C3 and its 128 by 64 OLED. A physical switch selects system or Codex pages; a button advances or refreshes a page.',
     designReasoning: 'A wired local serial link keeps the display path on the computer rather than introducing a cloud relay. The device and companion divide host-specific collection from embedded rendering.',
-    evidence: 'The public repository includes the firmware, Windows companion, CI workflow, system diagram, and KiCad carrier-board files.',
-    limits: 'The readings depend on locally available operating-system and App Server data. They are a convenience display, not an official billing or quota API, and the source does not claim billing headroom access.',
+    evidence: 'The public repository includes the firmware, Windows companion, CI workflow, system diagram, and KiCad carrier-board files. User-supplied photographs show the assembled display and captured Codex and system telemetry pages.',
+    limits: 'The photographs document the device and displayed snapshots, not independent accuracy tests. Readings depend on locally available operating-system and App Server data. This is a convenience display, not an official billing or quota API, and it does not report billing headroom.',
   },
   'pixelated-mask-touchdesigner': {
     architecture: 'Webcam frames feed MediaPipe hand landmarks; thumb and index points position the mask.',

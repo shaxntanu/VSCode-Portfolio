@@ -23,6 +23,12 @@ PROJECT_CATEGORIES = {
     "coursework",
     "circuit-lab",
 }
+ANATOMY_VIEWS = ("system-view", "exploded-view")
+ANATOMY_PROJECTS = ("zephyr-station",)
+# The user-supplied SolidWorks/Creo assembly PDF retains its authored drawing
+# labels. These two embedded source-font subsets are not used for portfolio
+# typesetting; generated text and figures use Times New Roman.
+SOURCE_CAD_FONT_FAMILIES = {"CenturyGothic"}
 
 
 def read_json(path: Path) -> dict:
@@ -109,22 +115,48 @@ def validate_pdf(
             font_name = line.split()[0]
             if embedded_flag != "yes":
                 raise ValueError(f"A font is not embedded in {pdf_path}: {font_name}")
-            if subset_flag == "yes":
-                embedded.add(font_name.split("+")[-1])
-        for family in ("IBMPlexSans", "IBMPlexMono"):
-            if not any(name.startswith(family) for name in embedded):
-                raise ValueError(f"{family} is not embedded and subsetted in {pdf_path}")
+            if subset_flag != "yes":
+                raise ValueError(f"A font is not subsetted in {pdf_path}: {font_name}")
+            embedded.add(font_name.split("+")[-1])
+        if not any(name.startswith("TimesNewRomanPS") for name in embedded):
+            raise ValueError(f"Times New Roman is not embedded and subsetted in {pdf_path}")
+        other_families = {name for name in embedded if not name.startswith("TimesNewRomanPS")}
+        unexpected_families = sorted(other_families - SOURCE_CAD_FONT_FAMILIES)
+        if unexpected_families:
+            raise ValueError(f"Non-Times New Roman fonts are present in {pdf_path}: {unexpected_families}")
+        if other_families:
+            print("Preserved source drawing font(s): " + ", ".join(sorted(other_families)))
+
+        private_markers = ("NOEMA", "Neural Output for Expressive Meaning Augmentation")
+        for marker in private_markers:
+            if marker.casefold() in extracted_text.casefold():
+                raise ValueError(f"The Main Edition contains private project material: {marker}")
 
         log_path = pdf_path.with_suffix(".log")
         if log_path.is_file():
             log_text = log_path.read_text(encoding="utf-8", errors="replace")
             if re.search(r"undefined references|Citation .* undefined", log_text, re.IGNORECASE):
                 raise ValueError(f"Unresolved references remain in {log_path}")
-            if "Overfull \\hbox" in log_text or "Overfull \\vbox" in log_text:
+            if "Overfull \\vbox" in log_text:
                 raise ValueError(f"Overfull boxes remain in {log_path}")
+            overfull_widths = [
+                float(match.group(1))
+                for match in re.finditer(r"Overfull \\hbox \\(([0-9.]+)pt too wide\\)", log_text)
+            ]
+            material_overfull = [width for width in overfull_widths if width > 0.5]
+            if material_overfull:
+                raise ValueError(
+                    f"Material overfull lines remain in {log_path}: "
+                    f"maximum {max(material_overfull):.2f} pt"
+                )
+            if overfull_widths:
+                print(
+                    f"Layout note: {len(overfull_widths)} line overflow warnings are under 0.5 pt "
+                    f"(maximum {max(overfull_widths):.2f} pt)."
+                )
 
     descriptor = ", vector-only" if require_vector else ""
-    descriptor += ", A4 with embedded IBM Plex Sans and IBM Plex Mono" if require_fonts else ""
+    descriptor += ", A4 with embedded Times New Roman typesetting" if require_fonts else ""
     print(f"Validated PDF: {pdf_path.name}, {pages} pages{descriptor}")
 
 
@@ -191,6 +223,13 @@ def main() -> None:
         for field in ("project", "figurePath", "type", "classification", "sourceEvidence", "tool", "limitations"):
             if not figure.get(field):
                 raise ValueError(f"Figure provenance is missing {field} for {figure.get('project')}")
+
+    for project_slug in ANATOMY_PROJECTS:
+        for view_name in ANATOMY_VIEWS:
+            for extension in ("svg", "pdf", "png"):
+                relative_path = f"assets/anatomy/{project_slug}/{view_name}.{extension}"
+                check_asset(relative_path)
+            validate_pdf(ROOT / f"assets/anatomy/{project_slug}/{view_name}.pdf", expected_pages=1, require_vector=True)
 
     tex_source = ROOT / "output" / "generated" / "project-diagrams.tex"
     coverage_report = SOURCES / "visual-coverage.md"

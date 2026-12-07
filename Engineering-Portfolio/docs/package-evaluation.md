@@ -8,7 +8,7 @@ Reviewed on 6 December 2026 against the existing A4 `book` publication, the proj
 | --- | --- | --- | --- |
 | `book` class | Standard LaTeX book class, available in every supported distribution | pdfLaTeX, XeLaTeX, LuaLaTeX | Keep. The current content already uses its chapters, front matter, back matter, and two-sided layout. |
 | `portfolio.sty` | Project-specific style entry point | XeLaTeX and LuaLaTeX through its `fontspec` module | Keep as a small loader for modular color, typography, layout, code, figure, component, table, and link styles. |
-| LuaLaTeX | Unicode and OpenType document engine | LuaTeX packages | Select as the primary engine because it supports `fontspec`, the pinned IBM Plex font files, and the chosen microtype features. |
+| LuaLaTeX | Unicode and OpenType document engine | LuaTeX packages | Select as the primary engine because it supports `fontspec`, the installed Times New Roman family, and the chosen microtype features. |
 | XeLaTeX | Unicode and OpenType document engine | XeTeX packages | Retain as a practical local fallback. The CI build uses LuaLaTeX so the primary path is tested. |
 | pdfLaTeX | Traditional PDF engine | pdfTeX packages | Not selected. It cannot use `fontspec` or the OpenType font setup used here without a second typography path. |
 | TeX Live | TeX distribution used by GitHub Actions | LuaTeX and XeTeX packages | Use in CI with explicit Ubuntu package dependencies. The generated figure PDF and main PDF are compiled in separate, reproducible steps. |
@@ -23,13 +23,13 @@ CTAN availability means that the package is catalogued for TeX distributions. It
 
 | Package | Purpose | Availability / engine notes | Decision | Fit, conflict, or exact use |
 | --- | --- | --- | --- | --- |
-| `fontspec` | OpenType font selection | XeLaTeX and LuaLaTeX only; CTAN lists both distributions | Selected | Loads the locally bundled IBM Plex Sans and Mono files. Not compatible with pdfLaTeX. |
+| `fontspec` | OpenType font selection | XeLaTeX and LuaLaTeX only; CTAN lists both distributions | Selected | Loads the system-installed Times New Roman family for all text roles. Proprietary font files are not bundled. Not compatible with pdfLaTeX. |
 | `microtype` | Protrusion and font expansion | Available in TeX Live and MiKTeX; feature coverage differs by engine | Selected | Used by LuaLaTeX for protrusion and expansion. Per CTAN, some kerning and interword adjustments are pdfTeX-only, so those are not assumed. |
 | `unicode-math` | OpenType mathematics fonts | LuaLaTeX and XeLaTeX | Future | The document has no substantial equation-heavy typesetting requirement; no math font is added. |
 | `lettrine` | Drop capitals | Standard LaTeX engine support | Rejected | Editorial drop caps would add decoration without improving technical navigation. |
 | `titlesec` | Section heading control | Works with the selected engines and current `book` class | Selected | Sets the chapter and section hierarchy in `styles/layout.sty`. Avoid combining with a class that owns the same heading system. |
 | `setspace` | Line-spacing controls | Standard LaTeX package | Future | A small global line rhythm is set directly; no alternate spacing modes are needed. |
-| `letterspace` | Character tracking | Engine and font dependent | Rejected | No artificial tracking is needed for the selected IBM Plex typography. |
+| `letterspace` | Character tracking | Engine and font dependent | Rejected | No artificial tracking is needed for Times New Roman. |
 | `ragged2e` | Improved ragged text alignment | Standard LaTeX package | Selected | Available for deliberate ragged layouts and caption alignment; body text remains justified. |
 | `geometry` | Page size and margins | Standard engine support; CTAN lists TeX Live and MiKTeX | Selected | Sets mirrored A4 margins for the Main Edition. |
 | `pagelayout` | Declarative page layout tools | CTAN package; check its manual before use | Future | No current page needs a separate layout language. |
@@ -55,7 +55,7 @@ CTAN availability means that the package is catalogued for TeX distributions. It
 | `mdframed` | Framed and breakable text | Standard package support | Rejected | Overlaps with `tcolorbox`; only one box system is kept. |
 | `fancybox` | Legacy framed boxes | Standard package support | Rejected | Duplicates the selected `tcolorbox` role with fewer layout controls. |
 | `fontawesome5` | Icon glyphs | Font and package dependent | Rejected | Technical labels and text are clearer than decorative icons in this printed document. |
-| `qrcode` | QR code generation | CTAN catalogued; tagged-PDF status noted by CTAN | Rejected for now | Printed hyperlinks and the cover URL are already present. No QR code is added beside every repository link. |
+| `qrcode` | Cover QR code | CTAN package included in TeX Live and MiKTeX; four-module quiet zone enabled | Accepted for one cover QR | Encodes the canonical portfolio URL, is clickable in the PDF, and is paired with a printed URL. No QR codes are added beside repository links. |
 | TikZ / PGF | Native vector diagrams | TeX Live and MiKTeX graphics bundle | Selected | Generates the project-specific block diagrams from `sources/project-visuals.json`, via standalone TeX. |
 | `pgfplots` | Function and data plots | Based on PGF/TikZ; supports 2D and 3D plots | Future | Existing measured and structured charts are generated with Matplotlib from their source data. Duplicating plotting engines is unnecessary for this edition. |
 | `pgfplotstable` | Plot data tables | PGFPlots support package | Future | No TeX-native chart or table currently requires it. |
@@ -123,22 +123,11 @@ CTAN availability means that the package is catalogued for TeX distributions. It
 
 ## Selected typography
 
-The old Main Edition required Times New Roman and relied on the CI image installing Microsoft's core fonts. That worked, but it tied the build to a proprietary font package and did not match the technical sans-serif direction in the design brief.
+The Main Edition uses Times New Roman for all portfolio-authored text, including body copy, headings, code, tables, charts, and generated figure labels. LuaLaTeX loads the installed family through `fontspec`. The local build uses the Windows system font. GitHub Actions installs Microsoft's Core Fonts package at build time, accepts its license noninteractively, refreshes Fontconfig, and checks for the exact `Times New Roman` family before compiling. Proprietary font files are not committed, and the workflow fails instead of substituting another family. The supplied SolidWorks/Creo assembly PDF keeps its original Century Gothic labels as source drawing content.
 
-The requested display-font candidates were checked on the local Windows build host. Space Grotesk, Inter, JetBrains Mono, Bebas Neue, Manrope, Source Code Pro, and Bodoni Moda were not installed there. IBM Plex was available from IBM's upstream repository under SIL Open Font License 1.1, so IBM Plex Sans and IBM Plex Mono were selected and bundled with the license. The exact unmodified font files are pinned to an upstream Git revision in `assets/fonts/ibm-plex/SOURCE.md`.
+The bundled IBM Plex files remain licensed under SIL Open Font License 1.1 for the standalone comparison source and are not loaded by the Main Edition. The production typography no longer uses a separate sans-serif or monospaced family: those LaTeX switches are also mapped to Times New Roman.
 
-Four sample pairings were rendered using the same cover title, paragraph, and code sample:
-
-| Sample | Availability | Review |
-| --- | --- | --- |
-| Times New Roman + Latin Modern Mono | Existing Windows font plus TeX distribution font | Familiar serif body. The dense engineering pages read more like an academic report than a technical dossier. |
-| Arial + IBM Plex Mono | Existing Windows Arial plus the licensed Plex mono face | Clear sans-serif, but the body and code voices come from unrelated families. |
-| Latin Modern Sans + Latin Modern Mono | Included with MiKTeX/TeX Live | Highly reproducible, but the narrow, high-contrast Computer Modern shapes were less suited to long dense project descriptions. |
-| IBM Plex Sans + IBM Plex Mono | Bundled OFL faces, same local and CI inputs | Selected. The sans body remains readable at 11 pt, Plex headings give a measured technical hierarchy, and the mono face keeps code and identifiers distinct. |
-
-The comparison source is [`typography-samples.tex`](typography-samples.tex). It references installed Times New Roman and Arial only for the local comparison; neither is bundled. LuaLaTeX renders all four samples on one page.
-
-The `portfolio.sty` loader imports focused style modules. Color tokens are in `styles/colors.sty`; font setup and microtype are in `styles/typography.sty`; page layout, tables, code, figures, components, and links each have a small module. The design stays with the standard `book` class rather than becoming a custom class.
+The `portfolio.sty` loader imports focused style modules. Color tokens are in `styles/colors.sty`; Times New Roman setup and microtype are in `styles/typography.sty`; page layout, tables, code, figures, components, and links each have a small module. The design stays with the standard `book` class rather than becoming a custom class.
 
 ## Official package references
 
@@ -151,7 +140,7 @@ The `portfolio.sty` loader imports focused style modules. Color tokens are in `s
 - [CTAN: geometry](https://ctan.org/pkg/geometry), A4 dimensions and mirrored margins.
 - [CTAN: listings](https://ctan.org/pkg/listings), source code typesetting without a shell-escape preprocessor.
 - [CTAN: standalone](https://ctan.org/pkg/standalone), compilation of vector figures separately from the main publication.
-- [CTAN: qrcode](https://ctan.org/pkg/qrcode), evaluated and not used because printed links are already present.
+- [CTAN: qrcode](https://ctan.org/pkg/qrcode), used for the single high-contrast cover code with explicit quiet-zone padding.
 - [CTAN: KOMA-Script `scrbook`](https://ctan.org/pkg/scrbook), reviewed as a competing book-class option.
 - [CTAN: memoir](https://ctan.org/pkg/memoir), reviewed as a competing book-class option.
 - [CTAN: tufte-latex](https://ctan.org/pkg/tufte-latex), reviewed as a competing margin-oriented class.

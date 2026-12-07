@@ -9,7 +9,7 @@ This chapter adds selected design files, project figures, and short code excerpt
 \noindent
 \begin{minipage}[t]{0.54\textwidth}
 \vspace{0pt}
-This sequential Verilog project multiplies two signed four-bit operands. Each input ranges from $-8$ to $+7$, and the signed eight-bit result covers $-56$ through $+64$. The implementation uses radix-2 Booth recoding: at each iteration it examines the current least-significant multiplier bit and the previous bit, conditionally adds or subtracts the multiplicand, then shifts the combined registers arithmetically. Four iterations process the complete four-bit multiplier.
+This sequential Verilog project multiplies two signed four-bit operands. Each input ranges from −8 to +7, and the signed eight-bit result covers −56 through +64. The implementation uses radix-2 Booth recoding: at each iteration it examines the current least-significant multiplier bit and the previous bit, conditionally adds or subtracts the multiplicand, then shifts the combined registers arithmetically. Four iterations process the complete four-bit multiplier.
 \end{minipage}\hfill
 \begin{minipage}[t]{0.42\textwidth}
 \vspace{0pt}
@@ -20,20 +20,20 @@ This sequential Verilog project multiplies two signed four-bit operands. Each in
 \end{minipage}\par\smallskip
 
 \textbf{Datapath and register widths}\par
-The accumulator $A$ and sign-extended multiplicand $M$ are five bits wide. The multiplier $Q$ is four bits, and $Q_{-1}$ stores the prior multiplier bit. They are concatenated as the signed ten-bit value $\{A,Q,Q_{-1}\}$. After the fourth shift, the product is assembled from $A[3:0]$ and $Q$. The extra accumulator sign bit supports intermediate addition and subtraction, including the $-8$ input endpoint.
+The accumulator \textit{A} and sign-extended multiplicand \textit{M} are five bits wide. The multiplier \textit{Q} is four bits, and \textit{Q}\textsubscript{−1} stores the prior multiplier bit. They are concatenated as the signed ten-bit value \texttt{\{A,Q,Q\textsubscript{−1}\}}. After the fourth shift, the product is assembled from \texttt{A[3:0]} and \textit{Q}. The extra accumulator sign bit supports intermediate addition and subtraction, including the −8 input endpoint.
 
 \textbf{Radix-2 recoding rule}\par
-The bit-pair order is $\{Q_0,Q_{-1}\}$. Pairs 00 and 11 hold $A$, 01 adds $M$, and 10 subtracts $M$. One add/subtract datapath handles all four multiplier bits.
+The bit-pair order is \texttt{\{Q\textsubscript{0},Q\textsubscript{−1}\}}. Pairs 00 and 11 hold \textit{A}, 01 adds \textit{M}, and 10 subtracts \textit{M}. One add/subtract datapath handles all four multiplier bits.
 
 \begin{center}
 \small
 \begin{tabular}{cl}
 \toprule
-Bit pair $\{Q_0,Q_{-1}\}$ & Accumulator operation \\
+Bit pair \texttt{\{Q\textsubscript{0},Q\textsubscript{−1}\}} & Accumulator operation \\
 \midrule
-00 or 11 & Hold $A$ \\
-01 & $A \leftarrow A + M$ \\
-10 & $A \leftarrow A - M$ \\
+00 or 11 & Hold \textit{A} \\
+01 & \texttt{A ← A + M} \\
+10 & \texttt{A ← A − M} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -41,17 +41,17 @@ Bit pair $\{Q_0,Q_{-1}\}$ & Accumulator operation \\
 \textbf{Controller and handshake}\par
 The finite-state machine moves through IDLE, EXECUTE, SHIFT, and DONE. A start request is accepted only in IDLE, where operands are loaded and the accumulator and step counter are cleared. EXECUTE applies the recoded operation; SHIFT performs the arithmetic right shift and increments the count. After the fourth shift, the product is captured. The done signal pulses for one clock cycle, and busy is cleared as the controller returns to IDLE.
 
-\textbf{Worked trace: $3 \times (-2)$}\par
-The 4-bit multiplier for $-2$ is 1110. Starting with $A=00000$, $Q=1110$, and $Q_{-1}=0$, the four recode and shift steps produce the final eight-bit two's-complement product 11111010, or $-6$.
+\textbf{Worked trace: 3 × (−2)}\par
+The 4-bit multiplier for −2 is 1110. Starting with \texttt{A=00000}, \texttt{Q=1110}, and \texttt{Q\textsubscript{−1}=0}, the four recode and shift steps produce the final eight-bit two's-complement product 11111010, or −6.
 
 \begin{center}
 \small
 \begin{tabular}{cclll}
 \toprule
-Step & Pair & Operation & $A$ before shift & $A,Q,Q_{-1}$ after shift \\
+Step & Pair & Operation & \textit{A} before shift & \texttt{A,Q,Q\textsubscript{−1}} after shift \\
 \midrule
 1 & 00 & Hold & 00000 & 00000, 0111, 0 \\
-2 & 10 & $A \leftarrow A-M$ & 11101 & 11110, 1011, 1 \\
+2 & 10 & \texttt{A ← A − M} & 11101 & 11110, 1011, 1 \\
 3 & 11 & Hold & 11110 & 11111, 0101, 1 \\
 4 & 11 & Hold & 11111 & 11111, 1010, 1 \\
 \bottomrule
@@ -83,7 +83,7 @@ The project report documents a laboratory demonstration using a Real Digital Boo
 \small
 \begin{tabular}{crrrrc}
 \toprule
-Case & $A$ & $B$ & Product & LD7..LD0 & Shifts \\
+Case & \textit{A} & \textit{B} & Product & LD7..LD0 & Shifts \\
 \midrule
 H01 & 0 & 7 & 0 & 00000000 & 4 \\
 H02 & 1 & 1 & 1 & 00000001 & 4 \\
@@ -111,6 +111,135 @@ The 256-pair sweep establishes exhaustive behavior for the four-bit input domain
 \PortfolioLink{Public UEC612 source, diagrams, RTL, testbench, report, and board photographs}{https://github.com/shaxntanu/UEC612-Digital-System-Design/tree/main/Project-4x4_Booth_Multiplier}
 \PortfolioLink{Project report source}{https://github.com/shaxntanu/UEC612-Digital-System-Design/blob/main/Project-4x4_Booth_Multiplier/Project_Report.tex}
 
+\clearpage
+\section{Ragastra: awards and vehicle design record}
+\label{sec:ragastra-design-record}
+
+From September 2025 to August 2026, I worked first as a Project Engineer and later as Project Manager. The team developed a maglev transportation concept, with work spanning vehicle structure, suspension research, wireless-power-transfer concepts, circuit design, simulation, and competition planning. The evidence below separates team results, CAD design, and simulation records. The images document design work and event outcomes; they do not by themselves establish a validated full-scale vehicle.
+
+\subsection{Competition outcomes}
+
+Ragastra earned first position at the Ideastorm 2026 Punjab zonal round during E-Summit 2026, organized by IIT Roorkee in February 2026. Separately, the team placed second at IoT Innovate X hosted at Thapar Institute of Engineering and Technology. The photographs below show the team and award records for these two distinct events.
+
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[t]{0.59\textwidth}
+\vspace{0pt}
+\centering
+\includegraphics[width=\linewidth,height=2.45in,keepaspectratio]{assets/ragastra/ideastorm-team-zonal-win.jpg}\par
+{\footnotesize (a) Team photograph from the zonal event.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\textwidth}
+\vspace{0pt}
+\centering
+\includegraphics[width=\linewidth,height=2.45in,keepaspectratio]{assets/ragastra/ideastorm-zonal-award.jpg}\par
+{\footnotesize (b) Ideastorm award photograph.}
+\end{minipage}
+\par\medskip
+\includegraphics[width=0.78\textwidth,height=1.6in,keepaspectratio]{assets/ragastra/iot-innovate-x-runner-up.jpg}\par
+{\footnotesize (c) IoT Innovate X award photograph.}
+\caption{User-provided photographs of the first-place Ideastorm Punjab zonal result and the separate second-place IoT Innovate X result.}
+\label{fig:ragastra-awards}
+\end{figure}
+
+\subsection{Pod CAD and suspension development}
+
+The supplied A0 pod assembly drawing is a SolidWorks 2018 export. The broader assembly and concept work used SolidWorks and Creo. The two vector crops retain separate isometric views from the source sheet. They show the modeled pod and supports; they are not fabrication photographs or dimensioned manufacturing drawings. The adjacent concept image records an earlier design direction, and the suspension sketch records research and development rather than a validated suspension result.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[page=1,width=0.47\textwidth,height=3.05in,keepaspectratio]{assets/ragastra/pod-assembly-views.pdf}\hfill
+\includegraphics[page=2,width=0.47\textwidth,height=3.05in,keepaspectratio]{assets/ragastra/pod-assembly-views.pdf}
+\caption{Two isometric views cropped from the supplied SolidWorks pod assembly sheet. The crops preserve vector CAD linework; no scale or tolerance is inferred.}
+\label{fig:ragastra-pod-assembly}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[t]{0.47\textwidth}
+\vspace{0pt}
+\centering
+\includegraphics[width=\linewidth,height=1.7in,keepaspectratio]{assets/ragastra/pod-concept.jpg}\par
+{\footnotesize (a) Pod concept under consideration.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}
+\vspace{0pt}
+\centering
+\includegraphics[width=\linewidth,height=1.7in,keepaspectratio]{assets/ragastra/suspension-research-sketch.jpg}\par
+{\footnotesize (b) Suspension research sketch.}
+\end{minipage}
+\caption{User-provided concept and suspension research material. These images document design exploration, not a completed or tested vehicle assembly.}
+\label{fig:ragastra-concept-suspension}
+\end{figure}
+
+\subsection{ANSYS CFD evidence}
+
+The supplied ANSYS Fluent Student screenshot displays a velocity-magnitude contour for a chassis-related flow study. The screenshot identifies the software and contour scale but does not include the mesh, solver settings, boundary conditions, residual history, or an independent validation dataset. The blue region in the adjacent geometry image is the part the user identified as the CFD target; its exact mapping to the assembly-sheet components is not independently verified. These images establish simulation activity, not physical CFD validation or a measured vehicle-performance result.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.94\textwidth,height=3.15in,keepaspectratio]{assets/ragastra/chassis-cfd-fluent.jpg}
+\caption{ANSYS Fluent Student 2025 R2 velocity-magnitude contour screenshot supplied for the chassis study. Solver configuration and convergence evidence were not supplied.}
+\label{fig:ragastra-ansys-contour}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[t]{0.47\textwidth}
+\vspace{0pt}
+\centering
+\includegraphics[width=\linewidth,height=1.45in,keepaspectratio]{assets/ragastra/vehicle-concept-ansys.jpg}\par
+{\footnotesize (a) Broader pod and chassis concept.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}
+\vspace{0pt}
+\centering
+\includegraphics[width=\linewidth,height=1.45in,keepaspectratio]{assets/ragastra/cfd-target-geometry.jpg}\par
+{\footnotesize (b) Geometry with the user-identified CFD target in blue.}
+\end{minipage}
+\caption{Context images for the supplied CFD work. The color highlight records the user's identification of the analysis target; it is not a solver result.}
+\label{fig:ragastra-cfd-context}
+\end{figure}
+
+\subsection{EAGLE inverter concept schematics}
+
+The two supplied circuit diagrams were created in EAGLE. The overview organizes a 12 V battery input, 7805 regulator, EGS002 inverter module, driver and switching stages, step-up transformer, and labeled protection/output connections. The detailed diagram records additional gate-driver and transformer-stage wiring. They are circuit design records associated with the project, not evidence that an inverter was fabricated, commissioned, tested under load, or integrated into a validated vehicle power-transfer system. No electrical safety or output-performance claim is made from the schematics.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth,height=3.35in,keepaspectratio]{assets/ragastra/eagle-inverter-block-schematic.jpg}
+\caption{EAGLE block-level inverter concept drawing showing the input, control, driver, power, and transformer stages. The voltage and protection labels are reproduced from the supplied schematic, not independently verified.}
+\label{fig:ragastra-eagle-block}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth,height=4.2in,keepaspectratio]{assets/ragastra/eagle-inverter-power-stage-schematic.jpg}
+\caption{Detailed EAGLE power-stage schematic supplied by the user. It is presented as a design record; no fabrication, isolation, thermal, load, or safety validation is claimed.}
+\label{fig:ragastra-eagle-power-stage}
+\end{figure}
+
+\clearpage
+\section{Zephyr Station: Anatomy and exploded view}
+\label{sec:zephyr-anatomy}
+
+This is the only project in this edition with paired Anatomy plates. The repository names the controller, sensor, display, logging, and alert modules, while the prototype photographs show only part of that set clearly. The system and exploded views add a labeled component key. Their positions and proportions are explanatory, not a measured layout or wiring instruction; the original prototype photographs remain the evidence of the physical build.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.91\textwidth,height=3.55in,keepaspectratio]{assets/anatomy/zephyr-station/system-view.pdf}
+\caption{Zephyr Station system Anatomy view. The isometric grouping communicates the module set, while its layout is diagrammatic.}
+\label{fig:zephyr-anatomy}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.97\textwidth,height=3.3in,keepaspectratio]{assets/anatomy/zephyr-station/exploded-view.pdf}
+\caption{Zephyr Station exploded view with a legend for the documented modules. The separated positions are explanatory and are not an assembly instruction.}
+\label{fig:zephyr-exploded}
+\end{figure}
+
+\clearpage
 \section{SkyForge: ESP32 flight-control prototype}
 
 The project connects a physical controller to a browser-based Three.js flight challenge. The later Iteration 2 design uses an ESP32 DevKit V1 with a joystick, throttle potentiometer, buttons, and an optional MPU-6050. It calibrates and smooths the control inputs, then sends bounded control and tilt data over USB serial for the browser simulator. Keyboard and mouse controls remain available as a fallback.
