@@ -1,0 +1,314 @@
+{
+  "figure": "Zephyr Station conceptual assembly",
+  "count": 77,
+  "parts": [
+    {
+      "id": "breadboard-base",
+      "label": "Breadboard base"
+    },
+    {
+      "id": "breadboard-positive-rail",
+      "label": "Positive rail"
+    },
+    {
+      "id": "breadboard-ground-rail",
+      "label": "Ground rail"
+    },
+    {
+      "id": "breadboard-center-trench",
+      "label": "Central terminal trench"
+    },
+    {
+      "id": "breadboard-terminal-holes-front",
+      "label": "Breadboard contact holes, front field"
+    },
+    {
+      "id": "breadboard-terminal-holes-back",
+      "label": "Breadboard contact holes, rear field"
+    },
+    {
+      "id": "esp32-dev-board",
+      "label": "ESP32 Dev Module carrier board"
+    },
+    {
+      "id": "esp32-module",
+      "label": "ESP32 module"
+    },
+    {
+      "id": "esp32-usb-connector",
+      "label": "USB connector"
+    },
+    {
+      "id": "esp32-header-north-1",
+      "label": "north header pin 1"
+    },
+    {
+      "id": "esp32-header-north-2",
+      "label": "north header pin 2"
+    },
+    {
+      "id": "esp32-header-north-3",
+      "label": "north header pin 3"
+    },
+    {
+      "id": "esp32-header-north-4",
+      "label": "north header pin 4"
+    },
+    {
+      "id": "esp32-header-north-5",
+      "label": "north header pin 5"
+    },
+    {
+      "id": "esp32-header-north-6",
+      "label": "north header pin 6"
+    },
+    {
+      "id": "esp32-header-south-1",
+      "label": "south header pin 1"
+    },
+    {
+      "id": "esp32-header-south-2",
+      "label": "south header pin 2"
+    },
+    {
+      "id": "esp32-header-south-3",
+      "label": "south header pin 3"
+    },
+    {
+      "id": "esp32-header-south-4",
+      "label": "south header pin 4"
+    },
+    {
+      "id": "esp32-header-south-5",
+      "label": "south header pin 5"
+    },
+    {
+      "id": "esp32-header-south-6",
+      "label": "south header pin 6"
+    },
+    {
+      "id": "esp32-reset-button",
+      "label": "Reset button"
+    },
+    {
+      "id": "esp32-boot-button",
+      "label": "Boot button"
+    },
+    {
+      "id": "esp32-antenna-trace",
+      "label": "Module antenna trace"
+    },
+    {
+      "id": "bme280-pcb",
+      "label": "BME280 temperature, humidity and pressure sensor breakout PCB"
+    },
+    {
+      "id": "bme280-component",
+      "label": "BME280 temperature, humidity and pressure sensor component"
+    },
+    {
+      "id": "bme280-pin-front-1",
+      "label": "BME280 temperature, humidity and pressure sensor front header 1"
+    },
+    {
+      "id": "bme280-pin-back-1",
+      "label": "BME280 temperature, humidity and pressure sensor back header 1"
+    },
+    {
+      "id": "bme280-pin-front-2",
+      "label": "BME280 temperature, humidity and pressure sensor front header 2"
+    },
+    {
+      "id": "bme280-pin-back-2",
+      "label": "BME280 temperature, humidity and pressure sensor back header 2"
+    },
+    {
+      "id": "ds3231-pcb",
+      "label": "DS3231 real-time clock breakout PCB"
+    },
+    {
+      "id": "ds3231-component",
+      "label": "DS3231 real-time clock component"
+    },
+    {
+      "id": "ds3231-pin-front-1",
+      "label": "DS3231 real-time clock front header 1"
+    },
+    {
+      "id": "ds3231-pin-back-1",
+      "label": "DS3231 real-time clock back header 1"
+    },
+    {
+      "id": "ds3231-pin-front-2",
+      "label": "DS3231 real-time clock front header 2"
+    },
+    {
+      "id": "ds3231-pin-back-2",
+      "label": "DS3231 real-time clock back header 2"
+    },
+    {
+      "id": "oled-pcb",
+      "label": "OLED module PCB"
+    },
+    {
+      "id": "oled-bezel",
+      "label": "OLED bezel"
+    },
+    {
+      "id": "oled-glass",
+      "label": "OLED glass"
+    },
+    {
+      "id": "oled-header-1",
+      "label": "OLED header pin 1"
+    },
+    {
+      "id": "oled-header-2",
+      "label": "OLED header pin 2"
+    },
+    {
+      "id": "oled-header-3",
+      "label": "OLED header pin 3"
+    },
+    {
+      "id": "oled-header-4",
+      "label": "OLED header pin 4"
+    },
+    {
+      "id": "oled-readout-line-1",
+      "label": "OLED readout mark 1"
+    },
+    {
+      "id": "oled-readout-line-2",
+      "label": "OLED readout mark 2"
+    },
+    {
+      "id": "oled-readout-line-3",
+      "label": "OLED readout mark 3"
+    },
+    {
+      "id": "mq135-pcb",
+      "label": "MQ-135 sensor PCB"
+    },
+    {
+      "id": "mq135-can",
+      "label": "MQ-135 sensor can"
+    },
+    {
+      "id": "mq135-can-rings",
+      "label": "Sensor can vent bands"
+    },
+    {
+      "id": "mq135-header-1",
+      "label": "MQ-135 header pin 1"
+    },
+    {
+      "id": "mq135-header-2",
+      "label": "MQ-135 header pin 2"
+    },
+    {
+      "id": "mq135-header-3",
+      "label": "MQ-135 header pin 3"
+    },
+    {
+      "id": "mq135-header-4",
+      "label": "MQ-135 header pin 4"
+    },
+    {
+      "id": "microsd-pcb",
+      "label": "MicroSD module PCB"
+    },
+    {
+      "id": "microsd-socket",
+      "label": "MicroSD socket"
+    },
+    {
+      "id": "microsd-card",
+      "label": "MicroSD card"
+    },
+    {
+      "id": "microsd-header-1",
+      "label": "MicroSD header pin 1"
+    },
+    {
+      "id": "microsd-header-2",
+      "label": "MicroSD header pin 2"
+    },
+    {
+      "id": "microsd-header-3",
+      "label": "MicroSD header pin 3"
+    },
+    {
+      "id": "microsd-header-4",
+      "label": "MicroSD header pin 4"
+    },
+    {
+      "id": "ds18b20-pcb",
+      "label": "DS18B20 backup sensor carrier"
+    },
+    {
+      "id": "ds18b20-body",
+      "label": "DS18B20 sensor body"
+    },
+    {
+      "id": "ds18b20-pin-1",
+      "label": "DS18B20 lead 1"
+    },
+    {
+      "id": "ds18b20-pin-2",
+      "label": "DS18B20 lead 2"
+    },
+    {
+      "id": "ds18b20-pin-3",
+      "label": "DS18B20 lead 3"
+    },
+    {
+      "id": "buzzer-pcb",
+      "label": "Active buzzer carrier"
+    },
+    {
+      "id": "buzzer-body",
+      "label": "Active buzzer"
+    },
+    {
+      "id": "buzzer-port",
+      "label": "Buzzer sound port"
+    },
+    {
+      "id": "buzzer-pin-1",
+      "label": "Buzzer lead 1"
+    },
+    {
+      "id": "buzzer-pin-2",
+      "label": "Buzzer lead 2"
+    },
+    {
+      "id": "pullup-resistor-body",
+      "label": "4.7 kOhm pull-up resistor"
+    },
+    {
+      "id": "pullup-resistor-leads",
+      "label": "Pull-up resistor leads"
+    },
+    {
+      "id": "bus-i2c",
+      "label": "I2C sensor and display path"
+    },
+    {
+      "id": "bus-rtc",
+      "label": "RTC timekeeping path"
+    },
+    {
+      "id": "bus-spi",
+      "label": "MicroSD logging path"
+    },
+    {
+      "id": "bus-sensing",
+      "label": "Environmental sensor path"
+    },
+    {
+      "id": "bus-alert",
+      "label": "Alert output path"
+    }
+  ]
+}

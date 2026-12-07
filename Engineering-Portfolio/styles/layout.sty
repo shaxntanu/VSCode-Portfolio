@@ -3,19 +3,56 @@
 \RequirePackage{geometry}
 \RequirePackage{fancyhdr}
 \RequirePackage{titlesec}
+\RequirePackage{titletoc}
 \RequirePackage{enumitem}
 \RequirePackage{needspace}
 \RequirePackage{ragged2e}
 
 \geometry{inner=26mm,outer=20mm,top=22mm,bottom=24mm,headheight=15pt}
-\titleformat{\chapter}{\normalfont\sffamily\bfseries\huge\color{PrimaryInk}}{\thechapter}{1em}{}
-\titleformat{\section}{\normalfont\sffamily\bfseries\Large\color{AccentTeal}}{\thesection}{1em}{}
-\titlespacing*{\chapter}{0pt}{0pt}{20pt}
+\renewcommand{\thechapter}{\ifnum\value{chapter}<10 0\fi\arabic{chapter}}
+\renewcommand{\thesection}{\thechapter.\ifnum\value{section}<10 0\fi\arabic{section}}
+\titleformat{\chapter}[display]
+  {\normalfont\sffamily\bfseries\color{PrimaryInk}\raggedright}
+  {\fontsize{34}{38}\selectfont\color{AccentTeal}\thechapter}
+  {2pt}
+  {\fontsize{25}{30}\selectfont\color{PrimaryInk}}
+  [\vspace{5pt}\color{AccentGold}\rule{0.12\textwidth}{2pt}\hspace{3pt}\color{RuleColor}\rule{0.78\textwidth}{0.5pt}]
+\titleformat{\section}[hang]
+  {\normalfont\sffamily\bfseries\Large\color{PrimaryInk}}
+  {\makebox[0.78in][l]{\footnotesize\ttfamily\color{AccentTeal}\thesection}}
+  {0pt}
+  {}
+  [\vspace{2pt}\color{RuleColor}{\titlerule[0.5pt]}]
+\titleformat{\subsection}[block]
+  {\normalfont\sffamily\bfseries\large\color{DeepNavy}}
+  {\thesubsection}{0.6em}{}
+\titlespacing*{\chapter}{0pt}{0pt}{12pt}
+\titlespacing*{\section}{0pt}{18pt plus 4pt minus 2pt}{8pt}
+\titlespacing*{\subsection}{0pt}{12pt plus 2pt minus 1pt}{5pt}
+\titlecontents{chapter}[0pt]
+  {\addvspace{9pt}\sffamily\bfseries\color{PrimaryInk}}
+  {\contentslabel{0.52in}}{}{\hfill\color{AccentTeal}\thecontentspage}[\vspace{2pt}]
+\titlecontents{section}[0.52in]
+  {\small\sffamily\color{MutedInk}}
+  {\contentslabel{0.72in}}{}{\titlerule*[0.45pc]{.}\contentspage}
+\titlecontents{subsection}[1.24in]
+  {\scriptsize\ttfamily\color{MutedInk}}
+  {\contentslabel{0.78in}}{}{\titlerule*[0.45pc]{.}\contentspage}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[LE,RO]{\small\sffamily Shantanu}
-\fancyhead[LO,RE]{\small\sffamily\nouppercase{\leftmark}}
-\fancyfoot[C]{\small\sffamily\thepage}
+\fancyhead[LE,RO]{\footnotesize\ttfamily\color{MutedInk} SHANTANU / ENGINEERING}
+\fancyhead[LO,RE]{\footnotesize\sffamily\color{MutedInk}\nouppercase{\leftmark}}
+\fancyfoot[LE,RO]{\small\ttfamily\color{AccentTeal}\thepage}
+\fancyfoot[LO,RE]{\scriptsize\ttfamily\color{MutedInk} MAIN EDITION / 2026}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0.35pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[LE,RO]{\small\ttfamily\color{AccentTeal}\thepage}%
+  \fancyfoot[LO,RE]{\scriptsize\ttfamily\color{MutedInk} MAIN EDITION / 2026}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0.35pt}%
+}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6pt}
 \setlist{nosep,leftmargin=*}

@@ -34,13 +34,9 @@ jobs:
       - name: Install LuaLaTeX build dependencies
         run: |
           sudo apt-get update
-          echo "ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true" | sudo debconf-set-selections
-          sudo apt-get install -y texlive-luatex texlive-latex-recommended texlive-latex-extra texlive-pictures latexmk poppler-utils python3-matplotlib ttf-mscorefonts-installer
-          font_family="$(fc-match --format='%{family}' 'Times New Roman')"
-          case "$font_family" in
-            'Times New Roman'*) ;;
-            *) echo "Times New Roman is unavailable; refusing a silent font substitution (resolved: $font_family)." >&2; exit 1 ;;
-          esac
+          sudo apt-get install -y texlive-luatex texlive-latex-recommended texlive-latex-extra texlive-pictures latexmk poppler-utils python3-matplotlib
+          test -s Engineering-Portfolio/assets/fonts/ibm-plex/IBMPlexSans-Regular.ttf
+          test -s Engineering-Portfolio/assets/fonts/ibm-plex/IBMPlexMono-Regular.ttf
       - name: Refresh inventory and generate chapters
         run: |
           node scripts/inventory-engineering-portfolio.mjs

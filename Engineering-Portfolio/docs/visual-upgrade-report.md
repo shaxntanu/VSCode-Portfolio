@@ -1,15 +1,14 @@
 # Visual Upgrade Report
 
-Review date: 6 December 2026
+Review date: 7 December 2026
 
 ## Portfolio
 
-- Pages before: 73 in the existing Main Edition PDF artifact dated 5 December 2026.
-- Pages after: 91 in the rebuilt Main Edition PDF, A4, 5,283,869 bytes.
+- Main Edition after this pass: 66 pages, A4, approximately 5.23 MB.
 - Primary engine: LuaLaTeX (local MiKTeX LuaHBTeX 1.24.0).
 - CI command: `latexmk -lualatex -interaction=nonstopmode -halt-on-error -outdir=output -jobname=Shantanu_Engineering_Portfolio_Main main.tex`.
 - Local command: run LuaLaTeX twice on `main.tex` after generating and compiling `output/generated/project-diagrams.tex`.
-- The GitHub Actions workflow is configured for the LuaLaTeX build. It has not run in CI or deployed from this local change because the current task explicitly says not to push without a request.
+- The GitHub Actions workflow is configured for the LuaLaTeX build. CI and Pages deployment have not been run for this local revision.
 
 ## Visual coverage
 
@@ -18,6 +17,7 @@ Review date: 6 December 2026
 - Generated conceptual vector diagrams: 39.
 - Existing repository diagrams kept as primary visuals: 2.
 - Supporting real project photographs, PCB renders, or data charts: 13.
+- Anatomy isometric system view added for Zephyr Station; the project-by-project spatial review is in `sources/anatomy-assessment.md`.
 - Projects without a meaningful primary visual: 0.
 - Every generated diagram is labeled conceptual and links to its source evidence. The diagrams do not claim to be exact schematics, fabricated hardware, measured results, or security validation.
 - The full project-by-project audit is in `sources/visual-coverage.md`; source paths, classification, dates, tools, and limitations for all figures are in `sources/figure-provenance.json`.
@@ -30,10 +30,11 @@ Review date: 6 December 2026
 | Marcus Omega | application request flow | TikZ / PGF, standalone class | [https://github.com/shaxntanu/Marcus](https://github.com/shaxntanu/Marcus) | `conceptual-from-documented-architecture` |
 | VS Code Portfolio | content-to-interface flow | TikZ / PGF, standalone class | [https://vs-code-portfolio-one.vercel.app](https://vs-code-portfolio-one.vercel.app) | `conceptual-from-documented-architecture` |
 | Zephyr Station | embedded sensing and logging flow | TikZ / PGF, standalone class | [https://github.com/shaxntanu/Zephyr-Station](https://github.com/shaxntanu/Zephyr-Station) | `conceptual-from-documented-architecture` |
+| Zephyr Station | conceptual isometric system view | Anatomy SVG source and vector PDF | [https://github.com/shaxntanu/Zephyr-Station](https://github.com/shaxntanu/Zephyr-Station) | `conceptual-isometric-assembly; not to scale` |
 | FUSE - Firmware & Unified Security Engine | static-analysis pipeline | TikZ / PGF, standalone class | [https://github.com/VIGIL-IoT/VIGIL-FUSE](https://github.com/VIGIL-IoT/VIGIL-FUSE) | `conceptual-from-documented-architecture` |
 | SPECTRA-32 | security experiment workflow | TikZ / PGF, standalone class | [https://github.com/VIGIL-IoT/VIGIL-Spectra-32](https://github.com/VIGIL-IoT/VIGIL-Spectra-32) | `conceptual-from-documented-architecture` |
 | SkyForge | ESP32-to-browser control data flow | TikZ / PGF, standalone class | [https://github.com/shaxntanu/skyForge](https://github.com/shaxntanu/skyForge) | `conceptual-from-documented-architecture` |
-| Jolt Locator | navigation prototype data flow | TikZ / PGF, standalone class | [https://github.com/ElevenOctober/Jolt-Locator](https://github.com/ElevenOctober/Jolt-Locator) | `conceptual-from-documented-architecture` |
+| Jolt Locator | position and heading fusion flow | TikZ / PGF, standalone class | [https://github.com/ElevenOctober/Jolt-Locator](https://github.com/ElevenOctober/Jolt-Locator) | `conceptual-from-documented-architecture` |
 | The Ruin Machine | interactive probability demonstration flow | TikZ / PGF, standalone class | [https://github.com/ElevenOctober/The-Ruin-Machine](https://github.com/ElevenOctober/The-Ruin-Machine) | `conceptual-from-documented-architecture` |
 | Electromagnet Controller | stepper motor control flow | TikZ / PGF, standalone class | [https://github.com/ElevenOctober/Arduino-Electromagnet-Turns-Controller](https://github.com/ElevenOctober/Arduino-Electromagnet-Turns-Controller) | `conceptual-from-documented-architecture` |
 | Inductance Meter | RL response measurement flow | TikZ / PGF, standalone class | [https://github.com/ElevenOctober/esp8266-inductance-meter](https://github.com/ElevenOctober/esp8266-inductance-meter) | `conceptual-from-documented-architecture` |
@@ -98,26 +99,21 @@ The requested candidate families were reviewed: Space Grotesk, IBM Plex Mono, IB
 
 ## Print validation
 
-- Main Edition: 91 pages, A4, 5,283,869 bytes.
-- Embedded fonts: 13 font records; all embedded. IBM Plex faces are embedded and subsetted.
-- Raster content: 32 embedded image records; minimum effective resolution 205 dpi; none below 150 dpi.
-- Vector content: the 39-page generated TikZ PDF has no raster image records and is included as PDF vector pages.
-- Blank pages: one intentional blank verso before main matter from the two-sided book layout; no unexplained blank page was found.
-- References and layout: the final log has no unresolved references and no overfull boxes. One underfull vertical box warning remains on a sparse technical-evidence page; that page was visually reviewed.
-- Visual review: all 91 rendered pages were inspected in four contact sheets with full-page checks for dense technical and contribution pages. A final rebuild rendered pixel-identically across all 91 pages.
-- PDF checks: `pdfinfo`, `pdffonts`, `pdfimages`, `pdftotext`, and the custom project-visual validator passed. Poppler reports 302 URL actions and 307 named destinations. No email address appears in extracted PDF text; the cover name is Shantanu.
-- `qpdf` is not installed locally, so its structural check was not run. The PDF opened successfully in the installed Poppler tools. The document is not tagged as PDF/UA; no accessibility-conformance claim is made.
+- Main Edition: 66 pages, A4, 5,233,225 bytes in the locally built artifact.
+- Embedded fonts: IBM Plex Sans and IBM Plex Mono are embedded and subsetted.
+- Raster content: the custom validator confirmed that included raster images meet the 150 dpi floor.
+- Vector content: the 39-page generated TikZ document contains no raster image records and is embedded as vector PDF pages.
+- Blank-page review: all 66 page renders were inspected in six contact sheets; no blank page was found. Density triage flagged no page for excess blank space.
+- References and layout: no unresolved references or overfull boxes remain. LuaLaTeX reports underfull line and ignored infinite-glue warnings in the source index; the affected pages were inspected at full size, with no clipped or overlapping content observed.
+- Focused page review: the cover, contents, Zephyr Station, Jolt Locator, QUARK, contribution evidence, technical evidence, workstation, and source-index pages were reviewed at full resolution.
+- PDF checks: the project-visual validator passed for all 41 project records, all 39 generated vector diagrams, supporting visuals, provenance, A4 page size, and embedded fonts. The density analysis passed with no pages flagged.
+- The document is print-oriented and is not certified as PDF/X or tagged PDF/UA.
 
-## Build performance
+## Build and deployment status
 
-- Project diagram manifest generation: 0.26 s.
-- Standalone TikZ `latexmk` build: 13.13 s for 39 pages.
-- Main Edition `latexmk` build: 15.98 s.
-- No-change incremental Main Edition build: 1.05 s.
-- Diagram generation, standalone diagram build, and Main Edition build together: 29.37 s. This excludes inventory refresh and Matplotlib figure regeneration.
-- The Windows build used Perl 5.38.2 bundled with Git for Windows, exposed to the current PowerShell session only. The supplied Perl 5.44.0 archive is source code and does not contain a ready-to-run Windows `perl.exe`.
-- GitHub Actions has not run or deployed this local commit because the current task says not to push without an explicit request.
+- Local build: LuaLaTeX through MiKTeX `latexmk`; the full build completed successfully after resolving a section-title formatting error.
+- The GitHub Actions workflow and GitHub Pages deployment have not run for this local revision. No remote deployment is claimed.
 
 ## Current output
 
-The verified local Main Edition is `output/Shantanu_Engineering_Portfolio_Main.pdf`. The workflow publishes this stable filename after an authorized push and successful GitHub Actions run.
+The verified local Main Edition is `output/Shantanu_Engineering_Portfolio_Main.pdf`. The workflow is configured to publish this stable filename after a push and successful GitHub Actions run.

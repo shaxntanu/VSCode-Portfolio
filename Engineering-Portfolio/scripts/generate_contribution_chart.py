@@ -16,6 +16,7 @@ from matplotlib import font_manager
 ROOT = Path(__file__).resolve().parents[1]
 INVENTORY = ROOT / "sources" / "evidence-inventory.json"
 OUTPUT = ROOT / "assets" / "contribution-status.png"
+SANS_FONT = ROOT / "assets" / "fonts" / "ibm-plex" / "IBMPlexSans-Regular.ttf"
 LABELS = (
     "Merged",
     "Open and unmerged",
@@ -23,11 +24,14 @@ LABELS = (
 )
 COLORS = ("#287D80", "#C28B20", "#87939B")
 
-plt.rcParams.update({"font.family": "Times New Roman", "pdf.fonttype": 42, "ps.fonttype": 42})
+font_manager.fontManager.addfont(str(SANS_FONT))
+SANS_FAMILY = font_manager.FontProperties(fname=str(SANS_FONT)).get_name()
+plt.rcParams.update({"font.family": SANS_FAMILY, "pdf.fonttype": 42, "ps.fonttype": 42})
 
 
 def main() -> None:
-    font_manager.findfont(font_manager.FontProperties(family="Times New Roman"), fallback_to_default=False)
+    if not SANS_FONT.is_file():
+        raise FileNotFoundError(f"Bundled portfolio font is missing: {SANS_FONT}")
     inventory = json.loads(INVENTORY.read_text(encoding="utf-8"))
     records = [
         item

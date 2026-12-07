@@ -22,13 +22,42 @@
   title={#1}
 }
 
+\newcommand{\PortfolioChapterLead}[3]{%
+  \par\smallskip
+  \noindent\colorbox{PanelFill}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\centering\arraybackslash}X>{\raggedleft\arraybackslash}X@{}}
+        {\scriptsize\ttfamily\bfseries\color{AccentTeal} #1} &
+        {\scriptsize\ttfamily\color{MutedInk} #2} &
+        {\scriptsize\ttfamily\color{MutedInk} #3}
+      \end{tabularx}%
+    }%
+  }\par\smallskip
+}
+
+\newcommand{\PortfolioMetricStrip}[6]{%
+  \par\smallskip
+  \noindent\colorbox{PanelFill}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\centering\arraybackslash}X>{\raggedleft\arraybackslash}X@{}}
+        {\sffamily\bfseries\large\color{PrimaryInk} #1} &
+        {\sffamily\bfseries\large\color{PrimaryInk} #3} &
+        {\sffamily\bfseries\large\color{PrimaryInk} #5}\\[-1pt]
+        {\scriptsize\ttfamily\color{MutedInk} #2} &
+        {\scriptsize\ttfamily\color{MutedInk} #4} &
+        {\scriptsize\ttfamily\color{MutedInk} #6}
+      \end{tabularx}%
+    }%
+  }\par\smallskip
+}
+
 \newcommand{\ProjectMetaStrip}[2]{%
   \noindent\colorbox{PanelFill}{%
     \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
-      \footnotesize\sffamily
+      \scriptsize\sffamily
       \begin{tabularx}{\linewidth}{@{}>{\bfseries\color{AccentTeal}}p{0.78in}X@{}}
-        PERIOD / TYPE & #1 \\
-        TOOLS & #2
+        \ttfamily ID \thesection & \ttfamily #1 \\
+        \ttfamily SYSTEM & \ttfamily #2
       \end{tabularx}%
     }%
   }\par\smallskip

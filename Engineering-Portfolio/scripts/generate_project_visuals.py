@@ -116,6 +116,15 @@ def figure_body(project_id: str, figure: dict) -> str:
             r"\draw[-{Stealth[length=1.5mm]},AccentTeal,line width=.55pt] (stage3.west) to[bend left=12] (stage1.south east);",
             r"\path[use as bounding box] (-5.3,-2.65) rectangle (5.3,1.95);",
         ])
+    elif layout == "converge":
+        positions = ((-3.35, .95), (-3.35, -.95), (3.35, 0))
+        for index, (stage, position) in enumerate(zip(steps, positions), start=1):
+            lines.append(rf"\node[stagebox] (stage{index}) at {position} {stage_text(stage)};")
+        lines.extend([
+            r"\draw[-{Stealth[length=1.5mm]},AccentTeal,line width=.55pt] (stage1.east) -- ++(.55,0) |- ([yshift=3mm]stage3.west);",
+            r"\draw[-{Stealth[length=1.5mm]},AccentTeal,line width=.55pt] (stage2.east) -- ++(.55,0) |- ([yshift=-3mm]stage3.west);",
+            r"\path[use as bounding box] (-5.3,-2.35) rectangle (5.3,2.35);",
+        ])
     else:
         raise ValueError(f"Unknown visual layout for {project_id}: {layout}")
 

@@ -93,6 +93,7 @@
         "kind": "generated",
         "type": "security experiment workflow",
         "classification": "conceptual-from-documented-architecture",
+        "layout": "feedback",
         "caption": "Conceptual testbed flow derived from the public SPECTRA-32 repository. The virtual scenarios are not evidence of completed hardware validation.",
         "steps": [
           { "label": "CONFIGURE", "title": "Scenario console", "detail": "Select a documented experiment" },
@@ -114,13 +115,14 @@
     "jolt-locator": {
       "figure": {
         "kind": "generated",
-        "type": "navigation prototype data flow",
+        "type": "position and heading fusion flow",
         "classification": "conceptual-from-documented-architecture",
+        "layout": "converge",
         "caption": "Conceptual sensor-to-display flow derived from the public repository. It does not imply validated route guidance or sensor accuracy.",
         "steps": [
-          { "label": "POSITION", "title": "NEO-6M GPS", "detail": "Coordinates arrive over UART" },
-          { "label": "ORIENTATION", "title": "QMC5883L compass", "detail": "Heading arrives over I2C" },
-          { "label": "DISPLAY", "title": "ESP32 + OLED", "detail": "Present direction to a configured destination" }
+          { "label": "POSITION INPUT", "title": "NEO-6M GPS", "detail": "Coordinates arrive over UART" },
+          { "label": "HEADING INPUT", "title": "QMC5883L compass", "detail": "Orientation arrives over I2C" },
+          { "label": "GUIDANCE OUTPUT", "title": "ESP32 + OLED", "detail": "Present direction to a configured destination" }
         ]
       },
       "existingVisuals": [

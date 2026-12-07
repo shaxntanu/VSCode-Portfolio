@@ -111,7 +111,7 @@ def validate_pdf(
                 raise ValueError(f"A font is not embedded in {pdf_path}: {font_name}")
             if subset_flag == "yes":
                 embedded.add(font_name.split("+")[-1])
-        for family in ("TimesNewRoman", "IBMPlexMono"):
+        for family in ("IBMPlexSans", "IBMPlexMono"):
             if not any(name.startswith(family) for name in embedded):
                 raise ValueError(f"{family} is not embedded and subsetted in {pdf_path}")
 
@@ -124,7 +124,7 @@ def validate_pdf(
                 raise ValueError(f"Overfull boxes remain in {log_path}")
 
     descriptor = ", vector-only" if require_vector else ""
-    descriptor += ", A4 with embedded Times New Roman and IBM Plex Mono" if require_fonts else ""
+    descriptor += ", A4 with embedded IBM Plex Sans and IBM Plex Mono" if require_fonts else ""
     print(f"Validated PDF: {pdf_path.name}, {pages} pages{descriptor}")
 
 

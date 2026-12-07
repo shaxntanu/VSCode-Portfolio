@@ -2,26 +2,71 @@
 \usepackage{portfolio}
 \input{metadata}
 \begin{document}
+\color{PrimaryInk}
 \frontmatter
 \begin{titlepage}
-\vspace*{24mm}
-{\color{AccentTeal}\large Projects, Research \& Open-Source Contributions\par}
-\vspace{12mm}
-{\fontsize{38}{44}\selectfont Engineering Portfolio\par}
-\vspace{8mm}
-{\fontsize{32}{38}\selectfont Shantanu\par}
-\vspace{15mm}
-Electronics and Communication Engineering\par
+\thispagestyle{empty}
+\vspace*{12mm}
+{\scriptsize\ttfamily\color{AccentTeal} ENGINEERING SYSTEMS \hfill MAIN EDITION / 2026\par}
+\vspace{5mm}
+{\color{AccentTeal}\rule{\textwidth}{1.2pt}\par}
+\vspace{9mm}
+{\fontsize{37}{42}\selectfont\sffamily\bfseries Engineering\par Portfolio\par}
+\vspace{5mm}
+{\fontsize{25}{30}\selectfont\sffamily Shantanu\par}
+\vspace{4mm}
+{\large Electronics and Communication Engineering\par}
 Embedded Systems, IoT, Software, and Computer Science\par
-\vspace{8mm}
 Thapar Institute of Engineering and Technology\par
+\vspace{5mm}
+{\scriptsize\ttfamily\color{MutedInk} PROJECTS / RESEARCH / OPEN-SOURCE CONTRIBUTIONS\par}
 \vfill
-{\color{AccentTeal}\PortfolioEdition}\par
-Updated \today\par
-\medskip
-\href{https://shantanu-vsc-portfolio.vercel.app}{shantanu-vsc-portfolio.vercel.app}\par
+{\scriptsize\ttfamily\color{MutedInk} SYSTEM LOGIC / SENSE - COMPUTE - RECORD\par}
+\vspace{2mm}
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round]
+  \path[use as bounding box] (0,0) rectangle (15.4,4.15);
+  \fill[PanelFill] (0,0) rectangle (15.4,4.15);
+  \draw[RuleColor,line width=0.5pt] (0,0) rectangle (15.4,4.15);
+  % Environmental inputs converge on a controller and branch to local outputs.
+  \node[anchor=west,font=\scriptsize\ttfamily\bfseries,text=MutedInk] at (0.45,3.65) {SENSE};
+  \node[anchor=west,font=\scriptsize\ttfamily\bfseries,text=MutedInk] at (6.1,3.65) {COMPUTE};
+  \node[anchor=west,font=\scriptsize\ttfamily\bfseries,text=MutedInk] at (11.2,3.65) {RECORD / RESPOND};
+  \foreach \y/\label in {2.95/BME280,2.25/DS18B20,1.55/MQ-135,0.85/RTC} {
+    \draw[AccentTeal,line width=0.8pt] (0.5,\y) -- (3.05,\y) -- (3.65,2.1) -- (5.2,2.1);
+    \fill[AccentTeal] (0.5,\y) circle (0.055);
+    \draw[RuleColor,line width=0.65pt,fill=white] (0.72,\y-0.18) rectangle (2.25,\y+0.18);
+    \node[font=\scriptsize\ttfamily,text=PrimaryInk] at (1.485,\y) {\label};
+  }
+  \fill[DeepNavy] (5.2,1.15) rectangle (8.65,3.05);
+  \draw[AccentGold,line width=1.2pt] (5.2,1.15) rectangle (8.65,3.05);
+  \foreach \y in {1.35,1.62,1.89,2.16,2.43,2.70,2.94} {
+    \draw[AccentGold,line width=0.8pt] (4.83,\y) -- (5.2,\y);
+    \draw[AccentGold,line width=0.8pt] (8.65,\y) -- (9.02,\y);
+  }
+  \node[text=white,font=\sffamily\bfseries\large] at (6.925,2.25) {ESP32};
+  \node[text=white,font=\scriptsize\ttfamily] at (6.925,1.75) {CONTROL / LOG};
+  \draw[AccentTeal,line width=0.8pt] (9.02,2.55) -- (10.1,2.55) -- (10.1,2.95) -- (11.1,2.95);
+  \draw[AccentGold,line width=0.8pt] (9.02,1.7) -- (10.1,1.7) -- (10.1,2.15) -- (11.1,2.15);
+  \draw[PrimaryInk,line width=0.65pt] (9.02,1.35) -- (10.1,1.35) -- (10.1,0.95) -- (11.1,0.95);
+  \foreach \y/\label in {2.95/OLED,2.15/MICROSD,0.95/BUZZER} {
+    \draw[RuleColor,line width=0.65pt,fill=white] (11.1,\y-0.18) rectangle (13.55,\y+0.18);
+    \node[font=\scriptsize\ttfamily,text=PrimaryInk] at (12.325,\y) {\label};
+    \fill[AccentTeal] (13.55,\y) circle (0.055);
+  }
+  \draw[AccentTeal,line width=0.8pt] (0.55,0.35) -- (14.85,0.35);
+  \foreach \x in {1.0,2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.0,10.0,11.0,12.0,13.0,14.0} {
+    \fill[AccentGold] (\x,0.35) circle (0.035);
+  }
+\end{tikzpicture}\par
+\vspace{4mm}
+{\scriptsize\sffamily\color{MutedInk} A systems portfolio grounded in public project records, engineering evidence, and prototype photography.\par}
+\vspace{5mm}
+{\scriptsize\ttfamily\color{MutedInk} \PortfolioEdition \hfill UPDATED \today\par}
+\smallskip
+{\footnotesize\sffamily\href{https://shantanu-vsc-portfolio.vercel.app}{shantanu-vsc-portfolio.vercel.app}\par}
 \end{titlepage}
 \chapter*{Professional Profile}
+\PortfolioChapterLead{PROFILE}{ENGINEERING + SOFTWARE}{EVIDENCE-LED}
 I am an Electronics and Communication Engineering student who also studies Computer Science. I build software and embedded systems that connect code with sensors, microcontrollers, and physical devices. My work includes Adafruit open-source contributions, IoT prototypes, developer tools, and team engineering projects.
 
 This Main Edition brings together my professional experience, university work, selected projects, open-source contributions, technical writing, reports, certificates, and development workstation. I explain what I built, why I made key design choices, and what the results mean in practical terms.

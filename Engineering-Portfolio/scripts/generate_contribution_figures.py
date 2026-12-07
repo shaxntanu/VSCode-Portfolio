@@ -15,6 +15,8 @@ from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
+SANS_FONT = ROOT / "assets" / "fonts" / "ibm-plex" / "IBMPlexSans-Regular.ttf"
+MONO_FONT = ROOT / "assets" / "fonts" / "ibm-plex" / "IBMPlexMono-Regular.ttf"
 INK = "#172B3A"
 TEAL = "#287D80"
 GOLD = "#C28B20"
@@ -23,7 +25,11 @@ PAPER = "#F4F7F7"
 PANEL = "#FFFFFF"
 RULE = "#D3DEDF"
 
-plt.rcParams.update({"font.family": "Times New Roman", "pdf.fonttype": 42, "ps.fonttype": 42})
+font_manager.fontManager.addfont(str(SANS_FONT))
+font_manager.fontManager.addfont(str(MONO_FONT))
+SANS_FAMILY = font_manager.FontProperties(fname=str(SANS_FONT)).get_name()
+MONO_FAMILY = font_manager.FontProperties(fname=str(MONO_FONT)).get_name()
+plt.rcParams.update({"font.family": SANS_FAMILY, "pdf.fonttype": 42, "ps.fonttype": 42})
 
 
 def wrap(text: str, width: int) -> str:
@@ -196,7 +202,7 @@ def draw_update_progress() -> None:
     rows = [(0.49, "5/389 Updated adafruit_gps")]
     for y, label in rows:
         ax.add_patch(FancyBboxPatch((0.07, y - 0.075), 0.86, 0.15, boxstyle="round,pad=0.008,rounding_size=0.014", transform=ax.transAxes, facecolor="#101820", edgecolor="#52616B", linewidth=0.8))
-        ax.text(0.105, y, label, color="#E4ECEC", fontsize=13, family="DejaVu Sans Mono", va="center")
+        ax.text(0.105, y, label, color="#E4ECEC", fontsize=13, family=MONO_FAMILY, va="center")
         ax.text(0.07, 0.27, "Current list position: 5 of 389 selected candidates", color=INK, fontsize=9.5, fontweight="bold", va="center")
     ax.text(0.045, 0.12, "Exact example from the pull request. Earlier skipped or failed candidates still occupy positions in the candidate list.", color=MUTED, fontsize=8.2, va="center")
     fig.savefig(ASSETS / "contribution-circup-update-progress.png", bbox_inches="tight", facecolor=fig.get_facecolor())
@@ -204,7 +210,9 @@ def draw_update_progress() -> None:
 
 
 def main() -> None:
-    font_manager.findfont(font_manager.FontProperties(family="Times New Roman"), fallback_to_default=False)
+    missing_fonts = [path for path in (SANS_FONT, MONO_FONT) if not path.is_file()]
+    if missing_fonts:
+        raise FileNotFoundError(f"Bundled portfolio font is missing: {missing_fonts[0]}")
     ASSETS.mkdir(parents=True, exist_ok=True)
     draw_flow(
         "contribution-circup-board-override.png",
