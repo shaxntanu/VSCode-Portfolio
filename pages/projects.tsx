@@ -24,6 +24,22 @@ const splitProjectRows = (items: Project[]): Project[][] => {
   return rows;
 };
 
+const getProjectStartDate = (project: Project): number => {
+  const monthIndex: Record<string, number> = {
+    jan: 0, january: 0, feb: 1, february: 1, mar: 2, march: 2,
+    apr: 3, april: 3, may: 4, jun: 5, june: 5, jul: 6, july: 6,
+    aug: 7, august: 7, sep: 8, sept: 8, september: 8, oct: 9,
+    october: 9, nov: 10, november: 10, dec: 11, december: 11,
+  };
+  const dateMatch = project.dateRange?.match(/\b(January|Jan|February|Feb|March|Mar|April|Apr|May|June|Jun|July|Jul|August|Aug|September|Sept|Sep|October|Oct|November|Nov|December|Dec)\s+(\d{4})\b/i);
+  if (dateMatch) {
+    return Number(dateMatch[2]) * 12 + monthIndex[dateMatch[1].toLowerCase()];
+  }
+
+  // Academic-year labels and undated projects fall back to the portfolio year.
+  return project.year * 12;
+};
+
 const ProjectsPage = () => {
   const router = useRouter();
   const { t } = useLanguage();
@@ -68,7 +84,7 @@ const ProjectsPage = () => {
     return acc;
   }, {} as Record<ProjectCategory, typeof projects>);
 
-  // Sort projects within each category by year (oldest to newest)
+  // Sort projects within each category chronologically (oldest to newest).
   Object.keys(groupedProjects).forEach((category) => {
     const categoryProjects = groupedProjects[category as ProjectCategory];
     if (category === 'FLAGSHIP_PROJECTS') {
@@ -80,7 +96,7 @@ const ProjectsPage = () => {
       categoryProjects.sort((a, b) => (order.get(a.slug) ?? 99) - (order.get(b.slug) ?? 99));
       return;
     }
-    categoryProjects.sort((a, b) => a.year - b.year);
+    categoryProjects.sort((a, b) => getProjectStartDate(a) - getProjectStartDate(b));
   });
 
   const categoryOrder: ProjectCategory[] = ['FLAGSHIP_PROJECTS', 'HARDWARE_MODULES', 'COMMUNITY_PROJECT', 'RAGASTRA_PROJECT', 'SOFTWARE_SYSTEMS', 'MISC_LABS'];

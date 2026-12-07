@@ -81,6 +81,12 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+/* Rows are rendered separately to preserve the chosen card widths. Keep their
+   vertical gutter equal to the column gutter inside each row. */
+.container + .container {
+    margin-top: 1.5rem;
+}
+
 /* Creative Lab: Full-width vertical stacking */
 .creativeLabContainer {
     display: flex;
