@@ -8,8 +8,8 @@
 [![Deploy Engineering Portfolio](https://github.com/shaxntanu/VSCode-Portfolio/actions/workflows/deploy-portfolio.yml/badge.svg)](https://github.com/shaxntanu/VSCode-Portfolio/actions/workflows/deploy-portfolio.yml)
 
 ![VS Code Portfolio](https://img.shields.io/badge/VS%20Code-Portfolio-007ACC?style=for-the-badge&logo=visual-studio-code&logoColor=white)
-![Next.js](https://img.shields.io/badge/Next.js-15.2.3-black?style=for-the-badge&logo=next.js&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.0-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-15.5.29-black?style=for-the-badge&logo=next.js&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.8.2-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel&logoColor=white)
 
 **My portfolio, designed to look like the editor I use every day**
@@ -66,6 +66,8 @@ Built with Next.js for fast performance and SEO optimization. The web developmen
 - Configuration-driven status bar and badge system
 - Ctrl+K and Ctrl+Shift+P command palettes
 - Vercel deployment with continuous integration
+
+Library search matches the local catalogue by default. Optional OpenAI semantic matching requires both `OPENAI_LIBRARY_SEARCH_ENABLED=true` and `OPENAI_API_KEY`; the API key alone does not enable external requests.
 
 ## Purpose
 

@@ -14,7 +14,6 @@ const LibraryFilter = ({ books, onChange }: LibraryFilterProps) => {
   const [isFetchingSearch, setIsFetchingSearch] = useState(false);
   const [searchResults, setSearchResults] = useState<string[] | null>(null);
   const [searchError, setSearchError] = useState<string | null>(null);
-  const debounceRef = useRef<NodeJS.Timeout | undefined>(undefined);
   const reqIdRef = useRef(0);
 
   useMainAreaLoading('library-search', isFetchingSearch);
@@ -30,25 +29,19 @@ const LibraryFilter = ({ books, onChange }: LibraryFilterProps) => {
     return acc;
   }, {} as Record<string, number>);
   
-  // Fallback client-side filtering
-  const fallbackFilter = useCallback((searchQuery: string, genre: string | null) => {
+  // Keep a local fallback available if the search endpoint is unavailable.
+  const fallbackFilter = useCallback((searchQuery: string) => {
     const lowerQuery = searchQuery.toLowerCase();
-    
-    const filtered = books.filter(book => {
+
+    return books.filter((book) => {
       const matchesQuery =
         book.title.toLowerCase().includes(lowerQuery) ||
         book.author.toLowerCase().includes(lowerQuery) ||
         book.genres?.some(g => g.toLowerCase().includes(lowerQuery)) ||
         book.blurb.toLowerCase().includes(lowerQuery);
-      
-      const matchesGenre = !genre || book.genres?.includes(genre);
-      
-      return matchesQuery && matchesGenre;
+      return matchesQuery;
     });
-    
-    setSearchResults(filtered.map((book) => book.id));
-    onChange(filtered);
-  }, [books, onChange]);
+  }, [books]);
   
   // Apply filters (AI results + genre)
   const applyFilters = useCallback((aiIds: string[] | null, genre: string | null) => {
@@ -73,28 +66,26 @@ const LibraryFilter = ({ books, onChange }: LibraryFilterProps) => {
     onChange(filtered);
   }, [books, onChange]);
   
-  // Debounced AI search
+  // Search only when the query changes. Genre selection is applied locally below.
   useEffect(() => {
-    if (query.length < 2) {
-      reqIdRef.current += 1;
+    const normalizedQuery = query.trim();
+    const currentReqId = ++reqIdRef.current;
+
+    if (normalizedQuery.length < 2) {
       setSearchResults(null);
       setSearchError(null);
       setIsSearching(false);
       setIsFetchingSearch(false);
-      applyFilters(null, selectedGenre);
       return;
     }
 
-    const currentReqId = ++reqIdRef.current;
-    
     setIsSearching(true);
+    setIsFetchingSearch(false);
     setSearchResults(null);
-    
-    if (debounceRef.current) {
-      clearTimeout(debounceRef.current);
-    }
-    
-    debounceRef.current = setTimeout(async () => {
+    setSearchError(null);
+
+    const controller = new AbortController();
+    const timer = window.setTimeout(async () => {
       setIsFetchingSearch(true);
 
       try {
@@ -103,7 +94,8 @@ const LibraryFilter = ({ books, onChange }: LibraryFilterProps) => {
           headers: {
             'Content-Type': 'application/json',
           },
-          body: JSON.stringify({ query }),
+          body: JSON.stringify({ query: normalizedQuery }),
+          signal: controller.signal,
         });
         
         if (!response.ok) {
@@ -116,39 +108,35 @@ const LibraryFilter = ({ books, onChange }: LibraryFilterProps) => {
         // Race guard - ignore if newer request started
         if (currentReqId !== reqIdRef.current) return;
         
-        setSearchResults(data.ids);
+        setSearchResults(Array.isArray(data.ids) ? data.ids.filter((id: unknown) => typeof id === 'string') : []);
         setSearchError(null);
         setIsSearching(false);
-        
-        // Apply AI results with genre filter
-        applyFilters(data.ids, selectedGenre);
-      } catch (error) {
+      } catch {
         if (currentReqId !== reqIdRef.current) return;
-        
-        console.error('Search error:', error);
-        setSearchError(error instanceof Error ? error.message : 'Search failed');
+
+        if (controller.signal.aborted) return;
+        setSearchError('Search service unavailable; showing local matches.');
         setIsSearching(false);
-        
-        // Fall back to client-side filtering
-        fallbackFilter(query, selectedGenre);
+        setSearchResults(fallbackFilter(normalizedQuery).map((book) => book.id));
       } finally {
         if (currentReqId === reqIdRef.current) setIsFetchingSearch(false);
       }
     }, 600);
-    
+
     return () => {
-      if (debounceRef.current) {
-        clearTimeout(debounceRef.current);
-      }
-      reqIdRef.current += 1;
+      window.clearTimeout(timer);
+      controller.abort();
     };
-  }, [query, selectedGenre, books, fallbackFilter, applyFilters, onChange]);
+  }, [query, fallbackFilter]);
+
+  useEffect(() => {
+    applyFilters(searchResults, selectedGenre);
+  }, [searchResults, selectedGenre, applyFilters]);
   
   // Handle genre selection
   const handleGenreClick = (genre: string) => {
     const newGenre = selectedGenre === genre ? null : genre;
     setSelectedGenre(newGenre);
-    applyFilters(searchResults, newGenre);
   };
   
   // Handle query change
@@ -164,6 +152,7 @@ const LibraryFilter = ({ books, onChange }: LibraryFilterProps) => {
           type="text"
           value={query}
           onChange={handleQueryChange}
+          maxLength={500}
           placeholder="What are you looking for?"
           style={{
             width: '100%',

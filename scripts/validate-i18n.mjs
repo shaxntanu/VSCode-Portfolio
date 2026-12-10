@@ -7,7 +7,10 @@ const root = join(process.cwd(), 'locales');
 const load = (locale, name) => JSON.parse(readFileSync(join(root, locale, `${name}.json`), 'utf8'));
 const canonical = { ...load('en', 'common'), ...load('en', 'pages') };
 const projectSource = readFileSync(join(process.cwd(), 'data', 'projects.ts'), 'utf8');
-const projectSlugs = [...projectSource.matchAll(/\bslug:\s*'([^']+)'/g)].map((match) => match[1]);
+// The empty Coming Soon card has no description by design and is not translatable content.
+const projectSlugs = [...projectSource.matchAll(/\bslug:\s*'([^']+)'/g)]
+  .map((match) => match[1])
+  .filter((slug) => slug !== 'flagship-coming-soon');
 const placeholders = (value) => [...value.matchAll(/\{\{([^{}]+)\}\}/g)].map((match) => match[1]).sort().join(',');
 let errors = 0;
 

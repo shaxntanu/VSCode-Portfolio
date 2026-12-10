@@ -9,12 +9,17 @@
         "start": "next start",
         "lint": "next lint",
         "test:health": "node scripts/test-system-health.cjs",
+        "test:public-apis": "node scripts/test-public-apis.cjs",
         "test:byte-budget": "node scripts/test-byte-budget.cjs",
         "test:byte-routing": "node scripts/test-byte-routing.cjs",
         "validate:i18n": "node scripts/validate-i18n.mjs",
         "validate:byte": "node scripts/validate-byte-coverage.mjs",
         "validate:byte-model": "node scripts/validate-byte-model.mjs",
         "validate:commands": "node scripts/validate-command-coverage.mjs"
+    },
+    "allowScripts": {
+        "@tsparticles/engine@4.3.2": true,
+        "sharp@0.35.6": true
     },
     "dependencies": {
         "@tsparticles/engine": "^4.1.1",

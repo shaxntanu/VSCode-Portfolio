@@ -135,7 +135,7 @@ Developing and refining prompts for the foundation's content and communication w
 ### RESPONSIBILITIES
 *   Designing structured prompts for content creation, research assistance, and summarization.
 *   Testing and improving prompts for clarity, relevance, and consistency.
-*   Reviewing AI-generated responses for accuracy, tone, and alignment with organizational requirements.
+*   Reviewing model responses for accuracy, tone, and alignment with organizational requirements.
 *   Documenting reusable prompt templates to support efficient workflows.
 
 ---

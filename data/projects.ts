@@ -935,7 +935,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Operating Systems',
-    description: 'A short visual narrative introducing core operating-system concepts. Generative media tools were part of the production workflow.',
+    description: 'A short visual narrative introducing core operating-system concepts.',
     logo: '/logos/youtube_icon.svg',
     link: '#',
     slug: 'operating-systems-ai-video',

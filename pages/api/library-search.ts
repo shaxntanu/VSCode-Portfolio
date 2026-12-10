@@ -1,92 +1,96 @@
-import { NextApiRequest, NextApiResponse } from 'next';
+import type { NextApiRequest, NextApiResponse } from 'next';
 import { books } from '@/data/books';
+
+export const config = {
+  api: {
+    bodyParser: {
+      sizeLimit: '4kb',
+    },
+  },
+};
+
+const MAX_QUERY_LENGTH = 500;
+const MAX_RESULTS = 20;
+
+const findLocalMatches = (query: string) => {
+  const normalizedQuery = query.toLowerCase();
+
+  return books.filter((book) => [
+    book.title,
+    book.author,
+    ...(book.genres || []),
+    book.blurb,
+  ].some((value) => value.toLowerCase().includes(normalizedQuery)));
+};
 
 export default async function handler(
   req: NextApiRequest,
-  res: NextApiResponse
+  res: NextApiResponse<{ ids?: string[]; error?: string }>
 ) {
+  res.setHeader('Cache-Control', 'no-store');
+
   if (req.method !== 'POST') {
+    res.setHeader('Allow', 'POST');
     return res.status(405).json({ error: 'Method not allowed' });
   }
-  
-  const { query } = req.body;
-  
-  if (!query || typeof query !== 'string') {
-    return res.status(400).json({ error: 'Query is required' });
+
+  const query = typeof req.body?.query === 'string' ? req.body.query.trim() : '';
+  if (query.length < 2 || query.length > MAX_QUERY_LENGTH) {
+    return res.status(400).json({ error: `Query must be between 2 and ${MAX_QUERY_LENGTH} characters.` });
   }
-  
-  // Build catalogue string from books
-  const catalogue = books
-    .map(book => {
-      const blurb = book.blurb.slice(0, 160);
-      return `${book.id} :: ${book.title} :: ${book.author} :: ${book.year} :: ${book.genres?.join(', ') || ''} :: ${blurb}`;
-    })
-    .join('\n');
-  
+
+  const localMatches = findLocalMatches(query);
+  const localIds = localMatches.map((book) => book.id);
   const apiKey = process.env.OPENAI_API_KEY;
-  
-  // If no API key, fall back to client-side filtering
-  if (!apiKey) {
-    // Return empty array to trigger client-side fallback
-    return res.status(200).json({ ids: [] });
+
+  // External semantic search stays disabled unless the owner opts in explicitly.
+  if (process.env.OPENAI_LIBRARY_SEARCH_ENABLED !== 'true' || !apiKey) {
+    return res.status(200).json({ ids: localIds });
   }
-  
+
+  const catalogue = books
+    .map((book) => `${book.id} :: ${book.title} :: ${book.author} :: ${book.year} :: ${book.genres?.join(', ') || ''} :: ${book.blurb.slice(0, 160)}`)
+    .join('\n');
+
   try {
     const response = await fetch('https://api.openai.com/v1/chat/completions', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${apiKey}`,
+        Authorization: `Bearer ${apiKey}`,
       },
+      signal: AbortSignal.timeout(8000),
+      redirect: 'error',
       body: JSON.stringify({
         model: 'gpt-4o-mini',
         messages: [
           {
             role: 'system',
-            content: `You are a book search assistant. Given a user's natural-language request, match it against the following catalogue lines and return ONLY a JSON object with an "ids" array containing the matching book IDs, best match first, at most 20 items. Return empty array if nothing fits.
-
-Catalogue:
-${catalogue}
-
-Return format: {"ids":["id1","id2"]}`,
+            content: `Match the user's request against the catalogue and return only a JSON object with an "ids" array. Put best matches first and return at most ${MAX_RESULTS} IDs. Return an empty array if nothing fits.\n\nCatalogue:\n${catalogue}`,
           },
-          {
-            role: 'user',
-            content: query,
-          },
+          { role: 'user', content: query },
         ],
         response_format: { type: 'json_object' },
         max_tokens: 500,
       }),
     });
-    
-    if (!response.ok) {
-      if (response.status === 429) {
-        return res.status(429).json({ error: 'Too many searches…' });
-      }
-      if (response.status === 402) {
-        return res.status(402).json({ error: 'Search credits exhausted.' });
-      }
-      throw new Error(`API request failed: ${response.status}`);
-    }
-    
+
+    if (!response.ok) return res.status(200).json({ ids: localIds });
+
     const data = await response.json();
-    const content = data.choices[0]?.message?.content;
-    
-    if (!content) {
-      return res.status(200).json({ ids: [] });
-    }
-    
-    const parsed = JSON.parse(content);
-    const ids = parsed.ids || [];
-    
-    // Validate returned ids against real book ids
-    const validIds = ids.filter((id: string) => books.some(book => book.id === id));
-    
+    const content = data?.choices?.[0]?.message?.content;
+    if (typeof content !== 'string') return res.status(200).json({ ids: localIds });
+
+    const parsed: unknown = JSON.parse(content);
+    const ids = typeof parsed === 'object' && parsed !== null && 'ids' in parsed && Array.isArray(parsed.ids)
+      ? parsed.ids
+      : [];
+    const validIds = ids
+      .filter((id): id is string => typeof id === 'string' && books.some((book) => book.id === id))
+      .slice(0, MAX_RESULTS);
+
     return res.status(200).json({ ids: validIds });
-  } catch (error) {
-    console.error('AI search error:', error);
-    // Return error to trigger client-side fallback
-    return res.status(500).json({ error: 'Search failed' });
+  } catch {
+    return res.status(200).json({ ids: localIds });
   }
 }

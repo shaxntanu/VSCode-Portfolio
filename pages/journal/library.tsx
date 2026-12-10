@@ -14,10 +14,14 @@ const LibraryPage = () => {
 
   useEffect(() => {
     let cancelled = false;
+    const timeoutId = window.setTimeout(() => {
+      if (!cancelled) setIsLoadingCovers(false);
+    }, 10000);
     const coverUrls = Array.from(new Set(books.map((book) => book.cover).filter(Boolean)));
 
     if (coverUrls.length === 0) {
       setIsLoadingCovers(false);
+      window.clearTimeout(timeoutId);
       return () => {
         cancelled = true;
       };
@@ -53,11 +57,15 @@ const LibraryPage = () => {
     }));
 
     Promise.all(coverLoads).then(() => {
-      if (!cancelled) setIsLoadingCovers(false);
+      if (!cancelled) {
+        window.clearTimeout(timeoutId);
+        setIsLoadingCovers(false);
+      }
     });
 
     return () => {
       cancelled = true;
+      window.clearTimeout(timeoutId);
     };
   }, []);
 

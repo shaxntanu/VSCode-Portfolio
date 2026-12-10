@@ -320,7 +320,7 @@ export const projectExplanations: Record<string, { purpose: string; work: string
   },
   'operating-systems-ai-video': {
     purpose: 'Introduce core operating-system concepts through a short visual narrative.',
-    work: 'I produced it with visual storytelling and generative media tools.',
+    work: 'I structured the visual narrative around introductory operating-system concepts.',
     boundary: 'No audience study or formal accuracy review is documented.',
   },
   'radix2-booth-multiplier': {
@@ -486,7 +486,7 @@ export const projectEngineeringAnalysis: Record<string, {
   },
   'operating-systems-ai-video': {
     architecture: 'The video sequences introductory operating-system ideas through visual storytelling.',
-    designReasoning: 'Generative media tools supported production.',
+    designReasoning: 'The visual sequence presents introductory operating-system concepts in a short format.',
     evidence: 'The portfolio links the published video.',
     limits: 'No audience study or formal accuracy review is documented.',
   },

@@ -295,7 +295,7 @@ export async function getStaticProps() {
       props: {
         title: 'LeetCode',
         ogDescription: 'LeetCode statistics and problem-solving progress for shaxntanu.',
-        stats,
+        ...(stats ? { stats } : {}),
         error,
       },
       revalidate: 3600, // Revalidate every hour
