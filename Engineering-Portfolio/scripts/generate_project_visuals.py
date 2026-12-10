@@ -99,12 +99,12 @@ def figure_body(project_id: str, figure: dict) -> str:
             ])
         lines.append(r"\path[use as bounding box] (-1.9,-1.9) rectangle (11.2,1.75);")
     elif layout == "vertical":
-        for index, (stage, height) in enumerate(zip(steps, (1.6, 0, -1.6)), start=1):
+        for index, (stage, height) in enumerate(zip(steps, (1.95, 0, -1.95)), start=1):
             lines.append(rf"\node[stackbox] (stage{index}) at (0,{height}) {stage_text(stage)};")
         lines.extend([
-            r"\draw[-{Stealth[length=1.5mm]},AccentTeal,line width=.55pt] (stage1.south) -- (stage2.north);",
-            r"\draw[-{Stealth[length=1.5mm]},AccentTeal,line width=.55pt] (stage2.south) -- (stage3.north);",
-            r"\path[use as bounding box] (-5.3,-2.45) rectangle (5.3,2.15);",
+            r"\draw[-{Stealth[length=2.6mm,width=1.8mm]},AccentTeal,line width=.8pt] (stage1.south) -- (stage2.north);",
+            r"\draw[-{Stealth[length=2.6mm,width=1.8mm]},AccentTeal,line width=.8pt] (stage2.south) -- (stage3.north);",
+            r"\path[use as bounding box] (-5.3,-2.85) rectangle (5.3,2.85);",
         ])
     elif layout == "feedback":
         positions = ((-3.35,.65), (3.35,.65), (0,-1.55))
