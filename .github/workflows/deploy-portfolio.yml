@@ -48,13 +48,7 @@ jobs:
         run: |
           node scripts/inventory-engineering-portfolio.mjs
           python3 Engineering-Portfolio/scripts/generate_project_visuals.py
-          node Engineering-Portfolio/assets/anatomy/zephyr-station/build.mjs
           node Engineering-Portfolio/assets/anatomy/build-project-views.mjs
-          for view in system-view exploded-view; do
-            svg="Engineering-Portfolio/assets/anatomy/zephyr-station/$view.svg"
-            rsvg-convert --format=pdf --output="Engineering-Portfolio/assets/anatomy/zephyr-station/$view.pdf" "$svg"
-            rsvg-convert --format=png --width=2800 --output="Engineering-Portfolio/assets/anatomy/zephyr-station/$view.png" "$svg"
-          done
           node scripts/generate-engineering-portfolio.mjs
           python3 Engineering-Portfolio/scripts/generate_contribution_chart.py
           python3 Engineering-Portfolio/scripts/generate_contribution_figures.py

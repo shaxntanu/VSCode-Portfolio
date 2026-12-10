@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "skill": {
+    "name": "Anatomy",
+    "repository": "https://github.com/wheresryan22/anatomy",
+    "license": "MIT",
+    "vendoredKit": "assets/anatomy/kit/iso-kit.mjs",
+    "typographyOverride": "Times New Roman, matching the portfolio typography requirement"
+  },
+  "figures": [
+    {
+      "project": "zephyr-station",
+      "status": "generated",
+      "type": "isometric-system-and-exploded-view",
+      "classification": "conceptual-but-technically-faithful",
+      "evidence": [
+        "Public Zephyr Station repository and module inventory",
+        "User-supplied breadboard and OLED photographs"
+      ],
+      "limitations": "Module placement, board footprints, dimensions, and exploded offsets are illustrative. Guide lines in the exploded view show component registration, not wiring. The figures are not fabrication instructions.",
+      "builder": "assets/anatomy/zephyr-station/build.mjs",
+      "latexSource": "chapters/technical-evidence.tex",
+      "views": [
+        {
+          "name": "system-view",
+          "svg": "assets/anatomy/zephyr-station/system-view.svg",
+          "pdf": "assets/anatomy/zephyr-station/system-view.pdf",
+          "preview": "assets/anatomy/zephyr-station/system-view.png",
+          "latexReference": "assets/anatomy/zephyr-station/system-view.pdf"
+        },
+        {
+          "name": "exploded-view",
+          "svg": "assets/anatomy/zephyr-station/exploded-view.svg",
+          "pdf": "assets/anatomy/zephyr-station/exploded-view.pdf",
+          "preview": "assets/anatomy/zephyr-station/exploded-view.png",
+          "latexReference": "assets/anatomy/zephyr-station/exploded-view.pdf"
+        }
+      ]
+    }
+  ]
+}

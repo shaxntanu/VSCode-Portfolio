@@ -27,11 +27,30 @@ const bounds = [
   ...Object.values(positions).flatMap((plan) => k.boxCorners(plan, TOP, 28)),
 ];
 const P = k.fitProjection(bounds, WIDTH, HEIGHT, { pad: 58, azimuth: 43, elevation: 31 });
-const body = [];
 const parts = [];
+const partDrawings = [];
+const partGroups = new Map([
+  ["breadboard-", "base"],
+  ["bus-", "bus"],
+  ["esp32-", "esp32"],
+  ["bme280-", "bme280"],
+  ["ds3231-", "ds3231"],
+  ["oled-", "oled"],
+  ["mq135-", "mq135"],
+  ["microsd-", "microsd"],
+  ["ds18b20-", "ds18b20"],
+  ["buzzer-", "buzzer"],
+  ["pullup-", "pullup"],
+]);
+const groupForPart = (id) => {
+  const match = [...partGroups].find(([prefix]) => id.startsWith(prefix));
+  if (!match) throw new Error(`No Anatomy assembly group is defined for ${id}.`);
+  return match[1];
+};
 const addPart = (id, label, drawing) => {
-  parts.push({ id, label });
-  body.push(`<g data-part="${id}">${drawing}</g>`);
+  const group = groupForPart(id);
+  parts.push({ id, label, group });
+  partDrawings.push({ id, label, group, drawing });
 };
 const addSlab = (id, label, plan, z, height, tone = "mid", className = "") =>
   addPart(id, label, k.solidSvg(k.slabOf(plan, z, height, P, 8, 0.45), { tone, crease: "lo", className }));
@@ -170,9 +189,74 @@ const customCss = `
 @media print{@page{size:260mm 160mm;margin:0}html,body{background:#fff!important}.iso-page{width:auto;margin:0;padding:6mm}.iso-plate{box-shadow:none;padding:13mm 8mm}.iso-figure{margin:0}details{display:none}}
 `;
 
-const label = "A conceptual isometric Zephyr Station bench assembly with an ESP32 Dev Module, BME280, DS18B20, MQ-135, DS3231, SSD1306 OLED, microSD module, buzzer and pull-up resistor. Placement is illustrative and not to scale; the repository documents the module list and buses, not this physical arrangement.";
-const svg = k.figureSvg({ width: WIDTH, height: HEIGHT, label, body, standalone: "light" });
-const svgWithTheme = svg.replace(`<style>${k.ISO_CSS}</style>`, `<style>${k.ISO_CSS}${customCss}</style>`);
+const xml = (value) => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+const svgText = (x, y, value, size, fill = "#18313a", weight = 400, extra = "") =>
+  '<text x="' + x + '" y="' + y + '" font-family="Times New Roman, Times, serif" font-size="' + size + 'px" font-weight="' + weight + '" fill="' + fill + '" ' + extra + '>' + xml(value) + '</text>';
+const withTheme = (source) => source.replace("<style>" + k.ISO_CSS + "</style>", "<style>" + k.ISO_CSS + customCss + "</style>");
+const systemLabel = "Conceptual isometric Zephyr Station system grouping. The repository identifies the modules and buses; placement and dimensions are illustrative and not a wiring drawing.";
+const systemBody = partDrawings.map(({ id, drawing }) => '<g data-part="' + xml(id) + '">' + drawing + '</g>');
+const svgWithTheme = withTheme(k.figureSvg({ width: WIDTH, height: HEIGHT, label: systemLabel, body: systemBody, standalone: "light" }));
+
+const moduleGroups = [
+  { id: "esp32", label: "ESP32 Dev Module", plan: positions.esp, offset: [-14, -58] },
+  { id: "bme280", label: "BME280 environmental sensor", plan: positions.bme, offset: [-58, -48] },
+  { id: "ds3231", label: "DS3231 real-time clock", plan: positions.rtc, offset: [-20, -86] },
+  { id: "oled", label: "SSD1306 OLED display", plan: positions.oled, offset: [42, -63] },
+  { id: "mq135", label: "MQ-135 air-quality sensor", plan: positions.mq, offset: [-73, -23] },
+  { id: "microsd", label: "MicroSD logging module", plan: positions.sd, offset: [-27, -78] },
+  { id: "ds18b20", label: "DS18B20 backup sensor", plan: positions.ds, offset: [34, -35] },
+  { id: "buzzer", label: "Active buzzer", plan: positions.buzzer, offset: [82, -29] },
+  { id: "pullup", label: "4.7 kOhm pull-up resistor", plan: positions.resistor, offset: [78, -74] },
+];
+const explodedWidth = 1320;
+const explodedHeight = 620;
+const sceneTransform = "translate(24 112) scale(0.75)";
+const explodedBody = [
+  '<rect width="' + explodedWidth + '" height="' + explodedHeight + '" fill="#ffffff"/>',
+  '<path d="M32 93H1288" stroke="#ccd6d3" stroke-width="2"/>',
+  svgText(38, 46, "SYSTEM ASSEMBLY / EXPLODED VIEW", 19, "#0a7378", 700, 'letter-spacing="1.3"'),
+  svgText(38, 82, "Zephyr Station", 32, "#18313a", 700),
+  svgText(1280, 50, "CONCEPTUAL / NOT TO SCALE", 16, "#647278", 700, 'text-anchor="end" letter-spacing="1"'),
+];
+const scene = [];
+for (const part of partDrawings.filter((item) => item.group === "base")) {
+  scene.push('<g data-part="' + xml(part.id) + '">' + part.drawing + '</g>');
+}
+for (let index = 0; index < moduleGroups.length; index += 1) {
+  const item = moduleGroups[index];
+  const [cx, cy] = screen(item.plan.x + item.plan.w / 2, item.plan.y + item.plan.d / 2, TOP + 1);
+  const [dx, dy] = item.offset;
+  scene.push('<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + dx) + '" y2="' + (cy + dy) + '" stroke="#879895" stroke-width="1.4" stroke-dasharray="5 5"/>');
+  scene.push('<circle cx="' + cx + '" cy="' + cy + '" r="3.2" fill="#879895"/>');
+  const groupParts = partDrawings.filter((part) => part.group === item.id);
+  if (groupParts.length === 0) throw new Error('Anatomy exploded assembly has no parts for ' + item.id + '.');
+  scene.push('<g data-assembly="' + item.id + '" transform="translate(' + dx + ' ' + dy + ')">' + groupParts.map((part) => '<g data-part="' + xml(part.id) + '">' + part.drawing + '</g>').join("") + '</g>');
+  const badgeX = cx + dx;
+  const badgeY = cy + dy - 18;
+  scene.push('<circle cx="' + badgeX + '" cy="' + badgeY + '" r="12" fill="#ffffff" stroke="#0a7378" stroke-width="2"/>');
+  scene.push('<text x="' + badgeX + '" y="' + (badgeY + 5) + '" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="15px" font-weight="bold" fill="#18313a">' + (index + 1) + '</text>');
+}
+explodedBody.push('<g transform="' + sceneTransform + '">' + scene.join("") + '</g>');
+explodedBody.push('<rect x="780" y="118" width="505" height="420" rx="4" fill="#ffffff" stroke="#ccd6d3" stroke-width="2"/>');
+explodedBody.push(svgText(808, 154, "DOCUMENTED MODULES", 18, "#0a7378", 700, 'letter-spacing="1"'));
+explodedBody.push(svgText(808, 181, "Separated for clarity; not an assembly instruction.", 15, "#647278"));
+moduleGroups.forEach((item, index) => {
+  const y = 220 + index * 33;
+  explodedBody.push('<circle cx="821" cy="' + (y - 5) + '" r="11" fill="#ffffff" stroke="#0a7378" stroke-width="2"/>');
+  explodedBody.push('<text x="821" y="' + y + '" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="13px" font-weight="bold" fill="#18313a">' + (index + 1) + '</text>');
+  explodedBody.push(svgText(844, y, item.label, 18, "#18313a"));
+});
+explodedBody.push('<rect x="38" y="555" width="704" height="45" rx="3" fill="#edf2ef" stroke="#ccd6d3"/>');
+explodedBody.push(svgText(52, 575, "Dashed guides show component registration, not electrical routing.", 16, "#647278"));
+explodedBody.push(svgText(52, 594, "The repository lists these modules; positions and proportions are explanatory.", 16, "#647278"));
+explodedBody.push(svgText(1280, 600, "ZEPHYR STATION", 14, "#647278", 700, 'text-anchor="end" letter-spacing="1"'));
+const explodedSvg = withTheme(k.figureSvg({
+  width: explodedWidth,
+  height: explodedHeight,
+  label: "Zephyr Station exploded technical view. The 77 modeled details group the documented controller, sensor, display, storage and alert modules. Geometry and placement are conceptual, and the dashed guides do not represent wire paths.",
+  body: explodedBody,
+  standalone: "light",
+}));
 const plate = k.plateHtml({
   fig: "FIG. 01",
   title: "ZEPHYR STATION",
@@ -193,11 +277,14 @@ const html = k.pageHtml({
   body: `${plate}<details><summary>Parts and evidence notes</summary><p>Repository-listed modules: ESP32 Dev Module, SSD1306 OLED, BME280, DS18B20, DS3231 RTC, MicroSD module, MQ-135, active buzzer and 4.7 kOhm pull-up resistor. The project repository also documents 16 days of sampling at 10-second intervals. Those results are project-reported; they are not an independent calibration.</p></details>`,
 }).replace("</style>", `${customCss}</style>`);
 
-const printHtml = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Zephyr Station | Conceptual Isometric View</title><style>@page{size:260mm 160mm;margin:0}*{box-sizing:border-box}html,body{margin:0;width:260mm;height:160mm;background:#fff}.sheet{width:260mm;height:160mm;display:flex;align-items:center;justify-content:center;padding:0}svg{display:block;width:260mm;height:auto;max-height:160mm}</style></head><body><main class="sheet">${svgWithTheme}</main></body></html>`;
+const printHtml = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Zephyr Station | Conceptual Isometric View</title><style>@page{size:260mm 160mm;margin:0}*{box-sizing:border-box}html,body{margin:0;width:260mm;height:160mm;background:#fff}.sheet{width:260mm;height:160mm;display:flex;align-items:center;justify-content:center;padding:0}svg{display:block;width:260mm;height:auto;max-height:160mm}</style></head><body><main class="sheet">' + svgWithTheme + '</main></body></html>';
+const indexHtml = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Zephyr Station | System Views</title><style>body{margin:32px auto;padding:0 18px;max-width:1200px;color:#18313a;background:#f7f8f5;font:18px/1.5 "Times New Roman",Times,serif}h1{font-size:32px}button{margin:0 8px 16px 0;padding:9px 15px;border:1px solid #718085;background:#fff;color:#18313a;font:inherit;cursor:pointer}button[aria-pressed="true"]{background:#18313a;color:#fff}.view{display:block;width:100%;height:auto;background:#fff}</style></head><body><h1>Zephyr Station</h1><p>Conceptual views based on documented module types. Positions are explanatory.</p><div><button type="button" data-file="system-view.svg" aria-pressed="true">System view</button><button type="button" data-file="exploded-view.svg" aria-pressed="false">Exploded view</button></div><img class="view" src="system-view.svg" alt="Zephyr Station system view"><script>const image=document.querySelector(".view");const buttons=[...document.querySelectorAll("button")];buttons.forEach(button=>button.addEventListener("click",()=>{image.src=button.dataset.file;image.alt="Zephyr Station "+(button.dataset.file.startsWith("exploded")?"exploded view":"system view");buttons.forEach(item=>item.setAttribute("aria-pressed",String(item===button)));}));</script></body></html>';
 
 mkdirSync(HERE, { recursive: true });
 writeFileSync(join(HERE, "system-view.svg"), svgWithTheme, "utf8");
+writeFileSync(join(HERE, "exploded-view.svg"), explodedSvg, "utf8");
 writeFileSync(join(HERE, "system-view.html"), html, "utf8");
 writeFileSync(join(HERE, "system-view-print.html"), printHtml, "utf8");
+writeFileSync(join(HERE, "index.html"), indexHtml, "utf8");
 writeFileSync(join(HERE, "parts.json"), `${JSON.stringify({ figure: "Zephyr Station conceptual assembly", count: parts.length, parts }, null, 2)}\n`, "utf8");
-console.log(`Built Zephyr Station Anatomy figure (${parts.length} parts).`);
+console.log(`Built Zephyr Station Anatomy system and exploded figures (${parts.length} detailed parts).`);

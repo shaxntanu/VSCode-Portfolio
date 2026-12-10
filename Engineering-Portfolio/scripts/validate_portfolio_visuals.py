@@ -23,8 +23,7 @@ PROJECT_CATEGORIES = {
     "coursework",
     "circuit-lab",
 }
-ANATOMY_VIEWS = ("system-view", "exploded-view")
-ANATOMY_PROJECTS = ("zephyr-station",)
+ANATOMY_MANIFEST = ROOT / "assets" / "anatomy" / "manifest.json"
 # The user-supplied SolidWorks/Creo assembly PDF retains its authored drawing
 # labels. These two embedded source-font subsets are not used for portfolio
 # typesetting; generated text and figures use Times New Roman.
@@ -224,12 +223,60 @@ def main() -> None:
             if not figure.get(field):
                 raise ValueError(f"Figure provenance is missing {field} for {figure.get('project')}")
 
-    for project_slug in ANATOMY_PROJECTS:
-        for view_name in ANATOMY_VIEWS:
-            for extension in ("svg", "pdf", "png"):
-                relative_path = f"assets/anatomy/{project_slug}/{view_name}.{extension}"
-                check_asset(relative_path)
-            validate_pdf(ROOT / f"assets/anatomy/{project_slug}/{view_name}.pdf", expected_pages=1, require_vector=True)
+    anatomy = read_json(ANATOMY_MANIFEST)
+    if anatomy.get("schemaVersion") != 1 or not anatomy.get("figures"):
+        raise ValueError("Anatomy manifest must contain at least one figure.")
+    anatomy_view_count = 0
+    anatomy_ids = set()
+    allowed_classifications = {
+        "exact-from-project-assets",
+        "derived-from-documented-geometry",
+        "conceptual-but-technically-faithful",
+    }
+    for figure in anatomy["figures"]:
+        project = figure.get("project")
+        if not project or project in anatomy_ids:
+            raise ValueError(f"Anatomy manifest has a missing or duplicate project: {project}")
+        anatomy_ids.add(project)
+        if figure.get("status") != "generated":
+            raise ValueError(f"Manifest entry is not generated: {project}")
+        if figure.get("classification") not in allowed_classifications:
+            raise ValueError(f"Anatomy classification is missing or invalid for {project}")
+        check_asset(figure["builder"])
+        latex_source = ROOT / figure["latexSource"]
+        if not latex_source.is_file():
+            raise FileNotFoundError(f"Anatomy LaTeX source is missing for {project}: {figure['latexSource']}")
+        latex_text = latex_source.read_text(encoding="utf-8")
+        views = figure.get("views", [])
+        if not views:
+            raise ValueError(f"Anatomy manifest has no views for {project}")
+        view_names = set()
+        for view in views:
+            view_name = view.get("name")
+            if not view_name or view_name in view_names:
+                raise ValueError(f"Anatomy manifest has a missing or duplicate view for {project}")
+            view_names.add(view_name)
+            for field in ("svg", "pdf", "preview", "latexReference"):
+                if not view.get(field):
+                    raise ValueError(f"Anatomy {project}/{view_name} is missing {field}")
+            check_asset(view["svg"])
+            check_asset(view["pdf"])
+            check_asset(view["preview"])
+            if view["latexReference"] not in latex_text:
+                raise ValueError(
+                    f"LaTeX does not reference Anatomy asset {view['latexReference']}"
+                )
+            svg_text = (ROOT / view["svg"]).read_text(encoding="utf-8")
+            if not re.search(r"<svg\b", svg_text, re.IGNORECASE):
+                raise ValueError(f"Anatomy source is not an SVG: {view['svg']}")
+            if re.search(
+                r"<script\b|<foreignObject\b|(?:href|src)\s*=\s*['\"]https?://|url\(\s*['\"]?https?://",
+                svg_text,
+                re.IGNORECASE,
+            ):
+                raise ValueError(f"Print SVG has a script or remote dependency: {view['svg']}")
+            validate_pdf(ROOT / view["pdf"], expected_pages=1, require_vector=True)
+            anatomy_view_count += 1
 
     tex_source = ROOT / "output" / "generated" / "project-diagrams.tex"
     coverage_report = SOURCES / "visual-coverage.md"
@@ -245,6 +292,7 @@ def main() -> None:
         f"Validated {len(records)} project entries, {len(generated_pages)} generated figures, "
         f"{expected_provenance - len(records)} supporting visuals, and complete provenance."
     )
+    print(f"Validated {len(anatomy_ids)} Anatomy figure(s), {anatomy_view_count} static views, and LaTeX references.")
     if args.figures_pdf:
         validate_pdf(resolve_input_path(args.figures_pdf), expected_pages=len(generated_pages), require_vector=True)
     if args.pdf:
