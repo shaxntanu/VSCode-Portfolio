@@ -1422,7 +1422,8 @@
       "title": "Android Studio Apps Collection",
       "source": "https://github.com/shaxntanu/VSCode-Portfolio/blob/7a4963d8493879cb66b08e7900caa26c1104a0d3/data/projects.ts",
       "links": [
-        "https://github.com/shaxntanu/Android-Studio-Apps_Shantanu"
+        "https://github.com/shaxntanu/Android-Studio-Apps_Shantanu",
+        "https://drive.google.com/file/d/17XK9oVthSAgXq4OPoHJxRYKTchSmWv0x/view?usp=drive_link"
       ],
       "content": {
         "title": "Android Studio Apps Collection",
@@ -1444,7 +1445,7 @@
         "analysis": {
           "architecture": "The year-one repository groups two separate Android applications: an encoder/decoder utility and a Twitter-style social interface. This gives the work two different interaction patterns, a focused tool flow and a multi-screen social-app flow.",
           "designReasoning": "Building both apps in an Android Studio collection provides practice with screens, user input, navigation, and application data without presenting them as one production backend.",
-          "evidence": "The public repository is the source for the two app names and their student-project scope.",
+          "evidence": "The public repository documents the two app names and their student-project scope. The portfolio also lists an Android App Development certificate from Humble Coders as separate evidence of related training.",
           "limits": "The portfolio record does not establish a deployed service, user study, production authentication, or a current Android-device compatibility matrix."
         }
       }

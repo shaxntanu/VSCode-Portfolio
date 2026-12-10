@@ -39,7 +39,8 @@ const inlineLinksFor = (entry, labels = []) => entry.links
   .map((url, index) => inlineExternalLink(url, labels[index] ?? `Source ${index + 1}`))
   .filter(Boolean)
   .join(' · ');
-const projectLinkLabel = (url, index) => {
+const projectLinkLabel = (url, index, entry) => {
+  if (entry.id === 'android-studio-apps' && url.includes('drive.google.com')) return 'Android App Development certificate';
   if (url.includes('github.com')) return 'Repository';
   if (url.includes('youtube.com') || url.includes('youtu.be')) return 'Watch video';
   if (url.includes('vercel.app') || url.includes('streamlit.app')) return 'Live demo';
@@ -48,7 +49,7 @@ const projectLinkLabel = (url, index) => {
   return `Reference ${index + 1}`;
 };
 const projectLinks = (entry) => (entry.links ?? [])
-  .map((url, index) => inlineExternalLink(url, projectLinkLabel(url, index)))
+  .map((url, index) => inlineExternalLink(url, projectLinkLabel(url, index, entry)))
   .filter(Boolean)
   .join(' · ');
 // The Blind Stick source profile has an unverified 2018 date, so omit it from the PDF until confirmed.
@@ -627,7 +628,8 @@ if (workstation) {
 }
 
 
-const sourceLabel = (url, index) => {
+const sourceLabel = (entry, url, index) => {
+  if (entry.id === 'android-studio-apps' && url.includes('drive.google.com')) return 'Android App Development certificate';
   if (url.includes('/pull/')) return 'Pull request';
   if (url.includes('hashnode.dev') || url.includes('medium.com')) return 'Article';
   if (url.includes('github.com')) return 'Repository';
@@ -646,7 +648,7 @@ sourceIndex += '\\begin{longtable}{@{}p{0.31\\textwidth}p{0.63\\textwidth}@{}}\\
 sourceIndex += '\\textbf{Portfolio record} & \\textbf{Linked evidence} ' + String.fromCharCode(92, 92) + '\n\\midrule\n';
 for (const entry of inventory.items) {
   const sourceLink = inlineExternalLink(entry.source, 'Portfolio source record');
-  const externalLinks = (entry.links ?? []).map((url, index) => inlineExternalLink(url, sourceLabel(url, index))).filter(Boolean).join(' · ');
+  const externalLinks = (entry.links ?? []).map((url, index) => inlineExternalLink(url, sourceLabel(entry, url, index))).filter(Boolean).join(' · ');
   if (!sourceLink && !externalLinks) continue;
   sourceIndex += escape(entry.title) + ' & ' + [sourceLink, externalLinks].filter(Boolean).join(' · ') + ' ' + String.fromCharCode(92, 92) + '\n';
 }
