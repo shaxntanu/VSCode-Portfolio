@@ -270,7 +270,19 @@ def main() -> None:
         ],
         "PR #11647 was closed without merge. The diagram explains its proposed ordering; merged follow-up PR #12017 was authored and hardware-tested by another contributor.",
     )
-    print("Generated eight contribution figures in Engineering-Portfolio/assets.")
+    draw_flow(
+        "contribution-circuitpython-tcp-send-timeout.png",
+        "Keep one timeout budget across TCP send retries",
+        "Merged CircuitPython PR #12084 for the Raspberry Pi Pico W lwIP send path.",
+        [
+            ("Call", "socket.send()", "Finite timeout requested"),
+            ("Start once", "Shared timer", "Begin before waiting for send-buffer space"),
+            ("Retry", "tcp_write / ERR_MEM", "Each retry checks the same budget"),
+            ("Return", "ETIMEDOUT", "Expiry is bounded; zero-timeout behavior stays unchanged"),
+        ],
+        "The change also keeps a tcp_write error when tcp_output succeeds. The PR records a firmware build, not a physical Pico W test.",
+    )
+    print("Generated nine contribution figures in Engineering-Portfolio/assets.")
 
 
 if __name__ == "__main__":

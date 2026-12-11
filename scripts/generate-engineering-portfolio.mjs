@@ -218,6 +218,16 @@ const contributionDetails = {
     codeCaption: 'Excerpt from the initial proposal marking storage finalizers to run first',
     code: `MP_DEFINE_CONST_OBJ_TYPE(\n    mp_type_vfs_fat_fileio,\n    MP_QSTR_FileIO,\n    MP_TYPE_FLAG_ITER_IS_STREAM | MP_TYPE_FLAG_FINALISER_FIRST,\n    ...)`,
   },
+  'circuitpython-tcp-send-timeout-retries': {
+    problem: 'On Raspberry Pi Pico W, a finite socket.send timeout must cover both waiting for lwIP send-buffer space and retrying tcp_write after ERR_MEM. If only part of that path is timed, the call can outlast the timeout requested by the caller.',
+    implementation: 'PR #12084 starts one timer before the send-space wait and reuses that budget in the tcp_write retry loop. When a finite, nonzero timeout expires, the call returns ETIMEDOUT. The change keeps tcp_write errors when tcp_output succeeds and explicitly preserves zero-timeout behavior.',
+    outcome: 'Merged into CircuitPython as PR #12084. The PR records a successful raspberry_pi_pico_w firmware build with Arm GCC 14.3. No physical Pico W test was reported.',
+    figure: 'assets/contribution-circuitpython-tcp-send-timeout.png',
+    figureCaption: 'One finite timeout budget covers send-space waiting and lwIP write retries; expiry returns ETIMEDOUT.',
+    codeLanguage: 'C++',
+    codeCaption: 'Check the shared finite timeout budget during tcp_write retries',
+    code: `if (socket->timeout != 0 && socket->timeout != (unsigned)-1 &&\n    mp_hal_ticks_ms() - start > socket->timeout) {\n    timed_out = true;\n    break;\n}`,
+  },
 };
 
 const writingDetails = {
