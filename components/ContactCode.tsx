@@ -91,6 +91,11 @@ const contactCategories = [
         href: 'https://www.kaggle.com/shaxntanu',
       },
       {
+        social: 'Hugging Face',
+        link: 'shaxntanu',
+        href: 'https://huggingface.co/shaxntanu',
+      },
+      {
         social: 'Git City',
         link: 'shaxntanu',
         href: 'https://www.thegitcity.com/dev/shaxntanu',
