@@ -202,6 +202,8 @@
   "journal.articleType.BLG-006": "Circup Contribution",
   "journal.articleType.BLG-007": "Circup Contribution",
   "journal.articleType.BLG-008": "Circup Contribution",
+  "journal.articleType.BLG-009": "CircuitPython Contribution",
+  "journal.articleType.BLG-010": "CircuitPython Contribution",
   "journal.underReview": "Under review",
   "notFound.message": "The page you're looking for doesn't exist or has been moved.",
   "notFound.backHome": "Back to Home",

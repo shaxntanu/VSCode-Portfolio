@@ -230,6 +230,8 @@
   "journal.articleType.BLG-006": "Circup-Beitrag",
   "journal.articleType.BLG-007": "Circup-Beitrag",
   "journal.articleType.BLG-008": "Circup-Beitrag",
+  "journal.articleType.BLG-009": "CircuitPython-Beitrag",
+  "journal.articleType.BLG-010": "CircuitPython-Beitrag",
   "journal.underReview": "In Prüfung",
   "notFound.message": "Die gesuchte Seite existiert nicht oder wurde verschoben.",
   "notFound.backHome": "Zurück zur Startseite",

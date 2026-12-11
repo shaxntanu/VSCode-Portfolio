@@ -203,6 +203,19 @@ export const openSourceContributions = [
     articleUrl: 'https://shaxntanu.hashnode.dev/closing-sd-card-files-before-circuitpython-resets-the-bus',
     articleTitle: 'Closing SD Card Files Before CircuitPython Resets the Bus',
   },
+  {
+    id: 'circuitpython-tcp-send-timeout-retries',
+    project: 'Adafruit CircuitPython',
+    title: 'Apply one timeout budget to TCP send retries',
+    status: 'Merged',
+    plainLanguage: 'On Pico W, socket.send() can wait for space in lwIP’s TCP send buffer and retry tcp_write() when lwIP reports ERR_MEM. This change uses one timeout budget across both stages, returns ETIMEDOUT when a finite nonzero timeout expires, and prevents tcp_output succeeding from masking a failed write. Zero-timeout behavior remains unchanged.',
+    detail: 'The change starts the timer before waiting for send-buffer space, checks that same budget during write retries, and preserves the tcp_write() error if a later tcp_output() succeeds.',
+    validation: 'The pull request reports a successful raspberry_pi_pico_w firmware build with the supported Arm GCC 14.3 toolchain. No physical Pico W test was run.',
+    upstreamUrl: 'https://github.com/adafruit/circuitpython/pull/12084',
+    issueUrl: 'https://github.com/adafruit/circuitpython/issues/12035',
+    articleUrl: 'https://shaxntanu.hashnode.dev/when-a-tcp-send-retries-its-timeout-should-keep-counting',
+    articleTitle: 'When a TCP Send Retries, Its Timeout Should Keep Counting',
+  },
 ];
 
 export const projectExplanations: Record<string, { purpose: string; work: string; evidence?: string; boundary?: string }> = {

@@ -156,6 +156,18 @@ export const articles: JournalArticle[] = [
     relatedPullRequestStatus: 'closed unmerged',
     followUpPullRequest: 'https://github.com/adafruit/circuitpython/pull/12017',
   },
+  {
+    id: 'BLG-010',
+    title: 'When a TCP Send Retries, Its Timeout Should Keep Counting',
+    type: 'CircuitPython Contribution',
+    category: 'OPEN_SOURCE_CONTRIBUTION',
+    date: '2026-12-11',
+    status: 'PUBLISHED',
+    url: 'https://shaxntanu.hashnode.dev/when-a-tcp-send-retries-its-timeout-should-keep-counting',
+    platform: 'hashnode',
+    relatedPullRequest: 'https://github.com/adafruit/circuitpython/pull/12084',
+    relatedPullRequestStatus: 'merged',
+  },
 ];
 
 export const libraryProject: LibraryProject = {
