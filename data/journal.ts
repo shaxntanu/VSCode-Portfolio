@@ -168,6 +168,16 @@ export const articles: JournalArticle[] = [
     relatedPullRequest: 'https://github.com/adafruit/circuitpython/pull/12084',
     relatedPullRequestStatus: 'merged',
   },
+  {
+    id: 'BLG-011',
+    title: "What Anthropic's Lattice Results Mean for ML-KEM",
+    type: 'Technical Blog',
+    category: 'TECHNICAL_BLOG',
+    date: '2026-12-15',
+    status: 'PUBLISHED',
+    url: 'https://shaxntanu.hashnode.dev/what-anthropic-s-lattice-results-mean-for-ml-kem',
+    platform: 'hashnode',
+  },
 ];
 
 export const libraryProject: LibraryProject = {

@@ -4,11 +4,26 @@ import Image from 'next/image';
 import styles from '@/styles/ResearchPage.module.css';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { papers } from '@/data/publications';
+import { articles } from '@/data/journal';
 
 
 
 const PublicationsPage = () => {
   const { t } = useLanguage();
+  const publicationItems = [
+    ...papers.map((paper) => ({ ...paper, link: paper.link })),
+    ...articles
+      .filter((article) => article.category === 'TECHNICAL_BLOG')
+      .map((article) => ({
+        id: article.id,
+        title: article.title,
+        type: article.type,
+        date: article.date ?? '',
+        status: article.status,
+        link: article.url,
+        icon: article.platform,
+      })),
+  ];
   return (
     <div className={styles.container}>
       <h1 className={styles.pageTitle}>{t('publications.title')}</h1>
@@ -19,7 +34,7 @@ const PublicationsPage = () => {
       <div className={styles.section}>
         <h2 className={styles.sectionTitle}>{t('publications.reports')}</h2>
         <div className={styles.grid}>
-          {papers.map((paper) => (
+          {publicationItems.map((paper) => (
             <a
               key={paper.id}
               href={paper.link}
