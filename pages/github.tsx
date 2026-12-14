@@ -3,7 +3,7 @@ import RepoCard, { type RepoCardData } from '@/components/RepoCard';
 import type { Activity } from 'react-activity-calendar';
 import ActivityTerrain from '@/components/ActivityTerrain';
 import GithubSkeleton from '@/components/GithubSkeleton';
-import LanguageTreemap, { type LanguageData, type LanguageRepositoryUsage } from '@/components/LanguageTreemap';
+import LanguageTreemap, { type LanguageData, type LanguageRepositoryUsage, type LanguageScopeData } from '@/components/LanguageTreemap';
 import styles from '@/styles/GithubPage.module.css';
 import { Repo, User } from '@/types';
 import { useEffect, useMemo, useState, useRef } from 'react';
@@ -39,9 +39,7 @@ interface GithubPageProps {
   totalStars?: number;
   totalForks?: number;
   languages?: LanguageData[];
-  repositoriesAnalyzed?: number;
-  repositoriesWithoutLanguage?: number;
-  languagesDetected?: number;
+  languageScopes?: LanguageScopeData[];
 }
 
 const excludedRepositoryFullNames = new Set(['shaxntanu/about-arceus-labs']);
@@ -65,9 +63,7 @@ const GithubPage = ({
   totalStars = 0, 
   totalForks = 0,
   languages = [],
-  repositoriesAnalyzed = 0,
-  repositoriesWithoutLanguage = 0,
-  languagesDetected = 0
+  languageScopes = [],
 }: GithubPageProps) => {
   const username = 'shaxntanu';
   const currentYear = new Date().getFullYear();
@@ -295,28 +291,12 @@ const GithubPage = ({
         {/* Language Distribution Section */}
         {languages.length > 0 && (
           <div className={styles.languageSection}>
-            <div className={styles.languageHeader}>
-              <h2 className={styles.sectionTitle}>Primary Language Distribution</h2>
-              <div className={styles.languageMetadata}>
-                <div className={styles.metadataItem}>
-                <span className={styles.metadataLabel}>Public repositories analyzed</span>
-                  <span className={styles.metadataValue}>{repositoriesAnalyzed}</span>
-                </div>
-                <div className={styles.metadataItem}>
-                  <span className={styles.metadataLabel}>Languages</span>
-                  <span className={styles.metadataValue}>{languagesDetected}</span>
-                </div>
-                <div className={styles.metadataItem}>
-                  <span className={styles.metadataLabel}>No primary language</span>
-                  <span className={styles.metadataValue}>{repositoriesWithoutLanguage}</span>
-                </div>
-              </div>
-            </div>
+            <h2 className={styles.sectionTitle}>Primary Language Distribution</h2>
             <p className={styles.sectionSubtitle}>
-              Primary languages across my public repositories and the public repositories of VIGIL IoT and Eleven October. All included public repositories are checked once; private repositories are excluded. Percentages are based on repositories with a detected primary language.
+              Primary languages across public repositories. Switch the repository scope to see my personal projects, VIGIL IoT, or Eleven October separately. Private repositories are excluded, and percentages use only repositories with a detected primary language.
             </p>
             
-            <LanguageTreemap languages={languages} />
+            <LanguageTreemap languages={languages} scopes={languageScopes} />
           </div>
         )}
     </div>
@@ -396,33 +376,65 @@ export async function getStaticProps() {
         repo,
       ]),
     ).values());
-    const repositoriesAnalyzed = uniquePublicRepositories.length;
 
-    const languageMap = new Map<string, { repositories: LanguageRepositoryUsage[] }>();
-    uniquePublicRepositories.forEach((repo) => {
-      if (typeof repo.language !== 'string' || !repo.language.trim()) return;
+    const summarizeLanguageScope = (
+      id: string,
+      label: string,
+      repositories: Repo[],
+    ): LanguageScopeData => {
+      const uniqueRepositories = Array.from(new Map(
+        repositories
+          .filter(isPublicRepository)
+          .filter((repo) => !excludedRepositoryFullNames.has(repo.full_name?.toLowerCase() || ''))
+          .map((repo) => [
+            (repo.full_name || repo.name).toLowerCase(),
+            repo,
+          ]),
+      ).values());
+      const languageMap = new Map<string, { repositories: LanguageRepositoryUsage[] }>();
 
-      const current = languageMap.get(repo.language) || { repositories: [] };
-      current.repositories.push({
-        name: repo.full_name || repo.name,
-        url: repo.html_url,
+      uniqueRepositories.forEach((repo) => {
+        if (typeof repo.language !== 'string' || !repo.language.trim()) return;
+
+        const current = languageMap.get(repo.language) || { repositories: [] };
+        current.repositories.push({
+          name: repo.full_name || repo.name,
+          url: repo.html_url,
+        });
+        languageMap.set(repo.language, current);
       });
-      languageMap.set(repo.language, current);
-    });
 
-    const repositoriesWithLanguage = Array.from(languageMap.values())
-      .reduce((count, languageData) => count + languageData.repositories.length, 0);
-    const repositoriesWithoutLanguage = repositoriesAnalyzed - repositoriesWithLanguage;
+      const repositoriesWithLanguage = Array.from(languageMap.values())
+        .reduce((count, languageData) => count + languageData.repositories.length, 0);
+      const languages = Array.from(languageMap.entries())
+        .map(([name, languageData]) => ({
+          name,
+          repositoryCount: languageData.repositories.length,
+          percentage: repositoriesWithLanguage > 0 ? (languageData.repositories.length / repositoriesWithLanguage) * 100 : 0,
+          color: getLanguageColor(name),
+          repositories: languageData.repositories.sort((a, b) => a.name.localeCompare(b.name)),
+        }))
+        .sort((a, b) => b.percentage - a.percentage);
 
-    const languages = Array.from(languageMap.entries())
-      .map(([name, languageData]) => ({
-        name,
-        repositoryCount: languageData.repositories.length,
-        percentage: repositoriesWithLanguage > 0 ? (languageData.repositories.length / repositoriesWithLanguage) * 100 : 0,
-        color: getLanguageColor(name),
-        repositories: languageData.repositories.sort((a, b) => a.name.localeCompare(b.name)),
-      }))
-      .sort((a, b) => b.percentage - a.percentage);
+      return {
+        id,
+        label,
+        repositoriesAnalyzed: uniqueRepositories.length,
+        repositoriesWithoutLanguage: uniqueRepositories.length - repositoriesWithLanguage,
+        languages,
+      };
+    };
+
+    const languageScopes = [
+      summarizeLanguageScope('all', 'All sources', uniquePublicRepositories),
+      summarizeLanguageScope('shaxntanu', 'Shantanu', visiblePublicRepos),
+      ...organizationRepositories.map((organization, index) => summarizeLanguageScope(
+        organizations[index].login,
+        organization.name,
+        organization.repos,
+      )),
+    ];
+    const languages = languageScopes[0].languages;
 
     return {
       props: { 
@@ -446,9 +458,7 @@ export async function getStaticProps() {
         totalStars,
         totalForks,
         languages,
-        repositoriesAnalyzed,
-        repositoriesWithoutLanguage,
-        languagesDetected: languages.length,
+        languageScopes,
       },
       revalidate: 3600,
     };
@@ -463,9 +473,7 @@ export async function getStaticProps() {
         totalStars: 0, 
         totalForks: 0,
         languages: [],
-        repositoriesAnalyzed: 0,
-        repositoriesWithoutLanguage: 0,
-        languagesDetected: 0,
+        languageScopes: [],
       },
       revalidate: 60,
     };

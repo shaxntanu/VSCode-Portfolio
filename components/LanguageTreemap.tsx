@@ -15,6 +15,14 @@ export interface LanguageData {
   groupedLanguages?: LanguageData[];
 }
 
+export interface LanguageScopeData {
+  id: string;
+  label: string;
+  repositoriesAnalyzed: number;
+  repositoriesWithoutLanguage: number;
+  languages: LanguageData[];
+}
+
 interface Dimensions {
   width: number;
   height: number;
@@ -160,11 +168,15 @@ const formatPercentage = (percentage: number) => (
 
 interface LanguageTreemapProps {
   languages: LanguageData[];
+  scopes: LanguageScopeData[];
 }
 
-const LanguageTreemap = ({ languages }: LanguageTreemapProps) => {
+const LanguageTreemap = ({ languages, scopes }: LanguageTreemapProps) => {
   const stageRef = useRef<HTMLDivElement>(null);
   const [dimensions, setDimensions] = useState<Dimensions>({ width: 1000, height: 500 });
+  const [selectedScopeId, setSelectedScopeId] = useState('all');
+  const selectedScope = scopes.find((scope) => scope.id === selectedScopeId) ?? scopes[0];
+  const visibleLanguages = selectedScope?.languages ?? languages;
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -188,8 +200,8 @@ const LanguageTreemap = ({ languages }: LanguageTreemapProps) => {
   }, []);
 
   const tiles = useMemo(
-    () => createTreemap(getTreemapLanguages(languages), dimensions),
-    [languages, dimensions],
+    () => createTreemap(getTreemapLanguages(visibleLanguages), dimensions),
+    [visibleLanguages, dimensions],
   );
 
   return (
@@ -205,7 +217,37 @@ const LanguageTreemap = ({ languages }: LanguageTreemapProps) => {
           <span className={styles.treemapScale}>Larger tile = more repositories</span>
         </div>
 
-        <div ref={stageRef} className={styles.treemapStage} role="group" aria-label="Primary language distribution by public repository count">
+        <div className={styles.languageScopeControls} role="group" aria-label="Filter language data by repository owner">
+          <span className={styles.languageScopePrompt}>Repository scope</span>
+          {scopes.map((scope) => (
+            <button
+              key={scope.id}
+              type="button"
+              className={styles.languageScopeButton}
+              aria-pressed={selectedScope?.id === scope.id}
+              onClick={() => setSelectedScopeId(scope.id)}
+            >
+              <span>{scope.label}</span>
+              <span className={styles.languageScopeCount}>{scope.repositoriesAnalyzed}</span>
+            </button>
+          ))}
+        </div>
+
+        {selectedScope && (
+          <div className={styles.languageScopeMetadata} aria-live="polite">
+            <span>{selectedScope.label}</span>
+            <span>{selectedScope.repositoriesAnalyzed} public repositories</span>
+            <span>{visibleLanguages.length} primary languages</span>
+            <span>{selectedScope.repositoriesWithoutLanguage} without a primary language</span>
+          </div>
+        )}
+
+        <div
+          ref={stageRef}
+          className={styles.treemapStage}
+          role="group"
+          aria-label={`Primary language distribution by public repository count for ${selectedScope?.label ?? 'all sources'}`}
+        >
           {tiles.map((tile, tileIndex) => {
             const { language } = tile;
             const tileWidth = tile.width;
@@ -305,7 +347,7 @@ const LanguageTreemap = ({ languages }: LanguageTreemapProps) => {
       <div className={styles.languageDirectory}>
         <h3 className={styles.languageDirectoryTitle}>Browse by language</h3>
         <div className={styles.languageDirectoryGrid}>
-          {languages.map((language) => (
+          {visibleLanguages.map((language) => (
             <details
               key={language.name}
               className={styles.languageDetails}
