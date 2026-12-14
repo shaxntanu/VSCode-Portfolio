@@ -2,7 +2,8 @@ import Image from 'next/image';
 import RepoCard, { type RepoCardData } from '@/components/RepoCard';
 import ActivityTerrain from '@/components/ActivityTerrain';
 import GithubSkeleton from '@/components/GithubSkeleton';
-import LanguageTreemap, { type LanguageData, type LanguageRepositoryUsage, type LanguageScopeData } from '@/components/LanguageTreemap';
+import LanguageTreemap from '@/components/LanguageTreemap';
+import { fetchRepositoryLanguages, summarizeLanguageScope, type LanguageRepositoryIndexEntry, type LanguageScopeData } from '@/lib/githubLanguages';
 import styles from '@/styles/GithubPage.module.css';
 import { Repo, User } from '@/types';
 import { useEffect, useMemo, useState, useRef } from 'react';
@@ -43,8 +44,8 @@ interface GithubPageProps {
   user?: Pick<User, 'login' | 'name' | 'avatar_url' | 'html_url' | 'bio' | 'public_repos' | 'followers' | 'following'>;
   totalStars?: number;
   totalForks?: number;
-  languages?: LanguageData[];
   languageScopes?: LanguageScopeData[];
+  languageRepositories?: LanguageRepositoryIndexEntry[];
 }
 
 const excludedRepositoryFullNames = new Set(['shaxntanu/about-arceus-labs']);
@@ -67,8 +68,8 @@ const GithubPage = ({
   user, 
   totalStars = 0, 
   totalForks = 0,
-  languages = [],
   languageScopes = [],
+  languageRepositories = [],
 }: GithubPageProps) => {
   const username = 'shaxntanu';
   const currentYear = new Date().getFullYear();
@@ -294,14 +295,18 @@ const GithubPage = ({
         </div>
 
         {/* Language Distribution Section */}
-        {languages.length > 0 && (
+        {languageScopes.some((scope) => scope.languages.length > 0) && (
           <div className={styles.languageSection}>
-            <h2 className={styles.sectionTitle}>Primary Language Distribution</h2>
+            <h2 className={styles.sectionTitle}>Language Distribution</h2>
             <p className={styles.sectionSubtitle}>
-              Primary languages across public repositories. Switch the repository scope to see my personal projects, VIGIL IoT, or Eleven October separately. Private repositories are excluded, and percentages use only repositories with a detected primary language.
+              Languages detected across public repositories, including secondary languages. Switch the repository scope to see my personal projects, VIGIL IoT, or Eleven October separately. Private repositories are excluded; a repository can appear under each language it uses.
             </p>
             
-            <LanguageTreemap languages={languages} scopes={languageScopes} />
+            <LanguageTreemap
+              languages={languageScopes[0]?.languages ?? []}
+              scopes={languageScopes}
+              repositories={languageRepositories}
+            />
           </div>
         )}
     </div>
@@ -369,78 +374,35 @@ export async function getStaticProps() {
     const totalStars = visiblePublicRepos.reduce((acc, repo) => acc + (repo.stargazers_count || 0), 0);
     const totalForks = visiblePublicRepos.reduce((acc, repo) => acc + (repo.forks || 0), 0);
 
-    // The repository-list endpoints already include GitHub's primary language.
-    // Using those fields avoids one rate-limited API request per repository.
     const allPublicRepositories = [
       ...organizationRepositories.flatMap((organization) => organization.repos),
       ...visiblePublicRepos,
     ];
     const uniquePublicRepositories = Array.from(new Map(
-      allPublicRepositories.map((repo) => [
-        (repo.full_name || repo.name).toLowerCase(),
-        repo,
-      ]),
+      allPublicRepositories
+        .filter((repo) => !excludedRepositoryFullNames.has(repo.full_name?.toLowerCase() || ''))
+        .map((repo) => [
+          (repo.full_name || repo.name).toLowerCase(),
+          repo,
+        ]),
     ).values());
-
-    const summarizeLanguageScope = (
-      id: string,
-      label: string,
-      repositories: Repo[],
-    ): LanguageScopeData => {
-      const uniqueRepositories = Array.from(new Map(
-        repositories
-          .filter(isPublicRepository)
-          .filter((repo) => !excludedRepositoryFullNames.has(repo.full_name?.toLowerCase() || ''))
-          .map((repo) => [
-            (repo.full_name || repo.name).toLowerCase(),
-            repo,
-          ]),
-      ).values());
-      const languageMap = new Map<string, { repositories: LanguageRepositoryUsage[] }>();
-
-      uniqueRepositories.forEach((repo) => {
-        if (typeof repo.language !== 'string' || !repo.language.trim()) return;
-
-        const current = languageMap.get(repo.language) || { repositories: [] };
-        current.repositories.push({
-          name: repo.full_name || repo.name,
-          url: repo.html_url,
-        });
-        languageMap.set(repo.language, current);
-      });
-
-      const repositoriesWithLanguage = Array.from(languageMap.values())
-        .reduce((count, languageData) => count + languageData.repositories.length, 0);
-      const languages = Array.from(languageMap.entries())
-        .map(([name, languageData]) => ({
-          name,
-          repositoryCount: languageData.repositories.length,
-          percentage: repositoriesWithLanguage > 0 ? (languageData.repositories.length / repositoriesWithLanguage) * 100 : 0,
-          color: getLanguageColor(name),
-          repositories: languageData.repositories.sort((a, b) => a.name.localeCompare(b.name)),
-        }))
-        .sort((a, b) => b.percentage - a.percentage);
-
-      return {
-        id,
-        label,
-        repositoriesAnalyzed: uniqueRepositories.length,
-        repositoriesWithoutLanguage: uniqueRepositories.length - repositoriesWithLanguage,
-        languages,
-      };
-    };
+    const repositoryLanguageLookup = await fetchRepositoryLanguages(uniquePublicRepositories, githubHeaders);
+    const languageRepositories: LanguageRepositoryIndexEntry[] = uniquePublicRepositories
+      .map((repo) => ({ id: repo.id, name: repo.full_name || repo.name }))
+      .sort((a, b) => a.name.localeCompare(b.name));
 
     const languageScopes = [
-      summarizeLanguageScope('all', 'All sources', uniquePublicRepositories),
-      summarizeLanguageScope('shaxntanu', 'Shantanu', visiblePublicRepos),
+      summarizeLanguageScope('all', 'All sources', uniquePublicRepositories, repositoryLanguageLookup, getLanguageColor, excludedRepositoryFullNames),
+      summarizeLanguageScope('shaxntanu', 'Shantanu', visiblePublicRepos, repositoryLanguageLookup, getLanguageColor, excludedRepositoryFullNames),
       ...organizationRepositories.map((organization, index) => summarizeLanguageScope(
         organizations[index].login,
         organization.name,
         organization.repos,
+        repositoryLanguageLookup,
+        getLanguageColor,
+        excludedRepositoryFullNames,
       )),
     ];
-    const languages = languageScopes[0].languages;
-
     return {
       props: { 
         title: 'Github',
@@ -462,8 +424,8 @@ export async function getStaticProps() {
         } : null,
         totalStars,
         totalForks,
-        languages,
         languageScopes,
+        languageRepositories,
       },
       revalidate: 3600,
     };
@@ -477,8 +439,8 @@ export async function getStaticProps() {
         user: null, 
         totalStars: 0, 
         totalForks: 0,
-        languages: [],
         languageScopes: [],
+        languageRepositories: [],
       },
       revalidate: 60,
     };

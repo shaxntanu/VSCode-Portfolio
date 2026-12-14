@@ -13,6 +13,7 @@
         "test:byte-budget": "node scripts/test-byte-budget.cjs",
         "test:byte-routing": "node scripts/test-byte-routing.cjs",
         "test:portfolio-review": "node scripts/test-portfolio-review.cjs",
+        "test:github-languages": "node scripts/test-github-languages.cjs",
         "validate:i18n": "node scripts/validate-i18n.mjs",
         "validate:byte": "node scripts/validate-byte-coverage.mjs",
         "validate:byte-model": "node scripts/validate-byte-model.mjs",

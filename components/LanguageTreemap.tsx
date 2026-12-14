@@ -1,27 +1,7 @@
 import { type CSSProperties, useEffect, useMemo, useRef, useState } from 'react';
 import styles from '@/styles/GithubPage.module.css';
-
-export interface LanguageRepositoryUsage {
-  name: string;
-  url: string;
-}
-
-export interface LanguageData {
-  name: string;
-  repositoryCount: number;
-  percentage: number;
-  color: string;
-  repositories: LanguageRepositoryUsage[];
-  groupedLanguages?: LanguageData[];
-}
-
-export interface LanguageScopeData {
-  id: string;
-  label: string;
-  repositoriesAnalyzed: number;
-  repositoriesWithoutLanguage: number;
-  languages: LanguageData[];
-}
+import type { LanguageData, LanguageRepositoryIndexEntry, LanguageScopeData } from '@/lib/githubLanguages';
+export type { LanguageData, LanguageScopeData } from '@/lib/githubLanguages';
 
 interface Dimensions {
   width: number;
@@ -47,18 +27,19 @@ const MAX_INDIVIDUAL_TILES = 6;
 const getTreemapLanguages = (languages: LanguageData[]) => {
   const rankedLanguages = languages
     .filter((language) => language.repositoryCount > 0)
-    .sort((a, b) => b.repositoryCount - a.repositoryCount);
+    .sort((a, b) => b.percentage - a.percentage || a.name.localeCompare(b.name));
 
   if (rankedLanguages.length <= MAX_INDIVIDUAL_TILES) return rankedLanguages;
 
   const visibleLanguages = rankedLanguages.slice(0, MAX_INDIVIDUAL_TILES);
   const groupedLanguages = rankedLanguages.slice(MAX_INDIVIDUAL_TILES);
+  const groupedRepositories = new Set(groupedLanguages.flatMap((language) => language.repositories));
 
   return [
     ...visibleLanguages,
     {
       name: 'Other languages',
-      repositoryCount: groupedLanguages.reduce((sum, language) => sum + language.repositoryCount, 0),
+      repositoryCount: groupedRepositories.size,
       percentage: groupedLanguages.reduce((sum, language) => sum + language.percentage, 0),
       color: '#7b8497',
       repositories: [],
@@ -83,17 +64,17 @@ const getWorstAspectRatio = (row: WeightedLanguage[], side: number) => {
   );
 };
 
-/** Arrange language tiles so each tile's area reflects its share of public repositories. */
+/** Arrange language tiles so each tile's area reflects its share of repository-language uses. */
 const createTreemap = (languages: LanguageData[], dimensions: Dimensions): TreemapTile[] => {
-  const totalRepositories = languages.reduce((sum, language) => sum + language.repositoryCount, 0);
-  if (totalRepositories <= 0 || dimensions.width <= 0 || dimensions.height <= 0) return [];
+  const totalLanguageUses = languages.reduce((sum, language) => sum + language.percentage, 0);
+  if (totalLanguageUses <= 0 || dimensions.width <= 0 || dimensions.height <= 0) return [];
 
   const remaining: WeightedLanguage[] = languages
     .filter((language) => language.repositoryCount > 0)
-    .sort((a, b) => b.repositoryCount - a.repositoryCount)
+    .sort((a, b) => b.percentage - a.percentage || a.name.localeCompare(b.name))
     .map((language) => ({
       language,
-      area: (language.repositoryCount / totalRepositories) * dimensions.width * dimensions.height,
+      area: (language.percentage / totalLanguageUses) * dimensions.width * dimensions.height,
     }));
 
   const tiles: TreemapTile[] = [];
@@ -169,14 +150,19 @@ const formatPercentage = (percentage: number) => (
 interface LanguageTreemapProps {
   languages: LanguageData[];
   scopes: LanguageScopeData[];
+  repositories: LanguageRepositoryIndexEntry[];
 }
 
-const LanguageTreemap = ({ languages, scopes }: LanguageTreemapProps) => {
+const LanguageTreemap = ({ languages, scopes, repositories }: LanguageTreemapProps) => {
   const stageRef = useRef<HTMLDivElement>(null);
   const [dimensions, setDimensions] = useState<Dimensions>({ width: 1000, height: 500 });
   const [selectedScopeId, setSelectedScopeId] = useState('all');
   const selectedScope = scopes.find((scope) => scope.id === selectedScopeId) ?? scopes[0];
   const visibleLanguages = selectedScope?.languages ?? languages;
+  const repositoryNames = useMemo(
+    () => new Map(repositories.map((repository) => [repository.id, repository.name])),
+    [repositories],
+  );
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -211,10 +197,10 @@ const LanguageTreemap = ({ languages, scopes }: LanguageTreemapProps) => {
           <div>
             <h3 className={styles.treemapTitle}>Language map</h3>
             <p className={styles.treemapHint}>
-              Tile area represents the share of repositories using each primary language. Smaller languages are grouped in Other; use the list below to see every repository.
+              Tile area represents each language&apos;s share of public repository uses. Repositories can appear under more than one language. Smaller languages are grouped in Other; the list below shows every language and repository.
             </p>
           </div>
-          <span className={styles.treemapScale}>Larger tile = more repositories</span>
+          <span className={styles.treemapScale}>Larger tile = more repository uses</span>
         </div>
 
         <div className={styles.languageScopeControls} role="group" aria-label="Filter language data by repository owner">
@@ -237,16 +223,23 @@ const LanguageTreemap = ({ languages, scopes }: LanguageTreemapProps) => {
           <div className={styles.languageScopeMetadata} aria-live="polite">
             <span>{selectedScope.label}</span>
             <span>{selectedScope.repositoriesAnalyzed} public repositories</span>
-            <span>{visibleLanguages.length} primary languages</span>
-            <span>{selectedScope.repositoriesWithoutLanguage} without a primary language</span>
+            <span>{visibleLanguages.length} languages</span>
+            <span>{selectedScope.repositoriesWithoutLanguage} without detected languages</span>
+            <span>{selectedScope.repositoriesWithDetailedLanguageData} detailed language lookups</span>
           </div>
+        )}
+
+        {selectedScope && selectedScope.repositoriesWithDetailedLanguageData < selectedScope.repositoriesAnalyzed && (
+          <p className={styles.languageDataNotice} role="status">
+            Detailed language data is unavailable for {selectedScope.repositoriesAnalyzed - selectedScope.repositoriesWithDetailedLanguageData} repositories. Their primary language is shown where GitHub provided it, so secondary languages may be missing.
+          </p>
         )}
 
         <div
           ref={stageRef}
           className={styles.treemapStage}
           role="group"
-          aria-label={`Primary language distribution by public repository count for ${selectedScope?.label ?? 'all sources'}`}
+          aria-label={`Language distribution by public repository uses for ${selectedScope?.label ?? 'all sources'}`}
         >
           {tiles.map((tile, tileIndex) => {
             const { language } = tile;
@@ -275,7 +268,7 @@ const LanguageTreemap = ({ languages, scopes }: LanguageTreemapProps) => {
                 aria-describedby={tooltipId}
                 aria-label={groupedLanguages
                   ? `${formatPercentage(language.percentage)} across ${language.repositoryCount} public repositories in ${groupedLanguages.length} smaller languages. Focus for the language breakdown.`
-                  : `${language.name}, ${formatPercentage(language.percentage)}, primary language in ${language.repositoryCount} public repositories. Focus to browse repositories.`}
+                  : `${language.name}, ${formatPercentage(language.percentage)}, used in ${language.repositoryCount} public repositories. Focus to browse repositories.`}
               >
                 <div className={`${styles.treemapTile} ${compact ? styles.treemapTileCompact : ''}`}>
                   {showName && (
@@ -320,17 +313,20 @@ const LanguageTreemap = ({ languages, scopes }: LanguageTreemapProps) => {
                   ) : (
                     <>
                       <div className={styles.languageTooltipSubhead}>
-                        Primary language in {language.repositoryCount} {language.repositoryCount === 1 ? 'public repository' : 'public repositories'}
+                        Used in {language.repositoryCount} {language.repositoryCount === 1 ? 'public repository' : 'public repositories'}
                       </div>
                       {language.repositories.length > 0 ? (
                         <ul className={styles.languageTooltipRepos}>
-                          {language.repositories.map((repository) => (
-                            <li key={repository.url}>
-                              <a href={repository.url} target="_blank" rel="noopener noreferrer">
-                                <span>{repository.name}</span>
-                              </a>
-                            </li>
-                          ))}
+                          {language.repositories.map((repositoryId) => {
+                            const repositoryName = repositoryNames.get(repositoryId);
+                            return (
+                              <li key={repositoryId}>
+                                <a href={`https://github.com/${repositoryName ?? ''}`} target="_blank" rel="noopener noreferrer">
+                                  <span>{repositoryName ?? 'Repository unavailable'}</span>
+                                </a>
+                              </li>
+                            );
+                          })}
                         </ul>
                       ) : (
                         <p className={styles.languageTooltipEmpty}>Repository details are unavailable.</p>
@@ -360,16 +356,19 @@ const LanguageTreemap = ({ languages, scopes }: LanguageTreemapProps) => {
                 <span className={styles.languageRepoCount}>{language.repositoryCount} repos</span>
               </summary>
               <div className={styles.languageDetailsBody}>
-                <div className={styles.languageBytes}>{language.repositoryCount} public repositories use this as their primary language.</div>
+                <div className={styles.languageBytes}>{language.repositoryCount} public repositories use this language.</div>
                 {language.repositories.length > 0 ? (
                   <ul className={styles.languageRepoList}>
-                    {language.repositories.map((repository) => (
-                      <li key={repository.url}>
-                        <a href={repository.url} target="_blank" rel="noopener noreferrer">
-                          <span>{repository.name}</span>
-                        </a>
-                      </li>
-                    ))}
+                    {language.repositories.map((repositoryId) => {
+                      const repositoryName = repositoryNames.get(repositoryId);
+                      return (
+                        <li key={repositoryId}>
+                          <a href={`https://github.com/${repositoryName ?? ''}`} target="_blank" rel="noopener noreferrer">
+                            <span>{repositoryName ?? 'Repository unavailable'}</span>
+                          </a>
+                        </li>
+                      );
+                    })}
                   </ul>
                 ) : (
                   <p className={styles.languageTooltipEmpty}>Repository details are unavailable.</p>
