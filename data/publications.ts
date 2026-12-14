@@ -44,4 +44,13 @@ export const papers = [
     link: 'https://docs.google.com/document/d/1vcZLsgmhocHVnUEXxcNuC6xXWtHzbMsU/edit?usp=sharing&ouid=112518546095961555835&rtpof=true&sd=true',
     icon: 'word',
   },
+  {
+    id: 'ART-LAT-001',
+    title: "What Anthropic's Lattice Results Mean for ML-KEM",
+    type: 'Technical Blog',
+    date: '2026-12-15',
+    status: 'PUBLISHED',
+    link: 'https://shaxntanu.hashnode.dev/what-anthropic-s-lattice-results-mean-for-ml-kem',
+    icon: 'hashnode',
+  },
 ];

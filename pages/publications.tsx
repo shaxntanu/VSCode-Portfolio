@@ -35,6 +35,13 @@ const PublicationsPage = () => {
                     width={28} 
                     height={28} 
                   />
+                ) : paper.icon === 'hashnode' ? (
+                  <Image
+                    src="/logos/hashnode.svg"
+                    alt="Hashnode"
+                    width={40}
+                    height={40}
+                  />
                 ) : paper.icon === 'medium' ? (
                   <SiMedium />
                 ) : (
@@ -45,7 +52,11 @@ const PublicationsPage = () => {
                 <h3 className={styles.cardTitle}>{paper.title}</h3>
                 <div className={styles.cardMeta}>
                   <span className={styles.cardId}>{paper.id}</span>
-                  <span className={styles.cardType}>{t(`publications.type.${paper.id}`, {}, paper.type)}</span>
+                  <span className={styles.cardType}>
+                    {paper.icon === 'hashnode'
+                      ? t('publications.technicalBlog')
+                      : t(`publications.type.${paper.id}`, {}, paper.type)}
+                  </span>
                 </div>
                 <div className={styles.cardFooter}>
                   <span className={styles.cardDate}>{paper.date}</span>
