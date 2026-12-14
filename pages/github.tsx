@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import RepoCard, { type RepoCardData } from '@/components/RepoCard';
-import type { Activity } from 'react-activity-calendar';
 import ActivityTerrain from '@/components/ActivityTerrain';
 import GithubSkeleton from '@/components/GithubSkeleton';
 import LanguageTreemap, { type LanguageData, type LanguageRepositoryUsage, type LanguageScopeData } from '@/components/LanguageTreemap';
@@ -10,8 +9,14 @@ import { useEffect, useMemo, useState, useRef } from 'react';
 import { useMainAreaLoading } from '@/contexts/MainAreaLoadingContext';
 import { getLanguageColor } from '@/utils/languageColors';
 
+interface ContributionDay {
+  date: string;
+  count: number;
+  level: number;
+}
+
 interface ContributionCalendarResponse {
-  contributions: Activity[];
+  contributions: ContributionDay[];
   total: Record<string, number> & { lastYear: number };
 }
 

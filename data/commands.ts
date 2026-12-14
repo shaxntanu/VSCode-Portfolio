@@ -270,7 +270,7 @@ const projectCommands: Command[] = [
     terminal: {
       syntax: 'project open <project>', aliases: ['project open', 'open', 'go'],
       execute: (args) => args.length ? openProject(args.join(' ')) : 'Usage: project open <project-id-or-title>.',
-      suggestions: (index, args) => index === 0 ? engineeringProjects.flatMap(({ id, title }) => [id, quoteArgument(title)]) : [],
+      suggestions: (index) => index === 0 ? engineeringProjects.flatMap(({ id, title }) => [id, quoteArgument(title)]) : [],
     },
   }),
 ];
@@ -476,7 +476,7 @@ const utilityCommands: Command[] = [
   }),
   makeCommand({
     id: 'workspace:focus', title: 'Workspace: Toggle focus mode', description: 'Toggle the portfolio focus mode.', category: 'workspace', keywords: ['focus mode', 'distraction free'],
-    action: () => { window.dispatchEvent(new Event('toggleFocusMode')); },
+    action: () => { window.dispatchEvent(new Event('toggleZenMode')); },
   }),
 ];
 

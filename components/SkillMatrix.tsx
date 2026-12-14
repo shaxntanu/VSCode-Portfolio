@@ -181,7 +181,7 @@ const SkillMatrix = () => {
   const chartOptions = {
     responsive: true,
     maintainAspectRatio: false,
-    onHover: (event: any, activeElements: any[]) => {
+    onHover: (_event: any, activeElements: any[]) => {
       if (activeElements.length > 0 && activeElements[0].element) {
         const index = activeElements[0].index;
         

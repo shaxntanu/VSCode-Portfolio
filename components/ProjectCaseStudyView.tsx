@@ -241,5 +241,3 @@ const ProjectCaseStudyView = ({ project, caseStudy, onOpenEvidenceToSide, onOpen
 
 
 export default ProjectCaseStudyView;
-
-\n

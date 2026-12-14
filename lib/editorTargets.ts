@@ -22,5 +22,3 @@ export const engineeringPortfolioEditorTarget: SecondaryEditorTarget = {
   title: 'Engineering Portfolio',
   fileName: 'engineering_portfolio.pdf',
 };
-
-\n

@@ -9,8 +9,6 @@ import Tabsbar from '@/components/Tabsbar';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import CommandPalette from '@/components/CommandPalette';
 import CommandPaletteShiftP from '@/components/CommandPaletteShiftP';
-import ProblemsPanel from '@/components/ProblemsPanel/ProblemsPanel';
-const PortfolioStatsModal = dynamic(() => import('@/components/PortfolioStatsModal'), { ssr: false });
 const Terminal = dynamic(() => import('@/components/Terminal/Terminal'), { ssr: false });
 const SecondaryEditor = dynamic(() => import('@/components/SecondaryEditor'), { ssr: false });
 import PortfolioCompanion from '@/components/PortfolioCompanion';
@@ -51,10 +49,8 @@ const LayoutContent = ({ children }: LayoutProps) => {
     sidebarVisible, 
     setZenMode,
     setSidebarVisible,
-    setStatsModalOpen,
     terminalOpen,
     setTerminalOpen,
-    statsModalOpen,
     secondaryEditor,
     setSecondaryEditor,
     splitPanePercent,
@@ -127,16 +123,12 @@ const LayoutContent = ({ children }: LayoutProps) => {
 
   useEffect(() => {
     const handleToggleSidebar = () => setSidebarVisible(!sidebarVisible);
-    const handleShowStats = () => setStatsModalOpen(true);
-
     window.addEventListener('toggleSidebar', handleToggleSidebar);
-    window.addEventListener('showPortfolioStats', handleShowStats);
 
     return () => {
       window.removeEventListener('toggleSidebar', handleToggleSidebar);
-      window.removeEventListener('showPortfolioStats', handleShowStats);
     };
-  }, [sidebarVisible, setSidebarVisible, setStatsModalOpen]);
+  }, [sidebarVisible, setSidebarVisible]);
 
   useEffect(() => {
     const handleNavigate = (event: Event) => {
@@ -322,8 +314,6 @@ const LayoutContent = ({ children }: LayoutProps) => {
             <BackToTop />
           </div>
           {!zenMode && terminalLoaded && <Terminal commandRequest={terminalCommandRequest} />}
-          {!zenMode && <ProblemsPanel />}
-          {statsModalOpen && <PortfolioStatsModal />}
         </div>
       </div>
       <Bottombar />

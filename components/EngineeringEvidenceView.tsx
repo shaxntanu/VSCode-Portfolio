@@ -173,5 +173,3 @@ const EngineeringEvidenceView = ({ project, evidence, selectedCategory = null, i
 
 
 export default EngineeringEvidenceView;
-
-\n

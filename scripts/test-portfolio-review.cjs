@@ -87,6 +87,13 @@ async function main() {
   global.CustomEvent = class extends Event {
     constructor(name, options = {}) { super(name); this.detail = options.detail; }
   };
+  let focusModeRequests = 0;
+  window.addEventListener('toggleZenMode', () => { focusModeRequests += 1; });
+  const focusModeCommand = allCommands.find((command) => command.id === 'workspace:focus');
+  assert(focusModeCommand, 'focus mode command remains registered');
+  focusModeCommand.action();
+  assert.equal(focusModeRequests, 1, 'focus mode command dispatches the event Layout listens for');
+
   let openedTarget = null;
   let closeRequests = 0;
   let primaryNavigations = 0;
