@@ -45,7 +45,7 @@ for (const locale of fs.readdirSync(localesDirectory).filter((entry) => fs.exist
 
 assert.equal(contexts.getMissingByteRouteContexts().length, 0, 'every navigation route must have a dedicated context');
 const navigablePaths = contexts.getNavigablePortfolioPaths();
-assert.equal(navigablePaths.length, 22, 'navigation coverage count changed; review this regression');
+assert.equal(navigablePaths.length, 23, 'navigation coverage count changed; review this regression');
 assert.equal(contexts.normalizePortfolioPath('/ja/education?tab=timeline#current'), '/education');
 assert.equal(contexts.normalizePortfolioPath('/ZH-cn/projects/route-test-project?view=1'), '/projects/route-test-project');
 

@@ -81,5 +81,6 @@
   "byte.event.muteChanged": "Byte के अपने-आप आने वाले संदेशों की प्राथमिकता अपडेट हुई।",
   "byte.action.commands": "कमांड दिखाएँ",
   "byte.action.terminal": "टर्मिनल खोलें",
-  "byte.event.healthFallback": "जवाब बनाना अभी रुका है। अंतर्निहित जवाबों का भंडार अभी भी मौजूद है।"
+  "byte.event.healthFallback": "जवाब बनाना अभी रुका है। अंतर्निहित जवाबों का भंडार अभी भी मौजूद है।",
+  "byte.route.portfolio": "Engineering Portfolio पेज प्रकाशित Main Edition PDF दिखाता है और उसे खोलने या डाउनलोड करने के विकल्प देता है।"
 }

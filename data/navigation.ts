@@ -49,6 +49,7 @@ export const navFolders: NavFolder[] = [
     label: 'RESUME',
     files: [
       { name: 'sysdrive_cv.iso', path: '/resume', icon: '/logos/iso_icon.svg' },
+      { name: 'engineering_portfolio.pdf', path: '/engineering-portfolio', icon: '/logos/pdf_icon.svg' },
     ],
   },
   {

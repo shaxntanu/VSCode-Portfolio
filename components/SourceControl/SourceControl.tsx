@@ -71,14 +71,15 @@ const categoryLabel: Record<CommitCategory, string> = {
 };
 
 interface SourceControlProps {
+  initialProject?: string;
   onClose?: () => void;
 }
 
-const SourceControl = ({ onClose }: SourceControlProps) => {
+const SourceControl = ({ initialProject, onClose }: SourceControlProps) => {
   const router = useRouter();
   const projectOptions = useMemo(() => getProjectRepositoryOptions(), []);
   const queryProject = typeof router.query.project === 'string' ? router.query.project : '';
-  const [projectId, setProjectId] = useState(queryProject || projectOptions[0]?.id || '');
+  const [projectId, setProjectId] = useState(initialProject || queryProject || projectOptions[0]?.id || '');
   const [commits, setCommits] = useState<CommitRecord[]>([]);
   const [search, setSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('all');
@@ -98,10 +99,11 @@ const SourceControl = ({ onClose }: SourceControlProps) => {
   }, [selectedProject?.id, selectedProject?.title]);
 
   useEffect(() => {
-    if (queryProject && projectOptions.some((project) => project.id === queryProject)) {
-      setProjectId(queryProject);
+    const preferredProject = initialProject || queryProject;
+    if (preferredProject && projectOptions.some((project) => project.id === preferredProject)) {
+      setProjectId(preferredProject);
     }
-  }, [queryProject, projectOptions]);
+  }, [initialProject, queryProject, projectOptions]);
 
   useEffect(() => {
     if (!selectedProject) return;

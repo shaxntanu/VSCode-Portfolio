@@ -225,8 +225,8 @@ export const filterEngineeringProjects = (filter: string) => {
   const query = filter.trim().toLocaleLowerCase();
   if (!query || query === 'all') return engineeringProjects;
 
-  return engineeringProjects.filter(({ category, project, skills, title, description }) => {
-    const haystack = [category, project.category, project.subsection ?? '', title, description, ...skills]
+  return engineeringProjects.filter(({ category, id, project, skills, title, description }) => {
+    const haystack = [id, category, project.category, project.subsection ?? '', title, description, ...skills]
       .join(' ')
       .toLocaleLowerCase();
     if (query.includes('hardware')) return project.category === 'HARDWARE_MODULES' || project.miniBuildType === 'ELECTRONICS';

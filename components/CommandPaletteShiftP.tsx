@@ -4,6 +4,7 @@ import { searchCommands, getCommandTitle, getCommandCategoryLabel, getCommandDes
 import { emitPortfolioEvent } from '@/lib/portfolioEvents';
 import { normalizePortfolioPath } from '@/lib/byte/contexts';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { useUIState } from '@/contexts/UIStateContext';
 import type { Command, CommandCategory } from '@/types/commands';
 import styles from '@/styles/CommandPaletteShiftP.module.css';
 
@@ -40,8 +41,11 @@ const CommandPaletteShiftP = () => {
   const previouslyFocusedRef = useRef<HTMLElement | null>(null);
   const router = useRouter();
   const { locale, t } = useLanguage();
+  const { recruiterModeActive, secondaryEditor } = useUIState();
   const currentPath = normalizePortfolioPath(router.asPath);
-  const filtered = useMemo(() => searchCommands(query, { locale, currentPath, recentIds, t }).slice(0, 80), [query, locale, currentPath, recentIds, t]);
+  const filtered = useMemo(() => searchCommands(query, {
+    locale, currentPath, recentIds, t, recruiterModeActive, secondaryEditorOpen: Boolean(secondaryEditor),
+  }).slice(0, 80), [query, locale, currentPath, recentIds, t, recruiterModeActive, secondaryEditor]);
 
   useEffect(() => {
     setNotificationCallback((message, type) => {

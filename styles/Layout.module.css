@@ -20,13 +20,32 @@
     opacity: 0.3;
 }
 
+.editorArea {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.editorWorkspace {
+    position: relative;
+    display: grid;
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
 .content {
     padding: 2rem;
     color: var(--text-color);
     font-family: 'JetBrains Mono', monospace;
     flex: 1;
-    /* 100vh - titlebar(30px) - tabsbar(35px) - breadcrumbs(28px) - bottombar(25px) = 100vh - 118px */
-    height: calc(100vh - 118px);
+    /* Fill the editor row left after the tabs, breadcrumb, and optional review bar. */
+    height: 100%;
     overflow: hidden;
     display: flex;
     justify-content: center;
@@ -34,6 +53,36 @@
     min-width: 0;
     width: 100%;
     position: relative;
+    z-index: 1;
+}
+
+.splitDivider {
+    position: relative;
+    z-index: 3;
+    display: block;
+    min-width: 6px;
+    width: 6px;
+    height: 100%;
+    cursor: col-resize;
+    touch-action: none;
+    background: color-mix(in srgb, var(--border, #555) 72%, transparent);
+}
+
+.splitDivider::after {
+    position: absolute;
+    inset: 0 2px;
+    content: '';
+    background: transparent;
+}
+
+.splitDivider:hover,
+.splitDivider:focus-visible {
+    background: var(--accent-color, #75beff);
+}
+
+.splitDivider:focus-visible {
+    outline: 2px solid var(--focus-border, var(--accent-color, #75beff));
+    outline-offset: -2px;
 }
 
 .pageViewport {

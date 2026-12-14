@@ -1,0 +1,120 @@
+.pane {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+    color: var(--text-color, #d4d4d4);
+    background: transparent;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: 39px;
+    padding: 0 0.55rem 0 0.75rem;
+    border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+    background: var(--article-bg, rgba(15, 17, 22, 0.74));
+}
+
+.tab {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    height: 100%;
+    color: var(--text-secondary, #b9c0c8);
+    font-size: 0.74rem;
+}
+
+.tab > svg {
+    flex: 0 0 auto;
+    color: var(--accent-color, #75beff);
+}
+
+.fileName {
+    flex: 0 1 auto;
+    overflow: hidden;
+    color: var(--text-color, #ececec);
+    font-family: 'Fira Code', 'Consolas', monospace;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.title {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--text-muted, #8b929b);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.close {
+    display: grid;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--text-secondary, #b9c0c8);
+    cursor: pointer;
+}
+
+.close:hover,
+.close:focus-visible {
+    border-color: var(--border, rgba(255, 255, 255, 0.18));
+    background: color-mix(in srgb, var(--accent-color, #75beff) 12%, transparent);
+    color: var(--text-color, #fff);
+}
+
+.close:focus-visible {
+    outline: 2px solid var(--focus-border, var(--accent-color, #75beff));
+    outline-offset: 1px;
+}
+
+.viewport {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.viewport::-webkit-scrollbar,
+.viewport *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+.viewport,
+.viewport * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.content {
+    min-height: 100%;
+    min-width: 0;
+}
+
+.unavailable {
+    margin: 1rem;
+    color: var(--text-secondary, #aab2bb);
+    font-size: 0.8rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .close {
+        transition: none;
+    }
+}

@@ -96,7 +96,8 @@
     gap: 0.65rem;
 }
 
-.resourceLinks a {
+.resourceLinks a,
+.resourceLinks button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -108,15 +109,31 @@
     background: color-mix(in srgb, var(--case-accent) 8%, var(--article-bg));
     color: var(--text-color, #e5e5e5);
     font-size: 0.84rem;
+  font-family: inherit;
     text-decoration: none;
     transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+  cursor: pointer;
 }
 
 .resourceLinks a:hover,
-.resourceLinks a:focus-visible {
+.resourceLinks a:focus-visible,
+.resourceLinks button:hover,
+.resourceLinks button:focus-visible {
     border-color: var(--case-accent);
     background: color-mix(in srgb, var(--case-accent) 18%, var(--article-bg));
     transform: translateY(-2px);
+}
+
+.resourceLinks button {
+    color: inherit;
+}
+
+.page[data-secondary-view='true'] {
+    height: auto;
+    min-height: 100%;
+    overflow: visible;
+    margin: 0;
+    padding: 1rem 1rem 2rem;
 }
 
 .section {

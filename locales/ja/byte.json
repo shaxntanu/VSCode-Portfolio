@@ -81,5 +81,6 @@
   "byte.event.muteChanged": "Byteの自動メッセージ設定を更新しました。",
   "byte.action.commands": "コマンドを表示",
   "byte.action.terminal": "ターミナルを開く",
-  "byte.event.healthFallback": "生成はひと休み中です。組み込みの応答は引き続き使えます。"
+  "byte.event.healthFallback": "生成はひと休み中です。組み込みの応答は引き続き使えます。",
+  "byte.route.portfolio": "Engineering Portfolioページには公開済みのMain Edition PDFが埋め込まれ、開く操作とダウンロード操作があります。"
 }

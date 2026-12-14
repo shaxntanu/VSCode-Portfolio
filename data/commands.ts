@@ -4,7 +4,9 @@ import { projectCaseStudies } from '@/data/projectCaseStudies';
 import { supportedThemes, requestThemeChange } from '@/data/themes';
 import { supportedLanguages, type Locale } from '@/lib/i18n/locales';
 import { emitPortfolioEvent } from '@/lib/portfolioEvents';
-import { requestCommandPaletteOpen, requestPortfolioLanguage, requestPortfolioNavigation, requestTerminalOpen } from '@/lib/navigation';
+import { requestCloseSecondaryEditor, requestCommandPaletteOpen, requestPortfolioLanguage, requestPortfolioNavigation, requestRecruiterModeAction, requestSecondaryEditor, requestTerminalOpen } from '@/lib/navigation';
+import { recruiterReviewPath, clampRecruiterStepIndex, moveRecruiterStepIndex, getRecruiterStepTitle } from '@/data/recruiterReview';
+import { engineeringPortfolioEditorTarget } from '@/lib/editorTargets';
 import { defaultBytePreferences, readBytePreferences, saveBytePreferences } from '@/lib/byte/preferences';
 import { getAllSkillNames } from '@/utils/skillsMapper';
 import { runDiagnostics, type DiagnosticMode } from '@/lib/health/diagnostics';
@@ -552,6 +554,131 @@ const healthCommands: Command[] = healthCommandDefinitions.map(({ syntax, mode, 
   }, suggestions: (index) => mode === 'status' && index === 0 ? ['--simple'] : [] },
 }));
 
+const recruiterProgress = (index: number, context: TerminalExecutionContext) => ({
+  current: String(clampRecruiterStepIndex(index) + 1).padStart(2, '0'),
+  total: String(recruiterReviewPath.length).padStart(2, '0'),
+  title: getRecruiterStepTitle(index, context.t),
+});
+
+const recruiterModeCommands: Command[] = [
+  makeCommand({
+    id: 'portfolio:engineering-pdf', title: 'Portfolio: Open Engineering Portfolio PDF',
+    titleKey: 'commands.recruiter.openPortfolioTitle',
+    description: 'Open the published print-ready Engineering Portfolio PDF.',
+    descriptionKey: 'commands.recruiter.openPortfolioDescription', category: 'portfolio',
+    keywords: ['portfolio', 'engineering portfolio', 'print edition', 'pdf'],
+    action: () => navigate('/engineering-portfolio'),
+    terminal: {
+      syntax: 'portfolio', aliases: ['engineering-portfolio', 'portfolio pdf'],
+      execute: () => { navigate('/engineering-portfolio'); return 'Opening engineering_portfolio.pdf…'; },
+    },
+  }),
+  makeCommand({
+    id: 'view:open-engineering-pdf-side', title: 'View: Open Engineering Portfolio to Side',
+    titleKey: 'commands.recruiter.openPortfolioSideTitle',
+    description: 'Open the published Engineering Portfolio PDF in a secondary editor pane.',
+    descriptionKey: 'commands.recruiter.openPortfolioSideDescription', category: 'workspace',
+    keywords: ['split', 'side', 'engineering portfolio', 'pdf'],
+    action: () => requestSecondaryEditor(engineeringPortfolioEditorTarget),
+  }),
+  makeCommand({
+    id: 'view:close-secondary-editor', title: 'View: Close Secondary Editor',
+    titleKey: 'commands.recruiter.closeSecondaryTitle',
+    description: 'Close the secondary editor and keep the current page open.',
+    descriptionKey: 'commands.recruiter.closeSecondaryDescription', category: 'workspace',
+    keywords: ['close', 'secondary editor', 'split', 'side pane'], visibility: 'secondary-editor-open',
+    action: requestCloseSecondaryEditor,
+  }),
+  makeCommand({
+    id: 'recruiter:start', title: 'Portfolio: Start Recruiter Mode',
+    titleKey: 'commands.recruiter.startTitle',
+    description: 'Start a short guided review of profile, engineering, contributions, and contact details.',
+    descriptionKey: 'commands.recruiter.startDescription', category: 'portfolio',
+    keywords: ['recruiter', 'recruiter mode', 'review mode', 'guided review'], visibility: 'recruiter-inactive',
+    action: () => requestRecruiterModeAction('start'),
+    terminal: {
+      syntax: 'recruiter [status|exit]', aliases: ['recruiter'],
+      execute: (args, context) => {
+        const action = normalize(args[0] ?? 'start');
+        if (args.length > 1 || !['start', 'status', 'exit'].includes(action)) {
+          return context.t('commands.recruiter.usage', {}, 'Usage: recruiter [status|exit]');
+        }
+        if (action === 'status') {
+          if (!context.recruiterModeActive) return context.t('commands.recruiter.inactive', {}, 'Recruiter Mode is not active. Type recruiter to start.');
+          const progress = recruiterProgress(context.recruiterStepIndex ?? 0, context);
+          return context.t('commands.recruiter.status', progress, 'Review {{current}} / {{total}}: {{title}}');
+        }
+        if (action === 'exit') {
+          if (!context.recruiterModeActive) return context.t('commands.recruiter.inactive', {}, 'Recruiter Mode is not active. Type recruiter to start.');
+          if (context.exitRecruiterMode) context.exitRecruiterMode();
+          else requestRecruiterModeAction('exit');
+          return context.t('commands.recruiter.exited', {}, 'Recruiter Mode disabled. Staying on the current section.');
+        }
+
+        if (context.startRecruiterMode) context.startRecruiterMode();
+        else requestRecruiterModeAction('start');
+        const steps = recruiterReviewPath.map((stop, index) =>
+          `${String(index + 1).padStart(2, '0')}  ${stop.titleKey ? context.t(stop.titleKey, {}, stop.title) : stop.title}`,
+        );
+        return [
+          context.t('commands.recruiter.enabled', {}, 'Recruiter Mode enabled.'),
+          context.t('commands.recruiter.focusedPath', {}, 'Focused review path:'),
+          ...steps,
+          context.t('commands.recruiter.navigation', {}, 'Use next and prev to navigate. Use recruiter exit to end the review on the current section.'),
+        ];
+      },
+      suggestions: (index, _args, context) => index === 0
+        ? (context.recruiterModeActive ? ['status', 'exit'] : ['status'])
+        : [],
+    },
+  }),
+  makeCommand({
+    id: 'recruiter:next', title: 'Recruiter: Next Section',
+    titleKey: 'commands.recruiter.nextTitle', description: 'Move to the next stop in Recruiter Mode.',
+    descriptionKey: 'commands.recruiter.nextDescription', category: 'portfolio',
+    keywords: ['next', 'recruiter', 'review', 'section'], visibility: 'recruiter-active',
+    action: () => requestRecruiterModeAction('next'),
+    terminal: {
+      syntax: 'next', aliases: ['next'],
+      execute: (_args, context) => {
+        if (!context.recruiterModeActive) return context.t('commands.recruiter.inactive', {}, 'Recruiter Mode is not active. Type recruiter to start.');
+        const current = clampRecruiterStepIndex(context.recruiterStepIndex ?? 0);
+        const next = moveRecruiterStepIndex(current, 1);
+        if (next === current) return context.t('commands.recruiter.atLast', {}, 'Already at the final review stop.');
+        if (context.setRecruiterStepIndex) context.setRecruiterStepIndex(next);
+        else requestRecruiterModeAction('next');
+        return context.t('commands.recruiter.moved', recruiterProgress(next, context), 'Now reviewing {{current}} / {{total}}: {{title}}');
+      },
+    },
+  }),
+  makeCommand({
+    id: 'recruiter:prev', title: 'Recruiter: Previous Section',
+    titleKey: 'commands.recruiter.prevTitle', description: 'Move to the previous stop in Recruiter Mode.',
+    descriptionKey: 'commands.recruiter.prevDescription', category: 'portfolio',
+    keywords: ['prev', 'previous', 'recruiter', 'review', 'section'], visibility: 'recruiter-active',
+    action: () => requestRecruiterModeAction('prev'),
+    terminal: {
+      syntax: 'prev', aliases: ['prev'],
+      execute: (_args, context) => {
+        if (!context.recruiterModeActive) return context.t('commands.recruiter.inactive', {}, 'Recruiter Mode is not active. Type recruiter to start.');
+        const current = clampRecruiterStepIndex(context.recruiterStepIndex ?? 0);
+        const previous = moveRecruiterStepIndex(current, -1);
+        if (previous === current) return context.t('commands.recruiter.atFirst', {}, 'Already at the first review stop.');
+        if (context.setRecruiterStepIndex) context.setRecruiterStepIndex(previous);
+        else requestRecruiterModeAction('prev');
+        return context.t('commands.recruiter.moved', recruiterProgress(previous, context), 'Now reviewing {{current}} / {{total}}: {{title}}');
+      },
+    },
+  }),
+  makeCommand({
+    id: 'recruiter:exit', title: 'Portfolio: Exit Recruiter Mode',
+    titleKey: 'commands.recruiter.exitTitle', description: 'End the guided review and stay on the current section.',
+    descriptionKey: 'commands.recruiter.exitDescription', category: 'portfolio',
+    keywords: ['recruiter', 'exit', 'review mode'], visibility: 'recruiter-active',
+    action: () => requestRecruiterModeAction('exit'),
+  }),
+];
+
 export const allCommands: Command[] = [
   ...routeCommands,
   ...themeCommands,
@@ -560,6 +687,7 @@ export const allCommands: Command[] = [
   ...evidenceCommands,
   ...utilityCommands,
   ...terminalCommands,
+  ...recruiterModeCommands,
   ...healthCommands,
 ];
 
@@ -581,6 +709,8 @@ export interface CommandSearchOptions {
   currentPath?: string;
   recentIds?: string[];
   t?: TerminalExecutionContext['t'];
+  recruiterModeActive?: boolean;
+  secondaryEditorOpen?: boolean;
 }
 
 const getSearchTokens = (query: string, locale: Locale) => {
@@ -601,7 +731,13 @@ export const searchCommands = (query: string, options: CommandSearchOptions = {}
   const tokens = getSearchTokens(query, options.locale ?? 'en');
   const recent = options.recentIds ?? [];
   const recentIndex = new Map(recent.map((id, index) => [id, index]));
-  const scored = allCommands.map((command) => {
+  const visibleCommands = allCommands.filter((command) => {
+    if (command.visibility === 'recruiter-active') return options.recruiterModeActive === true;
+    if (command.visibility === 'recruiter-inactive') return options.recruiterModeActive !== true;
+    if (command.visibility === 'secondary-editor-open') return options.secondaryEditorOpen === true;
+    return true;
+  });
+  const scored = visibleCommands.map((command) => {
     const localized = options.locale ? command.localizedKeywords?.[options.locale] ?? [] : [];
     const semantic = options.locale ? localizedCategoryKeywords[options.locale][command.category] ?? [] : [];
     const translatedTitle = options.t ? getCommandTitle(command, options.t) : '';

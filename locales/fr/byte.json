@@ -81,5 +81,6 @@
   "byte.event.muteChanged": "La préférence de dialogue automatique de Byte a été mise à jour.",
   "byte.action.commands": "Afficher les commandes",
   "byte.action.terminal": "Ouvrir le terminal",
-  "byte.event.healthFallback": "La génération fait une pause. Les réponses intégrées sont toujours là."
+  "byte.event.healthFallback": "La génération fait une pause. Les réponses intégrées sont toujours là.",
+  "byte.route.portfolio": "La page du portfolio d’ingénierie intègre le PDF publié de l’édition principale et permet de l’ouvrir ou de le télécharger."
 }

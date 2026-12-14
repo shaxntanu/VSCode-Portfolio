@@ -81,5 +81,6 @@
   "byte.event.muteChanged": "Bytes Einstellung für automatische Meldungen wurde aktualisiert.",
   "byte.action.commands": "Befehle anzeigen",
   "byte.action.terminal": "Terminal öffnen",
-  "byte.event.healthFallback": "Die Generierung macht eine Pause. Die integrierten Antworten sind noch da."
+  "byte.event.healthFallback": "Die Generierung macht eine Pause. Die integrierten Antworten sind noch da.",
+  "byte.route.portfolio": "Die Seite Engineering-Portfolio zeigt das veröffentlichte PDF der Hauptausgabe mit Optionen zum Öffnen und Herunterladen."
 }

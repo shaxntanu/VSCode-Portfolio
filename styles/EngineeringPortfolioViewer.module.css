@@ -1,0 +1,166 @@
+.viewer {
+    display: flex;
+    flex-direction: column;
+    width: min(100%, 1120px);
+    height: var(--page-height, 100%);
+    min-height: 0;
+    margin: 0 auto;
+    color: var(--text-color, #d4d4d4);
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.14));
+    border-radius: 10px 10px 0 0;
+    background: var(--article-bg, rgba(15, 17, 22, 0.88));
+}
+
+.fileLabel {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-width: 0;
+    color: var(--text-color, #eee);
+    font: 0.78rem 'Fira Code', 'Consolas', monospace;
+}
+
+.fileLabel svg {
+    flex: 0 0 auto;
+    color: var(--accent-color, #75beff);
+    font-size: 1.1rem;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+.actions a,
+.actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 36px;
+    padding: 0.4rem 0.7rem;
+    border: 1px solid color-mix(in srgb, var(--accent-color, #75beff) 42%, transparent);
+    border-radius: 7px;
+    background: color-mix(in srgb, var(--accent-color, #75beff) 8%, var(--article-bg, #111));
+    color: var(--text-color, #eee);
+    font: 0.74rem 'Fira Code', 'Consolas', monospace;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.actions a:hover,
+.actions a:focus-visible,
+.actions button:hover:not(:disabled),
+.actions button:focus-visible {
+    border-color: var(--accent-color, #75beff);
+    background: color-mix(in srgb, var(--accent-color, #75beff) 17%, var(--article-bg, #111));
+}
+
+.actions button:disabled {
+    opacity: 0.7;
+    cursor: progress;
+}
+
+.preview {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.14));
+    border-top: 0;
+    border-radius: 0 0 10px 10px;
+    background: var(--article-bg, #111);
+}
+
+.frame {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 420px;
+    border: 0;
+    background: #fff;
+}
+
+.status,
+.error {
+    position: absolute;
+    z-index: 1;
+    top: 0.75rem;
+    left: 50%;
+    display: grid;
+    gap: 0.35rem;
+    width: max-content;
+    max-width: calc(100% - 2rem);
+    transform: translateX(-50%);
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.18));
+    border-radius: 7px;
+    background: var(--main-bg, rgba(15, 17, 22, 0.94));
+    color: var(--text-color, #eee);
+    font: 0.75rem/1.45 'Fira Code', 'Consolas', monospace;
+    text-align: center;
+}
+
+.error {
+    top: 50%;
+    width: max-content;
+    transform: translate(-50%, -50%);
+}
+
+.failedFrame {
+    visibility: hidden;
+}
+
+.downloadMessage {
+    margin: 0.5rem 0;
+    color: var(--text-secondary, #aab2bb);
+    font-size: 0.74rem;
+}
+
+.secondaryViewer {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 0.75rem;
+}
+
+.secondaryViewer .header {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.secondaryViewer .actions {
+    justify-content: flex-start;
+}
+
+@media (max-width: 560px) {
+    .header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .actions {
+        justify-content: flex-start;
+    }
+
+    .frame {
+        min-height: 340px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .actions a,
+    .actions button {
+        transition: none;
+    }
+}

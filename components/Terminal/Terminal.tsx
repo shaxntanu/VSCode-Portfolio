@@ -27,7 +27,10 @@ const isErrorOutput = (result: string | string[]) => {
 };
 
 const Terminal = ({ commandRequest }: TerminalProps) => {
-  const { terminalOpen, setTerminalOpen, terminalHeight, setTerminalHeight } = useUIState();
+  const {
+    terminalOpen, setTerminalOpen, terminalHeight, setTerminalHeight,
+    recruiterModeActive, recruiterStepIndex, startRecruiterMode, setRecruiterStepIndex, exitRecruiterMode,
+  } = useUIState();
   const router = useRouter();
   const { locale, t } = useLanguage();
   const [entries, setEntries] = useState<TerminalEntry[]>([]);
@@ -50,7 +53,12 @@ const Terminal = ({ commandRequest }: TerminalProps) => {
     locale,
     path: normalizePortfolioPath(router.asPath),
     t,
-  }), [history, locale, router.asPath, t]);
+    recruiterModeActive,
+    recruiterStepIndex,
+    startRecruiterMode,
+    setRecruiterStepIndex,
+    exitRecruiterMode,
+  }), [history, locale, router.asPath, t, recruiterModeActive, recruiterStepIndex, startRecruiterMode, setRecruiterStepIndex, exitRecruiterMode]);
   const suggestions = useMemo(() => suggestionsDismissed || !input.trim() ? [] : getTerminalSuggestions(input, context), [input, context, suggestionsDismissed]);
 
   useEffect(() => {

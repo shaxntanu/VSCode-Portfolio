@@ -4,6 +4,7 @@ import { searchCommands, getCommandTitle, getCommandCategoryLabel, getCommandDes
 import { emitPortfolioEvent } from '@/lib/portfolioEvents';
 import { normalizePortfolioPath } from '@/lib/byte/contexts';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { useUIState } from '@/contexts/UIStateContext';
 import type { Command } from '@/types/commands';
 import styles from '@/styles/CommandPalette.module.css';
 
@@ -26,9 +27,12 @@ const CommandPalette = () => {
   const previouslyFocusedRef = useRef<HTMLElement | null>(null);
   const router = useRouter();
   const { locale, t } = useLanguage();
+  const { recruiterModeActive, secondaryEditor } = useUIState();
   const currentPath = normalizePortfolioPath(router.asPath);
 
-  const filtered = useMemo(() => searchCommands(query, { locale, currentPath, recentIds, t }).slice(0, 60), [query, locale, currentPath, recentIds, t]);
+  const filtered = useMemo(() => searchCommands(query, {
+    locale, currentPath, recentIds, t, recruiterModeActive, secondaryEditorOpen: Boolean(secondaryEditor),
+  }).slice(0, 60), [query, locale, currentPath, recentIds, t, recruiterModeActive, secondaryEditor]);
 
   const handleOpen = useCallback((shortcut?: string) => {
     previouslyFocusedRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;

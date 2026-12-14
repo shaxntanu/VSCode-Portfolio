@@ -1,0 +1,106 @@
+.bar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 42px;
+    padding: 0.35rem 0.8rem;
+    border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+    background: color-mix(in srgb, var(--accent-color, #75beff) 7%, var(--main-bg, #17191f));
+    color: var(--text-color, #e4e4e4);
+    font: 0.72rem 'Fira Code', 'Consolas', monospace;
+}
+
+.mode {
+    flex: 0 0 auto;
+    color: var(--accent-color, #75beff);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.position {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-width: 0;
+    color: var(--text-muted, #a0a6af);
+    font-variant-numeric: tabular-nums;
+}
+
+.currentTitle {
+    overflow: hidden;
+    color: var(--text-color, #e4e4e4);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.controls button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    min-height: 30px;
+    padding: 0.25rem 0.45rem;
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.14));
+    border-radius: 5px;
+    background: transparent;
+    color: var(--text-secondary, #c2c8cf);
+    font: inherit;
+    cursor: pointer;
+}
+
+.controls button:hover:not(:disabled),
+.controls button:focus-visible {
+    border-color: var(--accent-color, #75beff);
+    background: color-mix(in srgb, var(--accent-color, #75beff) 12%, transparent);
+    color: var(--text-color, #fff);
+}
+
+.controls button:focus-visible {
+    outline: 2px solid var(--focus-border, var(--accent-color, #75beff));
+    outline-offset: 2px;
+}
+
+.controls button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.exit {
+    margin-left: 0.25rem;
+}
+
+@media (max-width: 720px) {
+    .bar {
+        flex-wrap: wrap;
+    }
+
+    .position {
+        flex: 1 1 12rem;
+    }
+
+    .controls {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
+
+@media (max-width: 420px) {
+    .controls button span {
+        font-size: 0.67rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .controls button {
+        transition: none;
+    }
+}

@@ -2,6 +2,7 @@ import type { ComponentType } from 'react';
 import type { Locale } from '@/lib/i18n/locales';
 
 export type CommandSource = 'palette' | 'terminal' | 'byte';
+export type CommandVisibility = 'recruiter-active' | 'recruiter-inactive' | 'secondary-editor-open';
 
 export type CommandCategory =
   | 'resume'
@@ -32,6 +33,11 @@ export interface TerminalExecutionContext {
   locale: Locale;
   path: string;
   t: (key: string, values?: Record<string, string | number>, fallback?: string) => string;
+  recruiterModeActive?: boolean;
+  recruiterStepIndex?: number;
+  startRecruiterMode?: () => void;
+  setRecruiterStepIndex?: (index: number) => void;
+  exitRecruiterMode?: () => void;
 }
 
 export interface TerminalCommandSpec {
@@ -54,6 +60,7 @@ export interface Command {
   aliases?: string[];
   localizedKeywords?: Partial<Record<Locale, string[]>>;
   shortcut?: string;
+  visibility?: CommandVisibility;
   action: () => void | Promise<void>;
   terminal?: TerminalCommandSpec;
 }

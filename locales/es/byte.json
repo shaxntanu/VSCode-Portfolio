@@ -81,5 +81,6 @@
   "byte.event.muteChanged": "Se actualizó la preferencia de mensajes automáticos de Byte.",
   "byte.action.commands": "Mostrar comandos",
   "byte.action.terminal": "Abrir terminal",
-  "byte.event.healthFallback": "La generación descansa un momento. El banco de respuestas integradas sigue aquí."
+  "byte.event.healthFallback": "La generación descansa un momento. El banco de respuestas integradas sigue aquí.",
+  "byte.route.portfolio": "La página del portafolio de ingeniería muestra el PDF de la edición principal publicada y permite abrirlo o descargarlo."
 }

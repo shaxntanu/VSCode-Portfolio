@@ -81,5 +81,6 @@
   "byte.event.muteChanged": "Byte's automatic dialogue preference was updated.",
   "byte.action.commands": "Show commands",
   "byte.action.terminal": "Open terminal",
-  "byte.event.healthFallback": "Generation is taking a break. The built-in reply bank is still here."
+  "byte.event.healthFallback": "Generation is taking a break. The built-in reply bank is still here.",
+  "byte.route.portfolio": "The Engineering Portfolio page embeds the published Main Edition PDF, with controls to open or download it."
 }

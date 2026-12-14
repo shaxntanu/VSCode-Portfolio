@@ -81,5 +81,6 @@
   "byte.event.muteChanged": "Byte 的自动对话偏好已更新。",
   "byte.action.commands": "显示命令",
   "byte.action.terminal": "打开终端",
-  "byte.event.healthFallback": "生成功能暂时休息，内置回复依然可用。"
+  "byte.event.healthFallback": "生成功能暂时休息，内置回复依然可用。",
+  "byte.route.portfolio": "工程作品集页面嵌入已发布的主版本 PDF，并提供打开和下载选项。"
 }

@@ -18,6 +18,7 @@ import {
 } from '@/lib/byte/responseMagazine';
 import { defaultBytePreferences, markByteTipDiscovered, readBytePreferences, type BytePreferences } from '@/lib/byte/preferences';
 import { executeRegisteredCommand } from '@/data/commands';
+import { getRecruiterStepTitle } from '@/data/recruiterReview';
 import { emitPortfolioEvent, subscribePortfolioEvents, type PortfolioEventName } from '@/lib/portfolioEvents';
 import {
   hasByteIntroBeenShown,
@@ -108,7 +109,7 @@ const GAZE_CONFIG = {
 export default function PortfolioCompanion() {
   const router = useRouter();
   const { locale, t } = useLanguage();
-  const { zenMode } = useUIState();
+  const { zenMode, recruiterModeActive, recruiterStepIndex } = useUIState();
   const [isVisible, setIsVisible] = useState(false);
   const [isEntering, setIsEntering] = useState(false);
   const [message, setMessage] = useState<Message | null>(null);
@@ -519,8 +520,12 @@ export default function PortfolioCompanion() {
   }, []);
 
   useEffect(() => {
-    if (zenMode || !preferences.enabled || preferences.muted || !preferences.contextualMessages) hideMessage();
-  }, [preferences.enabled, preferences.muted, preferences.contextualMessages, zenMode, hideMessage]);
+    if (recruiterModeActive) {
+      setMood('idle');
+      boredMessageShownRef.current = false;
+    }
+    if (zenMode || recruiterModeActive || !preferences.enabled || preferences.muted || !preferences.contextualMessages) hideMessage();
+  }, [preferences.enabled, preferences.muted, preferences.contextualMessages, recruiterModeActive, zenMode, hideMessage]);
 
   // The first introduction is local, session-scoped, and includes the active
   // page purpose so it can orient even a direct load such as /education.
@@ -565,8 +570,8 @@ export default function PortfolioCompanion() {
       introTimerRef.current = setTimeout(showIntro, INTRO_DELAY_MS);
     };
 
-    if (hasByteIntroBeenShown(getBrowserSessionStorage())) {
-      introShownRef.current = true;
+    if (recruiterModeActive || hasByteIntroBeenShown(getBrowserSessionStorage())) {
+      if (hasByteIntroBeenShown(getBrowserSessionStorage())) introShownRef.current = true;
     } else {
       waitingForVisibility = document.hidden;
       if (waitingForVisibility) document.addEventListener('visibilitychange', handleVisibility);
@@ -588,7 +593,7 @@ export default function PortfolioCompanion() {
       if (introTimerRef.current) clearTimeout(introTimerRef.current);
       document.removeEventListener('visibilitychange', handleVisibility);
     };
-  }, [zenMode, preferences.enabled, preferences.muted, preferences.contextualMessages]);
+  }, [recruiterModeActive, zenMode, preferences.enabled, preferences.muted, preferences.contextualMessages]);
 
   useEffect(() => {
     const handleRouteChangeStart = (url: string) => {
@@ -614,7 +619,7 @@ export default function PortfolioCompanion() {
     const identity = `${router.pathname}\u0000${route.path}\u0000${locale}`;
     const identityChanged = routeIdentityRef.current !== identity;
     const localeChanged = lastLocaleRef.current !== null && lastLocaleRef.current !== locale;
-    const contextAllowed = !zenMode && preferences.enabled && !preferences.muted && preferences.contextualMessages;
+    const contextAllowed = !zenMode && !recruiterModeActive && preferences.enabled && !preferences.muted && preferences.contextualMessages;
     const contextActivated = contextAllowed && !contextualDialogueActiveRef.current;
     contextualDialogueActiveRef.current = contextAllowed;
     lastLocaleRef.current = locale;
@@ -642,11 +647,12 @@ export default function PortfolioCompanion() {
       ? { project: route.title }
       : { section: route.title };
     showContextualMessage(route, route.messageKey, values, 'route-opened', MESSAGE_PRIORITY.route, false, true);
-  }, [router.isReady, router.asPath, router.pathname, locale, zenMode, preferences.enabled, preferences.muted, preferences.contextualMessages, showContextualMessage, hideMessage, cancelPendingContextWork]);
+  }, [router.isReady, router.asPath, router.pathname, locale, zenMode, recruiterModeActive, preferences.enabled, preferences.muted, preferences.contextualMessages, showContextualMessage, hideMessage, cancelPendingContextWork]);
 
   useEffect(() => subscribePortfolioEvents((event) => {
     const currentPreferences = preferencesRef.current;
     const explicitHelpRequest = event.name === 'byteExplainRequested' || event.name === 'byteTipsRequested';
+    if (recruiterModeActive && !explicitHelpRequest) return;
     if (zenMode || !currentPreferences.enabled || (!explicitHelpRequest && (currentPreferences.muted || !currentPreferences.contextualMessages))) return;
     if (event.previouslyDiscovered && ['terminalOpened', 'commandPaletteOpened', 'terminalAutocompleteAccepted', 'settingsOpened'].includes(event.name)) return;
     if (event.name === 'systemHealthChecked') {
@@ -682,6 +688,17 @@ export default function PortfolioCompanion() {
     }
 
     if (event.name === 'byteTipsRequested') {
+      if (recruiterModeActive) {
+        const current = getRecruiterStepTitle(recruiterStepIndex, (key, values) => translateRef.current(key, values));
+        showLocalizedMessage(
+          'commands.recruiter.byteGuidance',
+          { current },
+          'curious',
+          MESSAGE_PRIORITY.interaction,
+          `recruiter-guidance-${recruiterStepIndex}`,
+        );
+        return;
+      }
       const route = getByteRouteContext(router.asPath);
       const preferredTip = route.path === '/engineering' || route.path === '/github'
         ? 'byte.tip.engineering'
@@ -712,11 +729,11 @@ export default function PortfolioCompanion() {
     if (Date.now() - (lastEventReactionRef.current[event.name] ?? 0) < 60_000) return;
     lastActivityRef.current = Date.now();
     if (showLocalizedMessage(response.key, response.values, response.animation, response.priority ?? MESSAGE_PRIORITY.interaction, `event-${event.name}-${Date.now()}`, MESSAGE_DISPLAY_MS, event.name === 'idlePeriodDetected' ? 'idle' : 'context-event')) lastEventReactionRef.current[event.name] = Date.now();
-  }), [zenMode, showLocalizedMessage, showContextualMessage, router.asPath]);
+  }), [zenMode, recruiterModeActive, recruiterStepIndex, showLocalizedMessage, showContextualMessage, router.asPath]);
 
   // Most proactive dialogue stays with the current page. Discovery is occasional.
   useEffect(() => {
-    if (zenMode || !preferences.enabled || preferences.muted || !preferences.proactiveTips) return;
+    if (zenMode || recruiterModeActive || !preferences.enabled || preferences.muted || !preferences.proactiveTips) return;
 
     const scheduleNextFact = () => {
       const frequencyMultiplier = preferences.tipFrequency === 'low' ? 1.7 : preferences.tipFrequency === 'high' ? 0.8 : 1;
@@ -746,11 +763,11 @@ export default function PortfolioCompanion() {
     return () => {
       if (factTimerRef.current) clearTimeout(factTimerRef.current);
     };
-  }, [zenMode, liteMode, preferences.enabled, preferences.muted, preferences.proactiveTips, preferences.tipFrequency, showLocalizedMessage, showContextualMessage, nextFactDelay, chooseMessageIndex, router.asPath]);
+  }, [zenMode, recruiterModeActive, liteMode, preferences.enabled, preferences.muted, preferences.proactiveTips, preferences.tipFrequency, showLocalizedMessage, showContextualMessage, nextFactDelay, chooseMessageIndex, router.asPath]);
 
   // Inactivity detection with mood progression
   useEffect(() => {
-    if (zenMode) return;
+    if (zenMode || recruiterModeActive) return;
 
     const checkInactivity = () => {
       const idleMs = Date.now() - lastActivityRef.current;
@@ -783,7 +800,7 @@ export default function PortfolioCompanion() {
     return () => {
       if (inactivityCheckRef.current) clearTimeout(inactivityCheckRef.current);
     };
-  }, [zenMode, mood, preferences.idleDialogue, showLocalizedMessage, moodFromIdle]);
+  }, [zenMode, recruiterModeActive, mood, preferences.idleDialogue, showLocalizedMessage, moodFromIdle]);
 
   // Activity tracking
   useEffect(() => {
